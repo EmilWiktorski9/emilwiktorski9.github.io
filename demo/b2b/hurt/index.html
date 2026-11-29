@@ -220,14 +220,14 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .sum{display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-size:15px}
 .sum b{font-size:20px}
 .add{width:100%}
-.spec{margin-top:28px;border-top:1px solid var(--ln)}
-.spec details{border-bottom:1px solid var(--ln)}
-.spec summary{padding:16px 0;font-weight:600;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
-.spec summary::after{content:'+';font-weight:400;font-size:20px;line-height:1}
-.spec details[open] summary::after{content:'\2212'}
-.spec details p,.spec details dl{padding:0 0 16px;font-size:15px;color:var(--tx2)}
-.spec dl{display:grid;grid-template-columns:120px 1fr;gap:6px}
-.spec dt{color:var(--tx)}
+.pspec{margin-top:28px;border-top:1px solid var(--ln);display:block}
+.pspec details{border-bottom:1px solid var(--ln)}
+.pspec summary{padding:16px 0;font-weight:600;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.pspec summary::after{content:'+';font-weight:400;font-size:20px;line-height:1}
+.pspec details[open] summary::after{content:'\2212'}
+.pspec details p,.pspec details dl{padding:0 0 16px;font-size:15px;color:var(--tx2)}
+.pspec dl{display:grid;grid-template-columns:120px 1fr;gap:6px}
+.pspec dt{color:var(--tx)}
 .gate{background:var(--bg2);padding:18px;font-size:15px;margin-bottom:12px}
 .gate button{text-decoration:underline;font-weight:600}
 .sw2{display:flex;border:1px solid var(--ln);border-radius:99px;padding:3px;font-size:14px}
@@ -558,7 +558,7 @@ Nasza ulubiona marynarka na co dzień. Wygodna, nie gniecie się i wygląda świ
     <button class="btn d add" id="pAdd">Dodaj do zamówienia</button>
    </div>
    <div class="gate" id="pGate">Ceny hurtowe i zamawianie są dostępne po zalogowaniu. <button data-login>Zaloguj się jako butik testowy</button></div>
-   <div class="spec">
+   <div class="pspec">
     <details open><summary>Opis</summary><p id="pD"></p></details>
     <details><summary>Skład i wymiary</summary><dl id="pW"></dl></details>
     <details><summary>Wysyłka i zwroty dla butików</summary><p>Wysyłka w 2 dni robocze od zaksięgowania płatności. Od 3 000 zł netto wysyłka bezpłatna. Wymiana rozmiaru w ciągu 14 dni, jeśli metki są nienaruszone.</p></details>
