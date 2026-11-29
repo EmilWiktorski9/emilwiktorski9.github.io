@@ -68,6 +68,12 @@ body.dom .fo,body:not(.dom) .do{display:none!important}
 h1{font-size:30px;letter-spacing:-.02em;line-height:1.15}
 h2{font-size:22px;letter-spacing:-.015em}
 .crumb{font-size:13px;color:var(--tx3);padding:18px 0 10px}.crumb a:hover{color:var(--nv)}
+.mm{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--ln);box-shadow:0 18px 30px -18px rgba(11,58,91,.35);z-index:40;padding:16px 0 18px}.mm.on{display:block}
+.mmg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.mmg a{display:block;padding:12px 14px;border-radius:12px;border:1px solid var(--ln);text-decoration:none;color:var(--tx)}.mmg a:hover{border-color:var(--nv2);background:var(--bg)}.mmg b{display:block;font-size:14px}.mmg small{color:var(--tx2);font-size:12.5px}
+.nav{position:relative}.nav .mm .w{height:auto;display:block;overflow:visible}
+.dempty{padding:40px;text-align:left}.dempty h3{font-size:24px;margin:10px 0 8px}.dempty p{color:var(--tx2);max-width:44em;margin-bottom:18px}.dempty .row{display:flex;gap:10px;flex-wrap:wrap}.dtag{display:inline-block;background:#fff4d6;color:#8a6200;font-weight:700;font-size:12px;border-radius:99px;padding:3px 10px}
+.lay.one{grid-template-columns:1fr!important}
+@media (max-width:900px){.mmg{grid-template-columns:1fr 1fr}}
 .view{display:none}.view.on{display:block;animation:fi .35s ease}
 @keyframes fi{from{opacity:0;transform:translateY(6px)}}
 /* start */
@@ -241,10 +247,12 @@ footer{background:#fff;border-top:1px solid var(--ln);padding:26px 0;color:var(-
  </div>
 </div></header>
 <nav class="nav"><div class="w">
- <a class="all" href="#/kategoria"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Wszystkie kategorie</a>
- <a href="#/kategoria">Rękawice</a><a href="#/">Opatrunki i gaziki</a><a href="#/">Dezynfekcja</a><a href="#/">Podkłady i higiena</a><a href="#/">Narzędzia</a><a href="#/">USG</a><a href="#/">Wyposażenie gabinetu</a>
- <span class="sep"></span><a class="promo" href="#/">Promocje</a>
-</div></nav>
+  <a class="all" href="#/kategoria" id="allb"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Wszystkie kategorie</a>
+ <a href="#/kategoria">Rękawice</a><a href="#/demo/opatrunki">Opatrunki i gaziki</a><a href="#/demo/dezynfekcja">Dezynfekcja</a><a href="#/demo/podklady">Podkłady i higiena</a><a href="#/demo/narzedzia">Narzędzia</a><a href="#/demo/usg">USG</a><a href="#/demo/wyposazenie">Wyposażenie gabinetu</a>
+ <span class="sep"></span><a class="promo" href="#/demo/promocje">Promocje</a>
+</div>
+<div class="mm" id="mm"><div class="w"><div class="mmg"><a href="#/kategoria"><b>Rękawice medyczne</b><small>520 produktów</small></a><a href="#/demo/opatrunki"><b>Opatrunki, gaziki i kompresy</b><small>1 840 produktów</small></a><a href="#/demo/dezynfekcja"><b>Dezynfekcja i sterylizacja</b><small>1 210 produktów</small></a><a href="#/demo/podklady"><b>Podkłady i higiena</b><small>640 produktów</small></a><a href="#/demo/narzedzia"><b>Narzędzia jednorazowe</b><small>2 380 produktów</small></a><a href="#/demo/narzedzia-w"><b>Narzędzia wielorazowe</b><small>3 150 produktów</small></a><a href="#/demo/usg"><b>Produkty do USG</b><small>210 produktów</small></a><a href="#/demo/wyposazenie"><b>Wyposażenie gabinetu</b><small>1 460 produktów</small></a><a href="#/demo/odziez"><b>Odzież medyczna</b><small>890 produktów</small></a><a href="#/demo/biuro"><b>Artykuły biurowe</b><small>430 produktów</small></a></div><div class="note" style="background:#fffbe6;margin-top:10px"><b>Zmiana:</b> wszystkie kategorie z liczbą produktów w jednym rozwijanym panelu. Promocje są osobno, nie w drzewie kategorii.</div></div></div>
+</nav>
 
 <!-- ============ START ============ -->
 <main class="view on" id="v-home"><div class="w">
@@ -303,6 +311,7 @@ footer{background:#fff;border-top:1px solid var(--ln);padding:26px 0;color:var(-
 </div></main>
 
 <!-- ============ PRODUKT ============ -->
+<main class="view" id="v-demo"><div class="w" id="dwrap" style="padding-top:30px;padding-bottom:60px"></div></main>
 <main class="view" id="v-prod"><div class="w" id="pwrap"></div></main>
 
 <div class="cbar" id="cbar"><span id="ctxt"></span><button class="btn" id="cgo">Porównaj</button><button style="color:#cfe0ec;font-size:13px" id="cclr">Wyczyść</button></div>
@@ -339,10 +348,11 @@ var MODE='firma';try{MODE=localStorage.getItem('mer-mode')||'firma'}catch(e){}
 function zl(v){return v.toFixed(2).replace('.',',')+' zł'}
 function glove(c,s){s=s||120;var st=c=='#f1f4f7'?'#c8d0d8':'rgba(0,0,0,.18)';return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 120 120"><path d="M44 104V62L30 44c-4-5 2-11 7-7l9 9V22c0-6 9-6 9 0v22V16c0-6 9-6 9 0v28V20c0-6 9-6 9 0v26V28c0-6 9-6 9 0v40c0 18-6 26-14 30v6z" fill="'+c+'" stroke="'+st+'" stroke-width="1.5" stroke-linejoin="round"/><path d="M42 104h40v8H42z" fill="'+c+'" stroke="'+st+'" stroke-width="1.5" opacity=".85"/><path d="M58 50v18M67 52v16" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round"/></svg>'}
 function ico(k){var m={r:'<path d="M9 21V12L6 9c-1-1 0-3 2-2l1 1V4c0-1 2-1 2 0v5V3c0-1 2-1 2 0v6V4c0-1 2-1 2 0v6V6c0-1 2-1 2 0v8c0 4-1 5-3 6v1z"/>',o:'<rect x="4" y="7" width="16" height="10" rx="2"/><path d="M12 9v6M9 12h6"/>',d:'<path d="M9 3h6v4l2 2v12H7V9l2-2z"/><path d="M10 14h4M12 12v4"/>',p:'<path d="M3 8h18v8H3z"/><path d="M7 8v8M17 8v8"/>',n:'<path d="M5 19 19 5M8 4l3 3M16 17l3 3"/><circle cx="6" cy="18" r="2"/>',u:'<circle cx="12" cy="12" r="8"/><path d="M8 12c2-3 6-3 8 0"/>',w:'<path d="M4 17h16M6 17V9h12v8M9 9V6h6v3"/>',s:'<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6"/>'};return '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0f4c75" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">'+m[k]+'</svg>'}
-$('#cats').innerHTML=[['r','Rękawice medyczne',520],['o','Opatrunki, gaziki i kompresy',1840],['d','Dezynfekcja i sterylizacja',1210],['p','Podkłady i higiena',640],['n','Narzędzia jednorazowe',2380],['n','Narzędzia wielorazowe',3150],['u','Produkty do USG',210],['w','Wyposażenie gabinetu',1460]].map(function(c){return '<a class="card cat" href="#/kategoria"><span class="ci">'+ico(c[0])+'</span><div><b>'+c[1]+'</b><small>'+c[2].toLocaleString('pl-PL')+' produktów</small></div></a>'}).join('');
+$('#cats').innerHTML=[['r','Rękawice medyczne',520,'#/kategoria'],['o','Opatrunki, gaziki i kompresy',1840,'#/demo/opatrunki'],['d','Dezynfekcja i sterylizacja',1210,'#/demo/dezynfekcja'],['p','Podkłady i higiena',640,'#/demo/podklady'],['n','Narzędzia jednorazowe',2380,'#/demo/narzedzia'],['n','Narzędzia wielorazowe',3150,'#/demo/narzedzia-w'],['u','Produkty do USG',210,'#/demo/usg'],['w','Wyposażenie gabinetu',1460,'#/demo/wyposazenie']].map(function(c){return '<a class="card cat" href="'+c[3]+'"><span class="ci">'+ico(c[0])+'</span><div><b>'+c[1]+'</b><small>'+c[2].toLocaleString('pl-PL')+' produktów</small></div></a>'}).join('');
 
 /* ---------- filtry ---------- */
-var F={col:[],sz:[],ilo:[],b:[],promo:false,stock:false},SORT='pop',CMP=[],SEL={};
+var F={col:[],sz:[],ilo:[],b:[],promo:false,stock:false},SORT='pop',CMP=[],SEL={},SUB=0;
+function demoEmpty(t,d,back){return '<div class="card dempty" style="grid-column:1/-1"><span class="dtag">Demo</span><h3>'+t+'</h3><p>'+d+'</p><div class="row">'+(back?'<a class="btn" href="#/kategoria" onclick="SUB=0;renderCat();return false">Pokaż rękawice nitrylowe</a>':'<a class="btn" href="#/kategoria">Zobacz rękawice</a>')+'<a class="btn o" href="#/">Strona główna</a></div></div>'}
 function match(p,skip){return (skip=='col'||!F.col.length||F.col.indexOf(p.col)>-1)&&(skip=='sz'||!F.sz.length||F.sz.some(function(s){return p.szs[s]}))&&(skip=='ilo'||!F.ilo.length||F.ilo.indexOf(String(p.ilo))>-1)&&(skip=='b'||!F.b.length||F.b.indexOf(p.b)>-1)&&(!F.promo||p.promo||p.old)&&(!F.stock||!p.w7)}
 function uniq(k){var o={};P.forEach(function(p){o[p[k]]=1});return Object.keys(o)}
 function cnt(k,v){return P.filter(function(p){return match(p,k)&&(k=='sz'?p.szs[v]:String(p[k])==v)}).length}
@@ -354,16 +364,19 @@ function renderF(){var h='<div class="fg" style="padding-top:8px"><h4>Filtry</h4
  h+='<div class="fg"><h4>Producent</h4>'+uniq('b').sort().map(function(c){var n=cnt('b',c);return '<label class="'+(n?'':'dis')+'"><input type="checkbox" data-f="b" data-v="'+c+'"'+(F.b.indexOf(c)>-1?' checked':'')+'>'+c+'<small>'+n+'</small></label>'}).join('')+'</div>';
  h+='<button class="btn nv mobonly" id="fdone" style="width:100%;margin-top:10px">Pokaż wyniki</button>';
  $('#flt').innerHTML=h;
- $$('#flt [data-f]').forEach(function(el){el.onclick=function(e){var f=el.dataset.f,v=el.dataset.v;if(f=='promo'||f=='stock'){F[f]=!F[f]}else{var a=F[f],i=a.indexOf(v);if(i>-1)a.splice(i,1);else a.push(v)}renderCat()}});
+ $$('#flt [data-f]').forEach(function(el){el.onclick=function(e){var f=el.dataset.f,v=el.dataset.v;if(f=='sz')SEL={};if(f=='promo'||f=='stock'){F[f]=!F[f]}else{var a=F[f],i=a.indexOf(v);if(i>-1)a.splice(i,1);else a.push(v)}renderCat()}});
  var fd=$('#fdone');if(fd){fd.style.display=innerWidth<=760?'':'none';fd.onclick=function(){$('#flt').classList.remove('on')}}}
 function renderCat(){renderF();var L=P.filter(function(p){return match(p)});
  L.sort(function(a,b){return SORT=='pa'?a.net-b.net:SORT=='pu'?a.net/a.ilo-b.net/b.ilo:SORT=='pd'?b.net-a.net:b.pop-a.pop});
- $('#subs').innerHTML=SUBS.map(function(s,i){return '<a href="#/kategoria" class="'+(s[2]?'on':'')+'">'+s[0]+' <small>'+s[1]+'</small></a>'}).join('');
+ $('#subs').innerHTML=SUBS.map(function(s,i){return '<a href="#/kategoria" data-sub="'+i+'" class="'+(i==SUB?'on':'')+'">'+s[0]+' <small>'+s[1]+'</small></a>'}).join('');
+ $$('#subs [data-sub]').forEach(function(a){a.onclick=function(e){e.preventDefault();SUB=+a.dataset.sub;renderCat()}});
+ $('#flt').style.display=SUB?'none':'';$('.lay').classList.toggle('one',!!SUB);
+ if(SUB){$('#cnt').innerHTML='<b>'+SUBS[SUB][1]+'</b> produktów';$('#act').innerHTML='';$('#grid').innerHTML=demoEmpty('Rękawice '+SUBS[SUB][0].toLowerCase(),'W tej wersji pokazuję na pełnych danych kategorię rękawic nitrylowych. Ta podkategoria działa tak samo: te same filtry, karta i porównanie.',1);return}
  $('#cnt').innerHTML='<b>'+L.length+'</b> '+(L.length==1?'produkt':L.length<5&&L.length>1?'produkty':'produktów');
  var a=[];F.sz.forEach(function(v){a.push(['sz',v,'Rozmiar '+v])});F.col.forEach(function(v){a.push(['col',v,v])});F.ilo.forEach(function(v){a.push(['ilo',v,v+' szt.'])});F.b.forEach(function(v){a.push(['b',v,v])});if(F.promo)a.push(['promo','','W promocji']);if(F.stock)a.push(['stock','','Wysyłka dziś']);
  $('#act').innerHTML=a.map(function(x){return '<button data-r="'+x[0]+'" data-v="'+x[1]+'">'+x[2]+' ×</button>'}).join('')+(a.length>1?'<button class="clr" id="clr">Wyczyść</button>':'');
- $$('#act [data-r]').forEach(function(b){b.onclick=function(){var f=b.dataset.r;if(f=='promo'||f=='stock')F[f]=false;else F[f].splice(F[f].indexOf(b.dataset.v),1);renderCat()}});
- var c=$('#clr');if(c)c.onclick=function(){F={col:[],sz:[],ilo:[],b:[],promo:false,stock:false};renderCat()};
+ $$('#act [data-r]').forEach(function(b){b.onclick=function(){var f=b.dataset.r;if(f=='sz')SEL={};if(f=='promo'||f=='stock')F[f]=false;else F[f].splice(F[f].indexOf(b.dataset.v),1);renderCat()}});
+ var c=$('#clr');if(c)c.onclick=function(){F={col:[],sz:[],ilo:[],b:[],promo:false,stock:false};SEL={};renderCat()};
  $('#grid').innerHTML=L.length?L.map(card).join(''):'<div class="card empty" style="grid-column:1/-1">Brak produktów dla tych filtrów. <button class="btn o" onclick="F={col:[],sz:[],ilo:[],b:[],promo:false,stock:false};renderCat()">Wyczyść filtry</button></div>';
  bindCards()}
 function defSz(p){if(SEL[p.id])return SEL[p.id];var f=F.sz.filter(function(s){return p.szs[s]})[0];return f||(p.szs.M?'M':Object.keys(p.szs)[0])}
@@ -446,9 +459,11 @@ document.body.classList.toggle('dom',MODE=='dom');$$('[data-mode]').forEach(func
 $$('.hero .chips button').forEach(function(b){b.onclick=function(){$('#q').value=b.dataset.q;$('#q').focus();sug()}});
 
 /* ---------- routing ---------- */
-function route(){var h=location.hash||'#/',v='home';if(h.indexOf('#/kategoria')==0){v='cat';renderCat()}else if(h.indexOf('#/produkt/')==0){v='prod';renderProd(h.split('/')[2])}
- $$('.view').forEach(function(x){x.classList.toggle('on',x.id=='v-'+v)});$('#cbar').style.display=v=='cat'?'':'none';$$('.nav a').forEach(function(a){a.classList.toggle('on',v!='home'&&a.textContent=='Rękawice')});scrollTo(0,0)}
+var DN={"kategoria": "Rękawice medyczne", "opatrunki": "Opatrunki, gaziki i kompresy", "dezynfekcja": "Dezynfekcja i sterylizacja", "podklady": "Podkłady i higiena", "narzedzia": "Narzędzia jednorazowe", "narzedzia-w": "Narzędzia wielorazowe", "usg": "Produkty do USG", "wyposazenie": "Wyposażenie gabinetu", "odziez": "Odzież medyczna", "biuro": "Artykuły biurowe", "promocje": "Promocje"};
+function route(){$('#mm').classList.remove('on');var h=location.hash||'#/',v='home';if(h.indexOf('#/demo/')==0){v='demo';var k=h.split('/')[2];$('#dwrap').innerHTML='<div class="crumb"><a href="#/">Strona główna</a> / '+(DN[k]||'Kategoria')+'</div>'+demoEmpty(DN[k]||'Ta część sklepu','To jest demo. W tej wersji przygotowałem na pełnych danych kategorię rękawic: filtry, jedną kartę na produkt, porównanie i parametry. Pozostałe kategorie działałyby tak samo.')}else if(h.indexOf('#/kategoria')==0){v='cat';renderCat()}else if(h.indexOf('#/produkt/')==0){v='prod';renderProd(h.split('/')[2])}
+ $$('.view').forEach(function(x){x.classList.toggle('on',x.id=='v-'+v)});$('#cbar').style.display=v=='cat'?'':'none';$$('.nav a').forEach(function(a){a.classList.toggle('on',v=='cat'&&a.textContent=='Rękawice'||v=='demo'&&a.getAttribute('href')==location.hash)});scrollTo(0,0)}
 addEventListener('hashchange',route);route();
+$('#allb').onclick=function(e){e.preventDefault();$('#mm').classList.toggle('on')};document.addEventListener('click',function(e){if(!e.target.closest('#mm')&&!e.target.closest('#allb'))$('#mm').classList.remove('on')});
 $('#ntg').onclick=function(){var on=document.body.classList.toggle('notes');this.textContent=on?'Ukryj zmiany':'Pokaż, co zmieniłem'};
 </script>
 </body>
