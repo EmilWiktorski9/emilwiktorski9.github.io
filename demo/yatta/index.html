@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Yatta · koncepcja sklepu (demo, Emil Wiktorski)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e3122b'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Is;font-weight:400 700;font-display:swap;src:url(../b2b/fonts/instrument-sans-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Is;font-weight:400 700;font-display:swap;src:url(../b2b/fonts/instrument-sans-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+:root{--bg:#f6f5f3;--card:#fff;--tx:#141414;--tx2:#666;--ln:#e5e2de;--r:#e3122b;--r2:#b80d21;--ok:#127a3a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.55 Is,system-ui,sans-serif;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+a{color:inherit;text-decoration:none}
+.w{max-width:1280px;margin:0 auto;padding:0 24px}
+.demo{background:#111;color:#ddd;font-size:13px;text-align:center;padding:7px 16px}
+.demo button{text-decoration:underline;margin-left:8px;color:#fff}
+header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--ln)}
+.hb{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;height:70px}
+.logo{font:800 30px/1 Is;letter-spacing:-.04em;color:var(--r);font-style:italic}
+.sr{position:relative}
+.sr input{width:100%;height:46px;border:2px solid var(--tx);border-radius:12px;padding:0 48px 0 16px;font-size:16px;background:#fff}
+.sr input:focus{outline:none;border-color:var(--r)}
+.sr button{position:absolute;right:6px;top:6px;height:34px;width:34px;border-radius:8px;background:var(--tx);color:#fff}
+.sug{position:absolute;left:0;right:0;top:52px;background:#fff;border:1px solid var(--ln);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.12);padding:8px;display:none}
+.sug.on{display:block}
+.sug a{display:flex;gap:10px;align-items:center;padding:8px;border-radius:8px}.sug a:hover{background:var(--bg)}
+.sug .cv{width:34px;height:48px;border-radius:4px;flex:none}
+.sug small{color:var(--tx2)}
+.ac{display:flex;gap:16px;align-items:center;font-size:15px}
+.ac .cart{display:flex;align-items:center;gap:8px;font-weight:600;background:var(--r);color:#fff;border-radius:99px;padding:9px 16px}
+.cats{display:flex;gap:6px;overflow-x:auto;padding:10px 0 12px;scrollbar-width:none}
+.cats a{flex:none;padding:7px 14px;border-radius:99px;font-size:14px;background:var(--bg);font-weight:500}
+.cats a:hover,.cats a.on{background:var(--tx);color:#fff}
+.store{font-size:13px;color:var(--tx2);display:flex;gap:6px;align-items:center}
+.store select{border:0;background:none;font-weight:600;color:var(--tx);cursor:pointer}
+/* covers: placeholders, bez okładek wydawcy */
+.cv{position:relative;aspect-ratio:2/3;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;color:#fff;font-weight:700;font-size:13px;line-height:1.2;box-shadow:inset 0 -60px 50px -30px rgba(0,0,0,.45)}
+.cv i{position:absolute;right:8px;top:8px;font-style:normal;font-size:22px;font-weight:800;opacity:.9}
+section{padding:40px 0}
+.h2{font:700 clamp(24px,2.4vw,32px)/1.15 Is;letter-spacing:-.02em}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px}
+.hd a{font-size:14px;font-weight:600;color:var(--r)}
+/* hero */
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;padding-top:24px}
+.hm{border-radius:20px;padding:40px;color:#fff;background:linear-gradient(120deg,#20123a,#6b1530 60%,#e3122b);min-height:330px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;position:relative;overflow:hidden}
+.hm h1{font:800 clamp(32px,3.6vw,52px)/1.02 Is;letter-spacing:-.03em;max-width:12em}
+.hm p{max-width:32em;opacity:.9}
+.hm .row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 22px;border-radius:99px;font-weight:600;font-size:15px}
+.btn.r{background:var(--r);color:#fff}.btn.r:hover{background:var(--r2)}
+.btn.w2{background:#fff;color:var(--tx)}
+.btn.k{background:var(--tx);color:#fff}
+.btn.o{border:1.5px solid var(--tx)}
+.hs{display:grid;grid-template-rows:1fr 1fr;gap:16px}
+.tile{border-radius:20px;padding:24px;background:#fff;border:1px solid var(--ln);display:flex;flex-direction:column;justify-content:space-between}
+.tile b{font-size:20px;line-height:1.2}.tile span{color:var(--tx2);font-size:14px}
+/* grid */
+.row6{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.pc{display:block}
+.pc .cv{margin-bottom:10px;transition:transform .3s}
+@media (hover:hover){.pc:hover .cv{transform:translateY(-3px)}}
+.pc b{display:block;font-size:14px;line-height:1.3;font-weight:600}
+.pc .pr{font-size:15px;font-weight:700;margin-top:4px}.pc .pr s{color:var(--tx2);font-weight:400;font-size:13px;margin-left:6px}
+.pc .tg{position:absolute;left:8px;top:8px;background:var(--r);color:#fff;border-radius:6px;font-size:12px;padding:2px 7px}
+.pc .st{font-size:12px;color:var(--ok);margin-top:2px}
+/* entry tiles */
+.ent{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ent a{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:18px}
+.ent b{display:block;font-size:17px}.ent span{font-size:14px;color:var(--tx2)}
+/* series */
+.ser{display:grid;grid-template-columns:260px 1fr;gap:36px;padding:30px 0}
+.ser .side{position:sticky;top:150px;align-self:start}
+.crumb{font-size:14px;color:var(--tx2);margin-bottom:10px}
+.ser h1{font:800 clamp(32px,3.4vw,48px)/1.05 Is;letter-spacing:-.03em;margin-bottom:8px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.meta span{background:#fff;border:1px solid var(--ln);border-radius:99px;font-size:13px;padding:4px 11px}
+.prog{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:18px;margin-bottom:18px}
+.prog .bar{height:8px;background:var(--bg);border-radius:9px;overflow:hidden;margin:10px 0}
+.prog .bar u{display:block;height:100%;background:var(--r)}
+.vols{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.vol{position:relative;cursor:pointer}
+.vol .cv{transition:opacity .2s,outline .1s;outline:3px solid transparent;outline-offset:2px}
+.vol.own .cv{opacity:.35}
+.vol.sel .cv{outline-color:var(--r)}
+.vol small{display:block;font-size:12px;color:var(--tx2);margin-top:5px;text-align:center}
+.vol .ck{position:absolute;right:6px;bottom:30px;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--tx);display:grid;place-items:center;font-size:12px}
+.vol.sel .ck{background:var(--r);border-color:var(--r);color:#fff}
+.vol.own .ck{background:var(--ok);border-color:var(--ok);color:#fff}
+.vbar{position:sticky;bottom:12px;margin-top:20px;background:var(--tx);color:#fff;border-radius:16px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.vbar b{font-size:18px}
+.mode{display:inline-flex;background:#fff;border:1px solid var(--ln);border-radius:99px;padding:3px;margin-bottom:14px}
+.mode button{padding:6px 14px;border-radius:99px;font-size:14px}.mode button.on{background:var(--tx);color:#fff}
+.sub{background:#fff;border:1px dashed var(--r);border-radius:16px;padding:16px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+/* product */
+.pp{display:grid;grid-template-columns:320px 1fr 320px;gap:32px;padding:30px 0}
+.pp .cv{font-size:20px;padding:18px}
+.pp h1{font:800 clamp(28px,3vw,42px)/1.05 Is;letter-spacing:-.03em;margin-bottom:6px}
+.rt{font-size:14px;color:var(--tx2);margin-bottom:14px}
+.buy{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:18px;align-self:start;position:sticky;top:150px}
+.fmt{display:grid;gap:8px;margin-bottom:14px}
+.fmt label{display:flex;justify-content:space-between;align-items:center;border:1.5px solid var(--ln);border-radius:12px;padding:12px 14px;cursor:pointer}
+.fmt label:has(input:checked){border-color:var(--tx)}
+.fmt input{accent-color:var(--r);margin-right:8px}
+.fmt s{color:var(--tx2);font-size:13px;margin-left:6px}
+.av{font-size:14px;margin:12px 0;display:grid;gap:4px}
+.av b{color:var(--ok)}
+.next{display:flex;gap:10px;margin-top:16px;align-items:center;background:var(--bg);border-radius:12px;padding:10px}
+.next .cv{width:44px;flex:none;font-size:9px;padding:4px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.facts div{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:10px;font-size:13px;color:var(--tx2)}.facts b{display:block;color:var(--tx);font-size:15px}
+.desc{color:#333;max-width:40em}
+.note{display:none;margin:10px 0;background:#fff7d6;border:1px solid #ecd78a;color:#5c4a12;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.45}
+body.notes .note{display:block}
+footer{border-top:1px solid var(--ln);padding:36px 0;font-size:14px;color:var(--tx2);margin-top:40px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tx);color:#fff;padding:12px 20px;border-radius:99px;font-size:14px;z-index:70;display:none}
+@media (max-width:1050px){.row6{grid-template-columns:repeat(3,1fr)}.vols{grid-template-columns:repeat(4,1fr)}.pp{grid-template-columns:200px 1fr}.buy{grid-column:1/3;position:static}.hero,.ser{grid-template-columns:1fr}.ser .side{position:static;display:flex;gap:16px;align-items:center}.ser .side .cv{width:120px}.ent{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.ac{justify-self:end}.vbar{padding:10px 12px;bottom:8px}.vbar .btn{height:38px;padding:0 14px;font-size:13px}.vbar{font-size:14px}.hb{grid-template-columns:auto 1fr;height:auto;padding:10px 0;row-gap:10px}.sr{grid-column:1/3;order:3}.ac .lg,.store{display:none}.row6{grid-template-columns:repeat(2,1fr)}.vols{grid-template-columns:repeat(3,1fr)}.pp{grid-template-columns:1fr}.pp>.cv{max-width:220px}.buy{grid-column:auto}.hm{padding:26px;min-height:280px}}
+</style>
+</head>
+<body>
+<div class="demo">Koncepcja sklepu Yatta, demo od Emila Wiktorskiego. Okładki zastąpiłem kolorowymi kafelkami, ceny i stany są przykładowe.<button id="tn">Pokaż, co zmieniłem i dlaczego</button></div>
+<header><div class="w">
+ <div class="hb">
+  <a class="logo" href="#/">YATTA</a>
+  <div class="sr"><input id="q" placeholder="Tytuł, autor albo seria, np. frieren, hikaru, zielarki" autocomplete="off" aria-label="Szukaj"><button aria-label="Szukaj">⌕</button><div class="sug" id="sug"></div></div>
+  <div class="ac"><span class="store">Twój sklep: <select id="shop" aria-label="Twój sklep"><option>Łódź</option><option>Warszawa Chmielna</option><option>Kraków</option><option>Wrocław</option><option>Poznań</option><option>Gdańsk</option></select></span><a class="lg" href="#/">Zaloguj</a><button class="cart" id="cb">Koszyk <span id="cn">0</span></button></div>
+ </div>
+ <nav class="cats"><a href="#/">Nowości</a><a href="#/">Mangi</a><a href="#/">Manhwy</a><a href="#/">Książki i LN</a><a href="#/">Figurki</a><a href="#/">Gadżety</a><a href="#/">Japonia i słodycze</a><a href="#/">Prenumeraty</a><a href="#/">E-mangi</a><a href="#/" style="color:var(--r)">Black Friday</a></nav>
+</div></header>
+<main id="app"></main>
+<footer><div class="w">Demo koncepcji sklepu Yatta.pl · projekt: Emil Wiktorski, emilwiktorski.pl · tytuły należą do ich wydawców, okładki celowo pominięte</div></footer>
+<div class="toast" id="toast"></div>
+<script>
+const S=[
+ {id:'frieren',t:'Frieren. U kresu drogi',a:'Kanehito Yamada, Tsukasa Abe',g:'fantasy, okruchy życia',age:'12+',n:14,c:['#2e5d8a','#9cc3e0'],p:34.99,pr:29.74,anime:1,sp:[10]},
+ {id:'hikaru',t:'Lato, kiedy umarł Hikaru',a:'Mokumokuren',g:'horror, dramat',age:'16+',n:9,c:['#2f4f2f','#c9d8a8'],p:32.99},
+ {id:'zielarki',t:'Zapiski zielarki',a:'Natsu Hyuuga',g:'kryminał, historyczny',age:'12+',n:8,c:['#6a2c4a','#e7b9c9'],p:32.99},
+ {id:'zew',t:'Zew nocy',a:'Kotoyama',g:'romans, nadprzyrodzone',age:'16+',n:20,c:['#1d1b3a','#7c79d6'],p:29.99},
+ {id:'kaiju',t:'Kaiju No.8',a:'Naoya Matsumoto',g:'akcja, sci-fi',age:'16+',n:12,c:['#3b3b3b','#f2a23a'],p:29.99,anime:1},
+ {id:'hanako',t:'Hanako, duch ze szkolnej toalety',a:'AidaIro',g:'komedia, nadprzyrodzone',age:'12+',n:17,c:['#7a1f2b','#f4c06a'],p:29.99,anime:1},
+ {id:'palac',t:'Paląc z tobą na tyłach sklepu',a:'Jinushi',g:'romans, okruchy życia',age:'16+',n:9,c:['#24414f','#e8d7b0'],p:32.99},
+ {id:'haikyu',t:'Haikyu!!',a:'Haruichi Furudate',g:'sport',age:'12+',n:45,c:['#e26d1d','#1c2a48'],p:29.99,anime:1}
+];
+const $=s=>document.querySelector(s);
+const zl=v=>v.toFixed(2).replace('.',',')+' zł';
+let cart=0,own={frieren:[1,2,3]},sel={};
+function cv(s,v,cls=''){const t=v?`${s.t} #${String(v).padStart(2,'0')}`:s.t;return `<div class="cv ${cls}" style="background:linear-gradient(160deg,${s.c[1]},${s.c[0]} 70%)">${v?`<i>${v}</i>`:''}<span>${t}</span></div>`}
+function note(t){return `<div class="note">${t}</div>`}
+function pcard(s,v=1,tag=''){const price=v===1&&s.pr?`${zl(s.pr)}<s>${zl(s.p)}</s>`:zl(s.p);return `<a class="pc" href="#/m/${s.id}/${v}"><div style="position:relative">${cv(s,v)}${tag?`<span class="tg">${tag}</span>`:''}</div><b>${s.t} #${String(v).padStart(2,'0')}</b><div class="pr">${price}</div><div class="st">jest w Twoim sklepie</div></a>`}
+function home(){return `<div class="w">
+ <div class="hero">
+  <div class="hm"><span style="font-size:14px;opacity:.85">Do 31.01.2027</span><h1>Pożegnanie shonenów: 3 mangi i limitowana karta</h1><p>Seven Deadly Sins i Fairy Tail w jednej akcji. Kup trzy mangi Studia JG i odbierz kartę.</p><div class="row"><a class="btn w2" href="#/">Zobacz tytuły</a><a class="btn o" style="border-color:#fff;color:#fff" href="#/">Regulamin</a></div></div>
+  <div class="hs"><a class="tile" href="#/s/frieren"><b>Dokończ serię</b><span>Masz Frieren #1 do #3? Pokażemy, czego brakuje, i dodamy brakujące tomy jednym kliknięciem.</span></a><a class="tile" href="#/"><b>Zestawy świąteczne do −25%</b><span>Pakiety pierwszych tomów: najprostszy prezent dla kogoś, kto zaczyna.</span></a></div>
+ </div>
+ ${note('Zamiast pięciu karuzel jeden duży baner i dwa kafle. Kafel „Dokończ serię” prowadzi do nowej strony serii, która jest głównym pomysłem tego demo.')}
+ <section><div class="hd"><h2 class="h2">Czego szukasz?</h2></div><div class="ent">
+  <a href="#/"><b>Zaczynam z mangą</b><span>Pierwsze tomy, od których najłatwiej wejść</span></a>
+  <a href="#/"><b>Prezent dla dziecka</b><span>Tytuły 7+ i 12+, z podpowiedzią wieku</span></a>
+  <a href="#/"><b>Znam z anime</b><span>Serie, które mają anime</span></a>
+  <a href="#/"><b>Prenumerata</b><span>Kolejne tomy same przychodzą w dniu premiery</span></a>
+ </div>${note('Wejścia według potrzeby zamiast samych kategorii. „Dla rodzica” i „dla dziecka” już są na Yatta.pl, tu są na widoku.')}</section>
+ <section style="padding-top:0"><div class="hd"><h2 class="h2">Black Friday</h2><a href="#/">Wszystkie oferty</a></div>
+  <div class="row6">${S.slice(0,6).map(s=>pcard(s,1,'−15%')).join('')}</div>
+  ${note('Na kafelku od razu widać, czy tom jest w Twoim sklepie stacjonarnym. Yatta ma 30 sklepów, a dziś dostępność sprawdza się dopiero na karcie produktu, po wybraniu miasta z listy.')}
+ </section>
+ <section style="padding-top:0"><div class="hd"><h2 class="h2">Popularne serie</h2><a href="#/">Wszystkie serie</a></div>
+  <div class="row6">${S.slice(2,8).map(s=>`<a class="pc" href="#/s/${s.id}">${cv(s)}<b>${s.t}</b><div class="st" style="color:var(--tx2)">${s.n} tomów w Polsce</div></a>`).join('')}</div>
+ </section></div>`}
+function series(id){
+ const s=S.find(x=>x.id===id);if(!s)return home();
+ const o=own[id]||[];if(!sel[id])sel[id]=[];
+ const pct=Math.round(o.length/s.n*100);
+ return `<div class="w"><div class="ser">
+  <div class="side">${cv(s)}<div><div class="crumb" style="margin-top:12px"><a href="#/">Mangi</a> / Seria</div></div></div>
+  <div>
+   <h1>${s.t}</h1>
+   <div style="color:var(--tx2)">${s.a}</div>
+   <div class="meta"><span>${s.n} tomów w Polsce</span><span>${s.g}</span><span>${s.age}</span>${s.anime?'<span>ma anime</span>':''}<span>Studio JG</span></div>
+   <div class="prog"><b>Masz ${o.length} z ${s.n} tomów</b> <span style="color:var(--tx2);font-size:14px">(przykład dla zalogowanego klienta)</span><div class="bar"><u style="width:${pct}%"></u></div><span style="font-size:14px;color:var(--tx2)">Zaznacz tomy, które chcesz dokupić, albo dodaj wszystkie brakujące naraz.</span></div>
+   ${note('Strona serii zamiast linku „Seria: …”. Klient widzi wszystkie tomy, te, które już kupił, są przygaszone. Dane o zakupach sklep już ma w historii zamówień. To powinno zwiększyć liczbę tomów w jednym zamówieniu.')}
+   <div class="mode"><button class="on">Papier</button><button id="em">E-manga</button></div>
+   <div class="vols">${Array.from({length:Math.min(s.n,14)},(_,i)=>{const v=i+1,ow=o.includes(v),se=sel[id].includes(v);return `<div class="vol ${ow?'own':''} ${se?'sel':''}" data-v="${v}">${cv(s,v)}<span class="ck">${ow?'✓':se?'✓':''}</span><small>${ow?'masz':(s.sp&&s.sp.includes(v)?'edycja specjalna':zl(v===1&&s.pr?s.pr:s.p))}</small></div>`}).join('')}</div>
+   ${s.n>14?`<p style="margin-top:10px;font-size:14px;color:var(--tx2)">I jeszcze ${s.n-14} tomów. Pokaż wszystkie.</p>`:''}
+   <div class="sub"><span><b>Prenumerata kolejnych tomów.</b> Tom ${s.n+1} przyjdzie w dniu premiery, bez pilnowania dat.</span><button class="btn k" id="pre">Włącz prenumeratę</button></div>
+   <div class="vbar"><span id="vs">Wybrano 0 tomów</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn w2" id="miss">Zaznacz wszystkie brakujące</button><button class="btn r" id="vadd">Dodaj do koszyka</button></div></div>
+  </div></div></div>`}
+function manga(id,v){
+ const s=S.find(x=>x.id===id);if(!s)return home();v=+v||1;
+ const price=v===1&&s.pr?s.pr:s.p;
+ return `<div class="w"><div class="pp">
+  ${cv(s,v)}
+  <div>
+   <div class="crumb"><a href="#/">Mangi</a> / <a href="#/s/${s.id}">${s.t}</a></div>
+   <h1>${s.t} #${String(v).padStart(2,'0')}</h1>
+   <div class="rt">★ 4,6 z 13 recenzji · ${s.a}</div>
+   <div class="facts"><div><b>Tom ${v} z ${s.n}</b>w Polsce</div><div><b>${s.age}</b>kategoria wiekowa</div><div><b>A5</b>format</div></div>
+   <p class="desc">Opis tomu z karty produktu. Na Yatta.pl jest już dobry, tutaj zostaje bez zmian: krótko, bez zdradzania fabuły.</p>
+   <div class="meta" style="margin-top:16px"><span>${s.g}</span>${s.anime?'<span>ma anime</span>':''}<span>Studio JG</span></div>
+   ${note('Tytuł jako główny nagłówek strony (dziś jest pod ceną, jako drugi poziom). Najważniejsze fakty w trzech kafelkach zamiast długiej listy „Seria, Gatunek, Rodzaj, Wydawca…”.')}
+   <h2 class="h2" style="font-size:22px;margin:28px 0 12px">Następne w serii</h2>
+   <div class="row6" style="grid-template-columns:repeat(4,1fr)">${[v+1,v+2,v+3,v+4].filter(x=>x<=s.n).map(x=>pcard(s,x)).join('')}</div>
+   ${note('Polecenia bez powtórzeń. W obecnej karuzeli te same tomy pokazują się po trzy razy.')}
+  </div>
+  <aside class="buy">
+   <div class="fmt">
+    <label><span><input type="radio" name="f" checked>Papier</span><b>${zl(price)}${v===1&&s.pr?`<s>${zl(s.p)}</s>`:''}</b></label>
+    <label><span><input type="radio" name="f">E-manga w YattaReader</span><b>19,99 zł</b></label>
+   </div>
+   <button class="btn r" style="width:100%" id="add">Dodaj do koszyka</button>
+   <div class="av"><span><b>●</b> Wysyłka na drugi dzień roboczy</span><span><b>●</b> Dostępne w sklepie <u id="shn">Łódź</u>, odbiór dziś</span><span style="color:var(--tx2)">Darmowa dostawa od 150 zł</span></div>
+   ${note('Papier i e-manga obok siebie, jako wybór formatu. Dostępność w sklepie bierze miasto wybrane raz w nagłówku, zamiast listy 32 miast na każdej karcie.')}
+   <div class="next">${cv(s,v+1)}<div style="font-size:14px"><b>Kup razem z #${String(v+1).padStart(2,'0')}</b><br><span style="color:var(--tx2)">Oba tomy za ${zl(price+s.p)}</span></div></div>
+   <a class="btn o" style="width:100%;margin-top:10px" href="#/s/${s.id}">Cała seria: ${s.n} tomów</a>
+  </aside>
+ </div></div>`}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2600)}
+function addCart(n,t){cart+=n;$('#cn').textContent=cart;toast(t)}
+function route(){
+ const h=location.hash.slice(1)||'/';let m;
+ if(m=h.match(/^\/s\/(\w+)/))$('#app').innerHTML=series(m[1]);
+ else if(m=h.match(/^\/m\/(\w+)\/(\d+)/))$('#app').innerHTML=manga(m[1],m[2]);
+ else $('#app').innerHTML=home();
+ window.scrollTo(0,0);
+ if(m&&h.startsWith('/s/')){const id=m[1],s=S.find(x=>x.id===id),o=own[id]||[];
+  const upd=()=>{const n=sel[id].length,sum=sel[id].reduce((a,v)=>a+(v===1&&s.pr?s.pr:s.p),0);$('#vs').innerHTML=n?`Wybrano <b>${n}</b> ${n===1?'tom':n<5?'tomy':'tomów'} za <b>${zl(sum)}</b>`:'Wybrano 0 tomów'};
+  document.querySelectorAll('.vol').forEach(e=>e.onclick=()=>{const v=+e.dataset.v;if(o.includes(v))return toast('Ten tom już masz');const a=sel[id];a.includes(v)?a.splice(a.indexOf(v),1):a.push(v);e.classList.toggle('sel');e.querySelector('.ck').textContent=e.classList.contains('sel')?'✓':'';upd()});
+  $('#miss').onclick=()=>{sel[id]=Array.from({length:Math.min(s.n,14)},(_,i)=>i+1).filter(v=>!o.includes(v));$('#app').innerHTML=series(id);route2(id)};
+  $('#vadd').onclick=()=>{if(!sel[id].length)return toast('Zaznacz najpierw tomy');addCart(sel[id].length,'Dodano '+sel[id].length+' tomów do koszyka');sel[id]=[];route()};
+  $('#pre').onclick=()=>toast('W demie prenumerata się nie włącza. W sklepie: jeden przycisk zamiast osobnego produktu „Prenumerata” dla każdego tomu.');
+  $('#em').onclick=()=>toast('Widok e-mang: te same tomy z ceną w YattaReader.');
+  upd();
+ }
+ if(h.startsWith('/m/')){$('#add').onclick=()=>addCart(1,'Dodano do koszyka');$('#shn').textContent=$('#shop').value}
+}
+function route2(id){route()}
+$('#shop').onchange=()=>{const e=$('#shn');if(e)e.textContent=$('#shop').value;toast('Zapamiętane: '+$('#shop').value+'. Dostępność pokazujemy dla tego sklepu.')};
+const q=$('#q'),sug=$('#sug');
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l');
+q.oninput=()=>{const v=norm(q.value.trim());if(v.length<2){sug.classList.remove('on');return}
+ const r=S.filter(s=>norm(s.t+' '+s.a+' '+s.g).includes(v)).slice(0,5);
+ sug.innerHTML=r.length?r.map(s=>`<a href="#/s/${s.id}">${cv(s)}<span><b>${s.t}</b><br><small>${s.n} tomów · ${s.a}</small></span></a>`).join(''):'<div style="padding:10px;color:#666">Brak wyników w demie. Spróbuj: frieren, hikaru, zielarki.</div>';
+ sug.classList.add('on')};
+document.addEventListener('click',e=>{if(!e.target.closest('.sr'))sug.classList.remove('on')});
+sug.onclick=()=>{sug.classList.remove('on');q.value=''};
+$('#cb').onclick=()=>toast(cart?'W koszyku: '+cart+' szt. Kasa w demie jest wyłączona.':'Koszyk jest pusty');
+$('#tn').onclick=()=>{document.body.classList.toggle('notes');$('#tn').textContent=document.body.classList.contains('notes')?'Ukryj notatki':'Pokaż, co zmieniłem i dlaczego'};
+window.onhashchange=route;route();
+</script>
+</body>
+</html>
