@@ -208,6 +208,8 @@ main{padding-bottom:10px}
 .par{display:grid;grid-template-columns:1fr 2fr;gap:28px}.par h3{font-size:20px;margin-bottom:10px}.pl2{list-style:none;display:grid;gap:10px}.pl2 li{color:#333}
 @media (max-width:1050px){.socr{grid-auto-columns:calc((100% - 16px)/2.3)}.shopg,.gcs{grid-template-columns:1fr 1fr}.par{grid-template-columns:1fr}.socb{margin-left:0}}
 @media (max-width:640px){.spec2{grid-template-columns:120px 1fr}}
+.lgc{display:block;width:196px;height:44px;overflow:hidden}.lgc img{display:block;width:196px;height:auto}.logo:has(.lgc){transform:none;text-shadow:none}
+@media (max-width:640px){.lgc{width:156px;height:35px}.lgc img{width:156px}}
 </style>
 </head>
 <body>
@@ -215,7 +217,7 @@ main{padding-bottom:10px}
 <div class="demo">Koncepcja sklepu Yatta.pl od Emila Wiktorskiego, nie oficjalny sklep. Okładki zastąpione kafelkami, ceny i rabaty przykładowe.<button id="tn">Pokaż, co zmieniłem</button></div>
 <header>
  <div class="w"><div class="hb">
-  <a class="logo" href="#/">YATTA</a>
+  <a class="logo" href="#/" aria-label="Yatta.pl, strona główna"><span class="lgc"><img src="https://cache.yatta-static.pl/template_2015/g/logo.png" alt="YATTA.PL" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML='YATTA.PL'"></span></a>
   <div class="sr"><input id="q" placeholder="Tytuł, autor albo seria, np. frieren, hikaru, zielarki" autocomplete="off" aria-label="Szukaj"><button id="qb">Szukaj</button><div class="sug" id="sug"></div></div>
   <div class="ac">
    <div class="acc" id="acc"><button aria-label="Konto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Konto</button>
