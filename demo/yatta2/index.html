@@ -191,6 +191,25 @@ main{padding-bottom:10px}
 .pt>*:not(.slot){z-index:2}.pt.hasimg:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,.35) 55%,rgba(0,0,0,.05))}.pt.hasimg{text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .s2.hasimg{color:#111}.s2.hasimg:after{background:none}
 .dots button{background:rgba(0,0,0,.45)}
+
+.shops a{border-radius:99px;padding:6px 14px;font-size:14px;background:var(--bgc);font-weight:500}.shops a:hover{background:var(--tx);color:#fff}
+.socb{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}.sb{border-radius:99px;padding:8px 16px;font-weight:600;font-size:14px;color:#fff}.ig2{background:linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7)}.fb2{background:#1877f2}
+.socr{grid-auto-columns:calc((100% - 3*16px)/4)}.post{border:1px solid var(--ln);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.pim{aspect-ratio:1;display:flex;align-items:flex-end;padding:12px;color:#fff;font-weight:700;font-size:18px}
+.pmeta{padding:12px 14px;font-size:13.5px;line-height:1.45}.pmeta i{font-style:normal;font-weight:600;color:var(--r);display:block;margin-bottom:3px}.pmeta p{color:var(--tx2)}
+.desc2{max-width:42em;font-size:16px;margin:6px 0 16px;color:#333}
+.spec2{display:grid;grid-template-columns:150px 1fr;max-width:560px;border-top:1px solid var(--ln)}.spec2 dt,.spec2 dd{padding:9px 0;border-bottom:1px solid var(--ln);font-size:14px}.spec2 dt{color:var(--tx2)}.spec2 dd a{color:var(--r);font-weight:600}
+.tags2{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.tags2 a{border-radius:99px;padding:4px 11px;font-size:13px;background:var(--bgc)}.tags2 a:hover{background:var(--tx);color:#fff}
+.omni{font-size:12.5px;color:var(--tx2)}
+.lead2{font-size:16px;margin-bottom:16px;max-width:46em;color:#333}.small2{font-size:12.5px;color:var(--tx2);margin-top:12px}
+.shopg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.shc{border:1px solid var(--ln);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:2px}.shc b{font-size:17px}.shc span{font-size:13px;color:var(--tx2)}.shc a{font-size:13px;font-weight:600;color:var(--r)}
+.gcs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.gc{display:flex;flex-direction:column;gap:10px}.gci{aspect-ratio:1.6;border-radius:16px;background:linear-gradient(135deg,#e3122b,#20123a);color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:space-between}.gci span{font:800 22px/1 Is;font-style:italic}.gci b{font-size:30px;align-self:flex-end}
+.faq details{border-bottom:1px solid var(--ln)}.faq summary{padding:14px 0;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between}.faq summary:after{content:"+";font-size:20px;line-height:1}.faq details[open] summary:after{content:"−"}.faq p{padding:0 0 14px;color:var(--tx2);max-width:46em}
+.par{display:grid;grid-template-columns:1fr 2fr;gap:28px}.par h3{font-size:20px;margin-bottom:10px}.pl2{list-style:none;display:grid;gap:10px}.pl2 li{color:#333}
+@media (max-width:1050px){.socr{grid-auto-columns:calc((100% - 16px)/2.3)}.shopg,.gcs{grid-template-columns:1fr 1fr}.par{grid-template-columns:1fr}.socb{margin-left:0}}
+@media (max-width:640px){.spec2{grid-template-columns:120px 1fr}}
+.lgc{display:block;width:196px;height:44px;overflow:hidden}.lgc img{display:block;width:196px;height:auto}.logo:has(.lgc){transform:none;text-shadow:none}
+@media (max-width:640px){.lgc{width:156px;height:35px}.lgc img{width:156px}}
 </style>
 </head>
 <body>
@@ -198,21 +217,20 @@ main{padding-bottom:10px}
 <div class="demo">Koncepcja sklepu Yatta.pl od Emila Wiktorskiego, nie oficjalny sklep. Okładki zastąpione kafelkami, ceny i rabaty przykładowe.<button id="tn">Pokaż, co zmieniłem</button></div>
 <header>
  <div class="w"><div class="hb">
-  <a class="logo" href="#/">YATTA</a>
+  <a class="logo" href="#/" aria-label="Yatta.pl, strona główna"><span class="lgc"><img src="https://cache.yatta-static.pl/template_2015/g/logo.png" alt="YATTA.PL" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML='YATTA.PL'"></span></a>
   <div class="sr"><input id="q" placeholder="Tytuł, autor albo seria, np. frieren, hikaru, zielarki" autocomplete="off" aria-label="Szukaj"><button id="qb">Szukaj</button><div class="sug" id="sug"></div></div>
   <div class="ac">
-   <label class="store">Twój sklep<select id="shop" aria-label="Twój sklep"></select></label>
    <div class="acc" id="acc"><button aria-label="Konto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Konto</button>
     <div class="dd"><button class="bt">Zaloguj</button><a href="#/">Rejestruj</a><a href="#/">Zapomniałem hasła</a><a href="#/">Zakupy bez rejestracji</a></div></div>
    <button class="cart" id="cb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.6"><path d="M3 4h2l2 12h11l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>Koszyk <b id="cn">0</b></button>
   </div>
  </div></div>
- <nav class="top"><div class="w"><a href="#/kategoria">Wszystkie kategorie</a><a href="#sklepy">Sklepy</a><a href="#/">Karty podarunkowe</a><a href="#/">FAQ</a><a href="#ereader">YattaReader</a><a href="#/">dla Rodzica</a><a href="#/">dla Dziecka</a><a class="fast" href="#/">Szybka wysyłka</a></div></nav>
+ <nav class="top"><div class="w"><a href="#/kategoria">Wszystkie kategorie</a><a href="#/sklepy">Sklepy</a><a href="#/karty">Karty podarunkowe</a><a href="#/faq">FAQ</a><a href="#/reader">YattaReader</a><a href="#/rodzic">dla Rodzica</a><a href="#/dziecko">dla Dziecka</a><a class="fast" href="#/szybka">Szybka wysyłka</a></div></nav>
 </header>
 <main id="app"></main>
 <footer><div class="w"><div class="cols">
- <div><b>Zakupy</b><a href="#/">Dostawa</a><a href="#/">FAQ</a><a href="#/">Karty podarunkowe</a><a href="#/">Zakupy bez rejestracji</a></div>
- <div><b>Yatta</b><a href="#sklepy">Sklepy z mangą</a><a href="#ereader">YattaReader</a><a href="#/">dla Rodzica</a><a href="#/">Kontakt</a></div>
+ <div><b>Zakupy</b><a href="#/faq">Dostawa</a><a href="#/faq">FAQ</a><a href="#/karty">Karty podarunkowe</a><a href="#/">Zakupy bez rejestracji</a></div>
+ <div><b>Yatta</b><a href="#/sklepy">Sklepy z mangą</a><a href="#/reader">YattaReader</a><a href="#/rodzic">dla Rodzica</a><a href="#/">Kontakt</a></div>
  <div><b>Informacje</b><a href="#/">Regulamin</a><a href="#/">Polityka cookies</a></div>
  <div><b>Obserwuj</b><a href="#/">Facebook: Yatta.pl</a><a href="#/">Instagram sklepów</a></div>
 </div><p style="margin-top:22px;font-size:12.5px;color:#888">Demo koncepcji sklepu Yatta.pl przygotował Emil Wiktorski, emilwiktorski.pl. Nie jest to oficjalny sklep. Tytuły należą do ich wydawców, okładki celowo pominięte.</p></div></footer>
@@ -226,7 +244,7 @@ let ci=0;const P=(t,o)=>Object.assign({t,c:C[(ci++)%C.length]},o||{});
 const S=[
  {id:'frieren',t:'Frieren. U kresu drogi',a:'Kanehito Yamada, Tsukasa Abe',g:'fantasy, okruchy życia',age:'12+',n:15,c:['#2e5d8a','#9cc3e0'],p:34.99,anime:1,sp:[15]},
  {id:'hikaru',t:'Lato, kiedy umarł Hikaru',a:'Mokumokuren',g:'horror, dramat',age:'16+',n:9,c:['#2f4f2f','#c9d8a8'],p:32.99,anime:1},
- {id:'zielarki',t:'Zapiski zielarki',a:'Natsu Hyuuga, Nekokurage',g:'kryminał, historyczny',age:'12+',n:8,c:['#6a2c4a','#e7b9c9'],p:32.99,anime:1},
+ {id:'zielarki',t:'Zapiski zielarki',a:'Natsu Hyuuga, Nekokurage',g:'kryminał, historyczny',age:'14+',n:8,c:['#6a2c4a','#e7b9c9'],p:32.99,anime:1},
  {id:'zew',t:'Zew nocy',a:'Kotoyama',g:'romans, nadprzyrodzone',age:'16+',n:20,c:['#1d1b3a','#7c79d6'],p:29.99,anime:1,sp:[20]},
  {id:'kaiju',t:'Kaiju No.8',a:'Naoya Matsumoto',g:'akcja, sci-fi',age:'16+',n:12,c:['#3b3b3b','#f2a23a'],p:29.99,anime:1},
  {id:'hanako',t:'Hanako, duch ze szkolnej toalety',a:'AidaIro',g:'komedia, nadprzyrodzone',age:'12+',n:25,c:['#7a1f2b','#f4c06a'],p:29.99,anime:1,sp:[25]},
@@ -234,6 +252,15 @@ const S=[
  {id:'haikyu',t:'Haikyu!!',a:'Haruichi Furudate',g:'sport',age:'12+',n:26,c:['#e26d1d','#1c2a48'],p:29.99,anime:1},
  {id:'pasozyt',t:'Pasożyt',a:'Hitoshi Iwaaki',g:'horror, sci-fi',age:'16+',n:8,c:['#a3312a','#f0d0c0'],p:39.99,anime:1}
 ];
+const EXT={frieren:{o:'Sousou no Frieren',d:'Elfka-czarodziejka po latach od pokonania Króla Demonów rusza w nową podróż i powoli odkrywa, ile znaczyli dla niej dawni towarzysze.',tg:['przygoda','magia','podróż','shonen']},
+ hikaru:{o:'Hikaru ga Shinda Natsu',d:'Na wsi wraca przyjaciel Yoshikiego, ale coś w nim jest nie tak. Cichy, niepokojący horror o przyjaźni i stracie.',tg:['wieś','tajemnica','seinen']},
+ zielarki:{o:'Kusuriya no Hitorigoto',d:'Maomao, zielarka z dzielnicy uciech, trafia na dwór cesarski i rozwiązuje zagadki trucizn i intryg Wewnętrznego Pałacu.',tg:['dwór cesarski','silna bohaterka','tajemnica','seinen'],age:'14+'},
+ zew:{o:'Yofukashi no Uta',d:'Nastolatek, który nie może spać, poznaje nocą wampirzycę Nazunę. Nocne spacery po mieście i pytanie, czy chce zostać wampirem.',tg:['noc','wampiry','shonen']},
+ kaiju:{o:'Kaijuu 8-gou',d:'Kafka sprząta po walkach z kaiju, aż sam zamienia się w potwora. Teraz chce wstąpić do sił obronnych, które na takich jak on polują.',tg:['potwory','walka','shonen']},
+ hanako:{o:'Jibaku Shounen Hanako-kun',d:'Nene przywołuje szkolnego ducha Hanako, który spełnia życzenia, ale nie za darmo. Komedia z dreszczykiem o szkolnych legendach.',tg:['szkoła','duchy','shonen']},
+ palac:{d:'Kierowniczka sklepu i młody pracownik spotykają się na przerwach na papierosa na zapleczu. Spokojny romans o codzienności dorosłych.',tg:['praca','romans biurowy','seinen']},
+ haikyu:{o:'Haikyuu!!',d:'Niski Hinata chce grać w siatkówkę na najwyższym poziomie. W liceum Karasuno trafia do drużyny z dawnym rywalem.',tg:['siatkówka','drużyna','shonen']},
+ pasozyt:{o:'Kiseijuu',d:'Pasożyt z kosmosu przejmuje prawą dłoń Shinichiego zamiast mózgu. Razem muszą przetrwać wśród istot, które zjadają ludzi.',tg:['body horror','klasyka','seinen']}};
 const ser=id=>S.find(x=>x.id===id);
 const zl=v=>v.toFixed(2).replace('.',',')+' zł';
 const pad=v=>String(v).padStart(2,'0');
@@ -267,9 +294,7 @@ const EM=[['Gokurakugai',6],['Iruma w szkole demonów',33],['Wypowiedz imię noc
 const HITS=[{s:P('Projekt: cosplay',{p:32.99}),v:15,lb:['sub','Prenumerata']},{s:ser('hikaru'),v:9,lb:['sub','Prenumerata']},{s:ser('hikaru'),v:8},{s:ser('zielarki'),v:6},{s:ser('zielarki'),v:8},{s:ser('zew'),v:20,lb:['ed','Edycja specjalna']},{s:P('Zaślubiny świetlików',{p:29.99}),v:7},{s:P('Medalist',{p:32.99}),v:14,lb:['sub','Prenumerata']},{s:ser('frieren'),v:15,lb:['sub','Prenumerata, edycja specjalna']}];
 const IG=[['yattalodz','Łódź','Promocja zakładkowa: przy 2 mangach SJG zakładka do wyboru przy kasie.'],['yattczestochowa','Częstochowa','Zestawy świąteczne, rabaty do 25%.'],['yattakoszalin','Koszalin','Nowy tom Zewu nocy, także z bookletem i limitowaną kartą.'],['yattaelblag','Elbląg','Black Friday: −50% na wybrane mangi SJG, przypinki 2+2.'],['yattazielonagora','Zielona Góra','Wielki Mistrz Demonicznej Kultywacji #01 z naklejką i zakładką.'],['yattarybnik','Rybnik','Nowe danmei na półce.'],['yattachorzow','Chorzów','Nowość: Dorohedoro.'],['yatta_pl','cała Polska','Jesienny Festiwal Mangowy: 8 nowości.']];
 /* stan */
-let shop='Łódź',cart=[],own={frieren:[1,2,3]},sel={},tab='Wszystko',slide=0;
-try{shop=localStorage.getItem('yatta2-shop')||shop}catch(e){}
-const inShop=(k)=>((k.length+shop.length)%5)!==0;
+let cart=[],own={frieren:[1,2,3]},sel={},tab='Wszystko',slide=0;
 /* okładka zastępcza */
 function cv(s,v,extra){const c=s.c||['#333','#888'];const a=Array.isArray(c)?c:[c,'#d9d9d9'];const t=v?s.t+' #'+pad(v):s.t;
  return `<div class="cv" style="background:linear-gradient(160deg,${a[1]},${a[0]} 72%)">${v?`<i>${v}</i>`:''}${s.k?`<em>${s.k}</em>`:''}<span>${t}</span>${extra||''}</div>`}
@@ -277,13 +302,13 @@ function note(t){return `<div class="note">${t}</div>`}
 function priceOf(s,v,d){const b=s.p||29.99;return d?b*(1-d/100):b}
 function card(it){if(!it.s)it={s:it};const s=it.s,v=it.v,d=it.d,lb=it.lb||s.lb;const p=priceOf(s,v,d);const key=(s.id||s.t)+v;
  const href=s.id?`#/m/${s.id}/${v||1}`:'#/';
- return `<a class="pc" href="${href}" data-add='${JSON.stringify({t:(s.t+(v?' #'+pad(v):'')),p:s.free?0:p,c:s.c})}'><div class="im">${cv(s,v,d?`<span class="disc">−${d}%</span>`:'')}</div>${lb?`<span class="lb ${lb[0]}">${lb[1]}</span>`:''}<b>${s.t}${v?' #'+pad(v):''}</b><div class="pr">${s.free?'gratis':zl(p)}${d?`<s>${zl(s.p)}</s>`:''}</div><div class="st ${inShop(key)?'':'no'}">${inShop(key)?'jest w sklepie '+shop:'wysyłka 1 do 2 dni'}</div></a>`}
+ return `<a class="pc" href="${href}" data-add='${JSON.stringify({t:(s.t+(v?' #'+pad(v):'')),p:s.free?0:p,c:s.c})}'><div class="im">${cv(s,v,d?`<span class="disc">−${d}%</span>`:'')}</div>${lb?`<span class="lb ${lb[0]}">${lb[1]}</span>`:''}<b>${s.t}${v?' #'+pad(v):''}</b><div class="pr">${s.free?'gratis':zl(p)}${d?`<s>${zl(s.p)}</s>`:''}</div>${lb&&lb[0]==='pre'?'':'<div class="st">szybka wysyłka</div>'}</a>`}
 function row(items,id){return `<div class="rwrap"><button class="arr l" data-sc="${id}" data-d="-1" aria-label="Wstecz">‹</button><div class="rowx" id="${id}">${items.map(card).join('')}</div><button class="arr r" data-sc="${id}" data-d="1" aria-label="Dalej">›</button></div>`}
 function polItems(){if(tab==='Wszystko')return [].concat(POL['Mangi'].slice(0,4),POL['Książki / Light Novel'].slice(0,1),POL['Figurki'].slice(0,1),POL['Gadżety'].slice(1,2),POL['Japonia'].slice(0,1),POL['Komiksy'].slice(0,1));return POL[tab]||[]}
 function home(){return `<div class="w">
- <div class="mcats"><a class="fsm" href="#/">Szybka wysyłka</a>${CATS.map(c=>`<a href="#/kategoria">${c[0]}</a>`).join('')}</div>
+ <div class="mcats"><a class="fsm" href="#/szybka">Szybka wysyłka</a>${CATS.map(c=>`<a href="#/kategoria">${c[0]}</a>`).join('')}</div>
  <div class="top3">
-  <ul class="catp"><li style="list-style:none"><a class="fs" href="#/">Szybka wysyłka<small>produkty od ręki</small></a></li>${CATS.map(c=>`<li><a href="#/kategoria">${c[0]}</a><div class="fly"><h4>${c[0]}</h4>${c[1].map(x=>`<a href="#/kategoria">${x}</a>`).join('')}</div></li>`).join('')}</ul>
+  <ul class="catp"><li style="list-style:none"><a class="fs" href="#/szybka">Szybka wysyłka<small>produkty od ręki</small></a></li>${CATS.map(c=>`<li><a href="#/kategoria">${c[0]}</a><div class="fly"><h4>${c[0]}</h4>${c[1].map(x=>`<a href="#/kategoria">${x}</a>`).join('')}</div></li>`).join('')}</ul>
   <div>
    <div class="hero" id="hero">
     <div class="sl s1 on"><figure class="slot" data-src="../yatta/img/baner-black-friday.webp"></figure><h1>Black Friday</h1><p>Rabaty do 60%</p><a class="btn r" style="align-self:center" href="#bf">Sprawdź wszystkie oferty</a></div>
@@ -296,7 +321,7 @@ function home(){return `<div class="w">
   </div>
  </div>
  <section class="pan dark" id="bf"><div class="ph"><h2>Black Friday! <a href="#/kategoria">Sprawdź wszystkie oferty</a></h2></div><div class="pb">${row(BF,'r1')}</div></section>
- ${note('Przy rabacie od razu cena po rabacie i przekreślona cena przed. Pod każdą mangą: czy jest w wybranym sklepie stacjonarnym.')}
+ ${note('Przy rabacie od razu cena po rabacie i przekreślona cena przed. ')}
  <section class="pan"><div class="ph"><h2>Polecane</h2><div class="tabs" id="tabs">${['Wszystko'].concat(Object.keys(POL)).map(t=>`<button class="${t===tab?'on':''}">${t}</button>`).join('')}</div></div><div class="pb" id="polb">${row(polItems(),'r2')}</div></section>
  ${note('Zakładki nad listą filtrują produkty na miejscu, bez przeładowania strony.')}
  <div class="promo3">
@@ -304,12 +329,12 @@ function home(){return `<div class="w">
   <a class="pt" href="#/m/hanako/25" style="background:linear-gradient(140deg,#7a1f2b,#f4c06a)"><figure class="slot" data-src="../yatta/img/promo-2.webp"></figure><span>Edycja specjalna</span><b>Hanako #25</b><span>z kalendarzem</span></a>
   <a class="pt" href="#/" style="background:linear-gradient(140deg,#11505c,#22d3ee)"><figure class="slot" data-src="../yatta/img/promo-3.webp"></figure><span>Nowość</span><b>Do boju, Nakamura! #01</b><span>Pierwszy tom</span></a>
  </div>
- <section class="pan" id="ereader"><div class="ph"><h2>E-mangowe <i>nowości</i></h2><div class="app"><span>YattaReader na Androida</span><span>YattaReader na iOS</span></div><a class="more" href="#/">Czytaj w przeglądarce ›</a></div><div class="pb">${row(EM.map(([t,v])=>({s:P(t,{p:19.99,k:'e-manga'}),v})),'r3')}</div></section>
+ <section class="pan" id="ereader"><div class="ph"><h2>E-mangowe <i>nowości</i></h2><div class="app"><span>YattaReader na Androida</span><span>YattaReader na iOS</span></div><a class="more" href="#/reader">Więcej o YattaReader ›</a></div><div class="pb">${row(EM.map(([t,v])=>({s:P(t,{p:19.99,k:'e-manga'}),v})),'r3')}</div></section>
  <section class="pan"><div class="ph"><h2>Hity ostatnich <i>dwóch tygodni</i></h2><a class="more" href="#/kategoria">Bestsellery ›</a></div><div class="pb">${row(HITS,'r4')}</div></section>
  ${note('Prenumeraty i edycje specjalne mają kolorową etykietę nad tytułem, więc nie mylą się ze zwykłymi tomami.')}
  <section class="pan"><div class="ph"><h2>Najnowsze <i>produkty</i></h2><a class="more" href="#/kategoria">Figurki ›</a></div><div class="pb">${row([P('Nendoroid',{p:219.99,k:'figurka',lb:['pre','Przedsprzedaż']}),P('Figma',{p:349.99,k:'figurka',lb:['pre','Przedsprzedaż']}),P('Statuetka 1/7',{p:649.99,k:'figurka',lb:['pre','Przedsprzedaż']}),P('Pop Up Parade',{p:189.99,k:'figurka',lb:['pre','Przedsprzedaż']}),P('Popiersie',{p:399.99,k:'figurka',lb:['pre','Przedsprzedaż']}),P('Mini figurka',{p:59.99,k:'figurka'}),P('Figurka akrylowa',{p:39.99,k:'gadżet SJG'})].map(s=>({s})),'r5')}</div></section>
- <section class="pan" id="sklepy"><div class="ph"><h2>Nasze <i>sklepy</i></h2><span style="font-size:14px;color:var(--tx2)">Wybierz swój, a przy każdym produkcie pokażemy, czy jest na półce.</span></div><div class="pb"><div class="shops" id="shops">${SHOPS.map(x=>`<button class="${x===shop?'on':''}">${x}</button>`).join('')}</div></div></section>
- <section class="pan"><div class="ph"><h2>Odwiedź nas na <i>Instagramie</i></h2><a class="more" href="#/">Facebook: Yatta.pl ›</a></div><div class="pb"><div class="ig">${IG.map(([h,c,t])=>`<a href="#/"><i>@${h}</i><b>${c}</b><span>${t}</span></a>`).join('')}</div></div></section>
+ <section class="pan" id="sklepy"><div class="ph"><h2>Nasze <i>sklepy</i></h2><a class="more" href="#/sklepy">Wszystkie sklepy ›</a></div><div class="pb"><div class="shops">${SHOPS.map(x=>`<a href="#/sklepy">${x}</a>`).join('')}</div></div></section>
+ <section class="pan soc"><div class="ph"><h2>Odwiedź nas na <i>Instagramie</i> i <i>Facebooku</i></h2><div class="socb"><a class="sb ig2" href="#/">Instagram @yatta_pl</a><a class="sb fb2" href="#/">Facebook Yatta.pl</a></div></div><div class="pb">${socRow()}</div></section>
 </div>`}
 function series(id){const s=ser(id);if(!s)return home();const o=own[id]||[];if(!sel[id])sel[id]=[];const pct=Math.round(o.length/s.n*100);const N=Math.min(s.n,14);
  return `<div class="w"><section class="pan"><div class="pb"><div class="ser">
@@ -322,20 +347,31 @@ function series(id){const s=ser(id);if(!s)return home();const o=own[id]||[];if(!
    <div class="mode"><button class="on">Papier</button><button id="em">E-manga</button></div>
    <div class="vols">${Array.from({length:N},(_,i)=>{const v=i+1,ow=o.includes(v),se=sel[id].includes(v);return `<div class="vol ${ow?'own':''} ${se?'sel':''}" data-v="${v}">${cv(s,v)}<span class="ck">${ow||se?'✓':''}</span><small>${ow?'masz':(s.sp&&s.sp.includes(v)?'edycja specjalna':zl(s.p))}</small></div>`}).join('')}</div>
    ${s.n>14?`<p style="margin-top:10px;font-size:14px;color:var(--tx2)">I jeszcze ${s.n-14} ${s.n-14===1?'tom':(s.n-14)%10>1&&(s.n-14)%10<5&&((s.n-14)<10||(s.n-14)>20)?'tomy':'tomów'}.</p>`:''}
-   <div class="sub"><span><b>Prenumerata kolejnych tomów.</b> Następny tom zarezerwowany od razu, odbiór w sklepie ${shop} albo wysyłka.</span><button class="btn k" id="pre">Włącz prenumeratę</button></div>
+   <div class="sub"><span><b>Prenumerata kolejnych tomów.</b> Następny tom zarezerwowany od razu, przyjdzie w dniu premiery.</span><button class="btn k" id="pre">Włącz prenumeratę</button></div>
    <div class="vbar"><span id="vs">Wybrano 0 tomów</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn w2" id="miss">Zaznacz brakujące</button><button class="btn r" id="vadd">Do koszyka</button></div></div>
   </div></div></div></section></div>`}
-function manga(id,v){const s=ser(id);if(!s)return home();v=+v||1;const bf=BF.find(b=>b.s.id===id&&b.v===v);const price=priceOf(s,v,bf&&bf.d);
+function manga(id,v){const s=ser(id);if(!s)return home();v=+v||1;const E=EXT[id]||{};const bf=BF.find(b=>b.s.id===id&&b.v===v);const price=priceOf(s,v,bf&&bf.d);
  return `<div class="w"><section class="pan"><div class="pb"><div class="pp">
   ${cv(s,v,bf?`<span class="disc">−${bf.d}%</span>`:'')}
   <div>
    <div class="crumb"><a href="#/">Mangi</a> / <a href="#/s/${s.id}">${s.t}</a></div>
    <h1>${s.t} #${pad(v)}</h1>
    <div class="rt">${s.a}</div>
-   <div class="facts"><div><b>Tom ${v} z ${s.n}</b>w Polsce</div><div><b>${s.age}</b>kategoria wiekowa</div><div><b>Studio JG</b>wydawca</div></div>
-   <p style="max-width:40em">Tu opis tomu z karty produktu.</p>
-   <div class="meta" style="margin-top:14px"><span>${s.g}</span>${s.anime?'<span>ma anime</span>':''}</div>
-   ${note('Tytuł jako główny nagłówek, najważniejsze fakty w trzech kafelkach.')}
+   <div class="facts"><div><b>Tom ${v} z ${s.n}</b>w Polsce</div><div><b>${E.age||s.age}</b>kategoria wiekowa</div><div><b>A5</b>format</div></div>
+   <p class="desc2">${E.d||''}</p>
+   <dl class="spec2">
+    <dt>Seria</dt><dd><a href="#/s/${s.id}">${s.t}</a></dd>
+    <dt>Autor</dt><dd>${s.a.split(', ').map(x=>`<a href="#/kategoria">${x}</a>`).join(', ')}</dd>
+    <dt>Wydawca</dt><dd><a href="#/kategoria">Studio JG</a></dd>
+    <dt>Gatunek</dt><dd>${s.g.split(', ').map(x=>`<a href="#/kategoria">${x}</a>`).join(', ')}</dd>
+    <dt>Rodzaj</dt><dd>manga</dd>
+    <dt>Język</dt><dd>polski</dd>
+    ${E.o?`<dt>Tytuł oryginalny</dt><dd>${E.o}</dd>`:''}
+    ${s.anime?'<dt>Anime</dt><dd>tak, seria ma adaptację</dd>':''}
+   </dl>
+   <div class="tags2">${(E.tg||[]).map(x=>`<a href="#/kategoria">#${x}</a>`).join('')}</div>
+   ${bf?`<p class="omni">Najniższa cena z 30 dni przed obniżką: ${zl(s.p)}</p>`:''}
+   ${note('Te same dane co dziś na karcie Yatty (seria, autor, wydawca, gatunek, kategoria wiekowa, tytuł oryginalny, tagi), ale w czytelnej tabeli zamiast jednego bloku tekstu. Opisy napisane do demo.')}
    <div class="ph" style="padding:16px 0 10px;border:0"><h2>Następne <i>w serii</i></h2><a class="more" href="#/s/${s.id}">Cała seria ›</a></div>
    <div class="rowx" style="grid-auto-columns:calc((100% - 3*14px)/4)">${[v+1,v+2,v+3,v+4].filter(x=>x<=s.n).map(x=>card({s,v:x})).join('')}</div>
   </div>
@@ -345,18 +381,31 @@ function manga(id,v){const s=ser(id);if(!s)return home();v=+v||1;const bf=BF.fin
     <label><span><input type="radio" name="f">E-manga w YattaReader</span><b>19,99 zł</b></label>
    </div>
    <button class="btn r" style="width:100%" id="add">Dodaj do koszyka</button>
-   <div class="av"><span><b>●</b> Szybka wysyłka</span><span><b>●</b> W sklepie <u>${shop}</u>: odbiór osobisty</span></div>
-   ${note('Papier i e-manga obok siebie jako wybór formatu. Sklep stacjonarny wybrany raz w nagłówku.')}
+   <div class="av"><span><b>●</b> Szybka wysyłka</span><span><b>●</b> Odbiór osobisty w sklepach Yatta</span></div>
+   ${note('Papier i e-manga obok siebie jako wybór formatu.')}
    ${v<s.n?`<div class="next">${cv(s,v+1)}<div style="font-size:14px"><b>Kup razem z #${pad(v+1)}</b><br><span style="color:var(--tx2)">Oba tomy za ${zl(price+s.p)}</span></div></div>`:''}
    <a class="btn w2" style="width:100%;margin-top:10px" href="#/s/${s.id}">Cała seria: ${s.n} tomów</a>
   </aside>
  </div></div></section></div>`}
 function catPage(){return `<div class="w"><section class="pan"><div class="ph"><h2>Mangi: <i>wszystkie serie</i></h2></div><div class="pb"><div class="rowx" style="grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));overflow:visible">${S.map(s=>`<a class="pc" href="#/s/${s.id}"><div class="im">${cv(s)}</div><b>${s.t}</b><div class="st no">${s.n} tomów</div></a>`).join('')}</div></div></section></div>`}
+
+function socRow(){return `<div class="rwrap"><button class="arr l" data-sc="rI" data-d="-1" aria-label="Wstecz">‹</button><div class="rowx socr" id="rI">${IG.map(([h,c,t],i)=>`<a class="post" href="#/"><div class="pim" style="background:linear-gradient(150deg,${C[(i*3)%C.length]},${C[(i*3+5)%C.length]})"><span>${c}</span></div><div class="pmeta"><i>@${h}</i><p>${t}</p></div></a>`).join('')}</div><button class="arr r" data-sc="rI" data-d="1" aria-label="Dalej">›</button></div>`}
+function page(t,i,body){return `<div class="w"><section class="pan"><div class="ph"><h2>${t} <i>${i}</i></h2></div><div class="pb">${body}</div></section></div>`}
+const FAQ=[['Jak działa prenumerata?','Zamawiasz kolejny tom serii z wyprzedzeniem. Tom jest zarezerwowany dla Ciebie i wysyłamy go w dniu premiery albo czeka na odbiór w sklepie.'],['Czym jest przedsprzedaż?','To zamówienie produktu przed premierą, najczęściej figurek i edycji specjalnych. Przy produkcie podajemy przewidywaną datę wysyłki.'],['Ile kosztuje dostawa?','Koszt zależy od formy dostawy i wartości zamówienia. Szczegóły są na stronie Dostawa.'],['Czy mogę odebrać zamówienie w sklepie?','Tak, przy zamówieniu wybierasz jeden ze sklepów Yatta jako miejsce odbioru.'],['Jak czytać e-mangi?','Po zakupie e-manga pojawia się na Twoim koncie w YattaReader: w przeglądarce albo w aplikacji na Androida i iOS.'],['Jak zwrócić produkt?','Zgłoś zwrot w swoim koncie albo mailowo. Na zwrot masz ustawowe 14 dni od otrzymania paczki.']];
+function subPage(k){
+ if(k==='sklepy')return page('Sklepy','z mangą',`<p class="lead2">Sklepy stacjonarne Yatta w ${SHOPS.length} miastach. W każdym możesz odebrać zamówienie z internetu.</p><div class="shopg">${SHOPS.map(x=>{const g=IG.find(i=>i[1]===x);return `<div class="shc"><b>${x}</b><span>adres i godziny otwarcia</span>${g?`<a href="#/">@${g[0]}</a>`:''}</div>`}).join('')}</div>${note('Lista miast na jednej stronie zamiast 31 osobnych podstron w menu. Adresy i godziny w demie pominięte.')}`);
+ if(k==='karty')return page('Karty','podarunkowe',`<p class="lead2">Dobry prezent, kiedy nie wiesz, którą serię ktoś zbiera. Karta działa przy zakupach na Yatta.pl.</p><div class="gcs">${[50,100,150,200].map(v=>`<div class="gc"><div class="gci"><span>YATTA</span><b>${v} zł</b></div><button class="btn r" onclick="add('Karta podarunkowa ${v} zł',${v},['#e10600','#ff8a80'])">Do koszyka</button></div>`).join('')}</div><p class="small2">Wartości przykładowe.</p>`);
+ if(k==='faq')return page('Najczęstsze','pytania',`<div class="faq">${FAQ.map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div><p class="small2">Odpowiedzi przykładowe, w sklepie według regulaminu Yatta.</p>`);
+ if(k==='reader')return page('Yatta','Reader',`<p class="lead2">E-mangi Yatty czytasz w przeglądarce albo w aplikacji. Kupujesz raz, czytasz na telefonie, tablecie i komputerze.</p><div class="app" style="margin:6px 0 18px"><span>YattaReader na Androida</span><span>YattaReader na iOS</span></div>${row(EM.map(([t,v])=>({s:P(t,{p:19.99,k:'e-manga'}),v})),'rR')}`);
+ if(k==='rodzic')return page('Dla','rodzica',`<div class="par"><div><h3>Jak wybrać mangę dla dziecka</h3><ul class="pl2"><li><b>Kategoria wiekowa</b> jest przy każdym tytule: 7+, 12+, 14+, 16+.</li><li><b>Zacznij od tomu 1.</b> Manga to seria, tomy czyta się po kolei.</li><li><b>Czytamy od prawej do lewej,</b> jak w Japonii. Na pierwszych stronach jest instrukcja.</li><li><b>Znam z anime?</b> Tytuły z adaptacją to łatwy start.</li></ul></div><div><h3>Bezpieczne na start, 12+</h3>${row(S.filter(x=>(EXT[x.id]&&EXT[x.id].age||x.age)==='12+').map(x=>({s:x,v:1})),'rP')}</div></div>`);
+ if(k==='dziecko')return page('Dla','dziecka',`<p class="lead2">Mangi i komiksy z kategorią 12+ i młodszą.</p>${row(S.filter(x=>x.age==='12+').map(x=>({s:x,v:1})).concat(POL['Komiksy']),'rD')}`);
+ if(k==='szybka')return page('Szybka','wysyłka',`<p class="lead2">Produkty dostępne od ręki, wysyłane w ciągu 24 godzin w dni robocze.</p>${row(BF.map(b=>({s:b.s,v:b.v})).concat(HITS),'rS')}`);
+ return home()}
 /* wspólne */
 function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2800)}
 function cartUI(){$('#cn').textContent=cart.reduce((a,b)=>a+b.q,0);const sum=cart.reduce((a,b)=>a+b.p*b.q,0);
  $('#dli').innerHTML=cart.length?cart.map((it,i)=>`<div class="it">${cv({t:'',c:it.c})}<span><b>${it.t}</b><br><small>${zl(it.p)} × ${it.q}</small></span><button data-x="${i}" aria-label="Usuń" style="font-size:20px">×</button></div>`).join(''):'<p style="color:var(--tx2);padding:20px 0">Koszyk jest pusty.</p>';
- $('#dft').innerHTML=`<div style="display:flex;justify-content:space-between;font-weight:900;font-size:18px"><span>Razem</span><span>${zl(sum)}</span></div><span style="font-size:13px;color:var(--tx2)">Odbiór w sklepie ${shop} albo wysyłka.</span><button class="btn r" onclick="toast('To demo: tu zaczyna się zamówienie.')">Przejdź do kasy</button>`;
+ $('#dft').innerHTML=`<div style="display:flex;justify-content:space-between;font-weight:900;font-size:18px"><span>Razem</span><span>${zl(sum)}</span></div><span style="font-size:13px;color:var(--tx2)">Dostawa kurierem albo odbiór w sklepie Yatta.</span><button class="btn r" onclick="toast('To demo: tu zaczyna się zamówienie.')">Przejdź do kasy</button>`;
  $$('#dli [data-x]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.x,1);cartUI()})}
 function add(t,p,c,q){const e=cart.find(x=>x.t===t);e?e.q+=q||1:cart.push({t,p,c,q:q||1});cartUI();toast('Dodano: '+t)}
 function openCart(o){$('#dr').classList.toggle('on',o);$('#ov').classList.toggle('on',o)}
@@ -365,15 +414,14 @@ function bind(){
  $$('[data-sc]').forEach(b=>b.onclick=()=>{const r=document.getElementById(b.dataset.sc);r.scrollBy({left:r.clientWidth*.8*(+b.dataset.d),behavior:'smooth'})});
  const dots=$$('.dots button');dots.forEach(b=>b.onclick=()=>{slide=+b.dataset.s;$$('.sl').forEach((x,i)=>x.classList.toggle('on',i===slide));dots.forEach((x,i)=>x.classList.toggle('on',i===slide))});
  const tb=$('#tabs');if(tb)tb.querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.textContent;tb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('#polb').innerHTML=row(polItems(),'r2');bind()});
- const sh=$('#shops');if(sh)sh.querySelectorAll('button').forEach(b=>b.onclick=()=>setShop(b.textContent));
  $$('.pc[data-add]').forEach(a=>{if(a.getAttribute('href')!=='#/')return;a.onclick=e=>{e.preventDefault();const d=JSON.parse(a.dataset.add);add(d.t,d.p,d.c)}});
  loadSlots()}
-function setShop(x){shop=x;try{localStorage.setItem('yatta2-shop',x)}catch(e){}$('#shop').value=x;route(true);toast('Twój sklep: '+x+'. Przy produktach pokazujemy, czy są na półce.')}
 function route(keep){const h=location.hash.slice(1)||'/';let m;
- if(h==='bf'||h==='ereader'||h==='sklepy'){if(!$('#'+h)){$('#app').innerHTML=home();bind()}document.getElementById(h).scrollIntoView();return}
+ if(h==='bf'){if(!$('#'+h)){$('#app').innerHTML=home();bind()}document.getElementById(h).scrollIntoView();return}
  if(m=h.match(/^\/s\/(\w+)/))$('#app').innerHTML=series(m[1]);
  else if(m=h.match(/^\/m\/(\w+)\/(\d+)/))$('#app').innerHTML=manga(m[1],m[2]);
  else if(h.startsWith('/kategoria'))$('#app').innerHTML=catPage();
+ else if(m=h.match(/^\/(sklepy|karty|faq|reader|rodzic|dziecko|szybka)$/))$('#app').innerHTML=subPage(m[1]);
  else $('#app').innerHTML=home();
  if(!keep)window.scrollTo(0,0);bind();
  if(m&&h.startsWith('/s/')){const id=m[1],s=ser(id),o=own[id]||[];
@@ -387,8 +435,6 @@ function route(keep){const h=location.hash.slice(1)||'/';let m;
  if(m&&h.startsWith('/m/')){const s=ser(m[1]),v=+m[2],bf=BF.find(b=>b.s.id===s.id&&b.v===v);$('#add').onclick=()=>add(s.t+' #'+pad(v),priceOf(s,v,bf&&bf.d),s.c)}
 }
 /* nagłówek */
-$('#shop').innerHTML=SHOPS.map(x=>`<option${x===shop?' selected':''}>${x}</option>`).join('');
-$('#shop').onchange=()=>setShop($('#shop').value);
 $('#acc>button').onclick=e=>{e.stopPropagation();$('#acc').classList.toggle('on')};
 document.addEventListener('click',e=>{if(!e.target.closest('#acc'))$('#acc').classList.remove('on');if(!e.target.closest('.sr'))$('#sug').classList.remove('on')});
 $('#acc .bt').onclick=()=>toast('Logowanie w demie jest wyłączone.');
