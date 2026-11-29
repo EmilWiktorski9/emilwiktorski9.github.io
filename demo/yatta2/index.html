@@ -210,6 +210,21 @@ main{padding-bottom:10px}
 @media (max-width:640px){.spec2{grid-template-columns:120px 1fr}}
 .lgc{display:block;width:196px;height:44px;overflow:hidden}.lgc img{display:block;width:196px;height:auto}.logo:has(.lgc){transform:none;text-shadow:none}
 @media (max-width:640px){.lgc{width:156px;height:35px}.lgc img{width:156px}}
+.gcw{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.gcard{position:relative;aspect-ratio:1.586;border-radius:20px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.18);background:linear-gradient(135deg,#e3122b,#20123a);color:#fff}
+.gbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%}
+.gcard:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,20,40,.85),rgba(20,20,40,.35) 50%,rgba(0,0,0,0) 80%)}
+.glg,.gtl,.gam,.gtx{position:absolute;z-index:2}
+.glg{left:22px;top:20px;width:180px;height:40px;overflow:hidden}.glg img{width:180px;display:block}
+.gtx{left:22px;top:20px;font:800 28px/1 Is;font-style:italic}
+.gtl{left:24px;top:68px;font-size:13px;font-weight:600;opacity:.9}
+.gam{left:22px;bottom:18px;font:800 56px/1 Is;letter-spacing:-.03em}
+.gform h3{font-size:22px;font-weight:700;margin-bottom:8px}
+.gin{display:flex;align-items:center;border:2px solid var(--tx);border-radius:14px;overflow:hidden;background:#fff;margin:4px 0 10px}
+.gin input{flex:1;border:0;padding:12px 16px;font:700 32px/1 Is;width:100%;outline:none}.gin span{padding:0 18px;font:600 22px/1 Is;color:var(--tx2)}
+.gq{display:flex;gap:6px;flex-wrap:wrap}.gq button{border-radius:99px;padding:6px 14px;font-size:14px;background:var(--bgc)}.gq button.on,.gq button:hover{background:var(--tx);color:#fff}
+.gform .btn{margin-top:14px}
+@media (max-width:900px){.gcw{grid-template-columns:1fr}.gam{font-size:44px}}
 </style>
 </head>
 <body>
@@ -394,7 +409,7 @@ function page(t,i,body){return `<div class="w"><section class="pan"><div class="
 const FAQ=[['Jak działa prenumerata?','Zamawiasz kolejny tom serii z wyprzedzeniem. Tom jest zarezerwowany dla Ciebie i wysyłamy go w dniu premiery albo czeka na odbiór w sklepie.'],['Czym jest przedsprzedaż?','To zamówienie produktu przed premierą, najczęściej figurek i edycji specjalnych. Przy produkcie podajemy przewidywaną datę wysyłki.'],['Ile kosztuje dostawa?','Koszt zależy od formy dostawy i wartości zamówienia. Szczegóły są na stronie Dostawa.'],['Czy mogę odebrać zamówienie w sklepie?','Tak, przy zamówieniu wybierasz jeden ze sklepów Yatta jako miejsce odbioru.'],['Jak czytać e-mangi?','Po zakupie e-manga pojawia się na Twoim koncie w YattaReader: w przeglądarce albo w aplikacji na Androida i iOS.'],['Jak zwrócić produkt?','Zgłoś zwrot w swoim koncie albo mailowo. Na zwrot masz ustawowe 14 dni od otrzymania paczki.']];
 function subPage(k){
  if(k==='sklepy')return page('Sklepy','z mangą',`<p class="lead2">Sklepy stacjonarne Yatta w ${SHOPS.length} miastach. W każdym możesz odebrać zamówienie z internetu.</p><div class="shopg">${SHOPS.map(x=>{const g=IG.find(i=>i[1]===x);return `<div class="shc"><b>${x}</b><span>adres i godziny otwarcia</span>${g?`<a href="#/">@${g[0]}</a>`:''}</div>`}).join('')}</div>${note('Lista miast na jednej stronie zamiast 31 osobnych podstron w menu. Adresy i godziny w demie pominięte.')}`);
- if(k==='karty')return page('Karty','podarunkowe',`<p class="lead2">Dobry prezent, kiedy nie wiesz, którą serię ktoś zbiera. Karta działa przy zakupach na Yatta.pl.</p><div class="gcs">${[50,100,150,200].map(v=>`<div class="gc"><div class="gci"><span>YATTA</span><b>${v} zł</b></div><button class="btn r" onclick="add('Karta podarunkowa ${v} zł',${v},['#e10600','#ff8a80'])">Do koszyka</button></div>`).join('')}</div><p class="small2">Wartości przykładowe.</p>`);
+ if(k==='karty')return page('Karty','podarunkowe',`<div class="gcw"><div class="gcard"><img class="gbg" src="../yatta/img/tlo.webp" alt="" onerror="this.remove()"><span class="glg"><img src="https://cache.yatta-static.pl/template_2015/g/logo.png" alt="YATTA.PL" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML='<b class=&quot;gtx&quot;>YATTA.PL</b>'"></span><span class="gtl">Karta podarunkowa</span><b class="gam" id="gAm">100 zł</b></div><div class="gform"><h3>Wpisz kwotę</h3><p class="lead2">Dobry prezent, kiedy nie wiesz, którą serię ktoś zbiera. Wybierasz kwotę, a karta przychodzi mailem z kodem do wykorzystania na Yatta.pl.</p><label class="gin"><input id="gIn" type="number" min="20" max="1000" step="1" value="100" inputmode="numeric" aria-label="Kwota karty w złotych"><span>zł</span></label><div class="gq">${[50,100,150,200].map(v=>`<button data-g="${v}">${v} zł</button>`).join('')}</div><p class="small2" id="gHint">Od 20 do 1000 zł.</p><button class="btn r" id="gAdd" style="width:100%">Dodaj kartę do koszyka</button></div></div>${note('Klient sam wpisuje kwotę, a karta na podglądzie zmienia się od razu. Zakres 20 do 1000 zł przykładowy.')}`);
  if(k==='faq')return page('Najczęstsze','pytania',`<div class="faq">${FAQ.map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div><p class="small2">Odpowiedzi przykładowe, w sklepie według regulaminu Yatta.</p>`);
  if(k==='reader')return page('Yatta','Reader',`<p class="lead2">E-mangi Yatty czytasz w przeglądarce albo w aplikacji. Kupujesz raz, czytasz na telefonie, tablecie i komputerze.</p><div class="app" style="margin:6px 0 18px"><span>YattaReader na Androida</span><span>YattaReader na iOS</span></div>${row(EM.map(([t,v])=>({s:P(t,{p:19.99,k:'e-manga'}),v})),'rR')}`);
  if(k==='rodzic')return page('Dla','rodzica',`<div class="par"><div><h3>Jak wybrać mangę dla dziecka</h3><ul class="pl2"><li><b>Kategoria wiekowa</b> jest przy każdym tytule: 7+, 12+, 14+, 16+.</li><li><b>Zacznij od tomu 1.</b> Manga to seria, tomy czyta się po kolei.</li><li><b>Czytamy od prawej do lewej,</b> jak w Japonii. Na pierwszych stronach jest instrukcja.</li><li><b>Znam z anime?</b> Tytuły z adaptacją to łatwy start.</li></ul></div><div><h3>Bezpieczne na start, 12+</h3>${row(S.filter(x=>(EXT[x.id]&&EXT[x.id].age||x.age)==='12+').map(x=>({s:x,v:1})),'rP')}</div></div>`);
@@ -415,6 +430,7 @@ function bind(){
  const dots=$$('.dots button');dots.forEach(b=>b.onclick=()=>{slide=+b.dataset.s;$$('.sl').forEach((x,i)=>x.classList.toggle('on',i===slide));dots.forEach((x,i)=>x.classList.toggle('on',i===slide))});
  const tb=$('#tabs');if(tb)tb.querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.textContent;tb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('#polb').innerHTML=row(polItems(),'r2');bind()});
  $$('.pc[data-add]').forEach(a=>{if(a.getAttribute('href')!=='#/')return;a.onclick=e=>{e.preventDefault();const d=JSON.parse(a.dataset.add);add(d.t,d.p,d.c)}});
+ const gi=$('#gIn');if(gi){const up=()=>{let v=Math.round(+gi.value||0);const ok=v>=20&&v<=1000;$('#gAm').textContent=(v>0?v:0)+' zł';$('#gHint').textContent=ok?'Od 20 do 1000 zł.':'Kwota musi być od 20 do 1000 zł.';$('#gHint').style.color=ok?'':'var(--r)';$$('.gq button').forEach(b=>b.classList.toggle('on',+b.dataset.g===v));return ok?v:0};gi.oninput=up;$$('.gq button').forEach(b=>b.onclick=()=>{gi.value=b.dataset.g;up()});$('#gAdd').onclick=()=>{const v=up();if(!v)return toast('Wpisz kwotę od 20 do 1000 zł');add('Karta podarunkowa '+v+' zł',v,['#e10600','#ff8a80'])};up()}
  loadSlots()}
 function route(keep){const h=location.hash.slice(1)||'/';let m;
  if(h==='bf'){if(!$('#'+h)){$('#app').innerHTML=home();bind()}document.getElementById(h).scrollIntoView();return}
