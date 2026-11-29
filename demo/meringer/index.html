@@ -238,6 +238,30 @@ table.sp{width:100%;max-width:640px;border-collapse:collapse;font-size:14px}
 .fb button{margin-left:auto;width:38px;height:38px;border-radius:10px;background:#eef6e6;color:var(--grd);font-size:20px;flex:none}
 .toast{position:fixed;right:18px;top:90px;z-index:60;background:#fff;border:1px solid var(--ln);border-left:4px solid var(--gr);border-radius:12px;padding:12px 16px;box-shadow:0 16px 40px rgba(11,58,91,.25);font-size:14px;transform:translateX(130%);transition:transform .35s,visibility .35s;visibility:hidden}
 .toast.on{transform:none;visibility:visible}
+
+/* koszyk */
+.kl{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
+.kr{display:grid;grid-template-columns:64px 1fr auto auto 32px;gap:14px;align-items:center;padding:14px 18px;border-top:1px solid var(--ln)}.kr:first-child{border-top:0}
+.kr .pi,.kr .kph{width:64px;height:64px;border-radius:10px;object-fit:contain;background:#f3f6f9}.kph{display:flex;align-items:center;justify-content:center;color:var(--nv2)}
+.kr b{display:block;font-size:15px;line-height:1.3}.kr small{color:var(--tx2);font-size:13px}
+.kq{display:flex;align-items:center;border:1px solid var(--ln);border-radius:10px;height:38px}.kq button{width:34px;height:36px;font-size:18px;color:var(--nv)}.kq span{min-width:30px;text-align:center;font-weight:600}
+.kv{text-align:right;min-width:96px}.kv b{font-size:15px}.kv small{display:block}
+.kx{color:var(--tx3);font-size:20px}.kx:hover{color:var(--red)}
+.ks{padding:20px;position:sticky;top:90px}.ks h3{font-size:18px;margin-bottom:12px}
+.ks .ln{display:flex;justify-content:space-between;font-size:14.5px;padding:5px 0;color:var(--tx2)}.ks .ln b{color:var(--tx)}
+.ks .tot{border-top:1px solid var(--ln);margin-top:8px;padding-top:12px;font-size:17px;color:var(--tx)}.ks .tot b{font-size:20px}
+.fsb{background:#eef6e6;border-radius:10px;padding:10px 12px;font-size:13.5px;margin:12px 0}.fsb i{display:block;height:6px;border-radius:9px;background:#d6e9c4;margin-top:8px;overflow:hidden}.fsb i u{display:block;height:100%;background:var(--gr)}
+.ks .btn{width:100%;margin-top:10px}
+.kh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.kempty{padding:40px;text-align:center}.kempty p{color:var(--tx2);margin:8px 0 18px}
+@media (max-width:900px){.kl{grid-template-columns:1fr}.ks{position:static}.kr{grid-template-columns:56px minmax(0,1fr) 28px;gap:8px 12px;padding:14px}.kr>:first-child{grid-column:1;grid-row:1/3;align-self:start}.kr>div:nth-child(2){grid-column:2;grid-row:1;min-width:0}.kr .kx{grid-column:3;grid-row:1;align-self:start}.kr .kq{grid-column:2;grid-row:2;justify-self:start}.kr .kv{grid-column:2/4;grid-row:2;justify-self:end;min-width:0}.kr .pi,.kr .kph{width:56px;height:56px}.kl{min-width:0}.kl>*{min-width:0}}
+/* gabinet */
+.gbn{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--ln);border-left:4px solid var(--gr);border-radius:12px;padding:12px 16px;margin:6px 0 14px;flex-wrap:wrap}
+.gbn img{width:72px;height:48px;object-fit:cover;border-radius:8px}
+.gbn div{flex:1;min-width:220px;font-size:14px;color:var(--tx2)}.gbn div b{color:var(--tx);font-size:15px}
+.gbn .lk{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.gbn .lk a{font-size:13px;padding:4px 10px;border-radius:99px;background:#e8f0f7;color:var(--nv)}
+.gbn button{color:var(--tx3);font-size:13px}
+.gt.me{border-color:var(--gr);box-shadow:0 0 0 1px var(--gr)}.gt .me2{display:none;font-size:12px;font-weight:600;color:var(--grd)}.gt.me .me2{display:block}
 /* adnotacje */
 .note{display:none;position:relative;background:#fffbe6;border:1px dashed #e0b400;color:#6b5600;border-radius:10px;padding:8px 12px;font-size:12.5px;margin:8px 0}
 .note b{color:#4a3c00}
@@ -267,7 +291,7 @@ footer{background:#fff;border-top:1px solid var(--ln);padding:26px 0;color:var(-
  <div class="acts">
   <a class="ic" href="#/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Listy zakupowe</span></a>
   <a class="ic" href="#/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Zaloguj się</span></a>
-  <a class="ic" href="#/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2 12h11l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg><span>Koszyk</span><b id="cc" style="display:none">0</b></a>
+  <a class="ic" href="#/koszyk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2 12h11l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg><span>Koszyk</span><b id="cc" style="display:none">0</b></a>
  </div>
 </div></header>
 <nav class="nav"><div class="w">
@@ -295,7 +319,7 @@ footer{background:#fff;border-top:1px solid var(--ln);padding:26px 0;color:var(-
  <div class="row3">
   <div class="card re fo"><h3>Zamów ponownie</h3><p>Po zalogowaniu tu są Twoje stałe produkty.</p>
    <div class="rr"><div class="ro"><img class="pi" src="https://sklep.meringer.pl/media/catalog/product/cache/fc42b1668e1c5102d2a3045b52c4abcf/r/_/r_kawice_nitrylowe_niebieskie_nitrile_pf_medasept_bezpudrowe.webp" width="48" height="48" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><span>Rękawice Medasept, M<small>10 opak.</small></span></div><div class="ro"><img class="pi" src="https://sklep.meringer.pl/media/catalog/product/cache/fc42b1668e1c5102d2a3045b52c4abcf/0/3/03.06.01.07_5_bcf4.webp" width="48" height="48" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><span>Cleanisept Wipes Forte<small>4 tuby</small></span></div><div class="ro"><img class="pi" src="https://sklep.meringer.pl/media/catalog/product/cache/fc42b1668e1c5102d2a3045b52c4abcf/1/8/18.15.01.26_1_ca28.webp" width="48" height="48" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><span>Gaziki z alkoholem<small>6 opak.</small></span></div><div class="ro"><img class="pi" src="https://sklep.meringer.pl/media/catalog/product/cache/fc42b1668e1c5102d2a3045b52c4abcf/0/9/09.03.09.11_0_8605_1.webp" width="48" height="48" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><span>Podkład celulozowy Alga<small>8 rolek</small></span></div></div>
-   <button class="btn nv" style="height:42px;width:100%" onclick="toast('Dodano 4 stałe produkty do koszyka');CART+=28;var c=$('#cc');c.textContent=CART;c.style.display=''">Dodaj wszystko do koszyka</button></div>
+   <button class="btn nv" style="height:42px;width:100%" onclick="reorder()">Dodaj wszystko do koszyka</button></div>
   <div class="card re do"><h3>Najczęściej kupowane do domu</h3><p>Pojedyncze opakowania, cena z VAT.</p>
    <div class="rr"><div class="ro"><img class="pi" src="https://sklep.meringer.pl/media/catalog/product/cache/fc42b1668e1c5102d2a3045b52c4abcf/r/_/r_kawice_nitrylowe_niebieskie_nitrile_pf_medasept_bezpudrowe.webp" width="48" height="48" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><span>Rękawice nitrylowe Medasept<small>10,79 zł</small></span></div><div class="ro"><img class="pi" src="https://sklep.meringer.pl/media/catalog/product/cache/fc42b1668e1c5102d2a3045b52c4abcf/1/8/18.15.01.26_1_ca28.webp" width="48" height="48" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><span>Gaziki z alkoholem, 100 szt.<small>5,19 zł</small></span></div></div>
    <a class="btn nv" href="#/kategoria" style="height:42px">Zobacz rękawice</a></div>
@@ -309,7 +333,7 @@ footer{background:#fff;border-top:1px solid var(--ln);padding:26px 0;color:var(-
   <div class="card"><i>☎</i><div><b>Doradca</b>62 332 00 00</div></div>
  </div>
  <div class="sec fo" id="gab"><div class="hd"><h2>Jaki masz gabinet?</h2><span style="font-size:14px;color:var(--tx2)">Wybierz raz, zapamiętamy</span></div>
-  <div class="gtiles"><a href="#/kategoria" class="gt"><figure class="slot gti" data-src="img/gab-lekarski.webp"><span class="lb"><span><b>Gabinet lekarski</b>img/gab-lekarski.webp</span></span></figure><b>Gabinet lekarski</b><span>Najczęściej: rękawice nitrylowe M, podkłady 50 cm, szpatułki</span><em>1 840 produktów</em></a><a href="#/kategoria" class="gt"><figure class="slot gti" data-src="img/gab-stomatologia.webp"><span class="lb"><span><b>Stomatologia</b>img/gab-stomatologia.webp</span></span></figure><b>Stomatologia</b><span>Najczęściej: maseczki, ślinociągi, rękawice nitrylowe S</span><em>2 310 produktów</em></a><a href="#/kategoria" class="gt"><figure class="slot gti" data-src="img/gab-ginekologia.webp"><span class="lb"><span><b>Ginekologia</b>img/gab-ginekologia.webp</span></span></figure><b>Ginekologia</b><span>Najczęściej: wzierniki, żel do USG, podkłady</span><em>1 120 produktów</em></a><a href="#/kategoria" class="gt"><figure class="slot gti" data-src="img/gab-fizjoterapia.webp"><span class="lb"><span><b>Fizjoterapia</b>img/gab-fizjoterapia.webp</span></span></figure><b>Fizjoterapia</b><span>Najczęściej: żel do USG, tejpy, podkłady 60 cm</span><em>960 produktów</em></a><a href="#/kategoria" class="gt"><figure class="slot gti" data-src="img/gab-estetyczna.webp"><span class="lb"><span><b>Medycyna estetyczna</b>img/gab-estetyczna.webp</span></span></figure><b>Medycyna estetyczna</b><span>Najczęściej: igły, kaniule, gaziki z alkoholem</span><em>1 450 produktów</em></a><a href="#/kategoria" class="gt"><figure class="slot gti" data-src="img/gab-weterynaria.webp"><span class="lb"><span><b>Weterynaria</b>img/gab-weterynaria.webp</span></span></figure><b>Weterynaria</b><span>Najczęściej: rękawice lateksowe L, opatrunki, strzykawki</span><em>1 380 produktów</em></a><a href="#/kategoria" class="gt"><figure class="slot gti" data-src="img/gab-laboratorium.webp"><span class="lb"><span><b>Laboratorium</b>img/gab-laboratorium.webp</span></span></figure><b>Laboratorium</b><span>Najczęściej: probówki, rękawice nitrylowe, pojemniki</span><em>870 produktów</em></a><a href="#/kategoria" class="gt"><figure class="slot gti" data-src="img/gab-kosmetyczny.webp"><span class="lb"><span><b>Gabinet kosmetyczny</b>img/gab-kosmetyczny.webp</span></span></figure><b>Gabinet kosmetyczny</b><span>Najczęściej: rękawice czarne, ręczniki Zetka, dezynfekcja</span><em>1 030 produktów</em></a></div>
+  <div class="gtiles"><a href="#/gabinet/lekarski" class="gt" data-g="lekarski"><figure class="slot gti" data-src="img/gab-lekarski.webp"><span class="lb"><span><b>Gabinet lekarski</b>img/gab-lekarski.webp</span></span></figure><b>Gabinet lekarski</b><span>Najczęściej: rękawice nitrylowe M, podkłady 50 cm, szpatułki</span><em>1 840 produktów</em></a><a href="#/gabinet/stomatologia" class="gt" data-g="stomatologia"><figure class="slot gti" data-src="img/gab-stomatologia.webp"><span class="lb"><span><b>Stomatologia</b>img/gab-stomatologia.webp</span></span></figure><b>Stomatologia</b><span>Najczęściej: maseczki, ślinociągi, rękawice nitrylowe S</span><em>2 310 produktów</em></a><a href="#/gabinet/ginekologia" class="gt" data-g="ginekologia"><figure class="slot gti" data-src="img/gab-ginekologia.webp"><span class="lb"><span><b>Ginekologia</b>img/gab-ginekologia.webp</span></span></figure><b>Ginekologia</b><span>Najczęściej: wzierniki, żel do USG, podkłady</span><em>1 120 produktów</em></a><a href="#/gabinet/fizjoterapia" class="gt" data-g="fizjoterapia"><figure class="slot gti" data-src="img/gab-fizjoterapia.webp"><span class="lb"><span><b>Fizjoterapia</b>img/gab-fizjoterapia.webp</span></span></figure><b>Fizjoterapia</b><span>Najczęściej: żel do USG, tejpy, podkłady 60 cm</span><em>960 produktów</em></a><a href="#/gabinet/estetyczna" class="gt" data-g="estetyczna"><figure class="slot gti" data-src="img/gab-estetyczna.webp"><span class="lb"><span><b>Medycyna estetyczna</b>img/gab-estetyczna.webp</span></span></figure><b>Medycyna estetyczna</b><span>Najczęściej: igły, kaniule, gaziki z alkoholem</span><em>1 450 produktów</em></a><a href="#/gabinet/weterynaria" class="gt" data-g="weterynaria"><figure class="slot gti" data-src="img/gab-weterynaria.webp"><span class="lb"><span><b>Weterynaria</b>img/gab-weterynaria.webp</span></span></figure><b>Weterynaria</b><span>Najczęściej: rękawice lateksowe L, opatrunki, strzykawki</span><em>1 380 produktów</em></a><a href="#/gabinet/laboratorium" class="gt" data-g="laboratorium"><figure class="slot gti" data-src="img/gab-laboratorium.webp"><span class="lb"><span><b>Laboratorium</b>img/gab-laboratorium.webp</span></span></figure><b>Laboratorium</b><span>Najczęściej: probówki, rękawice nitrylowe, pojemniki</span><em>870 produktów</em></a><a href="#/gabinet/kosmetyczny" class="gt" data-g="kosmetyczny"><figure class="slot gti" data-src="img/gab-kosmetyczny.webp"><span class="lb"><span><b>Gabinet kosmetyczny</b>img/gab-kosmetyczny.webp</span></span></figure><b>Gabinet kosmetyczny</b><span>Najczęściej: rękawice czarne, ręczniki Zetka, dezynfekcja</span><em>1 030 produktów</em></a></div>
   <div class="note" style="background:#fffbe6"><b>Zmiana:</b> „Produkty według specjalizacji” są dziś w menu, obok promocji. Tutaj to pierwszy wybór na stronie głównej: kafel mówi, co ten typ gabinetu kupuje najczęściej i ile ma produktów. Liczby i listy w demie są przykładowe.</div>
  </div>
  <div class="sec"><div class="hd"><h2>Kategorie</h2><a href="#/kategoria">Wszystkie kategorie →</a></div>
@@ -323,6 +347,7 @@ footer{background:#fff;border-top:1px solid var(--ln);padding:26px 0;color:var(-
 <main class="view" id="v-cat"><div class="w">
  <div class="crumb"><a href="#/">Strona główna</a> / Rękawice medyczne</div>
  <h1 id="ctitle">Rękawice medyczne</h1>
+ <div id="gbn"></div>
  <div class="sub" id="subs"></div>
  <div class="note"><b>Zmiana:</b> podkategorie są na górze jako przełączniki, nie w długiej liście po lewej. Rodzaj materiału wybiera się jednym kliknięciem.</div>
  <div class="lay">
@@ -338,6 +363,7 @@ footer{background:#fff;border-top:1px solid var(--ln);padding:26px 0;color:var(-
 <!-- ============ PRODUKT ============ -->
 <main class="view" id="v-demo"><div class="w" id="dwrap" style="padding-top:30px;padding-bottom:60px"></div></main>
 <main class="view" id="v-prod"><div class="w" id="pwrap"></div></main>
+<main class="view" id="v-cart"><div class="w" id="kwrap" style="padding-top:24px;padding-bottom:60px"></div></main>
 
 <div class="cbar" id="cbar"><span id="ctxt"></span><button class="btn" id="cgo">Porównaj</button><button style="color:#cfe0ec;font-size:13px" id="cclr">Wyczyść</button></div>
 <dialog id="dlg"><div class="dh"><h2>Porównanie</h2><button id="dx" aria-label="Zamknij">×</button></div><div style="overflow:auto"><table class="ct" id="ctab"></table></div></dialog>
@@ -421,7 +447,45 @@ function bindCards(root){$$('.pc',root||$('#grid')).forEach(function(c){var id=c
  $('[data-add]',c).onclick=function(){addCart(byId(id),SEL[id],+i.value)};
  $('[data-cmp]',c).onchange=function(){var k=CMP.indexOf(id);if(this.checked&&k<0){if(CMP.length>=3){this.checked=false;toast('Porównasz najwyżej 3 produkty');return}CMP.push(id)}else if(!this.checked&&k>-1)CMP.splice(k,1);cbar()}})}
 function byId(id){return P.filter(function(p){return p.id==id})[0]}
-var CART=0;function addCart(p,s,q){CART+=q;var c=$('#cc');c.textContent=CART;c.style.display='';toast('Dodano: '+p.b+' '+p.n+', rozmiar '+s+' × '+q)}
+var CART=[];
+function cartN(){return CART.reduce(function(a,l){return a+l.q},0)}
+function cartUI(){var c=$('#cc'),n=cartN();c.textContent=n;c.style.display=n?'':'none';if(location.hash=='#/koszyk')renderCart()}
+function addLine(l,q){var e=CART.filter(function(x){return x.k==l.k})[0];if(e)e.q+=q;else{l.q=q;CART.push(l)}cartUI()}
+function addCart(p,s,q){addLine({k:p.id+'-'+s,id:p.id,n:p.b+' '+p.n,v:'rozmiar '+s+', '+p.ilo+' szt.',net:p.net,ilo:p.ilo},q);toast('Dodano: '+p.b+' '+p.n+', rozmiar '+s+' × '+q)}
+function addX(k,n,v,img,net,q,quiet){addLine({k:k,n:n,v:v,img:img,net:net},q);if(!quiet)toast('Dodano: '+n+' × '+q)}
+function reorder(){var m=byId('medasept');addLine({k:'medasept-M',id:'medasept',n:m.b+' '+m.n,v:'rozmiar M, 100 szt.',net:m.net,ilo:100},10);
+ addX('cln','Cleanisept Wipes, tuba 100 szt.','chusteczki do dezynfekcji','0/3/03.06.01.07_5_bcf4.webp',18.52,4,1);
+ addX('fbo','Gaziki z alkoholem 30×65 mm','100 szt.','1/8/18.15.01.26_1_ca28.webp',4.81,6,1);
+ addX('fbp','Podkład higieniczny celulozowy','rolka','0/9/09.03.09.11_0_8605_1.webp',9.90,8,1);
+ toast('Dodano 4 stałe produkty do koszyka')}
+var FREE=300;
+function renderCart(){var w=$('#kwrap');var head='<div class="crumb"><a href="#/">Strona główna</a> / Koszyk</div>';
+ if(!CART.length){w.innerHTML=head+'<div class="card kempty"><h2>Koszyk jest pusty</h2><p>Dodaj produkty z listy albo wczytaj stałe zamówienie gabinetu.</p><button class="btn nv" onclick="reorder()">Wczytaj stałe zamówienie</button> <a class="btn o" href="#/kategoria">Zobacz rękawice</a></div>';return}
+ var dom=MODE=='dom',net=CART.reduce(function(a,l){return a+l.net*l.q},0),vat=net*0.08,gr=net+vat,left=Math.max(0,FREE-net);
+ w.innerHTML=head+'<div class="kh"><h1>Koszyk <span style="color:var(--tx3);font-weight:500;font-size:20px">'+cartN()+' opak.</span></h1><button class="btn o" style="height:40px" onclick="CART=[];cartUI()">Wyczyść koszyk</button></div>'+
+ '<div class="note"><b>Zmiana:</b> w koszyku widać cenę netto i brutto, cenę za sztukę rękawic i ile brakuje do darmowej dostawy. Koszyk można zapisać jako listę zakupową, żeby za miesiąc zamówić to samo jednym kliknięciem.</div>'+
+ '<div class="kl"><div class="card">'+CART.map(function(l,i){var p=l.id?byId(l.id):null,im=p?pic(p,64):l.img?'<img class="pi" src="'+IB+l.img+'" width="64" height="64" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'">':'<span class="kph">'+ico('o')+'</span>',
+  v=(dom?l.net*1.08:l.net),u=l.ilo?'<small>'+(v/l.ilo*100).toFixed(1).replace('.',',')+' gr/szt.</small>':'<small>'+zl(v)+' / opak.</small>';
+  return '<div class="kr">'+(l.id?'<a href="#/produkt/'+l.id+'">'+im+'</a>':im)+'<div><b>'+l.n+'</b><small>'+l.v+'</small></div><div class="kq"><button data-k="'+i+'" data-d="-1" aria-label="Mniej">−</button><span>'+l.q+'</span><button data-k="'+i+'" data-d="1" aria-label="Więcej">+</button></div><div class="kv"><b>'+zl(v*l.q)+'</b>'+u+'</div><button class="kx" data-x="'+i+'" aria-label="Usuń">×</button></div>'}).join('')+'</div>'+
+ '<aside class="card ks"><h3>Podsumowanie</h3><div class="ln"><span>Wartość netto</span><b>'+zl(net)+'</b></div><div class="ln"><span>VAT 8%</span><b>'+zl(vat)+'</b></div><div class="ln"><span>Dostawa</span><b>'+(left?'od 14,90 zł':'0,00 zł')+'</b></div><div class="ln tot"><span>Do zapłaty'+(dom?'':' brutto')+'</span><b>'+zl(gr)+'</b></div>'+
+ '<div class="fsb">'+(left?'Brakuje <b>'+zl(left)+' netto</b> do darmowej dostawy.':'<b>Masz darmową dostawę.</b>')+'<i><u style="width:'+Math.min(100,net/FREE*100)+'%"></u></i></div>'+
+ '<button class="btn" onclick="toast(\'To demo: tu zaczyna się zamówienie (dane firmy, NIP, dostawa).\')">Przejdź do zamówienia</button><button class="btn o" onclick="toast(\'Zapisano jako listę zakupową „Gabinet, co miesiąc”\')">Zapisz jako listę zakupową</button>'+
+ '<p style="font-size:12.5px;color:var(--tx3);margin-top:12px">Próg darmowej dostawy 300 zł netto i koszt dostawy są przykładowe. VAT 8% jak dla wyrobów medycznych.</p></aside></div>';
+ $$('#kwrap [data-d]').forEach(function(b){b.onclick=function(){var l=CART[+b.dataset.k];l.q=Math.max(1,l.q+ +b.dataset.d);cartUI()}});
+ $$('#kwrap [data-x]').forEach(function(b){b.onclick=function(){CART.splice(+b.dataset.x,1);cartUI()}})}
+var GABS={lekarski:['Gabinet lekarski',{sz:['M']},'rozmiar M',[['Podkłady 50 cm','podklady'],['Szpatułki','narzedzia']]],
+ stomatologia:['Stomatologia',{sz:['S']},'rozmiar S',[['Maseczki','wyposazenie'],['Ślinociągi','narzedzia']]],
+ ginekologia:['Ginekologia',{sz:['S','M']},'rozmiary S i M',[['Wzierniki','narzedzia'],['Żel do USG','usg'],['Podkłady','podklady']]],
+ fizjoterapia:['Fizjoterapia',{sz:['M','L']},'rozmiary M i L',[['Żel do USG','usg'],['Tejpy','opatrunki'],['Podkłady 60 cm','podklady']]],
+ estetyczna:['Medycyna estetyczna',{sz:['S'],col:['czarny']},'kolor czarny, rozmiar S',[['Igły i kaniule','narzedzia'],['Gaziki z alkoholem','opatrunki']]],
+ weterynaria:['Weterynaria',{sz:['L']},'rozmiar L',[['Opatrunki','opatrunki'],['Strzykawki','narzedzia']]],
+ laboratorium:['Laboratorium',{sz:['M'],col:['niebieski']},'kolor niebieski, rozmiar M',[['Probówki','narzedzia'],['Pojemniki','wyposazenie']]],
+ kosmetyczny:['Gabinet kosmetyczny',{col:['czarny']},'kolor czarny',[['Ręczniki Zetka','podklady'],['Dezynfekcja','dezynfekcja']]]},GAB=null;
+try{GAB=localStorage.getItem('mer-gab')||null}catch(e){}
+function setGab(g){GAB=g;try{g?localStorage.setItem('mer-gab',g):localStorage.removeItem('mer-gab')}catch(e){}$$('.gt[data-g]').forEach(function(t){t.classList.toggle('me',t.dataset.g==GAB)})}
+function gabFilters(g){var x=GABS[g][1];F={col:(x.col||[]).slice(),sz:(x.sz||[]).slice(),ilo:[],b:[],promo:false,stock:false};SEL={};SUB=0}
+function gabBanner(){var b=$('#gbn');if(!GAB||!GABS[GAB]){b.innerHTML='';return}var x=GABS[GAB];
+ b.innerHTML='<div class="gbn"><img src="img/gab-'+GAB+'.webp" alt="" onerror="this.style.display=\'none\'"><div><b>Twój gabinet: '+x[0]+'</b><br>Filtry ustawione pod ten gabinet: '+x[2]+'. Możesz je zmienić po lewej. <span class="ex">przykład</span><div class="lk"><span style="font-size:13px">Ten gabinet kupuje też:</span>'+x[3].map(function(a){return '<a href="#/demo/'+a[1]+'">'+a[0]+'</a>'}).join('')+'</div></div><button onclick="setGab(null);gabBanner()">Zmień gabinet ×</button></div>'}
 var tt;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2400)}
 function cbar(){$('#cbar').classList.toggle('on',CMP.length>0);$('#ctxt').textContent='Do porównania: '+CMP.length+' z 3'}
 $('#cclr').onclick=function(){CMP=[];cbar();$$('[data-cmp]').forEach(function(x){x.checked=false})};
@@ -452,7 +516,7 @@ function renderProd(id){var p=byId(id)||P[0],s=defSz(p),u=0;SEL[p.id]=s;
  '<div class="note"><b>Zmiana:</b> parametry ważne dla placówki (grubość, AQL, normy) w tabeli. Wartości oznaczone „przykład” uzupełnia dział zakupów.</div></div>'+
  '<div class="tp"><p>Rękawice diagnostyczne z nitrylu do badań i procedur niewymagających sterylności. Bez lateksu i pudru, więc nadają się dla personelu i pacjentów z alergią na lateks.</p><p>Sprawdzą się też w domu: przy opatrunkach, opiece nad chorym i sprzątaniu.</p></div>'+
  '<div class="tp"><div class="card doc">📄 Karta techniczna (PDF)</div><div class="card doc">📄 Deklaracja zgodności (PDF)</div></div>'+
- '<div class="sec"><div class="hd"><h2>Często kupowane razem</h2></div><div class="fbt">'+[['d','Cleanisept Wipes, chusteczki do dezynfekcji, tuba 100 szt.',18.52],['o','Gaziki z alkoholem 30×65 mm, 100 szt.',4.81],['p','Podkład higieniczny celulozowy',9.90]].map(function(x){return '<div class="card fb"><span class="ci">'+ico(x[0])+'</span><div><b>'+x[1]+'</b><span>'+(MODE=='dom'?zl(x[2]*1.08)+' z VAT':zl(x[2])+' netto')+'</span></div><button aria-label="Dodaj" onclick="addCart({b:\'\',n:\''+x[1].split(',')[0]+'\'},\'-\',1)">+</button></div>'}).join('')+'</div></div>'+
+ '<div class="sec"><div class="hd"><h2>Często kupowane razem</h2></div><div class="fbt">'+[['d','Cleanisept Wipes, chusteczki do dezynfekcji, tuba 100 szt.',18.52],['o','Gaziki z alkoholem 30×65 mm, 100 szt.',4.81],['p','Podkład higieniczny celulozowy',9.90]].map(function(x){return '<div class="card fb"><span class="ci">'+ico(x[0])+'</span><div><b>'+x[1]+'</b><span>'+(MODE=='dom'?zl(x[2]*1.08)+' z VAT':zl(x[2])+' netto')+'</span></div><button aria-label="Dodaj" onclick="addX(\'fb'+x[0]+'\',\''+x[1].split(',')[0]+'\',\''+(x[1].split(', ').slice(1).join(', '))+'\',\'\','+x[2]+',1)">+</button></div>'}).join('')+'</div></div>'+
  (sim.length?'<div class="sec"><div class="hd"><h2>Podobne rękawice</h2><a href="#/kategoria">Wszystkie nitrylowe →</a></div><div class="grid" id="simg">'+sim.map(card).join('')+'</div></div>':'');
  function price(){var k=u?10:1,q=+$('#pq').value,net=p.net*k*(u?0.95:1);$('#pwrap .pr.big').innerHTML=prHtml(net,u?0:p.old,u?'karton':'opak.',p.ilo*k)}
  $$('#pwrap [data-z]').forEach(function(b){b.onclick=function(){s=b.dataset.z;SEL[p.id]=s;$$('#pwrap [data-z]').forEach(function(x){x.classList.toggle('on',x==b)})}});
@@ -480,14 +544,15 @@ function esc(s){return String(s).replace(/[<>&"]/g,'')}
 function run(){var r=parse($('#q').value);$('#sug').classList.remove('on');if(r.kind=='r'){F={col:r.col?[r.col]:[],sz:r.sz?[r.sz]:[],ilo:[],b:[],promo:false,stock:false};location.hash='#/kategoria';renderCat()}else if(r.kind=='gaz'){toast('W demo pokazuję kategorię rękawic. Gaziki działałyby tak samo.')}else toast('W demo działają wyszukiwania rękawic i gazików.')}
 $('#q').addEventListener('input',sug);$('#q').addEventListener('focus',sug);$('#q').addEventListener('keydown',function(e){if(e.key=='Enter'){e.preventDefault();run()}});
 $('#qgo').onclick=run;document.addEventListener('click',function(e){if(!e.target.closest('.sb'))$('#sug').classList.remove('on')});
-function setMode(m){MODE=m;if(typeof hxDone!='undefined'&&hxDone)setTimeout(hxRes,0);try{localStorage.setItem('mer-mode',m)}catch(e){}document.body.classList.toggle('dom',m=='dom');$$('[data-mode]').forEach(function(b){b.classList.toggle('on',b.dataset.mode==m)});var h=location.hash;if(h.indexOf('#/kategoria')==0)renderCat();else if(h.indexOf('#/produkt/')==0)renderProd(h.split('/')[2])}
+function setMode(m){MODE=m;if(location.hash=='#/koszyk')setTimeout(renderCart,0);if(typeof hxDone!='undefined'&&hxDone)setTimeout(hxRes,0);try{localStorage.setItem('mer-mode',m)}catch(e){}document.body.classList.toggle('dom',m=='dom');$$('[data-mode]').forEach(function(b){b.classList.toggle('on',b.dataset.mode==m)});var h=location.hash;if(h.indexOf('#/kategoria')==0)renderCat();else if(h.indexOf('#/produkt/')==0)renderProd(h.split('/')[2])}
 $$('[data-mode]').forEach(function(b){b.onclick=function(){setMode(b.dataset.mode);toast(b.dataset.mode=='dom'?'Ceny z VAT, pojedyncze opakowania':'Ceny netto, kartony i faktura VAT')}});
 document.body.classList.toggle('dom',MODE=='dom');$$('[data-mode]').forEach(function(b){b.classList.toggle('on',b.dataset.mode==MODE)});
 $$('.hx .chips button').forEach(function(b){b.onclick=function(){$('#q').value=b.dataset.q;$('#q').focus();sug()}});
 
 /* ---------- routing ---------- */
 var DN={"kategoria": "Rękawice medyczne", "opatrunki": "Opatrunki, gaziki i kompresy", "dezynfekcja": "Dezynfekcja i sterylizacja", "podklady": "Podkłady i higiena", "narzedzia": "Narzędzia jednorazowe", "narzedzia-w": "Narzędzia wielorazowe", "usg": "Produkty do USG", "wyposazenie": "Wyposażenie gabinetu", "odziez": "Odzież medyczna", "biuro": "Artykuły biurowe", "promocje": "Promocje"};
-function route(){$('#mm').classList.remove('on');var h=location.hash||'#/',v='home';if(h.indexOf('#/demo/')==0){v='demo';var k=h.split('/')[2];$('#dwrap').innerHTML='<div class="crumb"><a href="#/">Strona główna</a> / '+(DN[k]||'Kategoria')+'</div>'+demoEmpty(DN[k]||'Ta część sklepu','To jest demo. W tej wersji przygotowałem na pełnych danych kategorię rękawic: filtry, jedną kartę na produkt, porównanie i parametry. Pozostałe kategorie działałyby tak samo.')}else if(h.indexOf('#/kategoria')==0){v='cat';renderCat()}else if(h.indexOf('#/produkt/')==0){v='prod';renderProd(h.split('/')[2])}
+function route(){$('#mm').classList.remove('on');var h=location.hash||'#/',v='home';if(h.indexOf('#/gabinet/')==0){var g=h.split('/')[2];if(GABS[g]){setGab(g);gabFilters(g)}history.replaceState(null,'','#/kategoria');h='#/kategoria'}
+ if(h=='#/koszyk'){v='cart';renderCart()}else if(h.indexOf('#/demo/')==0){v='demo';var k=h.split('/')[2];$('#dwrap').innerHTML='<div class="crumb"><a href="#/">Strona główna</a> / '+(DN[k]||'Kategoria')+'</div>'+demoEmpty(DN[k]||'Ta część sklepu','To jest demo. W tej wersji przygotowałem na pełnych danych kategorię rękawic: filtry, jedną kartę na produkt, porównanie i parametry. Pozostałe kategorie działałyby tak samo.')}else if(h.indexOf('#/kategoria')==0){v='cat';renderCat();gabBanner()}else if(h.indexOf('#/produkt/')==0){v='prod';renderProd(h.split('/')[2])}
  $$('.view').forEach(function(x){x.classList.toggle('on',x.id=='v-'+v)});$('#cbar').style.display=v=='cat'?'':'none';$$('.nav a').forEach(function(a){a.classList.toggle('on',v=='cat'&&a.textContent=='Rękawice'||v=='demo'&&a.getAttribute('href')==location.hash)});scrollTo(0,0)}
 
 function loadSlots(){$$('.slot[data-src]').forEach(function(f){if(f.dataset.l)return;f.dataset.l=1;var i=new Image();i.alt='';i.onload=function(){f.insertBefore(i,f.firstChild);f.classList.add('ok')};i.src=f.dataset.src})}
@@ -498,7 +563,7 @@ function hxRes(){var L=P.filter(function(p){return p.col=='czarny'&&p.szs.M}).so
  $$('#hxr a').forEach(function(a,i){setTimeout(function(){a.classList.add('on')},matchMedia('(prefers-reduced-motion: reduce)').matches?0:120*i)})}
 function hxRun(){if(hxDone){hxRes();return}var t=$('#hxt');if(!t)return;var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(rm){t.textContent=HXQ;hxDone=true;hxRes();return}var i=0;t.textContent='';(function step(){if(i<=HXQ.length){t.textContent=HXQ.slice(0,i++);setTimeout(step,i<3?260:75)}else{hxDone=true;setTimeout(hxRes,250)}})()}
-addEventListener('hashchange',route);route();loadSlots();setTimeout(hxRun,500);
+addEventListener('hashchange',route);setGab(GAB);route();loadSlots();setTimeout(hxRun,500);
 $('#allb').onclick=function(e){e.preventDefault();$('#mm').classList.toggle('on')};document.addEventListener('click',function(e){if(!e.target.closest('#mm')&&!e.target.closest('#allb'))$('#mm').classList.remove('on')});
 $('#ntg').onclick=function(){var on=document.body.classList.toggle('notes');this.textContent=on?'Ukryj zmiany':'Pokaż, co zmieniłem'};
 </script>
