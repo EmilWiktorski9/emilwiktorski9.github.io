@@ -98,6 +98,7 @@ h2{font-size:22px;letter-spacing:-.015em}
 .cat:hover{border-color:var(--nv2);box-shadow:0 12px 30px -18px rgba(11,58,91,.4);transform:translateY(-2px)}
 .cat .ci{width:52px;height:52px;border-radius:13px;background:var(--bg);display:grid;place-items:center;flex:none}
 .cat b{display:block;font-size:14.5px;line-height:1.3}.cat small{color:var(--tx3);font-size:12.5px}
+.gtiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.gt{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--ln);border-radius:14px;padding:16px;text-decoration:none;color:inherit}.gt:hover{border-color:var(--nv2)}.gt b{font-size:16px}.gt span{font-size:13.5px;color:var(--tx2);line-height:1.4}.gt em{font-style:normal;font-size:13px;font-weight:600;color:var(--nv2);margin-top:auto}@media (max-width:900px){.gtiles{grid-template-columns:1fr 1fr}}
 .spec{display:flex;flex-wrap:wrap;gap:8px}
 .spec a{padding:10px 16px;border-radius:99px;background:#fff;border:1px solid var(--ln);font-size:14px;font-weight:500}
 .spec a:hover{border-color:var(--nv2);color:var(--nv)}
@@ -212,7 +213,7 @@ table.sp{width:100%;max-width:640px;border-collapse:collapse;font-size:14px}
 .note b{color:#4a3c00}
 body.notes .note{display:block}
 footer{background:#fff;border-top:1px solid var(--ln);padding:26px 0;color:var(--tx3);font-size:13px}
-@media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}.cats{grid-template-columns:repeat(2,1fr)}.trust{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.fbt{grid-template-columns:1fr}}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}.cats{grid-template-columns:repeat(2,1fr)}.trust{grid-template-columns:repeat(2,minmax(0,1fr))}.trust>div{padding:12px;gap:10px}.hero{grid-template-columns:1fr}.fbt{grid-template-columns:1fr}}
 @media (max-width:760px){
  .mode>span{display:none}.mode button{padding:0 9px;height:30px;font-size:12.5px}.logo small{display:none}.logo{font-size:18px}.logo i{width:26px;height:26px}.ic{padding:6px 4px}.acts{gap:0}.top .w{gap:8px}
  .w{padding:0 14px}.top .w{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;gap:10px}.sb{order:3;flex-basis:100%;max-width:none}.ic span{display:none}
@@ -275,12 +276,13 @@ footer{background:#fff;border-top:1px solid var(--ln);padding:26px 0;color:var(-
   <div class="card fo"><i>%</i><div><b>Ceny indywidualne</b>po zalogowaniu</div></div><div class="card do"><i>%</i><div><b>Kupujesz bez konta</b>cena z VAT od razu</div></div>
   <div class="card"><i>☎</i><div><b>Doradca</b>62 332 00 00</div></div>
  </div>
+ <div class="sec fo" id="gab"><div class="hd"><h2>Jaki masz gabinet?</h2><span style="font-size:14px;color:var(--tx2)">Wybierz raz, zapamiętamy</span></div>
+  <div class="gtiles"><a href="#/kategoria" class="gt"><b>Gabinet lekarski</b><span>Najczęściej: rękawice nitrylowe M, podkłady 50 cm, szpatułki</span><em>1 840 produktów</em></a><a href="#/kategoria" class="gt"><b>Stomatologia</b><span>Najczęściej: maseczki, ślinociągi, rękawice nitrylowe S</span><em>2 310 produktów</em></a><a href="#/kategoria" class="gt"><b>Ginekologia</b><span>Najczęściej: wzierniki, żel do USG, podkłady</span><em>1 120 produktów</em></a><a href="#/kategoria" class="gt"><b>Fizjoterapia</b><span>Najczęściej: żel do USG, tejpy, podkłady 60 cm</span><em>960 produktów</em></a><a href="#/kategoria" class="gt"><b>Medycyna estetyczna</b><span>Najczęściej: igły, kaniule, gaziki z alkoholem</span><em>1 450 produktów</em></a><a href="#/kategoria" class="gt"><b>Weterynaria</b><span>Najczęściej: rękawice lateksowe L, opatrunki, strzykawki</span><em>1 380 produktów</em></a><a href="#/kategoria" class="gt"><b>Laboratorium</b><span>Najczęściej: probówki, rękawice nitrylowe, pojemniki</span><em>870 produktów</em></a><a href="#/kategoria" class="gt"><b>Gabinet kosmetyczny</b><span>Najczęściej: rękawice czarne, ręczniki Zetka, dezynfekcja</span><em>1 030 produktów</em></a></div>
+  <div class="note" style="background:#fffbe6"><b>Zmiana:</b> „Produkty według specjalizacji” są dziś w menu, obok promocji. Tutaj to pierwszy wybór na stronie głównej: kafel mówi, co ten typ gabinetu kupuje najczęściej i ile ma produktów. Liczby i listy w demie są przykładowe.</div>
+ </div>
  <div class="sec"><div class="hd"><h2>Kategorie</h2><a href="#/kategoria">Wszystkie kategorie →</a></div>
   <div class="cats" id="cats"></div>
   <div class="note"><b>Zmiana:</b> promocje (Black Friday, Gazetka) zniknęły z drzewa kategorii. Kategorie mają ikonę i liczbę produktów, więc od razu widać, co gdzie jest.</div>
- </div>
- <div class="sec fo"><div class="hd"><h2>Kupuj według specjalizacji</h2></div>
-  <div class="spec"><a href="#/kategoria">Gabinet lekarski</a><a href="#/kategoria">Stomatologia</a><a href="#/kategoria">Ginekologia</a><a href="#/kategoria">Fizjoterapia</a><a href="#/kategoria">Medycyna estetyczna</a><a href="#/kategoria">Weterynaria</a><a href="#/kategoria">Laboratorium</a></div>
  </div>
 </div></main>
 
