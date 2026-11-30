@@ -34,7 +34,8 @@ Bez frameworków, bez npm, bez buildu po stronie użytkownika.
 _config.yml               ustawienia: opis, teksty góry strony, kontakt, Formspree
 _data/projekty.yml        sekcja "Co zrobiłem", jedno miejsce na projekty
 _data/oferta.yml          kafle sekcji "Co mogę dla Ciebie zrobić"
-index.html                strona główna: start, projekty, oferta, kontakt
+index.html                strona główna: ulica z demami (czysty HTML, bez Jekylla); grafiki w ulica/img i ulica/vid, dema w lokalach z realizacje/vid
+ulica/index.html          przekierowanie starego adresu /ulica/ na główną
 polityka-prywatnosci.md   polityka prywatności (sekcja o formularzu włącza się sama)
 blog.html, o-mnie.html    przekierowania starych adresów /blog/ i /o-mnie/ na główną
 archiwum.html             przekierowanie starego adresu /wydania/ na główną
