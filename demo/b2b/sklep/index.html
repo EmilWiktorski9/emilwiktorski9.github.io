@@ -95,7 +95,7 @@ footer a{color:var(--tx)}
 .fr input,.fr select{height:42px;border:1px solid var(--ln);background:#fff;padding:0 10px;font-size:15px;width:100%}
 .fp{display:flex;gap:6px;margin:12px 0}.fp button{flex:1;height:38px;border:1px solid var(--ln);background:#fff;font-size:14px}.fp button.on{border-color:var(--tx);box-shadow:inset 0 0 0 1px var(--tx)}
 .fo{font-size:15px;line-height:1.5}.fo b{font-weight:600}.fo button{margin-top:10px;height:42px;padding:0 18px;background:var(--tx);color:#fff;font-weight:600;font-size:14px}
-.r3{position:relative;aspect-ratio:3/4;background:#ececea;cursor:grab;touch-action:pan-y;user-select:none;overflow:hidden}
+.r3{position:relative;aspect-ratio:3/4;background:#ececea;cursor:grab;touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;overflow:hidden}
 .r3:active{cursor:grabbing}
 .r3 img{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .r3h{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);padding:8px 14px;border-radius:99px;font-size:14px;white-space:nowrap;transition:opacity .4s}
@@ -274,7 +274,12 @@ function spin360(){var box=$('#r3'),im=$('#r3i'),f=0,auto=true,sx=0,sf=0,drag=fa
  R3.forEach(function(u){var i=new Image();i.src=u});
  function set(n){f=((Math.round(n)%35)+35)%35;im.src=R3[f]}
  clearInterval(r3t);r3t=setInterval(function(){if(!auto||!document.body.contains(box))return;set(f+1)},190);
- box.addEventListener('pointerdown',function(e){drag=true;auto=false;box.classList.add('used');sx=e.clientX;sf=f;box.setPointerCapture(e.pointerId)});
+ /* dotyk: poziomy ruch obraca, pionowy przewija strone */
+ var tx=0,ty=0,tf=0,mode='';
+ box.addEventListener('touchstart',function(e){var t=e.touches[0];tx=t.clientX;ty=t.clientY;tf=f;mode='';auto=false;box.classList.add('used')},{passive:true});
+ box.addEventListener('touchmove',function(e){var t=e.touches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(!mode&&(Math.abs(dx)>6||Math.abs(dy)>6))mode=Math.abs(dx)>Math.abs(dy)?'x':'y';if(mode=='x'){e.preventDefault();e.stopPropagation();set(tf-dx/(box.clientWidth/35)*1.1)}},{passive:false});
+ box.addEventListener('touchend',function(){if(!mode)auto=!auto;mode=''});
+ box.addEventListener('pointerdown',function(e){if(e.pointerType=='touch')return;drag=true;auto=false;box.classList.add('used');sx=e.clientX;sf=f;box.setPointerCapture(e.pointerId)});
  box.addEventListener('pointermove',function(e){if(!drag)return;set(sf-(e.clientX-sx)/(box.clientWidth/35)*1.1)});
  ['pointerup','pointercancel'].forEach(function(t){box.addEventListener(t,function(){drag=false})});}
 $('#szb').onclick=function(){$('#szd').open=true;$('#szd').scrollIntoView({behavior:'smooth',block:'center'})};
