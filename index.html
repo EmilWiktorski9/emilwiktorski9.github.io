@@ -221,7 +221,8 @@ function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').
 var D=[
  {k:'detailing',u:'/demo/detailing/',st:'ul. Lakiernicza',h:'Lustro',p:'Detailing, powłoki ceramiczne i folie PPF, Łódź'},
  {k:'linia-wody',u:'/demo/linia-wody/',st:'ul. Portowa',h:'Linia Wody',p:'Wynajem i sprzedaż łodzi, Zalew Sulejowski'},
- {k:'kawa',u:'/demo/kawa/',st:'ul. Palarniana',h:'Ranek',p:'Palarnia i kawiarnia'}
+ {k:'kawa',u:'/demo/kawa/',st:'ul. Palarniana',h:'Ranek',p:'Palarnia i kawiarnia'},
+ {k:'korektor-lektorski',u:'https://korektorlektorski.pl/',st:'ul. Lektorska',h:'Korektor Lektorski',p:'Aplikacja, która porównuje nagranie lektora z tekstem książki'}
 ];
 var rows=document.getElementById('rows');
 rows.innerHTML=D.map(function(b,i){return '<div class="lok'+(i%2?' r':'')+'" data-k="'+b.k+'" data-u="'+b.u+'"><span class="st">'+b.st+'</span><a class="cd" href="'+b.u+'"><div class="sc"><img src="/realizacje/vid/'+b.k+'.jpg" alt="Strona: '+b.h+'" loading="lazy"><video muted loop playsinline preload="metadata" src="/realizacje/vid/'+b.k+'.mp4"></video><span class="bw"><i></i><i></i><i></i></span></div><div class="lb"><div><h2>'+b.h+'</h2><p>'+b.p+'</p></div><span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></a></div>'}).join('');
