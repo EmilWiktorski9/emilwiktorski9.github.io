@@ -246,6 +246,27 @@ main{padding-bottom:10px}
 .ach b,.ach span{position:relative}.ach span{white-space:nowrap;margin-left:8px}.ach b{font:400 34px/1 Bg;letter-spacing:.03em;text-shadow:3px 3px 0 #000}.ach span{font-weight:900;font-size:13px;color:var(--y);text-shadow:1px 1px 0 #000}
 .acl{display:flex;flex-wrap:wrap;gap:6px;padding:14px}.acl a{border:2px solid #000;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700}.acl a:hover{background:var(--r);color:#fff}
 @media (max-width:1050px){.acg{grid-template-columns:1fr 1fr}}@media (max-width:640px){.acg{grid-template-columns:1fr}}
+
+.stt{display:flex;gap:14px 18px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.stt .lead2{flex:1 1 380px;margin:0}
+.stq{height:46px;border:1.5px solid var(--tx);border-radius:8px;padding:0 14px;font:inherit;font-size:16px;width:260px;max-width:100%;background:#fff}
+.sto{display:flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}.sto input{width:18px;height:18px;accent-color:var(--r)}
+.stg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stc{background:#fff;border:1.5px solid var(--tx);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.sth{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.sth h3{font-size:22px;letter-spacing:-.02em;line-height:1.1}.stn{font-size:13px;font-weight:700;color:var(--r)}
+.sta{font-size:15px;line-height:1.45}.sthr{font-size:13px;color:var(--tx2)}
+.sts{font-size:14px;font-weight:700;color:var(--tx2)}.sts:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#b9b9b9;margin-right:8px;vertical-align:1px}.sts.on{color:#127a3a}.sts.on:before{background:#127a3a}
+.stb{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}.stb a{font-size:14px;font-weight:700;border:1.5px solid var(--tx);border-radius:6px;padding:7px 11px}.stb a:first-child{background:var(--tx);color:#fff}
+.chk{margin-top:14px;display:grid;gap:6px;font-size:14px;font-weight:700}.chk select{width:100%;min-width:0;height:42px;border:1px solid var(--ln);border-radius:8px;padding:0 10px;font:inherit;font-weight:400;background:#fff}
+.chk p{font-weight:600;font-size:13.5px;margin:0}.chk p.ok{color:#127a3a}.chk p.no{color:var(--r)}
+#obs.on{background:var(--tx);color:#fff}
+.gfm{display:grid;gap:8px;margin:10px 0 14px}.gfm label{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff}
+.gfm span{font-weight:700;font-size:15px}.gfm small{display:block;font-weight:400;color:var(--tx2);font-size:13px}.gfm input{accent-color:var(--r);width:18px;height:18px}
+.agp{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.agp a{border:1.5px solid var(--tx);border-radius:6px;padding:7px 12px;font-weight:700;font-size:14px}
+.pc.zs .cv .zsn{position:absolute;left:8px;top:36px;background:#fff;color:#111;font-size:12px;font-weight:800;padding:3px 7px;border-radius:4px}
+.st2{font-size:11.5px;color:var(--tx2);line-height:1.3;margin-top:2px}
+@media (max-width:980px){.stg{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.stg{grid-template-columns:1fr}.stq{width:100%}}
+.cdn{margin-left:auto;font-weight:800;color:var(--y);font-size:15px}
 </style>
 </head>
 <body>
@@ -278,9 +299,9 @@ main{padding-bottom:10px}
 const C=['#2e5d8a','#7a1f2b','#2f4f2f','#6a2c4a','#1d1b3a','#e26d1d','#24414f','#3b3b3b','#7a5c12','#11505c','#5b2a86','#a3312a'];
 let ci=0;const P=(t,o)=>Object.assign({t,c:C[(ci++)%C.length]},o||{});
 const S=[
- {id:'frieren',t:'Frieren. U kresu drogi',a:'Kanehito Yamada, Tsukasa Abe',g:'fantasy, okruchy życia',age:'12+',n:15,c:['#2e5d8a','#9cc3e0'],p:34.99,anime:1,sp:[15]},
+ {id:'frieren',t:'Frieren. U kresu drogi',a:'Kanehito Yamada, Tsukasa Abe',g:'fantasy, okruchy życia',age:'12+',n:15,c:['#2e5d8a','#9cc3e0'],p:34.99,anime:1,sp:[15],spp:64.99},
  {id:'hikaru',t:'Lato, kiedy umarł Hikaru',a:'Mokumokuren',g:'horror, dramat',age:'16+',n:9,c:['#2f4f2f','#c9d8a8'],p:32.99,anime:1},
- {id:'zielarki',t:'Zapiski zielarki',a:'Natsu Hyuuga, Nekokurage',g:'kryminał, historyczny',age:'14+',n:8,c:['#6a2c4a','#e7b9c9'],p:32.99,anime:1},
+ {id:'zielarki',t:'Zapiski zielarki',a:'Natsu Hyuuga, Nekokurage',g:'kryminał, historyczny',age:'14+',n:16,c:['#6a2c4a','#e7b9c9'],p:32.99,anime:1},
  {id:'zew',t:'Zew nocy',a:'Kotoyama',g:'romans, nadprzyrodzone',age:'16+',n:20,c:['#1d1b3a','#7c79d6'],p:29.99,anime:1,sp:[20]},
  {id:'kaiju',t:'Kaiju No.8',a:'Naoya Matsumoto',g:'akcja, sci-fi',age:'16+',n:12,c:['#3b3b3b','#f2a23a'],p:29.99,anime:1},
  {id:'hanako',t:'Hanako, duch ze szkolnej toalety',a:'AidaIro',g:'komedia, nadprzyrodzone',age:'12+',n:25,c:['#7a1f2b','#f4c06a'],p:29.99,anime:1,sp:[25]},
@@ -302,8 +323,21 @@ const zl=v=>v.toFixed(2).replace('.',',')+' zł';
 const pad=v=>String(v).padStart(2,'0');
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 /* produkty na stronę główną */
-const BF=[['palac',1,15],['hanako',1,15],['zew',1,15],['zielarki',1,15],['pasozyt',1,30],['kaiju',1,15],['hikaru',1,15],['frieren',1,15]].map(([id,v,d])=>({s:ser(id),v,d}));
-const SHOPS=['Warszawa','Kraków','Łódź','Wrocław','Poznań','Gdańsk','Katowice','Lublin','Szczecin','Tarnów','Chorzów','Częstochowa','Elbląg','Koszalin','Rybnik','Zielona Góra'];
+const BF=[['frieren',14,15]].map(([id,v,d])=>({s:ser(id),v,d}));
+const ST=[['Warszawa','Al. Solidarności 83/89','00-144','696 822 237','yatta_solidarnosci83','11-19'],['Warszawa','ul. Hoża 19','00-521','883 372 148','Yatta_Warszawa','11-19','10-20','Centrum Popkultury'],['Warszawa','ul. Chmielna 10','00-021','606 292 017','Yatta_Warszawa_Chmielna_10','11-19'],['Bydgoszcz','ul. Dworcowa 84','85-010','538 184 891','YattaBydgoszcz','11-19'],['Bytom','ul. Gliwicka 20','41-902','532 432 811','YattaBytom','11-19'],['Częstochowa','ul. Berka Joselewicza 2','42-200','886 252 666','YattaCzestochowa','11-19'],['Elbląg','ul. Stary Rynek 4','82-300','532 915 996','YattaElblag','11-19'],['Gdańsk','ul. Garncarska 4/6','80-894','883 372 147','YattaGdansk','11-19'],['Gliwice','ul. Dubois 4/2','44-100','539 027 987','YattaGliwice','11-19'],['Katowice','ul. Kochanowskiego 3','40-035','698 971 873','YattaKatowice','11-19'],['Kielce','ul. Sienkiewicza 61','25-002','539 017 575','YattaKielce','11-19'],['Koszalin','ul. Zwycięstwa 53/3','75-020','539 096 268','YattaKoszalin','11-19'],['Kraków','ul. Wielopole 26','31-072','883 372 138','YattaKrakow','11-19'],['Legnica','ul. Wrocławska 7','59-220','538 900 997','YattaLegnica','11-19'],['Leszno','ul. Świętokrzyska 13','64-100','538 126 969','YattaLeszno','11-19'],['Lublin','ul. Narutowicza 41','20-016','787 878 189','YattaLublin','11-19'],['Łódź','ul. Karskiego 5','91-071','882 782 662','YattaLodz','10-22'],['Nowy Sącz','ul. Jagiellońska 17','33-300','889 688 666','YattaNowySacz','11-19'],['Olsztyn','ul. Kołłątaja 5','10-035','666 040 928','YattaOlsztyn','11-19'],['Opole','ul. Osmańczyka 9/1','46-020','532 516 105','YattaOpole','10-18'],['Płock','ul. Tumska 12','09-402','883 849 286','YattaPlock','11-19'],['Poznań','ul. Pleszewska 1','61-136','882 836 969','YattaPosnania','10-22','','Posnania'],['Poznań','ul. Grobla 1A','61-858','883 372 144','YattaPoznan','11-19'],['Radom','ul. Żeromskiego 14','26-610','882 769 666','YattaRadom','11-19'],['Rybnik','ul. Powstańców Śląskich 25','44-200','539 017 137','YattaRybnik','11-19'],['Sosnowiec','ul. Dekerta 2','41-200','882 900 001','YattaSosnowiec','11-19'],['Szczecin','ul. Małopolska 5','70-513','883 372 145','YattaSzczecin','11-19'],['Tarnów','ul. Targowa 10','33-100','889 692 666','YattaTarnow','11-19'],['Toruń','ul. Rynek Nowomiejski 12','87-100','662 087 174','YattaTorun','11-19'],['Wrocław','ul. Legnicka 58','54-204','787 962 807','YattaMagnolia','9-21','','Magnolia Park'],['Wrocław','ul. Kiełbaśnicza 25','50-110','883 372 142','YattaWroclaw','11-19'],['Zielona Góra','ul. Adama Mickiewicza 8','65-053','888 800 865','YattaZielonaGora','11-19']];
+const CITIES=[...new Set(ST.map(x=>x[0]))],SHOPS=CITIES;
+const pl=(n,a,b,c)=>n+' '+(n===1?a:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?b:c);
+const ZS=[['Zapiski zielarki #01-10',null,10,25,'zielarki'],['Kindergarten Wars #01-10',32.99,10,25],['Wind Breaker #01-05',29.99,5,20],['Gachiakuta #01-05',29.99,5,20],['Medalist #01-05',34.99,5,20],['Tokyo Aliens #01-05',29.99,5,20],['Yona w blasku świtu #01-05',29.99,5,15],['HAGANAI. Nie mam wielu przyjaciół #01-05',29.99,5,15]].map(([t,p,n,d,id])=>({zs:1,t:'Zestaw '+t,s:id?ser(id):P(t.split(' #')[0],{p}),n,d}));
+function setCard(z){const full=z.n*z.s.p,p=Math.round(full*(1-z.d/100)*100)/100;return `<a class="pc zs" href="#/" data-add='${JSON.stringify({t:z.t,p,c:z.s.c})}'><div class="im">${cv(z.s,0,`<span class="disc">−${z.d}%</span><span class="zsn">${z.n} tomów</span>`)}</div><span class="lb ed">Zestaw</span><b>${z.t}</b><div class="pr">${zl(p)}<s>${zl(full)}</s></div><div class="st2">Najniższa cena z 30 dni przed obniżką: ${zl(full)}</div></a>`}
+function xmas(){const d=new Date(),y=d.getFullYear(),dd=t=>Math.ceil((t-d)/864e5),m=new Date(y,11,6),w=new Date(y,11,24);if(d<m)return 'Do Mikołajek zostało '+pl(dd(m),'dzień','dni','dni');if(d<w)return 'Do Wigilii zostało '+pl(dd(w),'dzień','dni','dni');return ''}
+const h2=t=>{const [a,b]=t.split('-');return a+':00 do '+b+':00'};
+function hrs(x){return (x[6]?'pon. do pt. '+h2(x[5])+', sob. '+h2(x[6]):'pon. do sob. '+h2(x[5]))+', niedz. zamknięte'}
+function stOpen(x){const d=new Date(),wd=d.getDay(),hm=d.getHours()+d.getMinutes()/60,on=w=>(w===6&&x[6]?x[6]:x[5]).split('-').map(Number);
+ if(wd>0){const [a,b]=on(wd);if(hm>=a&&hm<b)return [1,'Otwarte do '+b+':00'];if(hm<a)return [0,'Zamknięte. Otwieramy dziś o '+a+':00']}
+ const nx=wd===6||wd===0?1:wd+1;return [0,'Zamknięte. Otwieramy '+(nx===1&&wd!==0?'w poniedziałek':wd===0?'jutro':'jutro')+' o '+on(nx)[0]+':00']}
+function stCards(f,open){const r=ST.filter(x=>(!f||norm(x[0]+' '+(x[7]||'')).includes(f))&&(!open||stOpen(x)[0]));
+ return r.length?r.map(x=>{const o=stOpen(x);return `<article class="stc"><div class="sth"><h3>${x[0]}</h3>${x[7]?`<span class="stn">${x[7]}</span>`:''}</div><p class="sta">${x[1]}<br>${x[2]} ${x[0]}</p><p class="sts${o[0]?' on':''}">${o[1]}</p><p class="sthr">${hrs(x)}</p><div class="stb"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Yatta.pl '+x[1]+', '+x[0])}" target="_blank" rel="noopener">Wyznacz trasę</a><a href="tel:+48${x[3].replace(/ /g,'')}">${x[3]}</a><a href="https://www.instagram.com/${x[4]}/" target="_blank" rel="noopener">Instagram</a></div></article>`}).join(''):'<p class="lead2">Nie ma sklepu Yatta w tym mieście. Zamów online z dostawą do domu albo do paczkomatu.</p>'}
+function shopsPage(c){c=c?decodeURIComponent(c):'';return page(pl(ST.length,'sklep','sklepy','sklepów')+' Yatta','w '+CITIES.length+' miastach',`<div class="stt"><p class="lead2">W każdym możesz zapłacić kartą podarunkową i zbierać punkty programu partnerskiego. Zamówienie z internetu odbierzesz w sklepie za 0 zł.</p><input id="stq" class="stq" placeholder="Wpisz miasto, np. Łódź" value="${c}" aria-label="Szukaj sklepu po mieście" autocomplete="off"><label class="sto"><input type="checkbox" id="sto"> Tylko otwarte teraz</label></div><div class="stg" id="stg">${stCards(c?norm(c):'',0)}</div>${note('Adresy, telefony i godziny ze strony Yatta.pl, stan na 1.12.2026. Napis „otwarte teraz” liczy się na żywo z godzin otwarcia. W okresie świątecznym godziny mogą być inne.')}`)}
 const CATS=[
  ['Mangi',['Gorące nowości','Nowości','Przedsprzedaż','Serie A-Z','Akcja','Fantastyka','Horror / thriller','Komedia','Kryminał','Przygodowy','Romans','Zestawy świąteczne']],
  ['Manhwy',['Nadchodzące premiery','Bestsellery','W pełnym kolorze','Akcja','Fantastyka','Romans']],
@@ -328,15 +362,15 @@ const POL={
 };
 const EM=[['Gokurakugai',6],['Iruma w szkole demonów',33],['Wypowiedz imię nocy',4],['Kemono Jihen. Niesamowite zdarzenia',20],['Sakamoto Days',21],['100 rzeczy do zrobienia, zanim zostanę zombie',20],['Seven Deadly Sins',40],['Zaślubiny świetlików',7],['Haikyu!!',26],['Kaoru i Rin. Rozkwitając z tobą',12]];
 const HITS=[{s:P('Projekt: cosplay',{p:32.99}),v:15,lb:['sub','Prenumerata']},{s:ser('hikaru'),v:9,lb:['sub','Prenumerata']},{s:ser('hikaru'),v:8},{s:ser('zielarki'),v:6},{s:ser('zielarki'),v:8},{s:ser('zew'),v:20,lb:['ed','Edycja specjalna']},{s:P('Zaślubiny świetlików',{p:29.99}),v:7},{s:P('Medalist',{p:32.99}),v:14,lb:['sub','Prenumerata']},{s:ser('frieren'),v:15,lb:['sub','Prenumerata, edycja specjalna']}];
-const IG=[['yattalodz','Łódź','Promocja zakładkowa: przy 2 mangach SJG zakładka do wyboru przy kasie.'],['yattczestochowa','Częstochowa','Zestawy świąteczne, rabaty do 25%.'],['yattakoszalin','Koszalin','Nowy tom Zewu nocy, także z bookletem i limitowaną kartą.'],['yattaelblag','Elbląg','Black Friday: −50% na wybrane mangi SJG, przypinki 2+2.'],['yattazielonagora','Zielona Góra','Wielki Mistrz Demonicznej Kultywacji #01 z naklejką i zakładką.'],['yattarybnik','Rybnik','Nowe danmei na półce.'],['yattachorzow','Chorzów','Nowość: Dorohedoro.'],['yatta_pl','cała Polska','Jesienny Festiwal Mangowy: 8 nowości.']];
+const IG=[['yattalodz','Łódź','Promocja zakładkowa: przy 2 mangach SJG zakładka do wyboru przy kasie.'],['yattczestochowa','Częstochowa','Zestawy świąteczne, rabaty do 25%.'],['yattakoszalin','Koszalin','Nowy tom Zewu nocy, także z bookletem i limitowaną kartą.'],['yattaolsztyn','Olsztyn','Podwójna premiera: Fairy Tail 60 i 61 już na półkach.'],['yattazielonagora','Zielona Góra','Wielki Mistrz Demonicznej Kultywacji #01 z naklejką i zakładką.'],['yattarybnik','Rybnik','Nowe danmei na półce.'],['yattachorzow','Chorzów','Nowość: Dorohedoro.'],['yatta_pl','cała Polska','Jesienny Festiwal Mangowy: 8 nowości.']];
 /* stan */
 let cart=[],own={frieren:[1,2,3]},sel={},tab='Wszystko',slide=0;
 /* okładka zastępcza */
 function cv(s,v,extra){const c=s.c||['#333','#888'];const a=Array.isArray(c)?c:[c,'#d9d9d9'];const t=v?s.t+' #'+pad(v):s.t;
  return `<div class="cv" style="background:linear-gradient(160deg,${a[1]},${a[0]} 72%)">${v?`<i>${v}</i>`:''}${s.k?`<em>${s.k}</em>`:''}<span>${t}</span>${extra||''}</div>`}
 function note(t){return `<div class="note">${t}</div>`}
-function priceOf(s,v,d){const b=s.p||29.99;return d?b*(1-d/100):b}
-function card(it){if(!it.s)it={s:it};const s=it.s,v=it.v,d=it.d,lb=it.lb||s.lb;const p=priceOf(s,v,d);const key=(s.id||s.t)+v;
+function priceOf(s,v,d){const b=(s.spp&&s.sp&&s.sp.includes(+v))?s.spp:(s.p||29.99);return d?b*(1-d/100):b}
+function card(it){if(it&&it.zs)return setCard(it);if(!it.s)it={s:it};const s=it.s,v=it.v,d=it.d,lb=it.lb||s.lb;const p=priceOf(s,v,d);const key=(s.id||s.t)+v;
  const href=s.id?`#/m/${s.id}/${v||1}`:'#/';
  return `<a class="pc" href="${href}" data-add='${JSON.stringify({t:(s.t+(v?' #'+pad(v):'')),p:s.free?0:p,c:s.c})}'><div class="im">${cv(s,v,d?`<span class="disc">−${d}%</span>`:'')}</div>${lb?`<span class="lb ${lb[0]}">${lb[1]}</span>`:''}<b>${s.t}${v?' #'+pad(v):''}</b><div class="pr">${s.free?'gratis':zl(p)}${d?`<s>${zl(s.p)}</s>`:''}</div>${lb&&lb[0]==='pre'?'':'<div class="st">szybka wysyłka</div>'}</a>`}
 function row(items,id){return `<div class="rwrap"><button class="arr l" data-sc="${id}" data-d="-1" aria-label="Wstecz">‹</button><div class="rowx" id="${id}">${items.map(card).join('')}</div><button class="arr r" data-sc="${id}" data-d="1" aria-label="Dalej">›</button></div>`}
@@ -347,17 +381,17 @@ function home(){return `<div class="w">
   <ul class="catp"><li style="list-style:none"><a class="fs" href="#/szybka">Szybka wysyłka<small>produkty od ręki</small></a></li>${CATS.map(c=>`<li><a href="#/kategoria">${c[0]}</a><div class="fly"><h4>${c[0]}</h4>${c[1].map(x=>`<a href="#/kategoria">${x}</a>`).join('')}</div></li>`).join('')}</ul>
   <div>
    <div class="hero" id="hero">
-    <div class="sl s1 on"><figure class="slot" data-src="img/baner-black-friday.webp"></figure><h1>Black Friday</h1><p>Rabaty do 60%</p><a class="btn r" style="align-self:center" href="#bf">Sprawdź wszystkie oferty</a></div>
+    <div class="sl s1 on" style="background:linear-gradient(125deg,#5c0306,#e10600 70%)"><h1>Zestawy świąteczne</h1><p>Rabaty do 25% na zestawy mang Studio JG. ${xmas()}.</p><a class="btn y" style="align-self:center" href="#zestawy">Zobacz zestawy</a></div>
     <div class="sl s2"><figure class="slot" data-src="img/baner-shoneny.webp"></figure><h1>Pożegnanie<br>shonenów</h1><p>Promocja na wybrane serie shonen. Szczegóły i lista tytułów w regulaminie promocji.</p><a class="btn k" href="#/">Zobacz tytuły</a></div>
     <div class="sl s3"><figure class="slot" data-src="img/baner-zima.webp"></figure><h1>Promocja zimowa</h1><p>Śnieżne alpaki: zimowe gadżety i mangi.</p><a class="btn y" href="#/">Zobacz promocję</a></div>
     <div class="sl s4"><figure class="slot" data-src="img/baner-mdzs.webp"></figure><h1>Wielki Mistrz<br>Demonicznej Kultywacji</h1><p>Tom 1 już w sprzedaży, z naklejką i zakładką.</p><a class="btn y" href="#/">Kup tom 1</a></div>
-    <div class="dots"><button class="on" data-s="0">Black Friday</button><button data-s="1">Shoneny</button><button data-s="2">Zima</button><button data-s="3">Danmei</button></div>
+    <div class="dots"><button class="on" data-s="0">Zestawy</button><button data-s="1">Shoneny</button><button data-s="2">Zima</button><button data-s="3">Danmei</button></div>
    </div>
    ${note('Banery nie przewijają się same. Pod spodem podpisane przyciski, więc od razu widać, ile jest promocji i czego dotyczą.')}
   </div>
  </div>
- <section class="pan dark" id="bf"><div class="ph"><h2>Black Friday! <a href="#/kategoria">Sprawdź wszystkie oferty</a></h2></div><div class="pb">${row(BF,'r1')}</div></section>
- ${note('Przy rabacie od razu cena po rabacie i przekreślona cena przed. ')}
+ <section class="pan dark" id="zestawy"><div class="ph"><h2>Zestawy świąteczne do −25% <a href="#/kategoria">Wszystkie zestawy</a></h2><span class="cdn">${xmas()}</span></div><div class="pb">${row(ZS,'r1')}</div></section>
+ ${note('Zestawy i rabaty do 25% jak dziś na Yatta.pl, ceny poszczególnych zestawów przykładowe. Przy rabacie od razu cena po rabacie, cena przed i najniższa cena z 30 dni. Licznik do Mikołajek liczy się na żywo.')}
  <section class="pan"><div class="ph"><h2>Polecane</h2><div class="tabs" id="tabs">${['Wszystko'].concat(Object.keys(POL)).map(t=>`<button class="${t===tab?'on':''}">${t}</button>`).join('')}</div></div><div class="pb" id="polb">${row(polItems(),'r2')}</div></section>
  ${note('Zakładki nad listą filtrują produkty na miejscu, bez przeładowania strony.')}
  <div class="promo3">
@@ -369,7 +403,7 @@ function home(){return `<div class="w">
  <section class="pan"><div class="ph"><h2>Hity ostatnich <i>dwóch tygodni</i></h2><a class="more" href="#/kategoria">Bestsellery ›</a></div><div class="pb">${row(HITS,'r4')}</div></section>
  ${note('Prenumeraty i edycje specjalne mają kolorową etykietę nad tytułem, więc nie mylą się ze zwykłymi tomami.')}
  <section class="pan"><div class="ph"><h2>Najnowsze <i>produkty</i></h2><a class="more" href="#/kategoria">Figurki ›</a></div><div class="pb">${row([P('Nendoroid',{p:219.99,k:'figurka',lb:['pre','Przedsprzedaż']}),P('Figma',{p:349.99,k:'figurka',lb:['pre','Przedsprzedaż']}),P('Statuetka 1/7',{p:649.99,k:'figurka',lb:['pre','Przedsprzedaż']}),P('Pop Up Parade',{p:189.99,k:'figurka',lb:['pre','Przedsprzedaż']}),P('Popiersie',{p:399.99,k:'figurka',lb:['pre','Przedsprzedaż']}),P('Mini figurka',{p:59.99,k:'figurka'}),P('Figurka akrylowa',{p:39.99,k:'gadżet SJG'})].map(s=>({s})),'r5')}</div></section>
- <section class="pan" id="sklepy"><div class="ph"><h2>Nasze <i>sklepy</i></h2><a class="more" href="#/sklepy">Wszystkie sklepy ›</a></div><div class="pb"><div class="shops">${SHOPS.map(x=>`<a href="#/sklepy">${x}</a>`).join('')}</div></div></section>
+ <section class="pan" id="sklepy"><div class="ph"><h2>Nasze <i>sklepy</i></h2><a class="more" href="#/sklepy">Wszystkie sklepy ›</a></div><div class="pb"><div class="shops">${SHOPS.map(x=>`<a href="#/sklepy/${encodeURIComponent(x)}">${x}</a>`).join('')}</div></div></section>
  <section class="pan soc"><div class="ph"><h2>Odwiedź nas na <i>Instagramie</i> i <i>Facebooku</i></h2><div class="socb"><a class="sb ig2" href="#/">Instagram @yatta_pl</a><a class="sb fb2" href="#/">Facebook Yatta.pl</a></div></div><div class="pb">${socRow()}</div></section>
 </div>`}
 function series(id){const s=ser(id);if(!s)return home();const o=own[id]||[];if(!sel[id])sel[id]=[];const pct=Math.round(o.length/s.n*100);const N=Math.min(s.n,14);
@@ -406,7 +440,7 @@ function manga(id,v){const s=ser(id);if(!s)return home();v=+v||1;const E=EXT[id]
     ${s.anime?'<dt>Anime</dt><dd>tak, seria ma adaptację</dd>':''}
    </dl>
    <div class="tags2">${(E.tg||[]).map(x=>`<a href="#/kategoria">#${x}</a>`).join('')}</div>
-   ${bf?`<p class="omni">Najniższa cena z 30 dni przed obniżką: ${zl(s.p)}</p>`:''}
+   ${bf?`<p class="omni">Najniższa cena z 30 dni przed obniżką: ${zl(price)}</p>`:''}
    ${note('Te same dane co dziś na karcie Yatty (seria, autor, wydawca, gatunek, kategoria wiekowa, tytuł oryginalny, tagi), ale w czytelnej tabeli zamiast jednego bloku tekstu. Opisy napisane do demo.')}
    <div class="ph" style="padding:16px 0 10px;border:0"><h2>Następne <i>w serii</i></h2><a class="more" href="#/s/${s.id}">Cała seria ›</a></div>
    <div class="rowx" style="grid-auto-columns:calc((100% - 3*14px)/4)">${[v+1,v+2,v+3,v+4].filter(x=>x<=s.n).map(x=>card({s,v:x})).join('')}</div>
@@ -417,9 +451,11 @@ function manga(id,v){const s=ser(id);if(!s)return home();v=+v||1;const E=EXT[id]
     <label><span><input type="radio" name="f">E-manga w YattaReader</span><b>19,99 zł</b></label>
    </div>
    <button class="btn r" style="width:100%" id="add">Dodaj do koszyka</button>
-   <div class="av"><span><b>●</b> Szybka wysyłka</span><span><b>●</b> Odbiór osobisty w sklepach Yatta</span></div>
-   ${note('Papier i e-manga obok siebie jako wybór formatu.')}
-   ${v<s.n?`<div class="next">${cv(s,v+1)}<div style="font-size:14px"><b>Kup razem z #${pad(v+1)}</b><br><span style="color:var(--tx2)">Oba tomy za ${zl(price+s.p)}</span></div></div>`:''}
+   <div class="av"><span><b>●</b> Wysyłka w ciągu 3 dni roboczych</span><span><b>●</b> Darmowa dostawa od 150 zł, odbiór w sklepie 0 zł</span><span><b>●</b> +${Math.floor(price*2.5)} pkt w programie partnerskim</span></div>
+   <div class="chk"><label for="chs">Sprawdź dostępność w sklepie</label><select id="chs"><option value="">Wybierz sklep</option>${ST.map((x,i)=>`<option value="${i}">${x[0]}, ${x[7]||x[1]}</option>`).join('')}</select><p id="chr"></p></div>
+   <button class="btn w2" id="obs" style="width:100%;margin-top:10px">Obserwuj ten tom</button>
+   ${note('Papier i e-manga obok siebie. Do tego dostępność w wybranym sklepie, punkty i obserwowanie, jak na obecnej karcie Yatty, ale zebrane w jednym miejscu. Dostępność w sklepach w demie przykładowa.')}
+   ${v<s.n?`<div class="next">${cv(s,v+1)}<div style="font-size:14px"><b>Kup razem z #${pad(v+1)}</b><br><span style="color:var(--tx2)">Oba tomy za ${zl(price+priceOf(s,v+1))}</span></div></div>`:''}
    <a class="btn w2" style="width:100%;margin-top:10px" href="#/s/${s.id}">Cała seria: ${s.n} tomów</a>
   </aside>
  </div></div></section></div>`}
@@ -428,21 +464,21 @@ function catPage(){return `<div class="w"><section class="pan"><div class="ph"><
 
 function socRow(){return `<div class="rwrap"><button class="arr l" data-sc="rI" data-d="-1" aria-label="Wstecz">‹</button><div class="rowx socr" id="rI">${IG.map(([h,c,t],i)=>`<a class="post" href="#/"><div class="pim" style="background:linear-gradient(150deg,${C[(i*3)%C.length]},${C[(i*3+5)%C.length]})"><span>${c}</span></div><div class="pmeta"><i>@${h}</i><p>${t}</p></div></a>`).join('')}</div><button class="arr r" data-sc="rI" data-d="1" aria-label="Dalej">›</button></div>`}
 function page(t,i,body){return `<div class="w"><section class="pan"><div class="ph"><h2>${t} <i>${i}</i></h2></div><div class="pb">${body}</div></section></div>`}
-const FAQ=[['Jak działa prenumerata?','Zamawiasz kolejny tom serii z wyprzedzeniem. Tom jest zarezerwowany dla Ciebie i wysyłamy go w dniu premiery albo czeka na odbiór w sklepie.'],['Czym jest przedsprzedaż?','To zamówienie produktu przed premierą, najczęściej figurek i edycji specjalnych. Przy produkcie podajemy przewidywaną datę wysyłki.'],['Ile kosztuje dostawa?','Koszt zależy od formy dostawy i wartości zamówienia. Szczegóły są na stronie Dostawa.'],['Czy mogę odebrać zamówienie w sklepie?','Tak, przy zamówieniu wybierasz jeden ze sklepów Yatta jako miejsce odbioru.'],['Jak czytać e-mangi?','Po zakupie e-manga pojawia się na Twoim koncie w YattaReader: w przeglądarce albo w aplikacji na Androida i iOS.'],['Jak zwrócić produkt?','Zgłoś zwrot w swoim koncie albo mailowo. Na zwrot masz ustawowe 14 dni od otrzymania paczki.']];
+const FAQ=[['Czym jest prenumerata?','Płacisz za tom z góry, a wysyłamy go przed premierą albo w dniu premiery. Do wielu prenumerat jest limitowany dodatek, dostępny tylko w tej formie zamówienia. Kupno jednego tomu w prenumeracie nie zobowiązuje do kupowania kolejnych.'],['Co zyskują prenumeratorzy?','Pierwszeństwo wysyłki, tańsze opcje dostawy i często dodatki przygotowane tylko do prenumerat. Prenumeraty zbiorcze mają zwykle dodatkowy rabat.'],['Ile kosztuje dostawa?','Przesyłka rejestrowana od 3,49 zł, paczkomat InPost 10,49 zł, kurier InPost 13,99 zł. Odbiór w sklepie Yatta kosztuje 0 zł. Ostateczny koszt widać w koszyku, bo zależy od wielkości paczki.'],['Kiedy wyślecie paczkę?','Termin wysyłki jest przy każdym produkcie, na przykład „w ciągu 3 dni roboczych”. Przewidywaną datę widzisz też przy składaniu zamówienia.'],['Czy mogę odebrać zamówienie w sklepie?','Tak. Wybierasz odbiór osobisty i jeden ze sklepów Yatta. Odbiór kosztuje 0 zł.'],['Czym jest program partnerski?','Za zakupy dostajesz punkty, a potem wymieniasz je na rabaty albo nagrody z katalogu. Liczba punktów jest podana przy każdym produkcie.'],['Jak działa karta podarunkowa?','Wybierasz dowolną kwotę od 20 zł. Wersja elektroniczna przychodzi mailem do godziny od zaksięgowania wpłaty, fizyczna kosztuje 5 zł więcej. Karta jest ważna 2 lata i działa online oraz w sklepach Yatta.'],['Nie chcę papierowych mang. Jest wersja online?','Tak, e-mangi w YattaReader: w przeglądarce i w aplikacji na Androida oraz iOS.']];
 function subPage(k){
- if(k==='sklepy')return page('Sklepy','z mangą',`<p class="lead2">Sklepy stacjonarne Yatta w ${SHOPS.length} miastach. W każdym możesz odebrać zamówienie z internetu.</p><div class="shopg">${SHOPS.map(x=>{const g=IG.find(i=>i[1]===x);return `<div class="shc"><b>${x}</b><span>adres i godziny otwarcia</span>${g?`<a href="#/">@${g[0]}</a>`:''}</div>`}).join('')}</div>${note('Lista miast na jednej stronie zamiast 31 osobnych podstron w menu. Adresy i godziny w demie pominięte.')}`);
- if(k==='karty')return page('Karty','podarunkowe',`<div class="gcw"><div class="gcard"><img class="gbg" src="img/tlo.webp" alt="" onerror="this.remove()"><span class="glg"><img src="https://cache.yatta-static.pl/template_2015/g/logo.png" alt="YATTA.PL" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML='<b class=&quot;gtx&quot;>YATTA.PL</b>'"></span><span class="gtl">Karta podarunkowa</span><b class="gam" id="gAm">100 zł</b></div><div class="gform"><h3>Wpisz kwotę</h3><p class="lead2">Dobry prezent, kiedy nie wiesz, którą serię ktoś zbiera. Wybierasz kwotę, a karta przychodzi mailem z kodem do wykorzystania na Yatta.pl.</p><label class="gin"><input id="gIn" type="number" min="20" max="1000" step="1" value="100" inputmode="numeric" aria-label="Kwota karty w złotych"><span>zł</span></label><div class="gq">${[50,100,150,200].map(v=>`<button data-g="${v}">${v} zł</button>`).join('')}</div><p class="small2" id="gHint">Od 20 do 1000 zł.</p><button class="btn r" id="gAdd" style="width:100%">Dodaj kartę do koszyka</button></div></div>${note('Klient sam wpisuje kwotę, a karta na podglądzie zmienia się od razu. Zakres 20 do 1000 zł przykładowy.')}`);
- if(k==='faq')return page('Najczęstsze','pytania',`<div class="faq">${FAQ.map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div><p class="small2">Odpowiedzi przykładowe, w sklepie według regulaminu Yatta.</p>`);
+ if(k==='sklepy')return shopsPage();
+ if(k==='karty')return page('Karty','podarunkowe',`<div class="gcw"><div class="gcard"><img class="gbg" src="img/tlo.webp" alt="" onerror="this.remove()"><span class="glg"><img src="https://cache.yatta-static.pl/template_2015/g/logo.png" alt="YATTA.PL" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML='<b class=&quot;gtx&quot;>YATTA.PL</b>'"></span><span class="gtl">Karta podarunkowa</span><b class="gam" id="gAm">100 zł</b></div><div class="gform"><h3>Wpisz kwotę</h3><p class="lead2">Dobry prezent, kiedy nie wiesz, którą serię ktoś zbiera. Kartą zapłacisz na Yatta.pl i w każdym sklepie Yatta.</p><label class="gin"><input id="gIn" type="number" min="20" step="1" value="100" inputmode="numeric" aria-label="Kwota karty w złotych"><span>zł</span></label><div class="gq">${[50,100,150,200].map(v=>`<button data-g="${v}">${v} zł</button>`).join('')}</div><p class="small2" id="gHint">Dowolna kwota, minimum 20 zł.</p><div class="gfm"><label><input type="radio" name="gf" value="0" checked><span>Elektroniczna<small>mailem do 1 godziny od wpłaty</small></span><b>0 zł</b></label><label><input type="radio" name="gf" value="5"><span>Fizyczna<small>wysyłana pocztą</small></span><b>+5 zł</b></label></div><button class="btn r" id="gAdd" style="width:100%">Dodaj kartę do koszyka</button><p class="small2" style="margin-top:10px">Ważna 2 lata. Karta jest jednorazowa, więc najlepiej wydać całą kwotę przy jednych zakupach.</p></div></div>${note('Kwota od 20 zł, wersja elektroniczna albo fizyczna za 5 zł, ważność 2 lata: tak jak dziś na Yatta.pl. Nowe jest to, że karta na podglądzie zmienia się od razu.')}`);
+ if(k==='faq')return page('Najczęstsze','pytania',`<div class="faq">${FAQ.map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div><p class="small2">Odpowiedzi na podstawie FAQ i regulaminów Yatta.pl, stan na 1.12.2026.</p>`);
  if(k==='reader')return page('Yatta','Reader',`<p class="lead2">E-mangi Yatty czytasz w przeglądarce albo w aplikacji. Kupujesz raz, czytasz na telefonie, tablecie i komputerze.</p><div class="app" style="margin:6px 0 18px"><span>YattaReader na Androida</span><span>YattaReader na iOS</span></div>${row(EM.map(([t,v])=>({s:P(t,{p:19.99,k:'e-manga'}),v})),'rR')}`);
- if(k==='rodzic')return page('Dla','rodzica',`<div class="par"><div><h3>Jak wybrać mangę dla dziecka</h3><ul class="pl2"><li><b>Kategoria wiekowa</b> jest przy każdym tytule: 7+, 12+, 14+, 16+.</li><li><b>Zacznij od tomu 1.</b> Manga to seria, tomy czyta się po kolei.</li><li><b>Czytamy od prawej do lewej,</b> jak w Japonii. Na pierwszych stronach jest instrukcja.</li><li><b>Znam z anime?</b> Tytuły z adaptacją to łatwy start.</li></ul></div><div><h3>Bezpieczne na start, 12+</h3>${row(S.filter(x=>(EXT[x.id]&&EXT[x.id].age||x.age)==='12+').map(x=>({s:x,v:1})),'rP')}</div></div>`);
- if(k==='dziecko')return page('Dla','dziecka',`<p class="lead2">Mangi i komiksy z kategorią 12+ i młodszą.</p>${row(S.filter(x=>x.age==='12+').map(x=>({s:x,v:1})).concat(POL['Komiksy']),'rD')}`);
- if(k==='szybka')return page('Szybka','wysyłka',`<p class="lead2">Produkty dostępne od ręki, wysyłane w ciągu 24 godzin w dni robocze.</p>${row(BF.map(b=>({s:b.s,v:b.v})).concat(HITS),'rS')}`);
+ if(k==='rodzic')return page('Dla','rodzica',`<div class="par"><div><h3>Jak wybrać mangę dla dziecka</h3><ul class="pl2"><li><b>Kategoria wiekowa</b> jest przy każdym tytule. Dla dzieci i młodzieży: 9+, 12+, 14+, 16+.</li><li><b>Zacznij od tomu 1.</b> Manga to seria, tomy czyta się po kolei.</li><li><b>Czytamy od prawej do lewej,</b> jak w Japonii. Na pierwszych stronach jest instrukcja.</li><li><b>Zna z anime?</b> Tytuły z adaptacją to łatwy start.</li><li><b>Nie wiesz, co wybrać?</b> Japońskie słodycze albo karta podarunkowa na dowolną kwotę to bezpieczny prezent.</li></ul><div class="agp">${['9+','12+','14+','16+'].map(a=>`<a href="#/kategoria">Mangi ${a}</a>`).join('')}<a href="#/kategoria">Japońskie słodycze</a><a href="#/karty">Karta podarunkowa</a></div></div><div><h3>Bezpieczne na start, 12+</h3>${row(S.filter(x=>(EXT[x.id]&&EXT[x.id].age||x.age)==='12+').map(x=>({s:x,v:1})),'rP')}</div></div>`);
+ if(k==='dziecko')return page('Dla','dziecka',`<p class="lead2">Mangi z kategorią 12+ i komiksy dla młodszych.</p>${note('Na Yatta.pl ta zakładka prowadzi do działu książek dla dzieci. W demie pokazuję mangi 12+ i komiksy.')}${row(S.filter(x=>x.age==='12+').map(x=>({s:x,v:1})).concat(POL['Komiksy']),'rD')}`);
+ if(k==='szybka')return page('Szybka','wysyłka',`<p class="lead2">Produkty dostępne od ręki w magazynie. Darmowa dostawa od 150 zł.</p>${row(S.map(x=>({s:x,v:1})).concat(HITS),'rS')}`);
  return home()}
 /* wspólne */
 function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2800)}
 function cartUI(){$('#cn').textContent=cart.reduce((a,b)=>a+b.q,0);const sum=cart.reduce((a,b)=>a+b.p*b.q,0);
  $('#dli').innerHTML=cart.length?cart.map((it,i)=>`<div class="it">${cv({t:'',c:it.c})}<span><b>${it.t}</b><br><small>${zl(it.p)} × ${it.q}</small></span><button data-x="${i}" aria-label="Usuń" style="font-size:20px">×</button></div>`).join(''):'<p style="color:var(--tx2);padding:20px 0">Koszyk jest pusty.</p>';
- $('#dft').innerHTML=`<div style="display:flex;justify-content:space-between;font-weight:900;font-size:18px"><span>Razem</span><span>${zl(sum)}</span></div><span style="font-size:13px;color:var(--tx2)">Dostawa kurierem albo odbiór w sklepie Yatta.</span><button class="btn r" onclick="toast('To demo: tu zaczyna się zamówienie.')">Przejdź do kasy</button>`;
+ $('#dft').innerHTML=`<div style="display:flex;justify-content:space-between;font-weight:900;font-size:18px"><span>Razem</span><span>${zl(sum)}</span></div><span style="font-size:13px;color:var(--tx2)">${sum>=150?'Masz darmową dostawę.':sum>0?'Do darmowej dostawy brakuje '+zl(150-sum)+'.':'Darmowa dostawa od 150 zł.'} Odbiór w sklepie Yatta za 0 zł.</span><button class="btn r" onclick="toast('To demo: tu zaczyna się zamówienie.')">Przejdź do kasy</button>`;
  $$('#dli [data-x]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.x,1);cartUI()})}
 function add(t,p,c,q){const e=cart.find(x=>x.t===t);e?e.q+=q||1:cart.push({t,p,c,q:q||1});cartUI();toast('Dodano: '+t)}
 function openCart(o){$('#dr').classList.toggle('on',o);$('#ov').classList.toggle('on',o)}
@@ -452,15 +488,17 @@ function bind(){
  const dots=$$('.dots button');dots.forEach(b=>b.onclick=()=>{slide=+b.dataset.s;$$('.sl').forEach((x,i)=>x.classList.toggle('on',i===slide));dots.forEach((x,i)=>x.classList.toggle('on',i===slide))});
  const tb=$('#tabs');if(tb)tb.querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.textContent;tb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('#polb').innerHTML=row(polItems(),'r2');bind()});
  $$('.pc[data-add]').forEach(a=>{if(a.getAttribute('href')!=='#/')return;a.onclick=e=>{e.preventDefault();const d=JSON.parse(a.dataset.add);add(d.t,d.p,d.c)}});
- const gi=$('#gIn');if(gi){const up=()=>{let v=Math.round(+gi.value||0);const ok=v>=20&&v<=1000;$('#gAm').textContent=(v>0?v:0)+' zł';$('#gHint').textContent=ok?'Od 20 do 1000 zł.':'Kwota musi być od 20 do 1000 zł.';$('#gHint').style.color=ok?'':'var(--r)';$$('.gq button').forEach(b=>b.classList.toggle('on',+b.dataset.g===v));return ok?v:0};gi.oninput=up;$$('.gq button').forEach(b=>b.onclick=()=>{gi.value=b.dataset.g;up()});$('#gAdd').onclick=()=>{const v=up();if(!v)return toast('Wpisz kwotę od 20 do 1000 zł');add('Karta podarunkowa '+v+' zł',v,['#e10600','#ff8a80'])};up()}
+ const gi=$('#gIn');if(gi){const up=()=>{let v=Math.round(+gi.value||0);const ok=v>=20;$('#gAm').textContent=(v>0?v:0)+' zł';$('#gHint').textContent=ok?'Dowolna kwota, minimum 20 zł.':'Minimalna kwota to 20 zł.';$('#gHint').style.color=ok?'':'var(--r)';$$('.gq button').forEach(b=>b.classList.toggle('on',+b.dataset.g===v));return ok?v:0};gi.oninput=up;$$('.gq button').forEach(b=>b.onclick=()=>{gi.value=b.dataset.g;up()});$('#gAdd').onclick=()=>{const v=up();if(!v)return toast('Wpisz kwotę od 20 zł');const fz=+(document.querySelector('[name=gf]:checked')||{value:0}).value;add('Karta podarunkowa '+v+' zł'+(fz?', fizyczna':''),v+fz,['#e10600','#ff8a80'])};up()}
+ const sq=$('#stq');if(sq){const up=()=>{$('#stg').innerHTML=stCards(norm(sq.value.trim()),$('#sto').checked)};sq.oninput=up;$('#sto').onchange=up}
  loadSlots()}
 function route(keep){const h=location.hash.slice(1)||'/';let m;
- if(h==='bf'){if(!$('#'+h)){$('#app').innerHTML=home();bind()}document.getElementById(h).scrollIntoView();return}
+ if(h==='bf'||h==='zestawy'){if(!$('#zestawy')){$('#app').innerHTML=home();bind()}document.getElementById('zestawy').scrollIntoView();return}
  if(m=h.match(/^\/s\/(\w+)/))$('#app').innerHTML=series(m[1]);
  else if(m=h.match(/^\/m\/(\w+)\/(\d+)/))$('#app').innerHTML=manga(m[1],m[2]);
  else if(h==='/kategorie')$('#app').innerHTML=allCats();
  else if(h.startsWith('/kategoria'))$('#app').innerHTML=catPage();
- else if(m=h.match(/^\/(sklepy|karty|faq|reader|rodzic|dziecko|szybka)$/))$('#app').innerHTML=subPage(m[1]);
+ else if(m=h.match(/^\/sklepy(?:\/(.+))?$/)){$('#app').innerHTML=shopsPage(m[1]);m=null}
+ else if(m=h.match(/^\/(karty|faq|reader|rodzic|dziecko|szybka)$/))$('#app').innerHTML=subPage(m[1]);
  else $('#app').innerHTML=home();
  if(!keep)window.scrollTo(0,0);bind();
  if(m&&h.startsWith('/s/')){const id=m[1],s=ser(id),o=own[id]||[];
@@ -471,7 +509,9 @@ function route(keep){const h=location.hash.slice(1)||'/';let m;
   $('#pre').onclick=()=>toast('Prenumerata włączona (demo). Kolejny tom czeka na Ciebie w dniu premiery.');
   $('#em').onclick=()=>toast('Widok e-mang: te same tomy z ceną w YattaReader.');
   upd()}
- if(m&&h.startsWith('/m/')){const s=ser(m[1]),v=+m[2],bf=BF.find(b=>b.s.id===s.id&&b.v===v);$('#add').onclick=()=>add(s.t+' #'+pad(v),priceOf(s,v,bf&&bf.d),s.c)}
+ if(m&&h.startsWith('/m/')){const s=ser(m[1]),v=+m[2],bf=BF.find(b=>b.s.id===s.id&&b.v===v);$('#add').onclick=()=>add(s.t+' #'+pad(v),priceOf(s,v,bf&&bf.d),s.c);
+  $('#chs').onchange=e=>{const i=e.target.value,r=$('#chr');if(i===''){r.textContent='';return}const x=ST[+i],k=(+i*7+v*3+s.n)%4;r.className=k?'ok':'no';r.textContent=k?'Dostępny w sklepie '+x[0]+(x[7]?' '+x[7]:'')+'. Cena w sklepie może się różnić.':'Teraz brak w tym sklepie. Zamów online z odbiorem tutaj za 0 zł.'};
+  $('#obs').onclick=e=>{const b=e.target,on=b.classList.toggle('on');b.textContent=on?'Obserwujesz ten tom':'Obserwuj ten tom';toast(on?'Damy znać mailem o promocji albo powrocie do sprzedaży.':'Nie obserwujesz już tego tomu.')}}
 }
 /* nagłówek */
 $('#acc>button').onclick=e=>{e.stopPropagation();$('#acc').classList.toggle('on')};
