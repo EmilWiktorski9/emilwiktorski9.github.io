@@ -380,11 +380,15 @@ body.hsv header .sr{opacity:0;visibility:hidden}
 .n-guest .n-shelf i{background:repeating-linear-gradient(45deg,#eee 0 4px,#e2ddd2 4px 8px)}
 @media (max-width:980px){.n-hero:before{background:repeating-conic-gradient(from 0deg at 50% 78%,rgba(17,17,17,.1) 0deg .6deg,transparent .6deg 3.6deg);-webkit-mask:radial-gradient(circle at 50% 78%,transparent 0 160px,#000 520px);mask:radial-gradient(circle at 50% 78%,transparent 0 160px,#000 520px)}}
 .st2{font-size:12px;color:var(--tx2);line-height:1.3;margin-top:2px}
+.cv img.ci{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.cv img.ci.z{object-fit:contain;background:#fff}
+.cv.hasimg{box-shadow:none;background:#eee!important}
+.cv.hasimg>span,.cv.hasimg>i{display:none}
 </style>
 </head>
 <body>
 <div class="bg" id="bg"></div>
-<div class="demo">Koncepcja sklepu Yatta.pl od Emila Wiktorskiego, nie oficjalny sklep. Okładki zastąpione kafelkami. Tytuły i ceny z yatta.pl z 1.12.2026, część danych przykładowa.<button id="tn">Pokaż, co zmieniłem</button></div>
+<div class="demo">Koncepcja sklepu Yatta.pl od Emila Wiktorskiego, nie oficjalny sklep. Okładki i ceny wyświetlane ze strony yatta.pl (stan na 1.12.2026), część danych przykładowa.<button id="tn">Pokaż, co zmieniłem</button></div>
 <header>
  <div class="w"><div class="hb">
   <a class="logo" href="#/" aria-label="Yatta.pl, strona główna"><span class="lgc"><img src="https://cache.yatta-static.pl/template_2015/g/logo.png" alt="YATTA.PL" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML='YATTA.PL'"></span></a>
@@ -408,6 +412,17 @@ body.hsv header .sr{opacity:0;visibility:hidden}
 <aside class="drawer" id="dr" aria-label="Koszyk"><div class="dh"><h3>Koszyk</h3><button id="dx" style="color:#fff;font-size:26px" aria-label="Zamknij">×</button></div><div class="li" id="dli"></div><div class="ft" id="dft"></div></aside>
 <div class="toast" id="toast"></div>
 <script>
+const CDN='https://cache.yatta-static.pl/cache/size601/border0/es3/zoom0/pi0/img=towary/';
+const COV={frieren:{1:'2023-04/1682328593_26386442.jpg',2:'2023-07/1688638744_03519470.jpg',3:'2023-09/1695113096_12518547.jpg',4:'2023-11/1699957152_52881272.jpg',5:'2024-01/1705919627_09732805.jpg',6:'2024-03/1711032029_09985131.jpg',7:'2024-06/1718614556_78487696.jpg',8:'2024-08/1723452671_34532620.jpg',9:'2024-10/1729513878_24761939.jpg',10:'2025-01/1737532790_66696035.jpg',14:'2025-09/1757573111_77767629.jpg',15:'2026-11/1795097884_29088709.png'},
+ zielarki:{1:'2021-04/1618318785_571820.jpg',2:'2021-08/1629364087_08087108.jpg',3:'2021-12/1640168166_91638707.jpg',4:'2022-06/1655275458_93748311.jpg',5:'2022-10/1666781412_79819715.jpg',6:'2022-12/1672131512_34774611.jpg',7:'2023-04/1680682226_39876558.jpg',8:'2023-07/1690202755_48455042.jpg',9:'2023-10/1698671774_50342840.jpg',10:'2024-02/1707917079_61319582.jpg'},
+ hikaru:{1:'2023-01/1674547549_81676215.jpg',2:'2023-06/1686729948_62776709.jpg',3:'2024-02/1708685105_15928532.jpg',4:'2024-06/1717581758_27581585.jpg',5:'2025-04/1744971689_60061754.jpg',8:'2026-11/1794988133_61987316.jpg'},
+ zew:{1:'2022-10/1665142792_71345019.jpg',2:'2023-01/1674654673_19334327.jpg',3:'2023-03/1679501655_75035078.jpg',4:'2023-06/1685977779_88914838.jpg',5:'2023-08/1692189426_99072297.jpg'},
+ palac:{1:'2024-05/1715237424_09584485.jpg',2:'2024-09/1726482004_56119343.jpg',3:'2025-05/1747808775_3585977.jpg',4:'2025-08/1756280160_06996388.jpg',5:'2025-11/1763540282_22091725.jpg'},
+ haikyu:{1:'2022-04/1649321038_69033688.jpg'},hanako:{25:'2026-10/1793091320_49446173.png'},
+ 'Moje szczęśliwe małżeństwo':{1:'2024-05/1715245150_02098172.jpg'}};
+const ZIMG=['299632_1793713757','273520_1793800705','325177_1793788271','240237_1793800763','325185_1793794570','325174_1793785110','325193_1793800371','325144_1793711380'].map(x=>'zestawy/zestaw_'+x+'.png');
+function coverOf(s,v){if(s.zimg)return CDN+s.zimg;const m=COV[s.id||s.t];return m&&m[+v]?CDN+m[+v]:''}
+
 /* dane: tytuły z yatta.pl, ceny i rabaty przykładowe */
 const C=['#2e5d8a','#7a1f2b','#2f4f2f','#6a2c4a','#1d1b3a','#e26d1d','#24414f','#3b3b3b','#7a5c12','#11505c','#5b2a86','#a3312a'];
 let ci=0;const P=(t,o)=>Object.assign({t,c:C[(ci++)%C.length]},o||{});
@@ -419,7 +434,7 @@ const S=[
  {id:'kaiju',t:'Kaiju No.8',a:'Naoya Matsumoto',g:'akcja, sci-fi',age:'16+',n:12,c:['#3b3b3b','#f2a23a'],p:29.99,anime:1},
  {id:'hanako',t:'Hanako, duch ze szkolnej toalety',a:'AidaIro',g:'komedia, nadprzyrodzone',age:'12+',n:25,c:['#7a1f2b','#f4c06a'],p:29.99,anime:1,sp:[25]},
  {id:'palac',t:'Paląc z tobą na tyłach sklepu',a:'Jinushi',g:'romans, okruchy życia',age:'16+',n:9,c:['#24414f','#e8d7b0'],p:34.99},
- {id:'haikyu',t:'Haikyu!!',a:'Haruichi Furudate',g:'sport',age:'12+',n:26,c:['#e26d1d','#1c2a48'],p:29.99,anime:1},
+ {id:'haikyu',t:'Haikyu!!',a:'Haruichi Furudate',g:'sport',age:'12+',n:26,c:['#e26d1d','#1c2a48'],p:26.99,anime:1},
  {id:'pasozyt',t:'Pasożyt',a:'Hitoshi Iwaaki',g:'horror, sci-fi',age:'16+',n:8,c:['#a3312a','#f0d0c0'],p:39.99,anime:1}
 ];
 const EXT={frieren:{o:'Sousou no Frieren',d:'Elfka-czarodziejka po latach od pokonania Króla Demonów rusza w nową podróż i powoli odkrywa, ile znaczyli dla niej dawni towarzysze.',tg:['przygoda','magia','podróż','shonen']},
@@ -440,8 +455,8 @@ const BF=[['frieren',14,15],['hikaru',8,15],['hikaru',1,15]].map(([id,v,d])=>({s
 const ST=[['Warszawa','Al. Solidarności 83/89','00-144','696 822 237','yatta_solidarnosci83','11-19'],['Warszawa','ul. Hoża 19','00-521','883 372 148','Yatta_Warszawa','11-19','10-20','Centrum Popkultury'],['Warszawa','ul. Chmielna 10','00-021','606 292 017','Yatta_Warszawa_Chmielna_10','11-19'],['Bydgoszcz','ul. Dworcowa 84','85-010','538 184 891','YattaBydgoszcz','11-19'],['Bytom','ul. Gliwicka 20','41-902','532 432 811','YattaBytom','11-19'],['Częstochowa','ul. Berka Joselewicza 2','42-200','886 252 666','YattaCzestochowa','11-19'],['Elbląg','ul. Stary Rynek 4','82-300','532 915 996','YattaElblag','11-19'],['Gdańsk','ul. Garncarska 4/6','80-894','883 372 147','YattaGdansk','11-19'],['Gliwice','ul. Dubois 4/2','44-100','539 027 987','YattaGliwice','11-19'],['Katowice','ul. Kochanowskiego 3','40-035','698 971 873','YattaKatowice','11-19'],['Kielce','ul. Sienkiewicza 61','25-002','539 017 575','YattaKielce','11-19'],['Koszalin','ul. Zwycięstwa 53/3','75-020','539 096 268','YattaKoszalin','11-19'],['Kraków','ul. Wielopole 26','31-072','883 372 138','YattaKrakow','11-19'],['Legnica','ul. Wrocławska 7','59-220','538 900 997','YattaLegnica','11-19'],['Leszno','ul. Świętokrzyska 13','64-100','538 126 969','YattaLeszno','11-19'],['Lublin','ul. Narutowicza 41','20-016','787 878 189','YattaLublin','11-19'],['Łódź','ul. Karskiego 5','91-071','882 782 662','YattaLodz','10-22'],['Nowy Sącz','ul. Jagiellońska 17','33-300','889 688 666','YattaNowySacz','11-19'],['Olsztyn','ul. Kołłątaja 5','10-035','666 040 928','YattaOlsztyn','11-19'],['Opole','ul. Osmańczyka 9/1','46-020','532 516 105','YattaOpole','10-18'],['Płock','ul. Tumska 12','09-402','883 849 286','YattaPlock','11-19'],['Poznań','ul. Pleszewska 1','61-136','882 836 969','YattaPosnania','10-22','','Posnania'],['Poznań','ul. Grobla 1A','61-858','883 372 144','YattaPoznan','11-19'],['Radom','ul. Żeromskiego 14','26-610','882 769 666','YattaRadom','11-19'],['Rybnik','ul. Powstańców Śląskich 25','44-200','539 017 137','YattaRybnik','11-19'],['Sosnowiec','ul. Dekerta 2','41-200','882 900 001','YattaSosnowiec','11-19'],['Szczecin','ul. Małopolska 5','70-513','883 372 145','YattaSzczecin','11-19'],['Tarnów','ul. Targowa 10','33-100','889 692 666','YattaTarnow','11-19'],['Toruń','ul. Rynek Nowomiejski 12','87-100','662 087 174','YattaTorun','11-19'],['Wrocław','ul. Legnicka 58','54-204','787 962 807','YattaMagnolia','9-21','','Magnolia Park'],['Wrocław','ul. Kiełbaśnicza 25','50-110','883 372 142','YattaWroclaw','11-19'],['Zielona Góra','ul. Adama Mickiewicza 8','65-053','888 800 865','YattaZielonaGora','11-19']];
 const CITIES=[...new Set(ST.map(x=>x[0]))],SHOPS=CITIES;
 const pl=(n,a,b,c)=>n+' '+(n===1?a:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?b:c);
-const ZS=[['Frieren. U kresu drogi #01-10',10,262.43,349.90,'frieren'],['Zapiski zielarki #01-10',10,262.43,349.90,'zielarki'],['Lato, kiedy umarł Hikaru #01-05',5,119.96,149.95,'hikaru'],['Zew nocy #01-05',5,116.76,145.95,'zew'],['Paląc z tobą na tyłach sklepu #01-05',5,139.96,174.95,'palac'],['Kindergarten Wars #01-10',10,220.43,293.90],['Wind Breaker #01-10',10,218.93,291.90],['Bocchi the Rock! #01-05',5,131.96,164.95]].map(([t,n,pp,full,id])=>({zs:1,t:'Zestaw '+t,s:id?ser(id):P(t.split(' #')[0],{}),n,pp,full,d:Math.round((1-pp/full)*100)}));
-function setCard(z){const full=z.full,p=z.pp;return `<a class="pc zs" href="#/" data-add='${JSON.stringify({t:z.t,p,c:z.s.c})}'><div class="im">${cv(z.s,0,`<span class="disc">−${z.d}%</span><span class="zsn">${z.n} tomów</span>`)}</div><span class="lb ed">Zestaw</span><b>${z.t}</b><div class="pr">${zl(p)}<s>${zl(full)}</s></div><div class="st">wysyłka do 3 dni</div></a>`}
+const ZS=[['Frieren. U kresu drogi #01-10',10,262.43,349.90,'frieren'],['Zapiski zielarki #01-10',10,262.43,349.90,'zielarki'],['Lato, kiedy umarł Hikaru #01-05',5,119.96,149.95,'hikaru'],['Zew nocy #01-05',5,116.76,145.95,'zew'],['Paląc z tobą na tyłach sklepu #01-05',5,139.96,174.95,'palac'],['Kindergarten Wars #01-10',10,220.43,293.90],['Wind Breaker #01-10',10,218.93,291.90],['Bocchi the Rock! #01-05',5,131.96,164.95]].map(([t,n,pp,full,id],i)=>({zs:1,t:'Zestaw '+t,s:id?ser(id):P(t.split(' #')[0],{}),n,pp,full,d:Math.round((1-pp/full)*100),img:ZIMG[i]}));
+function setCard(z){const full=z.full,p=z.pp;return `<a class="pc zs" href="#/" data-add='${JSON.stringify({t:z.t,p,c:z.s.c})}'><div class="im">${cv(Object.assign({},z.s,{zimg:z.img}),0,`<span class="disc">−${z.d}%</span><span class="zsn">${z.n} tomów</span>`)}</div><span class="lb ed">Zestaw</span><b>${z.t}</b><div class="pr">${zl(p)}<s>${zl(full)}</s></div><div class="st">wysyłka do 3 dni</div></a>`}
 function xmas(){const d=new Date(),y=d.getFullYear(),dd=t=>Math.ceil((t-d)/864e5),m=new Date(y,11,6),w=new Date(y,11,24);if(d<m)return 'Do Mikołajek zostało '+pl(dd(m),'dzień','dni','dni');if(d<w)return 'Do Wigilii zostało '+pl(dd(w),'dzień','dni','dni');return ''}
 const h2=t=>{const [a,b]=t.split('-');return a+':00 do '+b+':00'};
 function hrs(x){return (x[6]?'pon. do pt. '+h2(x[5])+', sob. '+h2(x[6]):'pon. do sob. '+h2(x[5]))+', niedz. zamknięte'}
@@ -480,7 +495,7 @@ const IG=[['yattalodz','Łódź','Promocja zakładkowa: przy 2 mangach SJG zakł
 let logged=true,cart=[],own={frieren:[1,2,3],zielarki:[1,2,3,4,5,6]},sel={},tab='Wszystko',slide=0;
 /* okładka zastępcza */
 function cv(s,v,extra){const c=s.c||['#333','#888'];const a=Array.isArray(c)?c:[c,'#d9d9d9'];const t=v?s.t+' #'+pad(v):s.t;
- return `<div class="cv" style="background:linear-gradient(160deg,${a[1]},${a[0]} 72%)">${v?`<i>${v}</i>`:''}${s.k?`<em>${s.k}</em>`:''}<span>${t}</span>${extra||''}</div>`}
+ const u=coverOf(s,v);return `<div class="cv${u?' hasimg':''}" style="background:linear-gradient(160deg,${a[1]},${a[0]} 72%)">${u?`<img class="ci${s.zimg?' z':''}" src="${u}" alt="${t}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('hasimg');this.remove()">`:''}${v?`<i>${v}</i>`:''}${s.k?`<em>${s.k}</em>`:''}<span>${t}</span>${extra||''}</div>`}
 function note(t){return `<div class="note">${t}</div>`}
 function priceOf(s,v,d){const b=(s.spp&&s.sp&&s.sp.includes(+v))?s.spp:(s.p||29.99);return d?b*(1-d/100):b}
 function card(it){if(it&&it.zs)return setCard(it);if(!it.s)it={s:it};const s=it.s,v=it.v,lb=it.lb||s.lb;const p=s.pp!=null?s.pp:priceOf(s,v,it.d),d=it.d||(s.pp!=null&&s.pp<s.p?Math.round((1-s.pp/s.p)*100):0);const key=(s.id||s.t)+v;
