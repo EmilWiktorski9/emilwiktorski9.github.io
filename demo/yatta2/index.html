@@ -441,7 +441,7 @@ const S=[
  {id:'zielarki',t:'Zapiski zielarki',a:'Natsu Hyuuga, Nekokurage',g:'kryminał, historyczny',age:'14+',n:16,c:['#6a2c4a','#e7b9c9'],p:34.99,anime:1},
  {id:'zew',t:'Zew nocy',a:'Kotoyama',g:'romans, nadprzyrodzone',age:'16+',n:20,c:['#1d1b3a','#7c79d6'],p:29.99,anime:1,sp:[20]},
  {id:'kaiju',t:'Kaiju No.8',a:'Naoya Matsumoto',g:'akcja, sci-fi',age:'16+',n:12,c:['#3b3b3b','#f2a23a'],p:29.99,anime:1},
- {id:'hanako',t:'Hanako, duch ze szkolnej toalety',a:'AidaIro',g:'komedia, nadprzyrodzone',age:'12+',n:25,c:['#7a1f2b','#f4c06a'],p:29.99,anime:1,sp:[25]},
+ {id:'hanako',t:'Hanako, duch ze szkolnej toalety',a:'AidaIro',g:'komedia, nadprzyrodzone',age:'12+',n:25,c:['#7a1f2b','#f4c06a'],p:29.99,anime:1,sp:[25],spp:119.99},
  {id:'palac',t:'Paląc z tobą na tyłach sklepu',a:'Jinushi',g:'romans, okruchy życia',age:'16+',n:9,c:['#24414f','#e8d7b0'],p:34.99},
  {id:'haikyu',t:'Haikyu!!',a:'Haruichi Furudate',g:'sport',age:'12+',n:26,c:['#e26d1d','#1c2a48'],p:26.99,anime:1},
  {id:'pasozyt',t:'Pasożyt',a:'Hitoshi Iwaaki',g:'horror, sci-fi',age:'16+',n:8,c:['#a3312a','#f0d0c0'],p:39.99,anime:1}
@@ -550,7 +550,7 @@ function home(){
  ${note('Karta serii zamiast pojedynczego tomu: liczba tomów, gatunek, wiek i czy jest anime. Klient wybiera serię, a nie tom 7 z przypadku.')}
  <section class="n-bf" id="zestawy"><div class="ph"><h2>Zestawy świąteczne <span>do −25%</span></h2><span class="n-cd">${xmas()}</span><a class="more" href="#/kategoria">Wszystkie zestawy ›</a></div>
   <div class="n-bfg">${ZS.map(setCard).join('')}</div></section>
- ${note('Zestawy i rabaty do 25% jak dziś na Yatta.pl, ceny poszczególnych zestawów przykładowe. Licznik do Mikołajek liczy się na żywo, a po 6 grudnia sam przełącza się na Wigilię.')}
+ ${note('Zestawy, ceny i rabaty do 25% jak dziś na Yatta.pl. Licznik do Mikołajek liczy się na żywo, a po 6 grudnia sam przełącza się na Wigilię.')}
  <section class="pan"><div class="ph"><h2>Nie tylko manga</h2></div><div class="pb">
   <div class="n-bento">
    <a href="#/kategoria" style="background:linear-gradient(160deg,#ffd23f,#f2a23a)"><b>Figurki</b><span>Nendoroid Taiga Aisaka, Pop Up Parade Caitlyn i inne przedsprzedaże z datą dostawy.</span></a>

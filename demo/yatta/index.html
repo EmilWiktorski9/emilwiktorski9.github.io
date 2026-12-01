@@ -333,7 +333,7 @@ const S=[
  {id:'zielarki',t:'Zapiski zielarki',a:'Natsu Hyuuga, Nekokurage',g:'kryminał, historyczny',age:'14+',n:16,c:['#6a2c4a','#e7b9c9'],p:34.99,anime:1},
  {id:'zew',t:'Zew nocy',a:'Kotoyama',g:'romans, nadprzyrodzone',age:'16+',n:20,c:['#1d1b3a','#7c79d6'],p:29.99,anime:1,sp:[20]},
  {id:'kaiju',t:'Kaiju No.8',a:'Naoya Matsumoto',g:'akcja, sci-fi',age:'16+',n:12,c:['#3b3b3b','#f2a23a'],p:29.99,anime:1},
- {id:'hanako',t:'Hanako, duch ze szkolnej toalety',a:'AidaIro',g:'komedia, nadprzyrodzone',age:'12+',n:25,c:['#7a1f2b','#f4c06a'],p:29.99,anime:1,sp:[25]},
+ {id:'hanako',t:'Hanako, duch ze szkolnej toalety',a:'AidaIro',g:'komedia, nadprzyrodzone',age:'12+',n:25,c:['#7a1f2b','#f4c06a'],p:29.99,anime:1,sp:[25],spp:119.99},
  {id:'palac',t:'Paląc z tobą na tyłach sklepu',a:'Jinushi',g:'romans, okruchy życia',age:'16+',n:9,c:['#24414f','#e8d7b0'],p:34.99},
  {id:'haikyu',t:'Haikyu!!',a:'Haruichi Furudate',g:'sport',age:'12+',n:26,c:['#e26d1d','#1c2a48'],p:26.99,anime:1},
  {id:'pasozyt',t:'Pasożyt',a:'Hitoshi Iwaaki',g:'horror, sci-fi',age:'16+',n:8,c:['#a3312a','#f0d0c0'],p:39.99,anime:1}
@@ -420,7 +420,7 @@ function home(){return `<div class="w">
   </div>
  </div>
  <section class="pan dark" id="zestawy"><div class="ph"><h2>Zestawy świąteczne do −25% <a href="#/kategoria">Wszystkie zestawy</a></h2><span class="cdn">${xmas()}</span></div><div class="pb">${row(ZS,'r1')}</div></section>
- ${note('Zestawy i rabaty do 25% jak dziś na Yatta.pl, ceny poszczególnych zestawów przykładowe. Przy rabacie od razu cena po rabacie, cena przed i najniższa cena z 30 dni. Licznik do Mikołajek liczy się na żywo.')}
+ ${note('Zestawy, ceny i rabaty do 25% jak dziś na Yatta.pl. Przy rabacie od razu cena po rabacie, cena przed i najniższa cena z 30 dni. Licznik do Mikołajek liczy się na żywo.')}
  <section class="pan"><div class="ph"><h2>Polecane</h2><div class="tabs" id="tabs">${['Wszystko'].concat(Object.keys(POL)).map(t=>`<button class="${t===tab?'on':''}">${t}</button>`).join('')}</div></div><div class="pb" id="polb">${row(polItems(),'r2')}</div></section>
  ${note('Zakładki nad listą filtrują produkty na miejscu, bez przeładowania strony.')}
  <div class="promo3">
