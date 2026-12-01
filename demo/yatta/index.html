@@ -267,11 +267,12 @@ main{padding-bottom:10px}
 @media (max-width:980px){.stg{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.stg{grid-template-columns:1fr}.stq{width:100%}}
 .cdn{margin-left:auto;font-weight:800;color:var(--y);font-size:15px}
+.st2{font-size:12px;color:var(--tx2);line-height:1.3;margin-top:2px}
 </style>
 </head>
 <body>
 <div class="bg" id="bg"></div>
-<div class="demo">Koncepcja sklepu Yatta.pl od Emila Wiktorskiego, nie oficjalny sklep. Okładki zastąpione kafelkami, ceny i rabaty przykładowe.<button id="tn">Pokaż, co zmieniłem</button></div>
+<div class="demo">Koncepcja sklepu Yatta.pl od Emila Wiktorskiego, nie oficjalny sklep. Okładki zastąpione kafelkami. Tytuły i ceny z yatta.pl z 1.12.2026, część danych przykładowa.<button id="tn">Pokaż, co zmieniłem</button></div>
 <header>
  <div class="w"><div class="hb">
   <a class="logo" href="#/" aria-label="Yatta.pl, strona główna"><span class="lgc"><img src="https://cache.yatta-static.pl/template_2015/g/logo.png" alt="YATTA.PL" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML='YATTA.PL'"></span></a>
@@ -300,12 +301,12 @@ const C=['#2e5d8a','#7a1f2b','#2f4f2f','#6a2c4a','#1d1b3a','#e26d1d','#24414f','
 let ci=0;const P=(t,o)=>Object.assign({t,c:C[(ci++)%C.length]},o||{});
 const S=[
  {id:'frieren',t:'Frieren. U kresu drogi',a:'Kanehito Yamada, Tsukasa Abe',g:'fantasy, okruchy życia',age:'12+',n:15,c:['#2e5d8a','#9cc3e0'],p:34.99,anime:1,sp:[15],spp:64.99},
- {id:'hikaru',t:'Lato, kiedy umarł Hikaru',a:'Mokumokuren',g:'horror, dramat',age:'16+',n:9,c:['#2f4f2f','#c9d8a8'],p:32.99,anime:1},
- {id:'zielarki',t:'Zapiski zielarki',a:'Natsu Hyuuga, Nekokurage',g:'kryminał, historyczny',age:'14+',n:16,c:['#6a2c4a','#e7b9c9'],p:32.99,anime:1},
+ {id:'hikaru',t:'Lato, kiedy umarł Hikaru',a:'Mokumokuren',g:'horror, dramat',age:'16+',n:9,c:['#2f4f2f','#c9d8a8'],p:29.99,anime:1,sp:[7],spp:64.99},
+ {id:'zielarki',t:'Zapiski zielarki',a:'Natsu Hyuuga, Nekokurage',g:'kryminał, historyczny',age:'14+',n:16,c:['#6a2c4a','#e7b9c9'],p:34.99,anime:1},
  {id:'zew',t:'Zew nocy',a:'Kotoyama',g:'romans, nadprzyrodzone',age:'16+',n:20,c:['#1d1b3a','#7c79d6'],p:29.99,anime:1,sp:[20]},
  {id:'kaiju',t:'Kaiju No.8',a:'Naoya Matsumoto',g:'akcja, sci-fi',age:'16+',n:12,c:['#3b3b3b','#f2a23a'],p:29.99,anime:1},
  {id:'hanako',t:'Hanako, duch ze szkolnej toalety',a:'AidaIro',g:'komedia, nadprzyrodzone',age:'12+',n:25,c:['#7a1f2b','#f4c06a'],p:29.99,anime:1,sp:[25]},
- {id:'palac',t:'Paląc z tobą na tyłach sklepu',a:'Jinushi',g:'romans, okruchy życia',age:'16+',n:9,c:['#24414f','#e8d7b0'],p:32.99},
+ {id:'palac',t:'Paląc z tobą na tyłach sklepu',a:'Jinushi',g:'romans, okruchy życia',age:'16+',n:9,c:['#24414f','#e8d7b0'],p:34.99},
  {id:'haikyu',t:'Haikyu!!',a:'Haruichi Furudate',g:'sport',age:'12+',n:26,c:['#e26d1d','#1c2a48'],p:29.99,anime:1},
  {id:'pasozyt',t:'Pasożyt',a:'Hitoshi Iwaaki',g:'horror, sci-fi',age:'16+',n:8,c:['#a3312a','#f0d0c0'],p:39.99,anime:1}
 ];
@@ -323,12 +324,12 @@ const zl=v=>v.toFixed(2).replace('.',',')+' zł';
 const pad=v=>String(v).padStart(2,'0');
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 /* produkty na stronę główną */
-const BF=[['frieren',14,15]].map(([id,v,d])=>({s:ser(id),v,d}));
+const BF=[['frieren',14,15],['hikaru',8,15],['hikaru',1,15]].map(([id,v,d])=>({s:ser(id),v,d}));
 const ST=[['Warszawa','Al. Solidarności 83/89','00-144','696 822 237','yatta_solidarnosci83','11-19'],['Warszawa','ul. Hoża 19','00-521','883 372 148','Yatta_Warszawa','11-19','10-20','Centrum Popkultury'],['Warszawa','ul. Chmielna 10','00-021','606 292 017','Yatta_Warszawa_Chmielna_10','11-19'],['Bydgoszcz','ul. Dworcowa 84','85-010','538 184 891','YattaBydgoszcz','11-19'],['Bytom','ul. Gliwicka 20','41-902','532 432 811','YattaBytom','11-19'],['Częstochowa','ul. Berka Joselewicza 2','42-200','886 252 666','YattaCzestochowa','11-19'],['Elbląg','ul. Stary Rynek 4','82-300','532 915 996','YattaElblag','11-19'],['Gdańsk','ul. Garncarska 4/6','80-894','883 372 147','YattaGdansk','11-19'],['Gliwice','ul. Dubois 4/2','44-100','539 027 987','YattaGliwice','11-19'],['Katowice','ul. Kochanowskiego 3','40-035','698 971 873','YattaKatowice','11-19'],['Kielce','ul. Sienkiewicza 61','25-002','539 017 575','YattaKielce','11-19'],['Koszalin','ul. Zwycięstwa 53/3','75-020','539 096 268','YattaKoszalin','11-19'],['Kraków','ul. Wielopole 26','31-072','883 372 138','YattaKrakow','11-19'],['Legnica','ul. Wrocławska 7','59-220','538 900 997','YattaLegnica','11-19'],['Leszno','ul. Świętokrzyska 13','64-100','538 126 969','YattaLeszno','11-19'],['Lublin','ul. Narutowicza 41','20-016','787 878 189','YattaLublin','11-19'],['Łódź','ul. Karskiego 5','91-071','882 782 662','YattaLodz','10-22'],['Nowy Sącz','ul. Jagiellońska 17','33-300','889 688 666','YattaNowySacz','11-19'],['Olsztyn','ul. Kołłątaja 5','10-035','666 040 928','YattaOlsztyn','11-19'],['Opole','ul. Osmańczyka 9/1','46-020','532 516 105','YattaOpole','10-18'],['Płock','ul. Tumska 12','09-402','883 849 286','YattaPlock','11-19'],['Poznań','ul. Pleszewska 1','61-136','882 836 969','YattaPosnania','10-22','','Posnania'],['Poznań','ul. Grobla 1A','61-858','883 372 144','YattaPoznan','11-19'],['Radom','ul. Żeromskiego 14','26-610','882 769 666','YattaRadom','11-19'],['Rybnik','ul. Powstańców Śląskich 25','44-200','539 017 137','YattaRybnik','11-19'],['Sosnowiec','ul. Dekerta 2','41-200','882 900 001','YattaSosnowiec','11-19'],['Szczecin','ul. Małopolska 5','70-513','883 372 145','YattaSzczecin','11-19'],['Tarnów','ul. Targowa 10','33-100','889 692 666','YattaTarnow','11-19'],['Toruń','ul. Rynek Nowomiejski 12','87-100','662 087 174','YattaTorun','11-19'],['Wrocław','ul. Legnicka 58','54-204','787 962 807','YattaMagnolia','9-21','','Magnolia Park'],['Wrocław','ul. Kiełbaśnicza 25','50-110','883 372 142','YattaWroclaw','11-19'],['Zielona Góra','ul. Adama Mickiewicza 8','65-053','888 800 865','YattaZielonaGora','11-19']];
 const CITIES=[...new Set(ST.map(x=>x[0]))],SHOPS=CITIES;
 const pl=(n,a,b,c)=>n+' '+(n===1?a:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?b:c);
-const ZS=[['Zapiski zielarki #01-10',null,10,25,'zielarki'],['Kindergarten Wars #01-10',32.99,10,25],['Wind Breaker #01-05',29.99,5,20],['Gachiakuta #01-05',29.99,5,20],['Medalist #01-05',34.99,5,20],['Tokyo Aliens #01-05',29.99,5,20],['Yona w blasku świtu #01-05',29.99,5,15],['HAGANAI. Nie mam wielu przyjaciół #01-05',29.99,5,15]].map(([t,p,n,d,id])=>({zs:1,t:'Zestaw '+t,s:id?ser(id):P(t.split(' #')[0],{p}),n,d}));
-function setCard(z){const full=z.n*z.s.p,p=Math.round(full*(1-z.d/100)*100)/100;return `<a class="pc zs" href="#/" data-add='${JSON.stringify({t:z.t,p,c:z.s.c})}'><div class="im">${cv(z.s,0,`<span class="disc">−${z.d}%</span><span class="zsn">${z.n} tomów</span>`)}</div><span class="lb ed">Zestaw</span><b>${z.t}</b><div class="pr">${zl(p)}<s>${zl(full)}</s></div><div class="st2">Najniższa cena z 30 dni przed obniżką: ${zl(full)}</div></a>`}
+const ZS=[['Frieren. U kresu drogi #01-10',10,262.43,349.90,'frieren'],['Zapiski zielarki #01-10',10,262.43,349.90,'zielarki'],['Lato, kiedy umarł Hikaru #01-05',5,119.96,149.95,'hikaru'],['Zew nocy #01-05',5,116.76,145.95,'zew'],['Paląc z tobą na tyłach sklepu #01-05',5,139.96,174.95,'palac'],['Kindergarten Wars #01-10',10,220.43,293.90],['Wind Breaker #01-10',10,218.93,291.90],['Bocchi the Rock! #01-05',5,131.96,164.95]].map(([t,n,pp,full,id])=>({zs:1,t:'Zestaw '+t,s:id?ser(id):P(t.split(' #')[0],{}),n,pp,full,d:Math.round((1-pp/full)*100)}));
+function setCard(z){const full=z.full,p=z.pp;return `<a class="pc zs" href="#/" data-add='${JSON.stringify({t:z.t,p,c:z.s.c})}'><div class="im">${cv(z.s,0,`<span class="disc">−${z.d}%</span><span class="zsn">${z.n} tomów</span>`)}</div><span class="lb ed">Zestaw</span><b>${z.t}</b><div class="pr">${zl(p)}<s>${zl(full)}</s></div><div class="st">wysyłka do 3 dni</div></a>`}
 function xmas(){const d=new Date(),y=d.getFullYear(),dd=t=>Math.ceil((t-d)/864e5),m=new Date(y,11,6),w=new Date(y,11,24);if(d<m)return 'Do Mikołajek zostało '+pl(dd(m),'dzień','dni','dni');if(d<w)return 'Do Wigilii zostało '+pl(dd(w),'dzień','dni','dni');return ''}
 const h2=t=>{const [a,b]=t.split('-');return a+':00 do '+b+':00'};
 function hrs(x){return (x[6]?'pon. do pt. '+h2(x[5])+', sob. '+h2(x[6]):'pon. do sob. '+h2(x[5]))+', niedz. zamknięte'}
@@ -350,18 +351,18 @@ const CATS=[
  ['Import',['Manga EN','Light Novels','Figurki','Anime Blu-ray i DVD','Artbooki','Guide-booki','Czasopisma','Viz, Yen Press, Kodansha US, Seven Seas']]
 ];
 const POL={
- 'Mangi':[['zielarki',2],['haikyu',11],['palac',1],['kaiju',1],['zew',1],['hanako',1],['frieren',1]].map(([i,v])=>({s:ser(i),v})),
- 'Komiksy':[P('Miraculous: Biedronka i Czarny Kot #03',{p:24.99,k:'komiks'}),P('Komiks dla dzieci 7+',{p:29.99,k:'komiks'})],
- 'Książki / Light Novel':[P('Wielki Mistrz Demonicznej Kultywacji #01',{p:99.99,k:'danmei',lb:['new','Nowość']}),P('Light novel, tom 1',{p:39.99,k:'LN'})],
- 'Figurki':[P('Nendoroid',{p:219.99,k:'figurka',lb:['pre','Przedsprzedaż']}),P('Statuetka 1/7',{p:649.99,k:'figurka',lb:['pre','Przedsprzedaż']})],
- 'Gadżety':[P('Przypinka na zamówienie',{p:9.99,k:'gadżet'}),P('Figurka akrylowa Frieren',{p:39.99,k:'gadżet SJG'}),P('Zakładka do 2 mang SJG',{p:0,k:'gratis',free:1})],
- 'Japonia':[P('KitKat matcha',{p:12.99,k:'słodycze'}),P('Popin Cookin',{p:24.99,k:'słodycze'}),P('Ramen instant',{p:9.99,k:'ramen'})],
- 'Dom i wnętrze':[P('Kubek z ilustracją',{p:49.99,k:'kubek'}),P('Kalendarz 2027',{p:59.99,k:'kalendarz'})],
- 'Odzież':[P('Koszulka',{p:79.99,k:'odzież'}),P('Bluza',{p:149.99,k:'odzież'})],
- 'Sprowadzane':[P('Manga EN, Yen Press',{p:59.99,k:'import'}),P('Artbook',{p:189.99,k:'import'})]
+ 'Mangi':[{s:ser('zielarki'),v:3},{s:ser('palac'),v:1},{s:ser('frieren'),v:6},{s:P('Moje szczęśliwe małżeństwo',{p:34.99}),v:1},{s:P('Medalist',{p:29.99}),v:13,d:15},{s:ser('hikaru'),v:1,d:15},{s:ser('zew'),v:1}],
+ 'Komiksy':[P('Kot Tati #02',{p:49.99,pp:42.49,k:'komiks'}),P('Zestaw dla dzieci 1: Detektyw Pupa, albumy 1-3',{p:129.97,pp:103.98,k:'komiks'})],
+ 'Książki / Light Novel':[P('Wielki Mistrz Demonicznej Kultywacji #01',{p:99.99,k:'danmei',lb:['new','Nowość']}),P('Re:Zero (LN) #39',{p:35.99,pp:30.59,k:'LN'}),P('Jujutsu Kaisen LN: Odchodzące lato, powracająca jesień',{p:31.99,pp:27.19,k:'LN'})],
+ 'Figurki':[P('Toradora Nendoroid Taiga Aisaka',{p:371,pp:293.43,k:'figurka',lb:['pre','Przedsprzedaż'],dt:'09.2027'}),P('Arcane Pop Up Parade SP Caitlyn 20 cm',{p:728,pp:575.52,k:'figurka',lb:['pre','Przedsprzedaż'],dt:'10.2027'})],
+ 'Gadżety':[P('Przypinka Fairy Tail lato: Natsu',{p:7.99,k:'przypinka'}),P('Przypinka Fairy Tail lato: Erza',{p:7.99,k:'przypinka'}),P('Zakładka przy 2 mangach SJG',{p:0,k:'gratis',free:1})],
+ 'Japonia':[P('Kit Kat Mini Double Matcha',{p:4,k:'słodycze'}),P('Popin Cookin Sushi, zestaw zrób to sam',{p:39,k:'słodycze'}),P('Żelki Kasugai Liczi',{p:19.9,k:'żelki'}),P('Puku Puku Tai Chocko Monaka',{p:10.99,k:'słodycze'})],
+ 'Dom i wnętrze':[P('Planer uniwersalny Hanako',{p:49.99,pp:42.49,k:'planer'}),P('Alpakarz codzienny',{p:39.99,k:'kalendarz'}),P('My Hero Academia kubek Character Burst',{p:77,pp:57.5,k:'kubek',lb:['pre','Przedsprzedaż'],dt:'03.2027'})],
+ 'Odzież':[P('Sanrio kapelusz Hello Kitty Hair',{p:49,pp:37.21,k:'czapka',lb:['pre','Przedsprzedaż'],dt:'03.2027'}),P('Hatsune Miku mini plecak Shiny',{p:203,pp:148.68,k:'plecak',lb:['pre','Przedsprzedaż'],dt:'03.2027'})],
+ 'Sprowadzane':[P('The Summer Hikaru Died vol 01 (EN)',{p:104.9,k:'import'}),P('Hikaru In The Light vol 01 (EN)',{p:97.9,k:'import'})]
 };
 const EM=[['Gokurakugai',6],['Iruma w szkole demonów',33],['Wypowiedz imię nocy',4],['Kemono Jihen. Niesamowite zdarzenia',20],['Sakamoto Days',21],['100 rzeczy do zrobienia, zanim zostanę zombie',20],['Seven Deadly Sins',40],['Zaślubiny świetlików',7],['Haikyu!!',26],['Kaoru i Rin. Rozkwitając z tobą',12]];
-const HITS=[{s:P('Projekt: cosplay',{p:32.99}),v:15,lb:['sub','Prenumerata']},{s:ser('hikaru'),v:9,lb:['sub','Prenumerata']},{s:ser('hikaru'),v:8},{s:ser('zielarki'),v:6},{s:ser('zielarki'),v:8},{s:ser('zew'),v:20,lb:['ed','Edycja specjalna']},{s:P('Zaślubiny świetlików',{p:29.99}),v:7},{s:P('Medalist',{p:32.99}),v:14,lb:['sub','Prenumerata']},{s:ser('frieren'),v:15,lb:['sub','Prenumerata, edycja specjalna']}];
+const HITS=[{s:ser('zielarki'),v:6},{s:ser('hikaru'),v:8,d:15},{s:ser('hikaru'),v:9,lb:['sub','Prenumerata']},{s:ser('frieren'),v:15,lb:['sub','Prenumerata, edycja specjalna']},{s:ser('zielarki'),v:2},{s:ser('zielarki'),v:8},{s:ser('hikaru'),v:7,lb:['ed','Edycja specjalna']},{s:P('Medalist',{p:29.99}),v:13,d:15},{s:ser('zielarki'),v:5}];
 const IG=[['yattalodz','Łódź','Promocja zakładkowa: przy 2 mangach SJG zakładka do wyboru przy kasie.'],['yattczestochowa','Częstochowa','Zestawy świąteczne, rabaty do 25%.'],['yattakoszalin','Koszalin','Nowy tom Zewu nocy, także z bookletem i limitowaną kartą.'],['yattaolsztyn','Olsztyn','Podwójna premiera: Fairy Tail 60 i 61 już na półkach.'],['yattazielonagora','Zielona Góra','Wielki Mistrz Demonicznej Kultywacji #01 z naklejką i zakładką.'],['yattarybnik','Rybnik','Nowe danmei na półce.'],['yattachorzow','Chorzów','Nowość: Dorohedoro.'],['yatta_pl','cała Polska','Jesienny Festiwal Mangowy: 8 nowości.']];
 /* stan */
 let cart=[],own={frieren:[1,2,3]},sel={},tab='Wszystko',slide=0;
@@ -370,9 +371,9 @@ function cv(s,v,extra){const c=s.c||['#333','#888'];const a=Array.isArray(c)?c:[
  return `<div class="cv" style="background:linear-gradient(160deg,${a[1]},${a[0]} 72%)">${v?`<i>${v}</i>`:''}${s.k?`<em>${s.k}</em>`:''}<span>${t}</span>${extra||''}</div>`}
 function note(t){return `<div class="note">${t}</div>`}
 function priceOf(s,v,d){const b=(s.spp&&s.sp&&s.sp.includes(+v))?s.spp:(s.p||29.99);return d?b*(1-d/100):b}
-function card(it){if(it&&it.zs)return setCard(it);if(!it.s)it={s:it};const s=it.s,v=it.v,d=it.d,lb=it.lb||s.lb;const p=priceOf(s,v,d);const key=(s.id||s.t)+v;
+function card(it){if(it&&it.zs)return setCard(it);if(!it.s)it={s:it};const s=it.s,v=it.v,lb=it.lb||s.lb;const p=s.pp!=null?s.pp:priceOf(s,v,it.d),d=it.d||(s.pp!=null&&s.pp<s.p?Math.round((1-s.pp/s.p)*100):0);const key=(s.id||s.t)+v;
  const href=s.id?`#/m/${s.id}/${v||1}`:'#/';
- return `<a class="pc" href="${href}" data-add='${JSON.stringify({t:(s.t+(v?' #'+pad(v):'')),p:s.free?0:p,c:s.c})}'><div class="im">${cv(s,v,d?`<span class="disc">−${d}%</span>`:'')}</div>${lb?`<span class="lb ${lb[0]}">${lb[1]}</span>`:''}<b>${s.t}${v?' #'+pad(v):''}</b><div class="pr">${s.free?'gratis':zl(p)}${d?`<s>${zl(s.p)}</s>`:''}</div>${lb&&lb[0]==='pre'?'':'<div class="st">szybka wysyłka</div>'}</a>`}
+ return `<a class="pc" href="${href}" data-add='${JSON.stringify({t:(s.t+(v?' #'+pad(v):'')),p:s.free?0:p,c:s.c})}'><div class="im">${cv(s,v,d?`<span class="disc">−${d}%</span>`:'')}</div>${lb?`<span class="lb ${lb[0]}">${lb[1]}</span>`:''}<b>${s.t}${v?' #'+pad(v):''}</b><div class="pr">${s.free?'gratis':zl(p)}${d?`<s>${zl(s.p)}</s>`:''}</div>${s.dt?`<div class="st2">dostawa najwcześniej ${s.dt}</div>`:s.k==='e-manga'?'<div class="st">od razu w YattaReader</div>':lb&&lb[0]==='pre'?'':'<div class="st">wysyłka do 3 dni</div>'}</a>`}
 function row(items,id){return `<div class="rwrap"><button class="arr l" data-sc="${id}" data-d="-1" aria-label="Wstecz">‹</button><div class="rowx" id="${id}">${items.map(card).join('')}</div><button class="arr r" data-sc="${id}" data-d="1" aria-label="Dalej">›</button></div>`}
 function polItems(){if(tab==='Wszystko')return [].concat(POL['Mangi'].slice(0,4),POL['Książki / Light Novel'].slice(0,1),POL['Figurki'].slice(0,1),POL['Gadżety'].slice(1,2),POL['Japonia'].slice(0,1),POL['Komiksy'].slice(0,1));return POL[tab]||[]}
 function home(){return `<div class="w">
@@ -402,7 +403,7 @@ function home(){return `<div class="w">
  <section class="pan" id="ereader"><div class="ph"><h2>E-mangowe <i>nowości</i></h2><div class="app"><span>YattaReader na Androida</span><span>YattaReader na iOS</span></div><a class="more" href="#/reader">Więcej o YattaReader ›</a></div><div class="pb">${row(EM.map(([t,v])=>({s:P(t,{p:19.99,k:'e-manga'}),v})),'r3')}</div></section>
  <section class="pan"><div class="ph"><h2>Hity ostatnich <i>dwóch tygodni</i></h2><a class="more" href="#/kategoria">Bestsellery ›</a></div><div class="pb">${row(HITS,'r4')}</div></section>
  ${note('Prenumeraty i edycje specjalne mają kolorową etykietę nad tytułem, więc nie mylą się ze zwykłymi tomami.')}
- <section class="pan"><div class="ph"><h2>Najnowsze <i>produkty</i></h2><a class="more" href="#/kategoria">Figurki ›</a></div><div class="pb">${row([P('Nendoroid',{p:219.99,k:'figurka',lb:['pre','Przedsprzedaż']}),P('Figma',{p:349.99,k:'figurka',lb:['pre','Przedsprzedaż']}),P('Statuetka 1/7',{p:649.99,k:'figurka',lb:['pre','Przedsprzedaż']}),P('Pop Up Parade',{p:189.99,k:'figurka',lb:['pre','Przedsprzedaż']}),P('Popiersie',{p:399.99,k:'figurka',lb:['pre','Przedsprzedaż']}),P('Mini figurka',{p:59.99,k:'figurka'}),P('Figurka akrylowa',{p:39.99,k:'gadżet SJG'})].map(s=>({s})),'r5')}</div></section>
+ <section class="pan"><div class="ph"><h2>Najnowsze <i>produkty</i></h2><a class="more" href="#/kategoria">Figurki ›</a></div><div class="pb">${row([P('Toradora Nendoroid Taiga Aisaka',{p:371,pp:293.43,k:'figurka',lb:['pre','Przedsprzedaż'],dt:'09.2027'}),P('Arcane Pop Up Parade SP Caitlyn 20 cm',{p:728,pp:575.52,k:'figurka',lb:['pre','Przedsprzedaż'],dt:'10.2027'}),P('Needy Girl Overdose FIGURIZMa OMGkawaiiAngel 23 cm',{p:210,pp:162.10,k:'figurka',lb:['pre','Przedsprzedaż'],dt:'09.2027'}),P('Hokuto no Ken 1/7 Kenshiro',{p:217,pp:170.07,k:'figurka',lb:['pre','Przedsprzedaż'],dt:'05.2027'}),P('Magic Knight Rayearth Nendoroid Hikaru Shidou',{p:602,pp:483.85,k:'figurka',lb:['pre','Przedsprzedaż'],dt:'07.2027'}),P('Samurai Spirits 1/6 Mina Majikina 29 cm',{p:2639,pp:2414.39,k:'figurka',lb:['pre','Przedsprzedaż'],dt:'09.2027'}),P('figmaPLUS Base Parts Set',{p:84,pp:60.63,k:'akcesoria',lb:['pre','Przedsprzedaż'],dt:'08.2027'})].map(s=>({s})),'r5')}</div></section>
  <section class="pan" id="sklepy"><div class="ph"><h2>Nasze <i>sklepy</i></h2><a class="more" href="#/sklepy">Wszystkie sklepy ›</a></div><div class="pb"><div class="shops">${SHOPS.map(x=>`<a href="#/sklepy/${encodeURIComponent(x)}">${x}</a>`).join('')}</div></div></section>
  <section class="pan soc"><div class="ph"><h2>Odwiedź nas na <i>Instagramie</i> i <i>Facebooku</i></h2><div class="socb"><a class="sb ig2" href="#/">Instagram @yatta_pl</a><a class="sb fb2" href="#/">Facebook Yatta.pl</a></div></div><div class="pb">${socRow()}</div></section>
 </div>`}
