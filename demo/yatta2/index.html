@@ -522,8 +522,8 @@ function manga(id,v){const s=ser(id);if(!s)return home();v=+v||1;const E=EXT[id]
    <div class="tags2">${(E.tg||[]).map(x=>`<a href="#/kategoria">#${x}</a>`).join('')}</div>
    ${bf?`<p class="omni">Najniższa cena z 30 dni przed obniżką: ${zl(s.p)}</p>`:''}
    ${note('Te same dane co dziś na karcie Yatty (seria, autor, wydawca, gatunek, kategoria wiekowa, tytuł oryginalny, tagi), ale w czytelnej tabeli zamiast jednego bloku tekstu. Opisy napisane do demo.')}
-   <div class="ph" style="padding:16px 0 10px;border:0"><h2>Następne <i>w serii</i></h2><a class="more" href="#/s/${s.id}">Cała seria ›</a></div>
-   <div class="rowx" style="grid-auto-columns:calc((100% - 3*14px)/4)">${[v+1,v+2,v+3,v+4].filter(x=>x<=s.n).map(x=>card({s,v:x})).join('')}</div>
+   ${v<s.n?`<div class="ph" style="padding:16px 0 10px;border:0"><h2>Następne <i>w serii</i></h2><a class="more" href="#/s/${s.id}">Cała seria ›</a></div>
+   <div class="rowx" style="grid-auto-columns:calc((100% - 3*14px)/4)">${[v+1,v+2,v+3,v+4].filter(x=>x<=s.n).map(x=>card({s,v:x})).join('')}</div>`:''}
   </div>
   <aside class="buy">
    <div class="fmt">
