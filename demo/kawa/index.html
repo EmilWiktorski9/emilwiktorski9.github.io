@@ -6,7 +6,7 @@
 <title>Ranek · Palarnia kawy, Toruń</title>
 <meta name="description" content="Ranek, mała palarnia kawy w Toruniu. Palimy we wtorek, wysyłamy tego samego dnia. Kawa ziarnista, mielona, prenumerata i hurt dla kawiarni.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#1a1b1d">
+<meta name="theme-color" content="#120e0b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ranek">
 <meta property="og:locale" content="pl_PL">
@@ -22,251 +22,262 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
-:root{--g:#1a1b1d;--g2:#26282b;--pa:#efede8;--pa2:#e3e0d8;--tx:#1a1b1d;--mu:#6b6d70;--ln:#cfcbc2;--st:#8d939a;--ro:#b4471c;--ro2:#8f3713;--ok:#2f6b3a}
+:root{--bg:#120e0b;--bg2:#1b1612;--cr:#efe7dc;--mu:#a89b8d;--ln:rgba(239,231,220,.14);--cu:#d0783f;--ok:#7fbf8a}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--pa);color:var(--tx);font-family:Archivo,system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;max-width:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{background:var(--bg);color:var(--cr);font-family:Archivo,system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit;color:inherit}
-.w{width:min(1240px,100% - 48px);margin:0 auto}
-h1,h2,h3{font-stretch:78%;font-weight:800;letter-spacing:-.02em;line-height:.95}
-h2{font-size:clamp(38px,5vw,72px)}
-.lead{font-size:clamp(17px,1.4vw,20px);color:var(--mu);max-width:36em}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:4px;font-weight:700;font-size:16px;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.btn.r{background:var(--ro);color:#fff}.btn.r:hover{background:var(--ro2)}
-.btn.o{border-color:currentColor;background:none}.btn.o:hover{background:var(--pa);color:var(--g);border-color:var(--pa)}
-.btn.k{background:var(--g);color:#fff}.btn.k:hover{background:#000}
-.demo{background:#000;color:#bbb;font-size:13px;text-align:center;padding:7px 16px}
-.demo b{color:#fff;font-weight:600}
+.w{width:min(1280px,100% - 64px);margin:0 auto}
+h1,h2,h3{font-stretch:76%;font-weight:800;letter-spacing:-.02em;line-height:.92}
+h2{font-size:clamp(44px,6.4vw,104px)}
+.lead{font-size:clamp(17px,1.4vw,21px);color:var(--mu);max-width:34em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:3px;font-weight:700;font-size:16px;border:1.5px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn.c{background:var(--cu);color:#120e0b}.btn.c:hover{background:#e08a50}
+.btn.o{border-color:rgba(239,231,220,.6);color:var(--cr)}.btn.o:hover{background:var(--cr);color:var(--bg);border-color:var(--cr)}
+.demo{position:relative;z-index:31;background:#000;color:#9b9b9b;font-size:12.5px;text-align:center;padding:6px 16px}
+.demo b{color:#ddd;font-weight:600}
 
-/* nagłówek */
-header{position:sticky;top:0;z-index:30;background:var(--g);color:#fff;border-bottom:1px solid #333}
-.hb{display:flex;align-items:center;gap:34px;height:68px}
-.logo{display:flex;align-items:center;gap:10px;font-stretch:85%;font-weight:800;font-size:24px;letter-spacing:-.01em}
-.logo svg{width:34px}
-nav{display:flex;gap:26px;margin-left:auto;font-size:15px;color:#c9cbce}
+/* nagłówek na filmie */
+header{position:fixed;left:0;right:0;top:0;z-index:30;transition:background .35s,top .3s}
+header.sc{background:rgba(18,14,11,.88);backdrop-filter:blur(10px)}
+.hb{display:flex;align-items:center;gap:36px;height:76px}
+.logo{display:flex;align-items:center;gap:11px;font-stretch:85%;font-weight:800;font-size:26px}
+.logo svg{width:36px}
+nav{display:flex;gap:28px;margin-left:auto;font-size:15px;color:rgba(239,231,220,.82)}
 nav a:hover{color:#fff}
-.cartb{display:flex;align-items:center;gap:10px;background:var(--pa);color:var(--g);border:0;border-radius:4px;height:42px;padding:0 16px;font-weight:700;cursor:pointer}
-.cartb span{background:var(--ro);color:#fff;border-radius:3px;min-width:22px;height:22px;display:grid;place-items:center;font-size:13px}
+.cartb{display:flex;align-items:center;gap:10px;background:rgba(239,231,220,.12);border:1px solid rgba(239,231,220,.3);border-radius:3px;height:44px;padding:0 16px;font-weight:700;cursor:pointer}
+.cartb span{background:var(--cu);color:#120e0b;border-radius:2px;min-width:22px;height:22px;display:grid;place-items:center;font-size:13px}
 
-/* start */
-.hero{background:var(--g);color:#fff;overflow:hidden}
-.hg{display:grid;grid-template-columns:1fr 1.15fr;min-height:min(78vh,720px)}
-.ht{padding:clamp(48px,8vh,96px) 56px clamp(40px,6vh,72px) 0;display:flex;flex-direction:column;justify-content:center}
-.hero h1{font-size:clamp(52px,7vw,112px)}
-.hero h1 span{color:#e8743f}
-.hero .lead{color:#b5b8bc;margin:26px 0 34px;max-width:30em}
+/* 1. film na cały ekran */
+.hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,14,11,.82) 0%,rgba(18,14,11,.45) 42%,rgba(18,14,11,0) 70%),linear-gradient(0deg,rgba(18,14,11,.9) 0%,rgba(18,14,11,0) 38%)}
+.hc{position:absolute;z-index:2;left:0;right:0;bottom:clamp(110px,16vh,170px)}
+.hero h1{font-size:clamp(58px,9vw,156px);max-width:9.5em}
+.hero h1 span{color:var(--cu)}
+.hero .lead{color:rgba(239,231,220,.84);margin:26px 0 34px;max-width:31em}
 .hb2{display:flex;gap:12px;flex-wrap:wrap}
-.hm{position:relative;margin-right:calc((100vw - min(1240px,100vw - 48px))/-2)}
-.hm img,.hm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%}
-.vp{position:absolute;right:16px;bottom:16px;z-index:2;background:rgba(26,27,29,.72);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:4px;height:36px;padding:0 14px;font-weight:700;font-size:14px;cursor:pointer}
-.vp:hover{background:#1a1b1d}
-.roast{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #36383c;margin-top:48px}
-.roast div{padding:18px 18px 0 0}
-.roast div+div{padding-left:18px;border-left:1px solid #36383c}
-.roast b{display:block;font-stretch:80%;font-size:26px;font-weight:800;line-height:1.1}
-.roast span{font-size:14px;color:#9a9da2}
-.roast .live b{color:#e8743f}
+.strip{position:absolute;z-index:2;left:0;right:0;bottom:0;border-top:1px solid var(--ln);background:rgba(18,14,11,.55);backdrop-filter:blur(8px)}
+.strip .w{display:grid;grid-template-columns:repeat(3,1fr) auto}
+.strip div{padding:18px 0}
+.strip div+div{padding-left:24px;border-left:1px solid var(--ln)}
+.strip b{display:block;font-stretch:80%;font-size:24px;font-weight:800;line-height:1.1}
+.strip .live b{color:var(--cu)}
+.strip span{font-size:14px;color:var(--mu)}
+.vp{align-self:center;background:none;border:1px solid var(--ln);color:var(--cr);border-radius:3px;height:38px;padding:0 14px;font-weight:700;font-size:14px;cursor:pointer;margin-left:24px}
+.vp:hover{background:rgba(239,231,220,.12)}
 
-/* sekcje */
-section{padding:clamp(72px,10vw,130px) 0}
-.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
-.sh .lead{max-width:28em}
+/* duże zdjęcia */
+.photo{position:relative;height:min(92vh,880px);min-height:520px;overflow:hidden;display:flex;align-items:flex-end}
+.photo img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;will-change:transform}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,14,11,.9) 0%,rgba(18,14,11,.1) 55%,rgba(18,14,11,.25) 100%)}
+.photo .w{position:relative;z-index:2;padding-bottom:clamp(48px,9vh,96px)}
+.photo h2{max-width:11em}
+.photo p{color:rgba(239,231,220,.84);font-size:clamp(17px,1.4vw,21px);max-width:34em;margin-top:22px}
 
-/* sklep */
-.shop{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.p{background:#fff;border:1px solid var(--ln);border-radius:6px;display:flex;flex-direction:column;overflow:hidden}
-.p .top{padding:22px 22px 18px;color:#fff;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
-.p .top small{font-size:14px;opacity:.85}
-.p h3{font-size:36px}
-.p .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:14px;flex:1}
-.notes{font-weight:600;font-size:16px}
-.lvl{font-size:13px;color:var(--mu)}
-.lvl i{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:6px}
-.lvl i b{height:6px;border-radius:1px;background:var(--pa2)}
-.lvl i b.on{background:var(--ro)}
-.fact{font-size:14px;color:var(--mu);border-top:1px solid var(--pa2);padding-top:12px}
-.fact b{color:var(--tx);font-weight:600}
+section{padding:clamp(80px,11vw,150px) 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
+
+/* 2. kawy w wierszach */
+.cof{border-top:1px solid var(--ln)}
+.cr{display:grid;grid-template-columns:120px 1.2fr 1fr 230px;gap:32px;align-items:center;padding:32px 0;border-bottom:1px solid var(--ln)}
+.bag{width:120px;aspect-ratio:3/4;border-radius:3px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:10px;font-size:11px;font-weight:700;color:rgba(255,255,255,.85);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.bag:before{content:"";position:absolute;left:0;right:0;top:0;height:14%;background:rgba(0,0,0,.2)}
+.bag i{font-style:normal;font-stretch:80%;font-size:19px;font-weight:800;line-height:1;color:#fff}
+.cr h3{font-size:clamp(34px,3.6vw,54px)}
+.cr .o{color:var(--mu);font-size:15px;margin-top:6px}
+.cr .n{font-size:19px;font-weight:600}
+.lvl{font-size:13px;color:var(--mu);margin-top:12px}
+.lvl i{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:6px;max-width:220px}
+.lvl i b{height:5px;background:rgba(239,231,220,.15)}
+.lvl i b.on{background:var(--cu)}
+.cr .u{font-size:14px;color:var(--mu);margin-top:10px}
+.cr .u b{color:var(--cr);font-weight:600}
 .opt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.opt select{width:100%;height:42px;border:1px solid var(--ln);border-radius:4px;padding:0 10px;background:#fff;font-size:14px}
-.buy{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}
-.buy b{font-stretch:80%;font-size:28px;font-weight:800}
-.buy .btn{height:44px;padding:0 18px;font-size:15px}
-.ship{margin-top:22px;display:flex;gap:28px;flex-wrap:wrap;font-size:15px;color:var(--mu)}
-.ship b{color:var(--tx)}
+.opt select{width:100%;height:42px;border:1px solid var(--ln);border-radius:3px;padding:0 8px;background:var(--bg2);font-size:14px}
+.opt .btn{grid-column:1/-1;height:46px}
+.buy>b{display:block;font-stretch:80%;font-size:34px;font-weight:800;margin-bottom:10px}
+.ship{margin-top:26px;display:flex;gap:30px;flex-wrap:wrap;font-size:15px;color:var(--mu)}
+.ship b{color:var(--cr)}
 
-/* prenumerata */
-.sub{background:var(--pa2);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
-.sg{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-.cfg{background:#fff;border:1px solid var(--ln);border-radius:6px;padding:28px}
-.cfg fieldset{border:0;margin-bottom:22px}
-.cfg legend{font-weight:700;margin-bottom:10px}
-.seg{display:grid;grid-template-columns:repeat(var(--n,3),1fr);border:1px solid var(--ln);border-radius:4px;overflow:hidden}
+/* 3. prenumerata obok zdjęcia */
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;background:var(--bg2)}
+.split .pic{position:relative;overflow:hidden;min-height:60vh}
+.split .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 50%}
+.split .in{padding:clamp(60px,8vw,120px) clamp(28px,5vw,88px);display:flex;flex-direction:column;justify-content:center}
+.split h2{font-size:clamp(40px,4.8vw,78px)}
+.why{list-style:none;margin:28px 0 30px;display:grid;gap:12px;color:var(--mu)}
+.why li{padding-left:22px;position:relative}
+.why li:before{content:"";position:absolute;left:0;top:.7em;width:10px;height:2px;background:var(--cu)}
+.cfg fieldset{border:0;margin-bottom:18px}
+.cfg legend{font-weight:700;margin-bottom:8px;font-size:15px}
+.seg{display:grid;grid-template-columns:repeat(var(--n,3),1fr);border:1px solid var(--ln);border-radius:3px;overflow:hidden}
 .seg label{position:relative;cursor:pointer}
 .seg input{position:absolute;opacity:0}
-.seg span{display:block;text-align:center;padding:12px 8px;font-size:15px;border-left:1px solid var(--ln);line-height:1.25}
+.seg span{display:block;text-align:center;padding:11px 6px;font-size:15px;border-left:1px solid var(--ln);line-height:1.25}
 .seg label:first-child span{border-left:0}
 .seg span small{display:block;color:var(--mu);font-size:12px}
-.seg input:checked+span{background:var(--g);color:#fff}
-.seg input:checked+span small{color:#b5b8bc}
-.seg input:focus-visible+span{outline:2px solid var(--ro);outline-offset:-2px}
-.sum{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--pa2);padding-top:20px;gap:16px;flex-wrap:wrap}
-.sum b{font-stretch:80%;font-size:40px;font-weight:800;line-height:1}
-.sum s{color:var(--mu);font-size:17px;margin-left:8px}
-.sum p{font-size:14px;color:var(--mu);margin-top:6px}
-.why{list-style:none;margin-top:30px;display:grid;gap:16px}
-.why li{padding-left:22px;position:relative}
-.why li:before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;background:var(--ro)}
+.seg input:checked+span{background:var(--cr);color:var(--bg)}
+.seg input:checked+span small{color:#6d6259}
+.seg input:focus-visible+span{outline:2px solid var(--cu);outline-offset:-2px}
+.sum{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--ln);padding-top:20px;gap:16px;flex-wrap:wrap}
+.sum b{font-stretch:80%;font-size:46px;font-weight:800;line-height:1}
+.sum s{color:var(--mu);font-size:18px;margin-left:8px}
+.sum p{font-size:14px;color:var(--mu);margin-top:8px;max-width:30em}
 
-/* tydzień palarni */
-.wk{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.wk figure{background:#fff;border:1px solid var(--ln);border-radius:6px;overflow:hidden}
-.wk img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.wk figcaption{padding:18px 20px 22px}
-.wk h3{font-size:24px;margin-bottom:8px}
-.wk h3 span{color:var(--ro)}
-.wk p{font-size:15px;color:var(--mu)}
+/* 4. tydzień w dużych kadrach */
+.wk{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.wk figure{position:relative;aspect-ratio:3/4;overflow:hidden}
+.wk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.wk figure:hover img{transform:scale(1.05)}
+.wk figure:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,14,11,.92) 0%,rgba(18,14,11,0) 60%)}
+.wk figcaption{position:absolute;z-index:2;left:24px;right:24px;bottom:24px}
+.wk h3{font-size:32px;margin-bottom:8px}
+.wk h3 span{display:block;color:var(--cu);font-size:16px;font-stretch:100%;font-weight:700;letter-spacing:0;margin-bottom:6px}
+.wk p{font-size:14.5px;color:rgba(239,231,220,.8)}
 
-/* hurt */
-.b2b{background:var(--g);color:#fff}
-.b2b .lead{color:#b5b8bc}
-.bg2{display:grid;grid-template-columns:1.1fr 1fr;gap:56px}
-.who{display:grid;gap:0;margin-top:34px;border-top:1px solid #36383c}
-.who div{padding:20px 0;border-bottom:1px solid #36383c;display:grid;grid-template-columns:180px 1fr;gap:20px}
-.who b{font-stretch:80%;font-size:24px;font-weight:800;line-height:1.1}
-.who p{color:#b5b8bc;font-size:15px}
-form.f{background:var(--g2);border:1px solid #3a3c40;border-radius:6px;padding:28px;display:grid;gap:14px;align-content:start}
-form.f h3{font-size:30px;margin-bottom:4px}
-form.f label{display:grid;gap:6px;font-size:14px;color:#c9cbce}
-form.f input,form.f select{height:48px;border:1px solid #45484d;background:var(--g);border-radius:4px;padding:0 14px;color:#fff;font-size:16px}
-form.f input:focus,form.f select:focus{outline:2px solid #e8743f;outline-offset:0;border-color:transparent}
-form.f small{color:#8e9196;font-size:13px}
-.okmsg{display:none;background:#21402a;border:1px solid #2f6b3a;color:#cfe9d4;padding:14px;border-radius:4px;font-size:15px}
+/* 5. hurt na zdjęciu */
+.b2b{position:relative;overflow:hidden}
+.b2b>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.b2b:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,14,11,.95) 0%,rgba(18,14,11,.82) 50%,rgba(18,14,11,.55) 100%)}
+.b2b .w{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:start}
+.who{margin-top:34px;border-top:1px solid var(--ln)}
+.who div{padding:20px 0;border-bottom:1px solid var(--ln);display:grid;grid-template-columns:190px 1fr;gap:20px}
+.who b{font-stretch:80%;font-size:26px;font-weight:800;line-height:1.1}
+.who p{color:var(--mu);font-size:15px}
+form.f{background:rgba(18,14,11,.72);backdrop-filter:blur(10px);border:1px solid var(--ln);border-radius:4px;padding:30px;display:grid;gap:14px}
+form.f h3{font-size:36px}
+form.f label{display:grid;gap:6px;font-size:14px;color:var(--mu)}
+form.f input,form.f select{height:50px;border:1px solid var(--ln);background:rgba(239,231,220,.06);border-radius:3px;padding:0 14px;color:var(--cr);font-size:16px}
+form.f select option{color:#111}
+form.f input:focus,form.f select:focus{outline:2px solid var(--cu);border-color:transparent}
+form.f small{color:var(--mu);font-size:13px}
+.okmsg{display:none;background:rgba(127,191,138,.12);border:1px solid rgba(127,191,138,.5);color:#cfe9d4;padding:14px;border-radius:3px;font-size:15px}
 
-/* pytania */
-.faq{max-width:860px}
-details{border-top:1px solid var(--ln);padding:20px 0}
+/* pytania i stopka */
+.faq{max-width:900px}
+details{border-top:1px solid var(--ln);padding:22px 0}
 details:last-child{border-bottom:1px solid var(--ln)}
-summary{cursor:pointer;font-weight:700;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary{cursor:pointer;font-weight:700;font-size:20px;list-style:none;display:flex;justify-content:space-between;gap:20px}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"+";font-size:24px;line-height:1;color:var(--ro)}
+summary:after{content:"+";font-size:26px;line-height:1;color:var(--cu)}
 details[open] summary:after{content:"−"}
-details p{color:var(--mu);margin-top:10px;max-width:60ch}
-
-/* stopka */
-footer{background:#111214;color:#9a9da2;padding:56px 0 30px;font-size:15px}
+details p{color:var(--mu);margin-top:10px;max-width:62ch}
+footer{border-top:1px solid var(--ln);color:var(--mu);padding:60px 0 30px;font-size:15px}
 .fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
-footer h4{color:#fff;font-size:15px;margin-bottom:10px}
+footer h4{color:var(--cr);font-size:15px;margin-bottom:10px}
 footer p,footer a{display:block;line-height:1.8}
-footer a:hover{color:#fff}
-.fb{border-top:1px solid #2a2c2f;margin-top:40px;padding-top:20px;font-size:13px}
+footer a:hover{color:var(--cr)}
+.fb{border-top:1px solid var(--ln);margin-top:40px;padding-top:20px;font-size:13px}
 
 /* koszyk */
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s;z-index:50}
-.dr{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--pa);z-index:51;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s;z-index:50}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg2);z-index:51;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column;border-left:1px solid var(--ln)}
 .open .ov{opacity:1;visibility:visible;transition:opacity .25s}
 .open .dr{transform:none}
 .dh{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--ln)}
-.dh h3{font-size:28px}
-.dh button{border:0;background:none;font-size:28px;cursor:pointer;line-height:1}
+.dh h3{font-size:32px}
+.dh button{border:0;background:none;font-size:30px;cursor:pointer;line-height:1}
 .dl{flex:1;overflow:auto;padding:8px 22px}
-.li{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--ln)}
-.li i{width:44px;height:56px;border-radius:3px}
+.li{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--ln)}
+.li i{width:40px;height:52px;border-radius:2px}
 .li b{display:block;font-size:15px}.li small{color:var(--mu);font-size:13px}
 .li button{border:0;background:none;color:var(--mu);cursor:pointer;font-size:13px;text-decoration:underline}
 .empty{color:var(--mu);padding:30px 0}
 .df{padding:20px 22px;border-top:1px solid var(--ln);display:grid;gap:12px}
 .free{font-size:14px;color:var(--mu)}
-.free i{display:block;height:6px;background:var(--pa2);border-radius:3px;margin-top:6px;overflow:hidden}
+.free i{display:block;height:5px;background:rgba(239,231,220,.12);margin-top:6px;overflow:hidden}
 .free i b{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
 .tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--g);color:#fff;padding:14px 20px;border-radius:4px;z-index:60;transition:transform .3s,visibility 0s .3s;font-size:15px;visibility:hidden}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--cr);color:var(--bg);padding:14px 20px;border-radius:3px;z-index:60;transition:transform .3s,visibility 0s .3s;font-size:15px;font-weight:600;visibility:hidden}
 .toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .3s}
 
-@media (max-width:1060px){.shop,.wk{grid-template-columns:1fr 1fr}nav{display:none}.hb{justify-content:space-between}}
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1100px){nav{display:none}.hb{justify-content:space-between}.cr{grid-template-columns:100px 1fr 1fr;row-gap:18px}.cr .buy{grid-column:2/-1}.bag{width:100px}.wk{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){
- .hg{grid-template-columns:1fr;min-height:0}
- .hm{order:-1;height:46vh;min-height:280px;margin:0 -24px}
- .ht{padding:34px 0 44px}
- .roast{grid-template-columns:1fr;margin-top:34px}
- .roast div,.roast div+div{padding:14px 0;border-left:0;border-bottom:1px solid #36383c}
- .sg,.bg2{grid-template-columns:1fr;gap:36px}
- .who div{grid-template-columns:1fr;gap:6px}
+ .w{width:calc(100% - 40px)}
+ .hero:after{background:linear-gradient(0deg,rgba(18,14,11,.95) 0%,rgba(18,14,11,.55) 50%,rgba(18,14,11,.2) 100%)}
+ .hc{bottom:170px}
+ .strip .w{grid-template-columns:1fr 1fr auto}
+ .strip div:nth-child(3){display:none}
+ .strip div{padding:14px 0}
+ .strip b{font-size:19px}
+ .vp{margin-left:12px}
+ .cr{grid-template-columns:80px 1fr;gap:16px 18px}.bag{width:80px}.bag i{font-size:15px}.bag span{display:none}
+ .cr>div:nth-child(3),.cr .buy{grid-column:1/-1}
+ .split{grid-template-columns:1fr;min-height:0}.split .pic{height:56vh;min-height:0}
+ .b2b .w{grid-template-columns:1fr;gap:40px}.who div{grid-template-columns:1fr;gap:6px}
  .fg{grid-template-columns:1fr 1fr}
 }
-@media (max-width:560px){
- .w{width:calc(100% - 32px)}.hm{margin:0 -16px}
- .shop,.wk{grid-template-columns:1fr}
- .hb2 .btn{flex:1}
- .cfg,form.f{padding:20px}
- .seg span{padding:11px 4px;font-size:14px}
- .fg{grid-template-columns:1fr}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:560px){.hb2 .btn{flex:1}.wk{grid-template-columns:1fr}.wk figure{aspect-ratio:4/5}.seg span{padding:10px 3px;font-size:14px}form.f{padding:22px}.fg{grid-template-columns:1fr}.hero .lead{font-size:16px;margin:18px 0 24px}.cartb{padding:0 12px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <div class="demo">Demo przygotowane przez <b>Emila Wiktorskiego</b>. Ranek to przykładowa palarnia: nazwa, adres, ceny i liczby są wymyślone.</div>
 
-<header>
+<header id="hd">
  <div class="w hb">
   <a class="logo" href="#start" aria-label="Ranek, na początek">
-   <svg viewBox="0 0 80 52" fill="none" stroke="#e8743f" stroke-width="4" stroke-linecap="round"><path d="M14 40a26 26 0 0 1 52 0"/><path d="M40 4v6M17 13l4 4M63 13l-4 4M4 48h72"/></svg>
+   <svg viewBox="0 0 80 52" fill="none" stroke="#d0783f" stroke-width="4" stroke-linecap="round"><path d="M14 40a26 26 0 0 1 52 0"/><path d="M40 4v6M17 13l4 4M63 13l-4 4M4 48h72"/></svg>
    Ranek
   </a>
-  <nav aria-label="Menu">
-   <a href="#kawy">Kawy</a><a href="#prenumerata">Prenumerata</a><a href="#tydzien">Jak palimy</a><a href="#hurt">Dla kawiarni i biur</a><a href="#pytania">Pytania</a>
-  </nav>
+  <nav aria-label="Menu"><a href="#kawy">Kawy</a><a href="#prenumerata">Prenumerata</a><a href="#tydzien">Jak palimy</a><a href="#hurt">Dla kawiarni i biur</a><a href="#pytania">Pytania</a></nav>
   <button class="cartb" id="cb" type="button">Koszyk <span id="cn">0</span></button>
  </div>
 </header>
 
 <main>
 <div class="hero" id="start">
- <div class="w hg">
-  <div class="ht">
-   <h1>Palimy we wtorek.<br><span>U Ciebie w czwartek.</span></h1>
-   <p class="lead">Ranek to mała palarnia w Toruniu. Palimy partie po 12 kg, pakujemy tego samego dnia i od razu wysyłamy. Kawa nie leży w magazynie ani na półce w markecie.</p>
-   <div class="hb2"><a class="btn r" href="#kawy">Kup kawę</a><a class="btn o" href="#prenumerata">Prenumerata</a></div>
-   <div class="roast">
-    <div class="live"><b id="nextRoast">wtorek</b><span>najbliższe palenie</span></div>
-    <div><b id="deadline">pon. 23:59</b><span>zamówienia do tej partii</span></div>
-    <div><b>od 120 zł</b><span>darmowa wysyłka</span></div>
-   </div>
-  </div>
-  <div class="hm">
-   <video id="hv" muted loop playsinline preload="auto" poster="vid/hero.jpg" aria-label="Świeżo upalona kawa wysypuje się z pieca na sito chłodzące">
-    <source src="vid/hero-m.mp4" type="video/mp4" media="(max-width: 860px)">
-    <source src="vid/hero.mp4" type="video/mp4">
-   </video>
-   <button class="vp" id="vp" type="button" aria-label="Zatrzymaj film">Pauza</button>
-  </div>
+ <video id="hv" muted loop playsinline preload="auto" poster="vid/hero.jpg" aria-label="Świeżo upalona kawa wysypuje się z pieca na sito chłodzące">
+  <source src="vid/hero-m.mp4" type="video/mp4" media="(max-width: 860px)">
+  <source src="vid/hero.mp4" type="video/mp4">
+ </video>
+ <div class="hc w">
+  <h1>Palimy we wtorek.<br><span>U Ciebie w czwartek.</span></h1>
+  <p class="lead">Mała palarnia w Toruniu. Palimy partie po 12 kg, pakujemy tego samego dnia i od razu wysyłamy. Kawa nie leży w magazynie ani na półce w markecie.</p>
+  <div class="hb2"><a class="btn c" href="#kawy">Kup kawę</a><a class="btn o" href="#prenumerata">Prenumerata</a></div>
  </div>
+ <div class="strip"><div class="w">
+  <div class="live"><b id="nextRoast">wtorek</b><span>najbliższe palenie</span></div>
+  <div><b id="deadline">pon.</b><span>zamówienia do tej partii</span></div>
+  <div><b>od 120 zł</b><span>darmowa wysyłka</span></div>
+  <button class="vp" id="vp" type="button" aria-label="Zatrzymaj film">Pauza</button>
+ </div></div>
 </div>
 
 <section id="kawy">
  <div class="w">
-  <div class="sh">
+  <div class="sh rv">
    <h2>Kawy z najbliższej partii</h2>
    <p class="lead">Na każdej paczce jest data palenia. Wybierz ziarno albo mielenie pod swój sposób parzenia, zmielimy tuż przed pakowaniem.</p>
   </div>
-  <div class="shop" id="shop"></div>
+  <div class="cof" id="shop"></div>
   <div class="ship"><span><b>InPost i kurier</b> 13,99 zł</span><span><b>Odbiór w palarni</b> za darmo</span><span><b>Od 120 zł</b> wysyłka gratis</span></div>
  </div>
 </section>
 
-<section class="sub" id="prenumerata">
- <div class="w sg">
-  <div>
-   <h2>Prenumerata, czyli świeża paczka bez pamiętania</h2>
-   <p class="lead" style="margin-top:22px">Ustawiasz raz, a my wysyłamy kawę prosto z palenia co dwa albo co cztery tygodnie. Każda dostawa jest 10% taniej.</p>
-   <ul class="why">
-    <li>Paczka wychodzi w dniu palenia, więc dostajesz kawę 2 dni po upaleniu.</li>
-    <li>Wysyłka w prenumeracie zawsze za darmo.</li>
-    <li>Pauzujesz, zmieniasz kawę albo rezygnujesz jednym kliknięciem w mailu. Bez okresu wypowiedzenia.</li>
-   </ul>
-  </div>
+<div class="photo">
+ <img src="img/ziarno.webp" alt="Upalone ziarno na sicie chłodzącym" loading="lazy" data-par>
+ <div class="w rv">
+  <h2>Pół godziny temu to ziarno było jeszcze zielone.</h2>
+  <p>Każdą partię palimy osobno i zapisujemy jej profil. Dzięki temu kolejna paczka smakuje tak samo jak poprzednia.</p>
+ </div>
+</div>
+
+<div class="split" id="prenumerata">
+ <div class="pic"><img src="img/cup.webp" alt="Świeżo upalona kawa wysypuje się z pieca" loading="lazy" style="object-position:70% 50%"></div>
+ <div class="in">
+  <h2 class="rv">Prenumerata, czyli świeża paczka bez pamiętania</h2>
+  <ul class="why rv">
+   <li>Paczka wychodzi w dniu palenia, dostajesz kawę 2 dni po upaleniu.</li>
+   <li>Każda dostawa 10% taniej, wysyłka zawsze za darmo.</li>
+   <li>Pauzujesz albo rezygnujesz jednym kliknięciem w mailu.</li>
+  </ul>
   <form class="cfg" id="cfg" onsubmit="return false">
    <fieldset><legend>Jaka kawa?</legend>
     <div class="seg" style="--n:2">
@@ -293,45 +304,44 @@ footer a:hover{color:#fff}
     </div></fieldset>
    <div class="sum">
     <div><b id="sp">44 zł</b><p id="sd">za dostawę</p></div>
-    <button class="btn r" type="button" id="sb">Zamów prenumeratę</button>
+    <button class="btn c" type="button" id="sb">Zamów prenumeratę</button>
    </div>
   </form>
  </div>
-</section>
+</div>
 
-<section id="tydzien">
- <div class="w">
-  <div class="sh">
-   <h2>Tak wygląda tydzień w palarni</h2>
-   <p class="lead">Jedna partia, jeden dzień palenia. Dzięki temu wiesz dokładnie, kiedy Twoja kawa wyszła z pieca.</p>
-  </div>
-  <div class="wk">
-   <figure><img src="img/beans.webp" alt="Zielone ziarno wsypywane do lejka pieca" loading="lazy"><figcaption><h3><span>Poniedziałek.</span> Ważenie</h3><p>Odważamy zielone ziarno pod zamówienia z całego tygodnia. Nie palimy na zapas.</p></figcaption></figure>
-   <figure><img src="img/palenie.webp" alt="Upalona kawa na sicie chłodzącym" loading="lazy" style="object-position:70% 50%"><figcaption><h3><span>Wtorek rano.</span> Palenie</h3><p>Partie po 12 kg. Każdy profil palenia zapisujemy, żeby następna partia smakowała tak samo.</p></figcaption></figure>
-   <figure><img src="img/pour.webp" alt="Degustacja partii kawy w miseczkach" loading="lazy"><figcaption><h3><span>Wtorek, południe.</span> Cupping</h3><p>Z każdej partii pięć miseczek, 93°C, 4 minuty. Jeśli smak odbiega od poprzedniej, partia nie idzie do sprzedaży.</p></figcaption></figure>
-   <figure><img src="img/bag.webp" alt="Pakowanie kawy do papierowych torebek na wadze" loading="lazy"><figcaption><h3><span>Wtorek, popołudnie.</span> Wysyłka</h3><p>Mielenie, pakowanie z datą palenia i nadanie paczek. Kurier odbiera o 17:00.</p></figcaption></figure>
-  </div>
+<section id="tydzien" style="padding-bottom:0">
+ <div class="w"><div class="sh rv">
+  <h2>Tak wygląda tydzień w palarni</h2>
+  <p class="lead">Jedna partia, jeden dzień palenia. Wiesz dokładnie, kiedy Twoja kawa wyszła z pieca.</p>
+ </div></div>
+ <div class="wk">
+  <figure><img src="img/beans.webp" alt="Zielone ziarno wsypywane do lejka pieca" loading="lazy" style="object-position:70% 50%"><figcaption><h3><span>Poniedziałek</span>Ważenie</h3><p>Odważamy zielone ziarno pod zamówienia z całego tygodnia. Nie palimy na zapas.</p></figcaption></figure>
+  <figure><img src="img/palenie.webp" alt="Upalona kawa na sicie chłodzącym" loading="lazy" style="object-position:62% 50%"><figcaption><h3><span>Wtorek rano</span>Palenie</h3><p>Partie po 12 kg. Każdy profil palenia zapisujemy.</p></figcaption></figure>
+  <figure><img src="img/pour.webp" alt="Degustacja partii kawy w miseczkach" loading="lazy" style="object-position:40% 50%"><figcaption><h3><span>Wtorek, południe</span>Cupping</h3><p>Pięć miseczek, 93°C, 4 minuty. Jeśli smak odbiega od poprzedniej partii, nie idzie do sprzedaży.</p></figcaption></figure>
+  <figure><img src="img/bag.webp" alt="Pakowanie kawy z datą palenia" loading="lazy" style="object-position:30% 50%"><figcaption><h3><span>Wtorek, popołudnie</span>Wysyłka</h3><p>Mielenie, pakowanie z datą palenia i nadanie paczek. Kurier odbiera o 17:00.</p></figcaption></figure>
  </div>
 </section>
 
 <section class="b2b" id="hurt">
- <div class="w bg2">
-  <div>
+ <img src="vid/hero.jpg" alt="" loading="lazy">
+ <div class="w">
+  <div class="rv">
    <h2>Dla kawiarni, biur i sklepów</h2>
    <p class="lead" style="margin-top:22px">Palimy pod Twoje zużycie i trzymamy ten sam profil z partii na partię. Ceny hurtowe od 5 kg miesięcznie.</p>
    <div class="who">
     <div><b>Kawiarnie</b><p>Espresso i przelew w workach po 1 kg. Stały dzień dostawy, pomoc w ustawieniu młynka i receptury.</p></div>
     <div><b>Biura</b><p>Dostawa co tydzień albo co dwa tygodnie, faktura raz w miesiącu. Dobierzemy kawę do ekspresu, który już macie.</p></div>
-    <div><b>Sklepy i delikatesy</b><p>Paczki 250 g z datą palenia, na półkę z rotacją do 6 tygodni. Możliwa sprzedaż w komis na start.</p></div>
+    <div><b>Sklepy i delikatesy</b><p>Paczki 250 g z datą palenia, na półkę z rotacją do 6 tygodni.</p></div>
    </div>
   </div>
-  <form class="f" id="hf">
+  <form class="f rv" id="hf">
    <h3>Zamów darmowe próbki</h3>
-   <p style="color:#b5b8bc;font-size:15px">Wyślemy 3 kawy po 100 g i cennik hurtowy. Odpisujemy w ciągu jednego dnia roboczego.</p>
+   <p style="color:var(--mu);font-size:15px">Wyślemy 3 kawy po 100 g i cennik hurtowy. Odpisujemy w ciągu jednego dnia roboczego.</p>
    <label>Nazwa firmy<input name="firma" required autocomplete="organization"></label>
    <label>Ile kawy zużywacie w miesiącu?<select name="kg"><option>do 5 kg</option><option>5 do 15 kg</option><option>15 do 40 kg</option><option>ponad 40 kg</option></select></label>
    <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
-   <button class="btn r" type="submit">Wyślij prośbę o próbki</button>
+   <button class="btn c" type="submit">Wyślij prośbę o próbki</button>
    <div class="okmsg" id="hok">Dziękujemy. To demo, więc nic nie zostało wysłane. W prawdziwym sklepie prośba trafi na maila palarni.</div>
    <small>Twoje dane wykorzystamy tylko do odpowiedzi na tę prośbę.</small>
   </form>
@@ -340,11 +350,11 @@ footer a:hover{color:#fff}
 
 <section id="pytania">
  <div class="w faq">
-  <h2 style="margin-bottom:34px">Pytania przed zamówieniem</h2>
+  <h2 class="rv" style="margin-bottom:40px">Pytania przed zamówieniem</h2>
   <details open><summary>Kiedy dostanę kawę?</summary><p>Zamówienia złożone do poniedziałku do 23:59 trafiają do wtorkowej partii. Wysyłamy we wtorek po południu, paczka zwykle dochodzi w czwartek.</p></details>
-  <details><summary>Jak długo kawa jest świeża?</summary><p>Najlepiej smakuje od 5 do 30 dni od palenia. Mielona szybciej traci aromat, dlatego mielimy dopiero w dniu wysyłki, a jeśli masz młynek, polecamy ziarno.</p></details>
+  <details><summary>Jak długo kawa jest świeża?</summary><p>Najlepiej smakuje od 5 do 30 dni od palenia. Mielona szybciej traci aromat, dlatego mielimy dopiero w dniu wysyłki. Jeśli masz młynek, polecamy ziarno.</p></details>
   <details><summary>Które mielenie wybrać?</summary><p>Espresso do ekspresu kolbowego, przelew do dripa, Chemexa i ekspresu przelewowego, kawiarka do kawiarki. Nie wiesz? Napisz, jak parzysz, a doradzimy.</p></details>
-  <details><summary>Mogę odebrać zamówienie na miejscu?</summary><p>Tak. Wybierz odbiór w palarni, a paczka będzie czekać od wtorku od 16:00. Palarnia jest otwarta od poniedziałku do piątku, od 8:00 do 16:00.</p></details>
+  <details><summary>Mogę odebrać zamówienie na miejscu?</summary><p>Tak. Wybierz odbiór w palarni, paczka czeka od wtorku od 16:00. Palarnia jest otwarta od poniedziałku do piątku, od 8:00 do 16:00.</p></details>
  </div>
 </section>
 </main>
@@ -352,7 +362,7 @@ footer a:hover{color:#fff}
 <footer>
  <div class="w">
   <div class="fg">
-   <div><a class="logo" href="#start" style="color:#fff;margin-bottom:10px"><svg viewBox="0 0 80 52" fill="none" stroke="#e8743f" stroke-width="4" stroke-linecap="round"><path d="M14 40a26 26 0 0 1 52 0"/><path d="M40 4v6M17 13l4 4M63 13l-4 4M4 48h72"/></svg>Ranek</a><p>Palarnia kawy w Toruniu. Palimy w każdy wtorek od 2019 roku.</p></div>
+   <div><a class="logo" href="#start" style="margin-bottom:10px"><svg viewBox="0 0 80 52" fill="none" stroke="#d0783f" stroke-width="4" stroke-linecap="round"><path d="M14 40a26 26 0 0 1 52 0"/><path d="M40 4v6M17 13l4 4M63 13l-4 4M4 48h72"/></svg>Ranek</a><p>Palarnia kawy w Toruniu. Palimy w każdy wtorek.</p></div>
    <div><h4>Palarnia</h4><p>ul. Ciepła 7<br>87-100 Toruń<br>pon. do pt. 8:00 do 16:00</p></div>
    <div><h4>Kontakt</h4><a href="tel:+48600123456">600 123 456</a><a href="mailto:hej@ranek.example">hej@ranek.example</a><a href="#">Instagram</a></div>
    <div><h4>Sklep</h4><a href="#kawy">Kawy</a><a href="#prenumerata">Prenumerata</a><a href="#hurt">Hurt</a><a href="#pytania">Dostawa i zwroty</a></div>
@@ -368,80 +378,70 @@ footer a:hover{color:#fff}
  <div class="df">
   <div class="free" id="fr"></div>
   <div class="tot"><span>Razem</span><span id="tt">0 zł</span></div>
-  <button class="btn r" type="button" id="co">Przejdź do kasy</button>
+  <button class="btn c" type="button" id="co">Przejdź do kasy</button>
  </div>
 </aside>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 (function(){
-var $=function(s){return document.querySelector(s)};
+var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
 var zl=function(v){return v.toFixed(2).replace('.',',').replace(',00','')+' zł'};
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var C=[
- {id:'et',t:'Etiopia',o:'Yirgacheffe, myta',n:'bergamotka, jaśmin, miód',l:1,u:'przelew i aeropress',c:'#c08a2e',p:54},
- {id:'ko',t:'Kolumbia',o:'Huila, myta',n:'czekolada, karmel, czerwone jabłko',l:3,u:'przelew i espresso',c:'#a2452a',p:49},
- {id:'br',t:'Brazylia',o:'Cerrado, naturalna',n:'orzech laskowy, kakao, toffi',l:4,u:'espresso i kawiarka',c:'#5b3a29',p:45},
- {id:'bl',t:'Blend Ranek',o:'Brazylia i Kolumbia',n:'mleczna czekolada, daktyl',l:4,u:'espresso z mlekiem',c:'#2d3a33',p:52}
+ {t:'Etiopia',o:'Yirgacheffe, obróbka myta',n:'bergamotka, jaśmin, miód',l:1,u:'przelew i aeropress',c:['#d9a441','#a8741f'],p:54},
+ {t:'Kolumbia',o:'Huila, obróbka myta',n:'czekolada, karmel, czerwone jabłko',l:3,u:'przelew i espresso',c:['#c0563a','#8e3420'],p:49},
+ {t:'Brazylia',o:'Cerrado, obróbka naturalna',n:'orzech laskowy, kakao, toffi',l:4,u:'espresso i kawiarka',c:['#7a4a33','#4f2d1d'],p:45},
+ {t:'Blend Ranek',o:'Brazylia i Kolumbia',n:'mleczna czekolada, daktyl',l:4,u:'espresso z mlekiem',c:['#3f5547','#25352b'],p:52}
 ];
-var SZ={'250 g':1,'1 kg':3.6};
-/* najbliższy wtorek */
-var d=new Date(),day=d.getDay(),add=(2-day+7)%7;if(add===0&&d.getHours()>=6)add=7;
-var t=new Date(d);t.setDate(d.getDate()+add);
-var mon=new Date(t);mon.setDate(t.getDate()-1);
+var SZ={'250 g':1,'1 kg':3.6},LV=['','jasne','jasne','średnie','średnio ciemne','ciemne'];
+var d=new Date(),add=(2-d.getDay()+7)%7;if(add===0&&d.getHours()>=6)add=7;
+var t=new Date(d);t.setDate(d.getDate()+add);var mon=new Date(t);mon.setDate(t.getDate()-1);var th=new Date(t);th.setDate(t.getDate()+2);
 var f=function(x){return x.getDate()+'.'+(x.getMonth()+1)};
-$('#nextRoast').textContent='wtorek '+f(t);
-$('#deadline').textContent='do pon. '+f(mon);
-var th=new Date(t);th.setDate(t.getDate()+2);
+$('#nextRoast').textContent='wtorek '+f(t);$('#deadline').textContent='do pon. '+f(mon);
 
-$('#shop').innerHTML=C.map(function(k){
- return '<article class="p"><div class="top" style="background:'+k.c+'"><small>'+k.o+'</small><h3>'+k.t+'</h3></div><div class="bd">'+
- '<div class="notes">'+k.n+'</div>'+
- '<div class="lvl">Stopień palenia: '+['','jasne','jasne','średnie','średnio ciemne','ciemne'][k.l]+'<i>'+[1,2,3,4,5].map(function(i){return '<b class="'+(i<=k.l?'on':'')+'"></b>'}).join('')+'</i></div>'+
- '<div class="fact">Najlepsza do: <b>'+k.u+'</b><br>Palona: <b>wtorek '+f(t)+'</b></div>'+
- '<div class="opt"><select aria-label="Mielenie '+k.t+'" data-m><option>Ziarno</option><option>Espresso</option><option>Przelew</option><option>Kawiarka</option></select><select aria-label="Wielkość paczki '+k.t+'" data-s><option>250 g</option><option>1 kg</option></select></div>'+
- '<div class="buy"><b data-p>'+zl(k.p)+'</b><button class="btn k" type="button" data-add="'+k.id+'">Do koszyka</button></div></div></article>'}).join('');
-
-[].forEach.call(document.querySelectorAll('.p'),function(el,i){
- var s=el.querySelector('[data-s]');s.onchange=function(){el.querySelector('[data-p]').textContent=zl(Math.round(C[i].p*SZ[s.value]))};
-});
+$('#shop').innerHTML=C.map(function(k,i){
+ return '<article class="cr rv"><div class="bag" style="background:linear-gradient(160deg,'+k.c[0]+','+k.c[1]+')"><span>Ranek · 250 g</span><i>'+k.t+'</i></div>'+
+ '<div><h3>'+k.t+'</h3><p class="o">'+k.o+'</p><div class="lvl">Stopień palenia: '+LV[k.l]+'<i>'+[1,2,3,4,5].map(function(j){return '<b class="'+(j<=k.l?'on':'')+'"></b>'}).join('')+'</i></div></div>'+
+ '<div><p class="n">'+k.n+'</p><p class="u">Najlepsza do: <b>'+k.u+'</b><br>Palona: <b>wtorek '+f(t)+'</b></p></div>'+
+ '<div class="buy"><b data-p>'+zl(k.p)+'</b><div class="opt"><select aria-label="Mielenie '+k.t+'" data-m><option>Ziarno</option><option>Espresso</option><option>Przelew</option><option>Kawiarka</option></select><select aria-label="Wielkość paczki '+k.t+'" data-s><option>250 g</option><option>1 kg</option></select><button class="btn c" type="button" data-add="'+i+'">Do koszyka</button></div></div></article>'}).join('');
+[].forEach.call($$('.cr'),function(el,i){var s=el.querySelector('[data-s]');s.onchange=function(){el.querySelector('[data-p]').textContent=zl(Math.round(C[i].p*SZ[s.value]))}});
 
 var cart=[];
-function toast(m){var e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},2200)}
+function toast(m){var e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},2400)}
 function render(){
- var n=0,sum=0;cart.forEach(function(x){n+=x.q;sum+=x.p*x.q});
- $('#cn').textContent=n;
- $('#dl').innerHTML=cart.length?cart.map(function(x,i){return '<div class="li"><i style="background:'+x.c+'"></i><div><b>'+x.t+(x.q>1?' × '+x.q:'')+'</b><small>'+x.d+'</small><br><button type="button" data-rm="'+i+'">Usuń</button></div><b>'+zl(x.p*x.q)+'</b></div>'}).join(''):'<p class="empty">Koszyk jest pusty. Kawy z najbliższej partii znajdziesz wyżej.</p>';
- var left=120-sum;
- $('#fr').innerHTML=(sum===0?'Darmowa wysyłka od 120 zł.':left>0?'Do darmowej wysyłki brakuje '+zl(left)+'.':'Masz darmową wysyłkę.')+'<i><b style="width:'+Math.min(100,sum/120*100)+'%"></b></i>';
- $('#tt').textContent=zl(sum);
-}
-function open(){document.body.classList.add('open')}
-function close(){document.body.classList.remove('open')}
+ var n=0,sum=0;cart.forEach(function(x){n+=x.q;sum+=x.p*x.q});$('#cn').textContent=n;
+ $('#dl').innerHTML=cart.length?cart.map(function(x,i){return '<div class="li"><i style="background:'+x.c+'"></i><div><b>'+x.t+(x.q>1?' × '+x.q:'')+'</b><small>'+x.d+'</small><br><button type="button" data-rm="'+i+'">Usuń</button></div><b>'+zl(x.p*x.q)+'</b></div>'}).join(''):'<p class="empty">Koszyk jest pusty.</p>';
+ var left=120-sum;$('#fr').innerHTML=(sum===0?'Darmowa wysyłka od 120 zł.':left>0?'Do darmowej wysyłki brakuje '+zl(left)+'.':'Masz darmową wysyłkę.')+'<i><b style="width:'+Math.min(100,sum/120*100)+'%"></b></i>';
+ $('#tt').textContent=zl(sum)}
 document.addEventListener('click',function(e){
  var a=e.target.closest('[data-add]');
- if(a){var el=a.closest('.p'),k=C.filter(function(x){return x.id===a.getAttribute('data-add')})[0],m=el.querySelector('[data-m]').value,s=el.querySelector('[data-s]').value,d=s+', '+m.toLowerCase()+', palona '+f(t);
-  var ex=cart.filter(function(x){return x.t===k.t&&x.d===d})[0];if(ex)ex.q++;else cart.push({t:k.t,d:d,p:Math.round(k.p*SZ[s]),c:k.c,q:1});
-  render();toast(k.t+' w koszyku. Wyślemy we wtorek '+f(t)+'.');return}
- var r=e.target.closest('[data-rm]');if(r){cart.splice(+r.getAttribute('data-rm'),1);render()}
-});
-$('#cb').onclick=open;$('#ov').onclick=close;$('#dx').onclick=close;
-document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+ if(a){var el=a.closest('.cr'),k=C[+a.getAttribute('data-add')],m=el.querySelector('[data-m]').value,s=el.querySelector('[data-s]').value,dd=s+', '+m.toLowerCase()+', palona '+f(t),ex=cart.filter(function(x){return x.t===k.t&&x.d===dd})[0];
+  if(ex)ex.q++;else cart.push({t:k.t,d:dd,p:Math.round(k.p*SZ[s]),c:k.c[0],q:1});render();toast(k.t+' w koszyku. Wyślemy we wtorek '+f(t)+'.');return}
+ var r=e.target.closest('[data-rm]');if(r){cart.splice(+r.getAttribute('data-rm'),1);render()}});
+$('#cb').onclick=function(){document.body.classList.add('open')};
+$('#ov').onclick=$('#dx').onclick=function(){document.body.classList.remove('open')};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.body.classList.remove('open')});
 $('#co').onclick=function(){toast(cart.length?'To demo, kasa nie jest podłączona.':'Najpierw dodaj kawę do koszyka.')};
-
-function sub(){
- var q=+document.querySelector('[name=q]:checked').value,c=+document.querySelector('[name=c]:checked').value;
- var full=q===4?Math.round(49*3.6):49*q,pr=Math.round(full*.9);
- $('#sp').innerHTML=zl(pr)+'<s>'+zl(full)+'</s>';
- $('#sd').textContent='za dostawę, '+(c===2?'co 2 tygodnie':'co 4 tygodnie')+'. Pierwsza paczka: wtorek '+f(t)+', u Ciebie około '+f(th)+'.';
-}
+function sub(){var q=+document.querySelector('[name=q]:checked').value,c=+document.querySelector('[name=c]:checked').value,full=q===4?Math.round(49*3.6):49*q,pr=Math.round(full*.9);
+ $('#sp').innerHTML=zl(pr)+'<s>'+zl(full)+'</s>';$('#sd').textContent='za dostawę, '+(c===2?'co 2 tygodnie':'co 4 tygodnie')+'. Pierwsza paczka: wtorek '+f(t)+', u Ciebie około '+f(th)+'.'}
 $('#cfg').onchange=sub;sub();
-var hv=$('#hv'),vp=$('#vp');
-function vset(on){if(on){var pr=hv.play();if(pr&&pr.catch)pr.catch(function(){vset(false)})}else hv.pause();vp.textContent=on?'Pauza':'Odtwórz film';vp.setAttribute('aria-label',on?'Zatrzymaj film':'Odtwórz film')}
-vp.onclick=function(){vset(hv.paused)};
-vset(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches));
 $('#sb').onclick=function(){toast('To demo. Tu klient przechodzi do płatności cyklicznej.')};
 $('#hf').onsubmit=function(e){e.preventDefault();$('#hok').style.display='block';this.querySelector('button').disabled=true};
 render();
+
+/* film */
+var hv=$('#hv'),vp=$('#vp');
+function vset(on){if(on){var pr=hv.play();if(pr&&pr.catch)pr.catch(function(){vset(false)})}else hv.pause();vp.textContent=on?'Pauza':'Odtwórz film';vp.setAttribute('aria-label',on?'Zatrzymaj film':'Odtwórz film')}
+vp.onclick=function(){vset(hv.paused)};vset(!reduce);
+
+/* nagłówek, pojawianie się sekcji, lekka paralaksa zdjęcia */
+var hd=$('#hd'),dm=$('.demo'),par=$$('[data-par]');
+function onScroll(){var y=scrollY;hd.classList.toggle('sc',y>40);hd.style.top=Math.max(0,dm.offsetHeight-y)+'px';
+ if(!reduce)[].forEach.call(par,function(im){var r=im.parentNode.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)im.style.transform='translateY('+((r.top/(innerHeight+r.height))*8)+'%)'})}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});[].forEach.call($$('.rv'),function(e){io.observe(e)})}
+else [].forEach.call($$('.rv'),function(e){e.classList.add('in')});
 })();
 </script>
 </body>
