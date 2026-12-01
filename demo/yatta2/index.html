@@ -384,6 +384,10 @@ body.hsv header .sr{opacity:0;visibility:hidden}
 .cv img.ci.z{object-fit:contain;background:#fff}
 .cv.hasimg{box-shadow:none;background:#eee!important}
 .cv.hasimg>span,.cv.hasimg>i{display:none}
+.pc .addb{display:block;width:100%;margin:0 0 10px;padding:8px 0;border:0;border-radius:8px;background:var(--r);color:#fff;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.pc .addb:hover{filter:brightness(1.1)}
+.zvol{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px;margin-bottom:14px}
+.zvol .cv{font-size:10px;padding:6px}
 </style>
 </head>
 <body>
@@ -407,7 +411,7 @@ body.hsv header .sr{opacity:0;visibility:hidden}
  <div><b>Yatta</b><a href="#/sklepy">Sklepy z mangą</a><a href="#/reader">YattaReader</a><a href="#/rodzic">dla Rodzica</a><a href="#/">Kontakt</a></div>
  <div><b>Informacje</b><a href="#/">Regulamin</a><a href="#/">Polityka cookies</a></div>
  <div><b>Obserwuj</b><a href="#/">Facebook: Yatta.pl</a><a href="#/">Instagram sklepów</a></div>
-</div><p style="margin-top:22px;font-size:12.5px;color:#888">Demo koncepcji sklepu Yatta.pl przygotował Emil Wiktorski, emilwiktorski.pl. Nie jest to oficjalny sklep. Tytuły należą do ich wydawców, okładki celowo pominięte.</p></div></footer>
+</div><p style="margin-top:22px;font-size:12.5px;color:#888">Demo koncepcji sklepu Yatta.pl przygotował Emil Wiktorski, emilwiktorski.pl. Nie jest to oficjalny sklep. Tytuły należą do ich wydawców, okładki wyświetlane ze strony yatta.pl.</p></div></footer>
 <div class="ov" id="ov"></div>
 <aside class="drawer" id="dr" aria-label="Koszyk"><div class="dh"><h3>Koszyk</h3><button id="dx" style="color:#fff;font-size:26px" aria-label="Zamknij">×</button></div><div class="li" id="dli"></div><div class="ft" id="dft"></div></aside>
 <div class="toast" id="toast"></div>
@@ -420,12 +424,17 @@ const COV={frieren:{1:'2023-04/1682328593_26386442.jpg',2:'2023-07/1688638744_03
  palac:{1:'2024-05/1715237424_09584485.jpg',2:'2024-09/1726482004_56119343.jpg',3:'2025-05/1747808775_3585977.jpg',4:'2025-08/1756280160_06996388.jpg',5:'2025-11/1763540282_22091725.jpg'},
  haikyu:{1:'2022-04/1649321038_69033688.jpg'},hanako:{25:'2026-10/1793091320_49446173.png'},
  'Moje szczęśliwe małżeństwo':{1:'2024-05/1715245150_02098172.jpg'}};
+COV['Brutal. Wyznania mordercy w policyjnym mundurze']={1:'2026-10/1792050427_78042653.jpg'};COV['Do boju, Nakamura!']={1:'2026-10/1793001348_39172861.jpg'};
+const PR={};function slug(x){return x.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 const ZIMG=['299632_1793713757','273520_1793800705','325177_1793788271','240237_1793800763','325185_1793794570','325174_1793785110','325193_1793800371','325144_1793711380'].map(x=>'zestawy/zestaw_'+x+'.png');
 function coverOf(s,v){if(s.zimg)return CDN+s.zimg;const m=COV[s.id||s.t];return m&&m[+v]?CDN+m[+v]:''}
 
 /* dane: tytuły z yatta.pl, ceny i rabaty przykładowe */
 const C=['#2e5d8a','#7a1f2b','#2f4f2f','#6a2c4a','#1d1b3a','#e26d1d','#24414f','#3b3b3b','#7a5c12','#11505c','#5b2a86','#a3312a'];
 let ci=0;const P=(t,o)=>Object.assign({t,c:C[(ci++)%C.length]},o||{});
+const BR=P('Brutal. Wyznania mordercy w policyjnym mundurze',{p:34.99,pp:29.74,age:'18+',a:'Kei Koga, Ryo Izawa',ds:'Śledczy z wydziału zabójstw, który po godzinach sam wymierza karę tym, którym udało się uniknąć wyroku. Thriller kryminalny dla dorosłych.'}),
+ NK=P('Do boju, Nakamura!',{p:29.99,pp:25.49,age:'16+',a:'Syundei',ds:'Komedia romantyczna o skrajnie nieśmiałym licealiście, który pierwszego dnia szkoły zakochuje się w koledze z klasy i nie potrafi wydusić do niego ani słowa.'});
+function plink(x,v){card({s:x,v});return '#/p/'+slug(x.t+' #'+pad(v))}
 const S=[
  {id:'frieren',t:'Frieren. U kresu drogi',a:'Kanehito Yamada, Tsukasa Abe',g:'fantasy, okruchy życia',age:'12+',n:15,c:['#2e5d8a','#9cc3e0'],p:34.99,anime:1,sp:[15],spp:64.99},
  {id:'hikaru',t:'Lato, kiedy umarł Hikaru',a:'Mokumokuren',g:'horror, dramat',age:'16+',n:9,c:['#2f4f2f','#c9d8a8'],p:29.99,anime:1,sp:[7],spp:64.99},
@@ -456,7 +465,7 @@ const ST=[['Warszawa','Al. Solidarności 83/89','00-144','696 822 237','yatta_so
 const CITIES=[...new Set(ST.map(x=>x[0]))],SHOPS=CITIES;
 const pl=(n,a,b,c)=>n+' '+(n===1?a:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?b:c);
 const ZS=[['Frieren. U kresu drogi #01-10',10,262.43,349.90,'frieren'],['Zapiski zielarki #01-10',10,262.43,349.90,'zielarki'],['Lato, kiedy umarł Hikaru #01-05',5,119.96,149.95,'hikaru'],['Zew nocy #01-05',5,116.76,145.95,'zew'],['Paląc z tobą na tyłach sklepu #01-05',5,139.96,174.95,'palac'],['Kindergarten Wars #01-10',10,220.43,293.90],['Wind Breaker #01-10',10,218.93,291.90],['Bocchi the Rock! #01-05',5,131.96,164.95]].map(([t,n,pp,full,id],i)=>({zs:1,t:'Zestaw '+t,s:id?ser(id):P(t.split(' #')[0],{}),n,pp,full,d:Math.round((1-pp/full)*100),img:ZIMG[i]}));
-function setCard(z){const full=z.full,p=z.pp;return `<a class="pc zs" href="#/" data-add='${JSON.stringify({t:z.t,p,c:z.s.c})}'><div class="im">${cv(Object.assign({},z.s,{zimg:z.img}),0,`<span class="disc">−${z.d}%</span><span class="zsn">${z.n} tomów</span>`)}</div><span class="lb ed">Zestaw</span><b>${z.t}</b><div class="pr">${zl(p)}<s>${zl(full)}</s></div><div class="st">wysyłka do 3 dni</div></a>`}
+function setCard(z){const full=z.full,p=z.pp,k=slug(z.t);PR[k]={zs:1,z,t:z.t,p,s:z.s};return `<a class="pc zs" href="#/p/${k}" data-add='${JSON.stringify({t:z.t,p,c:z.s.c})}'><div class="im">${cv(Object.assign({},z.s,{zimg:z.img}),0,`<span class="disc">−${z.d}%</span><span class="zsn">${z.n} tomów</span>`)}</div><button class="addb" type="button">Do koszyka</button><span class="lb ed">Zestaw</span><b>${z.t}</b><div class="pr">${zl(p)}<s>${zl(full)}</s></div><div class="st">wysyłka do 3 dni</div></a>`}
 function xmas(){const d=new Date(),y=d.getFullYear(),dd=t=>Math.ceil((t-d)/864e5),m=new Date(y,11,6),w=new Date(y,11,24);if(d<m)return 'Do Mikołajek zostało '+pl(dd(m),'dzień','dni','dni');if(d<w)return 'Do Wigilii zostało '+pl(dd(w),'dzień','dni','dni');return ''}
 const h2=t=>{const [a,b]=t.split('-');return a+':00 do '+b+':00'};
 function hrs(x){return (x[6]?'pon. do pt. '+h2(x[5])+', sob. '+h2(x[6]):'pon. do sob. '+h2(x[5]))+', niedz. zamknięte'}
@@ -499,8 +508,8 @@ function cv(s,v,extra){const c=s.c||['#333','#888'];const a=Array.isArray(c)?c:[
 function note(t){return `<div class="note">${t}</div>`}
 function priceOf(s,v,d){const b=(s.spp&&s.sp&&s.sp.includes(+v))?s.spp:(s.p||29.99);return d?b*(1-d/100):b}
 function card(it){if(it&&it.zs)return setCard(it);if(!it.s)it={s:it};const s=it.s,v=it.v,lb=it.lb||s.lb;const p=s.pp!=null?s.pp:priceOf(s,v,it.d),d=it.d||(s.pp!=null&&s.pp<s.p?Math.round((1-s.pp/s.p)*100):0);const key=(s.id||s.t)+v;
- const href=s.id?`#/m/${s.id}/${v||1}`:'#/';
- return `<a class="pc" href="${href}" data-add='${JSON.stringify({t:(s.t+(v?' #'+pad(v):'')),p:s.free?0:p,c:s.c})}'><div class="im">${cv(s,v,d?`<span class="disc">−${d}%</span>`:'')}</div>${lb?`<span class="lb ${lb[0]}">${lb[1]}</span>`:''}<b>${s.t}${v?' #'+pad(v):''}</b><div class="pr">${s.free?'gratis':zl(p)}${d?`<s>${zl(s.p)}</s>`:''}</div>${s.dt?`<div class="st2">dostawa najwcześniej ${s.dt}</div>`:s.k==='e-manga'?'<div class="st">od razu w YattaReader</div>':lb&&lb[0]==='pre'?'':'<div class="st">wysyłka do 3 dni</div>'}</a>`}
+ const nm=s.t+(v?' #'+pad(v):'');let href;if(s.id)href=`#/m/${s.id}/${v||1}`;else{const k=slug(nm);PR[k]={s,v,t:nm,p,d,lb};href='#/p/'+k}
+ return `<a class="pc" href="${href}" data-add='${JSON.stringify({t:(s.t+(v?' #'+pad(v):'')),p:s.free?0:p,c:s.c})}'><div class="im">${cv(s,v,d?`<span class="disc">−${d}%</span>`:'')}</div><button class="addb" type="button">Do koszyka</button>${lb?`<span class="lb ${lb[0]}">${lb[1]}</span>`:''}<b>${s.t}${v?' #'+pad(v):''}</b><div class="pr">${s.free?'gratis':zl(p)}${d?`<s>${zl(s.p)}</s>`:''}</div>${s.dt?`<div class="st2">dostawa najwcześniej ${s.dt}</div>`:s.k==='e-manga'?'<div class="st">od razu w YattaReader</div>':lb&&lb[0]==='pre'?'':'<div class="st">wysyłka do 3 dni</div>'}</a>`}
 function row(items,id){return `<div class="rwrap"><button class="arr l" data-sc="${id}" data-d="-1" aria-label="Wstecz">‹</button><div class="rowx" id="${id}">${items.map(card).join('')}</div><button class="arr r" data-sc="${id}" data-d="1" aria-label="Dalej">›</button></div>`}
 function polItems(){if(tab==='Wszystko')return [].concat(POL['Mangi'].slice(0,4),POL['Książki / Light Novel'].slice(0,1),POL['Figurki'].slice(0,1),POL['Gadżety'].slice(1,2),POL['Japonia'].slice(0,1),POL['Komiksy'].slice(0,1));return POL[tab]||[]}
 function shelf(){
@@ -508,7 +517,7 @@ function shelf(){
  return `<div class="n-ownl">${Object.keys(own).map(id=>{const x=ser(id),o=own[id],c=x.c,miss=x.n-o.length;return `<div class="n-own"><div class="n-shelf">${Array.from({length:x.n},(_,i)=>`<i class="${o.includes(i+1)?'h':''}" style="${o.includes(i+1)?`background:linear-gradient(180deg,${c[1]},${c[0]})`:''}"></i>`).join('')}</div><div><h3>Masz ${o.length} z ${x.n} tomów: ${x.t.split('.')[0]}</h3><p>${miss?`Brakuje Ci ${pl(miss,'tomu','tomów','tomów')}. Dobierzesz je jednym kliknięciem, bez szukania każdego osobno.`:'Masz całą serię. Damy znać, gdy wyjdzie kolejny tom.'}</p><div class="n-bar"><b style="width:${o.length/x.n*100}%"></b></div></div><a class="n-btn" href="#/s/${id}">Dobierz brakujące</a></div>`}).join('')}</div>`}
 function home(){
  const f=ser('frieren'),o=own.frieren||[],tick=['Zestawy świąteczne: rabaty do 25%',xmas(),'Darmowa dostawa od 150 zł','Odbiór w '+ST.length+' sklepach Yatta za 0 zł','Prenumerata: tom przed premierą albo w dniu premiery','Karty podarunkowe na dowolną kwotę od 20 zł'].filter(Boolean);
- const days=[['Pon','1.12',f,15,'Edycja specjalna'],['Wt','2.12',ser('hikaru'),9,'Prenumerata'],['Śr','3.12',ser('zew'),20,'Edycja specjalna'],['Czw','4.12',ser('hanako'),25,'z kalendarzem'],['Pt','5.12',P('Brutal',{p:32.99}),1,'Nowa seria'],['Sob','6.12',P('Do boju, Nakamura!',{p:29.99}),1,'Pierwszy tom']];
+ const days=[['Pon','1.12',f,15,'Edycja specjalna'],['Wt','2.12',ser('hikaru'),9,'Prenumerata'],['Śr','3.12',ser('zew'),20,'Edycja specjalna'],['Czw','4.12',ser('hanako'),25,'z kalendarzem'],['Pt','5.12',BR,1,'Nowa seria'],['Sob','6.12',NK,1,'Pierwszy tom']];
  const gen=[['Fantasy','fantasy','#cfe3f2'],['Horror','horror','#d5e2c4'],['Romans','romans','#f2d2dc'],['Kryminał','kryminał','#efe2c4'],['Sport','sport','#ffd9bf'],['Okruchy życia','okruchy','#e2ddf2'],['Akcja','akcja','#f6c9c4'],['Nadprzyrodzone','nadprzyrodzone','#d3ece9']];
  return `<div class="n-tick" aria-label="Aktualności"><div>${tick.concat(tick).map(t=>`<span>${t}</span>`).join('')}</div></div>
 <div class="w">
@@ -529,7 +538,7 @@ function home(){
  <section class="pan"><div class="ph"><h2>Twoja półka</h2><div class="n-vw" role="group" aria-label="Podgląd w demie"><button data-lg="1" class="${logged?'on':''}">Zalogowany</button><button data-lg="0" class="${logged?'':'on'}">Gość</button></div></div><div class="pb" id="shelf">${shelf()}</div></section>
  ${note('Półka powstaje z historii zamówień na koncie. Jeśli klient poda przy kasie konto programu partnerskiego, doliczają się też zakupy w sklepach. Gość widzi zaproszenie do logowania. Przełącznik nad półką jest tylko do pokazania obu wersji.')}
  <section class="pan band"><div class="ph"><h2>Premiery tego tygodnia</h2><a class="more" href="#/kategoria">Kalendarz premier ›</a></div><div class="pb">
-  <div class="n-week">${days.map(([d,dt,x,v,l],i)=>`<a class="n-day${i===0?' today':''}" href="${x.id?`#/m/${x.id}/${v}`:'#/kategoria'}"><h4>${d}<small>${dt}</small></h4>${cv(x,v)}<b>${x.t} #${pad(v)}</b><span>${l}</span></a>`).join('')}</div>
+  <div class="n-week">${days.map(([d,dt,x,v,l],i)=>`<a class="n-day${i===0?' today':''}" href="${x.id?`#/m/${x.id}/${v}`:plink(x,v)}"><h4>${d}<small>${dt}</small></h4>${cv(x,v)}<b>${x===BR?'Brutal':x.t} #${pad(v)}</b><span>${l}</span></a>`).join('')}</div>
  </div></section>
  ${note('Daty premier przykładowe. Kalendarz pokazuje, kiedy wychodzi kolejny tom, więc klient wraca w dniu premiery.')}
  <section class="pan"><div class="ph"><h2>Wybierz po klimacie</h2></div><div class="pb">
@@ -612,6 +621,29 @@ function manga(id,v){const s=ser(id);if(!s)return home();v=+v||1;const E=EXT[id]
    <a class="btn w2" style="width:100%;margin-top:10px" href="#/s/${s.id}">Cała seria: ${s.n} tomów</a>
   </aside>
  </div></div></section></div>`}
+function prod(k){const it=PR[k];if(!it)return home();const s=it.s,p=it.p;
+ const kind=it.zs?'Zestaw':(s.k||'manga');const old=it.zs?it.z.full:(it.d?s.p:0);
+ const ship=it.zs?'Wysyłka w ciągu 3 dni roboczych':s.dt?'Przedsprzedaż, dostawa najwcześniej '+s.dt:s.k==='e-manga'?'Od razu w YattaReader, bez czekania na kuriera':'Wysyłka w ciągu 3 dni roboczych';
+ const sid=s.id;const vols=it.zs&&sid?Array.from({length:it.z.n},(_,i)=>i+1):[];
+ const big=it.zs?cv(Object.assign({},s,{zimg:it.z.img}),0,`<span class="disc">−${it.z.d}%</span>`):cv(s,it.v,it.d?`<span class="disc">−${it.d}%</span>`:'');
+ return `<div class="w"><section class="pan"><div class="pb"><div class="pp">
+  ${big}
+  <div>
+   <div class="crumb"><a href="#/">Strona główna</a> / <a href="#/kategoria">${kind}</a></div>
+   <h1>${it.t}</h1>
+   ${s.a?`<div class="rt">${s.a}</div>`:''}
+   <div class="facts">${it.zs?`<div><b>${it.z.n} tomów</b>w zestawie</div><div><b>−${it.z.d}%</b>rabat</div><div><b>${zl(old-p)}</b>oszczędzasz</div>`:`<div><b>${kind}</b>rodzaj</div>${s.age?`<div><b>${s.age}</b>kategoria wiekowa</div>`:''}${s.dt?`<div><b>${s.dt}</b>dostawa najwcześniej</div>`:''}`}</div>
+   ${s.ds?`<p class="desc2">${s.ds}</p>`:''}
+   ${vols.length?`<div class="ph" style="padding:16px 0 10px;border:0"><h2>Tomy <i>w zestawie</i></h2><a class="more" href="#/s/${sid}">Cała seria ›</a></div><div class="zvol">${vols.map(v=>`<a href="#/m/${sid}/${v}">${cv(s,v)}</a>`).join('')}</div>`:''}
+   ${note(it.zs?'Zestaw ma własną kartę: widać, jakie tomy są w środku i ile się oszczędza. Dziś kliknięcie w zestaw na stronie głównej od razu dodaje go do koszyka.':'Każdy produkt ma swoją kartę, także figurki, gadżety i e-mangi. Do koszyka dodaje się z karty albo przyciskiem pod zdjęciem na liście.')}
+  </div>
+  <aside class="buy">
+   <div class="fmt"><label><span>Cena</span><b>${s.free?'gratis':zl(p)}${old?`<s>${zl(old)}</s>`:''}</b></label></div>
+   <button class="btn r" style="width:100%" id="padd" data-add='${JSON.stringify({t:it.t,p:s.free?0:p,c:s.c})}'>Dodaj do koszyka</button>
+   <div class="av"><span><b>●</b> ${ship}</span><span><b>●</b> Darmowa dostawa od 150 zł, odbiór w sklepie 0 zł</span>${s.free?'':`<span><b>●</b> +${Math.floor(p*2.5)} pkt w programie partnerskim</span>`}</div>
+   ${old?`<p class="omni">Najniższa cena z 30 dni przed obniżką: ${zl(p)}</p>`:''}
+  </aside>
+ </div></div></section></div>`}
 function allCats(){return `<div class="w"><section class="pan"><div class="ph"><h2>Wszystkie <i>kategorie</i></h2></div><div class="pb"><div class="acg">${CATS.map((c,i)=>`<div class="acc2"><a class="ach" href="#/kategoria" style="--c1:${C[(i*2)%C.length]};--c2:${C[(i*2+5)%C.length]}"><b>${c[0]}</b><span>Zobacz wszystko ›</span></a><div class="acl">${c[1].map(x=>`<a href="#/kategoria">${x}</a>`).join('')}</div></div>`).join('')}</div>${note('Wszystkie kategorie i podkategorie na jednej stronie, zamiast rozwijanych list w menu.')}</div></section></div>`}
 function catPage(){return `<div class="w"><section class="pan"><div class="ph"><h2>Mangi: <i>wszystkie serie</i></h2></div><div class="pb"><div class="rowx" style="grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));overflow:visible">${S.map(s=>`<a class="pc" href="#/s/${s.id}"><div class="im">${cv(s)}</div><b>${s.t}</b><div class="st no">${s.n} tomów</div></a>`).join('')}</div></div></section></div>`}
 
@@ -641,7 +673,8 @@ function bind(){
  $$('[data-sc]').forEach(b=>b.onclick=()=>{const r=document.getElementById(b.dataset.sc);r.scrollBy({left:r.clientWidth*.8*(+b.dataset.d),behavior:'smooth'})});
  const dots=$$('.dots button');dots.forEach(b=>b.onclick=()=>{slide=+b.dataset.s;$$('.sl').forEach((x,i)=>x.classList.toggle('on',i===slide));dots.forEach((x,i)=>x.classList.toggle('on',i===slide))});
  const tb=$('#tabs');if(tb)tb.querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.textContent;tb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('#polb').innerHTML=row(polItems(),'r2');bind()});
- $$('.pc[data-add]').forEach(a=>{if(a.getAttribute('href')!=='#/')return;a.onclick=e=>{e.preventDefault();const d=JSON.parse(a.dataset.add);add(d.t,d.p,d.c)}});
+ $$('.pc .addb').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const d=JSON.parse(b.closest('.pc').dataset.add);add(d.t,d.p,d.c)});
+ const pa=$('#padd');if(pa)pa.onclick=()=>{const d=JSON.parse(pa.dataset.add);add(d.t,d.p,d.c)};
  const gi=$('#gIn');if(gi){const up=()=>{let v=Math.round(+gi.value||0);const ok=v>=20;$('#gAm').textContent=(v>0?v:0)+' zł';$('#gHint').textContent=ok?'Dowolna kwota, minimum 20 zł.':'Minimalna kwota to 20 zł.';$('#gHint').style.color=ok?'':'var(--r)';$$('.gq button').forEach(b=>b.classList.toggle('on',+b.dataset.g===v));return ok?v:0};gi.oninput=up;$$('.gq button').forEach(b=>b.onclick=()=>{gi.value=b.dataset.g;up()});$('#gAdd').onclick=()=>{const v=up();if(!v)return toast('Wpisz kwotę od 20 zł');const fz=+(document.querySelector('[name=gf]:checked')||{value:0}).value;add('Karta podarunkowa '+v+' zł'+(fz?', fizyczna':''),v+fz,['#e10600','#ff8a80'])};up()}
  const hs=$('#hsf');if(hs)hs.onsubmit=e=>{e.preventDefault();const v=norm($('#hq').value.trim());if(!v)return;const r=S.find(x=>norm(x.t+' '+x.a+' '+x.g).includes(v));if(r)location.hash='#/s/'+r.id;else{q.value=$('#hq').value;q.focus();q.dispatchEvent(new Event('input'))}};
  $$('[data-lg]').forEach(b=>b.onclick=()=>{logged=b.dataset.lg==='1';$$('[data-lg]').forEach(x=>x.classList.toggle('on',x===b));$('#shelf').innerHTML=shelf();bind()});
@@ -649,10 +682,12 @@ function bind(){
  document.body.classList.remove('hsv');if(window._io)_io.disconnect();const hf=$('#hsf');if(hf&&'IntersectionObserver' in window){window._io=new IntersectionObserver(e=>document.body.classList.toggle('hsv',e[0].isIntersecting),{rootMargin:'-80px 0px 0px 0px'});_io.observe(hf)}
  const sq=$('#stq');if(sq){const up=()=>{$('#stg').innerHTML=stCards(norm(sq.value.trim()),$('#sto').checked)};sq.oninput=up;$('#sto').onchange=up}
  loadSlots()}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===(location.hash||'#/')&&a.getAttribute('href').startsWith('#/')){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
 function route(keep){const h=location.hash.slice(1)||'/';let m;
  if(h==='bf'||h==='zestawy'){if(!$('#zestawy')){$('#app').innerHTML=home();bind()}document.getElementById('zestawy').scrollIntoView();return}
  if(m=h.match(/^\/s\/(\w+)/))$('#app').innerHTML=series(m[1]);
  else if(m=h.match(/^\/m\/(\w+)\/(\d+)/))$('#app').innerHTML=manga(m[1],m[2]);
+ else if(m=h.match(/^\/p\/(.+)$/)){if(!PR[m[1]])home();$('#app').innerHTML=prod(decodeURIComponent(m[1]));m=null}
  else if(h==='/kategorie')$('#app').innerHTML=allCats();
  else if(h.startsWith('/kategoria'))$('#app').innerHTML=catPage();
  else if(m=h.match(/^\/sklepy(?:\/(.+))?$/)){$('#app').innerHTML=shopsPage(m[1]);m=null}
