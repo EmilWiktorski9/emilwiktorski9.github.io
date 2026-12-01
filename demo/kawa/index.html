@@ -60,6 +60,8 @@ nav a:hover{color:#fff}
 .hb2{display:flex;gap:12px;flex-wrap:wrap}
 .hm{position:relative;margin-right:calc((100vw - min(1240px,100vw - 48px))/-2)}
 .hm img,.hm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%}
+.vp{position:absolute;right:16px;bottom:16px;z-index:2;background:rgba(26,27,29,.72);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:4px;height:36px;padding:0 14px;font-weight:700;font-size:14px;cursor:pointer}
+.vp:hover{background:#1a1b1d}
 .roast{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #36383c;margin-top:48px}
 .roast div{padding:18px 18px 0 0}
 .roast div+div{padding-left:18px;border-left:1px solid #36383c}
@@ -234,7 +236,11 @@ footer a:hover{color:#fff}
    </div>
   </div>
   <div class="hm">
-   <img src="img/cup.webp" alt="Świeżo upalona kawa wysypuje się z pieca na sito chłodzące" fetchpriority="high">
+   <video id="hv" muted loop playsinline preload="auto" poster="vid/hero.jpg" aria-label="Świeżo upalona kawa wysypuje się z pieca na sito chłodzące">
+    <source src="vid/hero-m.mp4" type="video/mp4" media="(max-width: 860px)">
+    <source src="vid/hero.mp4" type="video/mp4">
+   </video>
+   <button class="vp" id="vp" type="button" aria-label="Zatrzymaj film">Pauza</button>
   </div>
  </div>
 </div>
@@ -301,7 +307,7 @@ footer a:hover{color:#fff}
   </div>
   <div class="wk">
    <figure><img src="img/beans.webp" alt="Zielone ziarno wsypywane do lejka pieca" loading="lazy"><figcaption><h3><span>Poniedziałek.</span> Ważenie</h3><p>Odważamy zielone ziarno pod zamówienia z całego tygodnia. Nie palimy na zapas.</p></figcaption></figure>
-   <figure><img src="img/cup.webp" alt="Upalona kawa na sicie chłodzącym" loading="lazy" style="object-position:70% 50%"><figcaption><h3><span>Wtorek rano.</span> Palenie</h3><p>Partie po 12 kg. Każdy profil palenia zapisujemy, żeby następna partia smakowała tak samo.</p></figcaption></figure>
+   <figure><img src="img/palenie.webp" alt="Upalona kawa na sicie chłodzącym" loading="lazy" style="object-position:70% 50%"><figcaption><h3><span>Wtorek rano.</span> Palenie</h3><p>Partie po 12 kg. Każdy profil palenia zapisujemy, żeby następna partia smakowała tak samo.</p></figcaption></figure>
    <figure><img src="img/pour.webp" alt="Degustacja partii kawy w miseczkach" loading="lazy"><figcaption><h3><span>Wtorek, południe.</span> Cupping</h3><p>Z każdej partii pięć miseczek, 93°C, 4 minuty. Jeśli smak odbiega od poprzedniej, partia nie idzie do sprzedaży.</p></figcaption></figure>
    <figure><img src="img/bag.webp" alt="Pakowanie kawy do papierowych torebek na wadze" loading="lazy"><figcaption><h3><span>Wtorek, popołudnie.</span> Wysyłka</h3><p>Mielenie, pakowanie z datą palenia i nadanie paczek. Kurier odbiera o 17:00.</p></figcaption></figure>
   </div>
@@ -429,6 +435,10 @@ function sub(){
  $('#sd').textContent='za dostawę, '+(c===2?'co 2 tygodnie':'co 4 tygodnie')+'. Pierwsza paczka: wtorek '+f(t)+', u Ciebie około '+f(th)+'.';
 }
 $('#cfg').onchange=sub;sub();
+var hv=$('#hv'),vp=$('#vp');
+function vset(on){if(on){var pr=hv.play();if(pr&&pr.catch)pr.catch(function(){vset(false)})}else hv.pause();vp.textContent=on?'Pauza':'Odtwórz film';vp.setAttribute('aria-label',on?'Zatrzymaj film':'Odtwórz film')}
+vp.onclick=function(){vset(hv.paused)};
+vset(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches));
 $('#sb').onclick=function(){toast('To demo. Tu klient przechodzi do płatności cyklicznej.')};
 $('#hf').onsubmit=function(e){e.preventDefault();$('#hok').style.display='block';this.querySelector('button').disabled=true};
 render();
