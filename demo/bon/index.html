@@ -102,6 +102,10 @@ td .muted{font-size:12px}
 .pay div{border:1px solid var(--ln);border-radius:10px;padding:12px}
 .pay b{display:block;margin-bottom:4px}
 .tbl-wrap{overflow-x:auto}
+.foot{border-top:1px solid var(--ln);padding:26px 0 40px;font-size:14px}
+.fgrid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot a{color:var(--tx)}
+body.live .dbar{display:none}
 @media(max-width:1100px){.pgrid{grid-template-columns:1fr}}
 @media(max-width:860px){
   .grid,.pgrid{grid-template-columns:1fr}
@@ -129,66 +133,101 @@ td .muted{font-size:12px}
 <body>
 
 <div class="dbar"><div class="wrap">
-  <span><b>Demo.</b> Studio LUSTRO, usługi i ceny są przykładowe. Zamówienia zapisują się tylko w tej przeglądarce.</span>
+  <span><b>Demo.</b> Studio LUSTRO, usługi i ceny są przykładowe. Zamówienia zapisują się tylko w tej przeglądarce. Hasło panelu: demo</span>
   <span class="sw"><a href="#/" id="swK">Widok klienta</a><a href="#/panel" id="swP">Panel studia</a></span>
 </div></div>
 
 <header class="top"><div class="wrap">
-  <a class="logo" href="#/">LUSTRO<small>STUDIO DETAILINGU</small></a>
+  <a class="logo" href="#/" id="logo">LUSTRO<small>STUDIO DETAILINGU</small></a>
   <nav id="nav">Bon podarunkowy</nav>
 </div></header>
 
 <main id="app"></main>
+<footer class="foot" id="foot"></footer>
 <div id="printv" class="printonly"></div>
 <div class="toast" id="toast"></div>
 
 <script>
-/* ====== USTAWIENIA STUDIA (podmieniasz pod każde studio) ====== */
-const STUDIO={
-  nazwa:"LUSTRO",
-  podpis:"STUDIO DETAILINGU",
-  adres:"ul. Przykładowa 12, Łódź",
-  telefon:"500 000 000",
-  konto:"PL00 0000 0000 0000 0000 0000 0000",
-  blik:"500 000 000",
-  waznosc:6,           // miesiące
-  prefiks:"LU"
+/* =====================================================================
+   USTAWIENIA STRONY BONU
+   API: adres aplikacji z Google Apps Script (kończy się na /exec).
+        Puste = tryb demo, wszystko zapisuje się tylko w tej przeglądarce.
+   W trybie z API nazwy, ceny i dane do wpłaty przychodzą ze skryptu,
+   więc blok STUDIO poniżej służy tylko do demo.
+   ===================================================================== */
+const API="";
+const STRONA={            // dla firm bez strony: kontakt i linki w stopce
+  instagram:"",           // np. https://instagram.com/nazwa
+  facebook:"",
+  mapa:"",                // link do wizytówki Google
+  opis:""                 // jedno, dwa zdania o studiu; puste = brak
 };
-const USLUGI=[
-  {id:"mycie",n:"Mycie detailingowe",o:"Mycie ręczne, felgi, szyby, wosk",c:250},
-  {id:"wnetrze",n:"Czyszczenie wnętrza",o:"Pranie tapicerki, plastiki, szyby",c:450},
-  {id:"korekta",n:"Korekta lakieru",o:"Jednoetapowa, usuwa drobne rysy",c:1200},
-  {id:"ceramika",n:"Powłoka ceramiczna",o:"Z przygotowaniem lakieru",c:1800}
-];
-const KWOTY=[200,300,500,1000];
+let STUDIO={
+  nazwa:"LUSTRO",podpis:"STUDIO DETAILINGU",adres:"ul. Przykładowa 12, Łódź",telefon:"500 000 000",
+  konto:"PL00 0000 0000 0000 0000 0000 0000",odbiorcaPrzelewu:"LUSTRO",blik:"500 000 000",waznosc:6,prefiks:"LU",
+  uslugi:[
+    {id:"mycie",n:"Mycie detailingowe",o:"Mycie ręczne, felgi, szyby, wosk",c:250},
+    {id:"wnetrze",n:"Czyszczenie wnętrza",o:"Pranie tapicerki, plastiki, szyby",c:450},
+    {id:"korekta",n:"Korekta lakieru",o:"Jednoetapowa, usuwa drobne rysy",c:1200},
+    {id:"ceramika",n:"Powłoka ceramiczna",o:"Z przygotowaniem lakieru",c:1800}
+  ],
+  kwoty:[200,300,500,1000]
+};
+const DEMO=!API;
 
-/* ====== dane (w demo: pamięć przeglądarki) ====== */
-const KEY="bon-demo-v1";
+/* ====== pomocnicze ====== */
 const $=s=>document.querySelector(s);
-const zl=n=>n.toLocaleString("pl-PL")+" zł";
-const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const zl=n=>Number(n).toLocaleString("pl-PL")+" zł";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dstr=t=>new Date(t).toLocaleDateString("pl-PL",{day:"2-digit",month:"2-digit",year:"numeric"});
 function addM(t,m){const d=new Date(t);d.setMonth(d.getMonth()+m);return d.getTime()}
-function newCode(){const a="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let s="";for(let i=0;i<4;i++)s+=a[Math.floor(Math.random()*a.length)];return STUDIO.prefiks+"-"+s}
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.length)return d}catch(e){}return seed()}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._);t._=setTimeout(()=>t.classList.remove("on"),3000)}
+const nameOf=o=>o.typ==="usluga"?(o.usluga||(STUDIO.uslugi.find(u=>u.id===o.uid)||{}).n):"Bon kwotowy";
+const normKod=k=>String(k||"").trim().toUpperCase().replace(/\s/g,"").replace(/^([A-Z]{2})-?([A-Z0-9]{4})$/,"$1-$2");
+
+/* ====== warstwa danych: demo (przeglądarka) albo API (Google) ====== */
+const KEY="bon-demo-v2";
 function seed(){
   const now=Date.now(),day=864e5;
   return [
-    {nr:1021,t:now-5*day,kup:"Anna (przykład)",mail:"anna@example.com",tel:"",dla:"Tomek",ded:"Wszystkiego najlepszego!",typ:"usluga",uid:"ceramika",kw:1800,st:"used",code:"LU-7HQ2",tp:now-4*day,tu:now-1*day},
-    {nr:1022,t:now-3*day,kup:"Marek (przykład)",mail:"marek@example.com",tel:"",dla:"Tata",ded:"",typ:"kwota",uid:"",kw:300,st:"paid",code:"LU-K4MX",tp:now-3*day},
-    {nr:1023,t:now-2*3600e3,kup:"Kasia (przykład)",mail:"kasia@example.com",tel:"",dla:"Paweł",ded:"Na święta, dla Twojego auta",typ:"usluga",uid:"wnetrze",kw:450,st:"wait",code:""}
+    {nr:1023,t:now-2*3600e3,kup:"Kasia (przykład)",mail:"kasia@example.com",tel:"",dla:"Paweł",ded:"Na święta, dla Twojego auta",typ:"usluga",usluga:"Czyszczenie wnętrza",kw:450,st:"wait",code:""},
+    {nr:1022,t:now-3*day,kup:"Marek (przykład)",mail:"marek@example.com",tel:"",dla:"Tata",ded:"",typ:"kwota",kw:300,st:"paid",code:"LU-K4MX",tp:now-3*day},
+    {nr:1021,t:now-5*day,kup:"Anna (przykład)",mail:"anna@example.com",tel:"",dla:"Tomek",ded:"Wszystkiego najlepszego!",typ:"usluga",usluga:"Powłoka ceramiczna",kw:1800,st:"used",code:"LU-7HQ2",tp:now-4*day,tu:now-1*day}
   ];
 }
-let DB=load();
-const nameOf=o=>o.typ==="usluga"?(USLUGI.find(u=>u.id===o.uid)||{}).n:"Bon kwotowy";
+let LOC=(()=>{try{const d=JSON.parse(store.get(KEY));if(d&&d.length)return d}catch(e){}return seed()})();
+const saveLoc=()=>store.set(KEY,JSON.stringify(LOC));
+function demoCode(){const a="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let k;do{k=STUDIO.prefiks+"-";for(let i=0;i<4;i++)k+=a[Math.floor(Math.random()*a.length)]}while(LOC.some(o=>o.code===k));return k}
+function cenaZ(d){return d.typ==="usluga"?(STUDIO.uslugi.find(u=>u.id===d.uid)||{}).c:Number(d.kw)}
 
-function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._);t._=setTimeout(()=>t.classList.remove("on"),2600)}
+async function api(a,d={}){
+  if(DEMO)return demoApi(a,d);
+  const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({a,...d})});
+  const j=await r.json();
+  if(!j.ok)throw new Error(j.blad||"Coś poszło nie tak.");
+  return j;
+}
+function demoApi(a,d){
+  const find=f=>{const o=LOC.find(f);if(!o)throw new Error("Nie znaleziono.");return o};
+  if(a!=="zamow"&&d.klucz!=="demo")throw new Error("Złe hasło panelu. W demo hasło to: demo");
+  if(a==="zamow"){
+    const nr=Math.max(1020,...LOC.map(o=>o.nr))+1;
+    LOC.unshift({nr,t:Date.now(),kup:d.kup,mail:d.mail,tel:d.tel,dla:d.dla,ded:d.ded,typ:d.typ,usluga:d.typ==="usluga"?nameOf(d):"",kw:cenaZ(d),st:"wait",code:""});
+    saveLoc();return{nr};
+  }
+  if(a==="lista")return{lista:LOC};
+  if(a==="oplac"){const o=find(x=>x.nr==d.nr);if(o.st!=="wait")throw new Error("Już opłacone.");o.st="paid";o.code=demoCode();o.tp=Date.now();saveLoc();return{o}}
+  if(a==="ponow"){return{o:find(x=>x.nr==d.nr)}}
+  if(a==="sprawdz"){const o=find(x=>x.code===normKod(d.kod));o.wazny=o.st==="paid"&&Date.now()<=addM(o.tp,STUDIO.waznosc);return{o}}
+  if(a==="realizuj"){const o=find(x=>x.code===normKod(d.kod));if(o.st!=="paid")throw new Error(o.st==="used"?"Bon był już wykorzystany.":"Bon nie jest opłacony.");o.st="used";o.tu=Date.now();saveLoc();return{o}}
+  throw new Error("Nieznana akcja.");
+}
 
 /* ====== bon (karta) ====== */
 function voucher(o,preview){
-  const code=o.code||"LU-····";
-  const wazny=o.tp?dstr(addM(o.tp,STUDIO.waznosc)):dstr(addM(Date.now(),STUDIO.waznosc));
+  const code=o.code||STUDIO.prefiks+"-····";
+  const wazny=dstr(addM(o.tp||Date.now(),STUDIO.waznosc));
   return `<div class="vc">
     <div class="vamt">${o.typ==="kwota"?zl(o.kw):""}</div>
     <div class="vl">${esc(STUDIO.nazwa)}<small>${esc(STUDIO.podpis)}</small></div>
@@ -199,48 +238,55 @@ function voucher(o,preview){
       ${o.ded?`<div class="vded">„${esc(o.ded)}”</div>`:""}
     </div>
     <div class="vb">
-      <div>Kod bonu<div class="vcode">${code}</div></div>
+      <div>Kod bonu<div class="vcode">${esc(code)}</div></div>
       <div style="text-align:right">Ważny do ${wazny}<br>${esc(STUDIO.adres)}<br>Rezerwacja: ${esc(STUDIO.telefon)}</div>
     </div>
   </div>`;
 }
+let PANEL=[];
 function printBon(code){
-  const o=DB.find(x=>x.code===code);if(!o)return;
+  const o=PANEL.find(x=>x.code===code);if(!o)return;
   $("#printv").innerHTML=voucher(o);
   setTimeout(()=>window.print(),50);
 }
 
 /* ====== widok klienta ====== */
-let F={typ:"usluga",uid:"mycie",kw:300,dla:"",ded:""};
+let F={typ:"usluga",uid:"",kw:0,dla:"",ded:""};
+let LAST=null;
+function cena(){return cenaZ(F)}
 function viewKlient(){
+  if(!F.uid&&STUDIO.uslugi.length)F.uid=STUDIO.uslugi[0].id;
+  if(!F.kw)F.kw=STUDIO.kwoty[Math.min(1,STUDIO.kwoty.length-1)];
+  if(!STUDIO.uslugi.length)F.typ="kwota";
   const opts=F.typ==="usluga"
-    ?USLUGI.map(u=>`<button type="button" class="opt ${F.uid===u.id?"on":""}" data-u="${u.id}"><b>${u.n}</b><span>${u.o} · ${zl(u.c)}</span></button>`).join("")
-    :KWOTY.map(k=>`<button type="button" class="opt ${F.kw===k?"on":""}" data-k="${k}"><b>${zl(k)}</b><span>na dowolne usługi</span></button>`).join("");
+    ?STUDIO.uslugi.map(u=>`<button type="button" class="opt ${F.uid===u.id?"on":""}" data-u="${esc(u.id)}"><b>${esc(u.n)}</b><span>${esc(u.o)} · ${zl(u.c)}</span></button>`).join("")
+    :STUDIO.kwoty.map(k=>`<button type="button" class="opt ${F.kw===k?"on":""}" data-k="${k}"><b>${zl(k)}</b><span>na dowolne usługi</span></button>`).join("");
+  const tabs=STUDIO.uslugi.length&&STUDIO.kwoty.length?`<div class="tabs"><button type="button" data-t="usluga" class="${F.typ==="usluga"?"on":""}">Usługa</button><button type="button" data-t="kwota" class="${F.typ==="kwota"?"on":""}">Kwota</button></div>`:"";
   return `<section class="wrap hero">
-    <h1>Bon podarunkowy<br>na detailing</h1>
+    <h1>Bon podarunkowy<br>${esc(STUDIO.nazwa)}</h1>
     <p class="lead">Wybierz usługę albo kwotę, wpisz dla kogo. Po opłaceniu dostajesz bon w PDF na e-mail, gotowy do wydruku albo wysłania.</p>
   </section>
   <section class="wrap grid">
     <form class="box" id="f" novalidate>
       <div class="step">Krok 1</div><h2>Co ma być na bonie</h2>
-      <div class="tabs"><button type="button" data-t="usluga" class="${F.typ==="usluga"?"on":""}">Usługa</button><button type="button" data-t="kwota" class="${F.typ==="kwota"?"on":""}">Kwota</button></div>
+      ${tabs}
       <div class="opts" id="opts">${opts}</div>
       <label for="dla">Imię osoby, która dostanie bon</label>
       <input id="dla" maxlength="40" value="${esc(F.dla)}" placeholder="np. Tomek">
       <label for="ded">Dedykacja (opcjonalnie, do 90 znaków)</label>
       <textarea id="ded" maxlength="90" placeholder="np. Wesołych Świąt!">${esc(F.ded)}</textarea>
-
       <div class="step" style="margin-top:22px">Krok 2</div><h2>Twoje dane</h2>
       <div class="row2">
-        <div><label for="kup">Imię i nazwisko</label><input id="kup" autocomplete="name"></div>
-        <div><label for="tel">Telefon (opcjonalnie)</label><input id="tel" autocomplete="tel" inputmode="tel"></div>
+        <div><label for="kup">Imię i nazwisko</label><input id="kup" autocomplete="name" maxlength="80"></div>
+        <div><label for="tel">Telefon (opcjonalnie)</label><input id="tel" autocomplete="tel" inputmode="tel" maxlength="30"></div>
       </div>
       <label for="mail">E-mail, na który wyślemy bon</label>
-      <input id="mail" type="email" autocomplete="email">
-      <label class="chk"><input type="checkbox" id="zg"> <span>Akceptuję regulamin bonu: ważność ${STUDIO.waznosc} miesięcy od zakupu, termin usługi do uzgodnienia telefonicznie. Dane podaję w celu realizacji zamówienia.</span></label>
+      <input id="mail" type="email" autocomplete="email" maxlength="120">
+      <input id="_gotcha" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <label class="chk"><input type="checkbox" id="zg"> <span>Akceptuję regulamin bonu: ważność ${STUDIO.waznosc} miesięcy od zakupu, termin usługi do uzgodnienia telefonicznie, bon nie podlega wymianie na gotówkę. Dane podaję w celu realizacji zamówienia, administratorem jest ${esc(STUDIO.nazwa)}.</span></label>
       <div class="err" id="err"></div>
-      <button class="btn full" type="submit">Zamawiam bon za <span id="cena">${zl(cena())}</span></button>
-      <p class="muted" style="margin-top:10px">Płatność przelewem albo BLIK-iem. Bon wysyłamy po zaksięgowaniu wpłaty.</p>
+      <button class="btn full" type="submit" id="sub">Zamawiam bon za <span id="cena">${zl(cena())}</span></button>
+      <p class="muted" style="margin-top:10px">Płatność przelewem${STUDIO.blik?" albo BLIK-iem":""}. Bon wysyłamy po zaksięgowaniu wpłaty.</p>
     </form>
     <aside class="sticky">
       <div class="muted" style="margin-bottom:8px">Podgląd bonu</div>
@@ -248,23 +294,22 @@ function viewKlient(){
       <ul class="why">
         <li><b>PDF na e-mail</b>, można wydrukować albo wysłać dalej.</li>
         <li><b>Ważny ${STUDIO.waznosc} miesięcy</b>, termin do ustalenia.</li>
-        <li><b>Pytania?</b> Zadzwoń: ${esc(STUDIO.telefon)}</li>
+        <li><b>Pytania?</b> Zadzwoń: <a href="tel:${esc(STUDIO.telefon.replace(/\s/g,""))}">${esc(STUDIO.telefon)}</a></li>
       </ul>
     </aside>
   </section>`;
 }
-function cena(){return F.typ==="usluga"?USLUGI.find(u=>u.id===F.uid).c:F.kw}
 function bindKlient(){
   const upd=()=>{$("#prev").innerHTML=voucher({...F,kw:cena()},true);$("#cena").textContent=zl(cena())};
+  const keep=()=>{F.dla=$("#dla").value;F.ded=$("#ded").value};
   $("#f").addEventListener("click",e=>{
     const t=e.target.closest("[data-t]"),u=e.target.closest("[data-u]"),k=e.target.closest("[data-k]");
-    if(t){F.typ=t.dataset.t;keep();render();return}
+    if(t){keep();F.typ=t.dataset.t;render();return}
     if(u){F.uid=u.dataset.u;document.querySelectorAll("[data-u]").forEach(b=>b.classList.toggle("on",b===u));upd()}
     if(k){F.kw=+k.dataset.k;document.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("on",b===k));upd()}
   });
-  function keep(){F.dla=$("#dla").value;F.ded=$("#ded").value}
   $("#dla").oninput=$("#ded").oninput=()=>{keep();upd()};
-  $("#f").onsubmit=e=>{
+  $("#f").onsubmit=async e=>{
     e.preventDefault();keep();
     const kup=$("#kup").value.trim(),mail=$("#mail").value.trim();
     let er="";
@@ -273,64 +318,80 @@ function bindKlient(){
     else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail))er="Sprawdź adres e-mail.";
     else if(!$("#zg").checked)er="Zaakceptuj regulamin bonu.";
     $("#err").textContent=er;if(er)return;
-    const nr=Math.max(...DB.map(o=>o.nr),1020)+1;
-    DB.push({nr,t:Date.now(),kup,mail,tel:$("#tel").value.trim(),dla:F.dla.trim(),ded:F.ded.trim(),typ:F.typ,uid:F.typ==="usluga"?F.uid:"",kw:cena(),st:"wait",code:""});
-    save();F={typ:"usluga",uid:"mycie",kw:300,dla:"",ded:""};
-    location.hash="#/zamowienie/"+nr;
+    const b=$("#sub");b.disabled=true;b.textContent="Wysyłam…";
+    const d={kup,mail,tel:$("#tel").value.trim(),dla:F.dla.trim(),ded:F.ded.trim(),typ:F.typ,uid:F.uid,kw:F.kw,zgoda:true,_gotcha:$("#_gotcha").value};
+    try{
+      const r=await api("zamow",d);
+      LAST={...d,nr:r.nr,kw:cena(),usluga:F.typ==="usluga"?nameOf(F):""};
+      F={typ:"usluga",uid:"",kw:0,dla:"",ded:""};
+      location.hash="#/zamowienie/"+r.nr;
+    }catch(x){$("#err").textContent=x.message+" Spróbuj jeszcze raz albo zadzwoń: "+STUDIO.telefon;b.disabled=false;b.innerHTML=`Zamawiam bon za ${zl(cena())}`}
   };
 }
 
 function viewZamowienie(nr){
-  const o=DB.find(x=>x.nr==nr);if(!o)return `<section class="wrap hero"><h1>Nie ma takiego zamówienia</h1></section>`;
-  const tyt=`Bon ${o.nr}`;
+  const o=LAST&&LAST.nr==nr?LAST:null;
+  const tyt=`Bon ${nr}`;
+  const pay=`<div class="pay">
+        <div><b>Przelew</b><span class="muted">Konto: ${esc(STUDIO.konto)}<br>Odbiorca: ${esc(STUDIO.odbiorcaPrzelewu||STUDIO.nazwa)}<br>Tytuł: <span class="code">${tyt}</span></span></div>
+        ${STUDIO.blik?`<div><b>BLIK na telefon</b><span class="muted">Numer: ${esc(STUDIO.blik)}<br>Tytuł: <span class="code">${tyt}</span></span></div>`:""}
+      </div>`;
   return `<section class="wrap hero">
-    <h1>Dziękujemy, zamówienie nr ${o.nr}</h1>
-    <p class="lead">Zostało już tylko opłacenie. Po zaksięgowaniu wpłaty wyślemy bon w PDF na ${esc(o.mail)}.</p>
+    <h1>Dziękujemy, zamówienie nr ${esc(nr)}</h1>
+    <p class="lead">Zostało już tylko opłacenie. Po zaksięgowaniu wpłaty wyślemy bon w PDF${o?" na "+esc(o.mail):" na podany e-mail"}.</p>
   </section>
   <section class="wrap grid">
     <div class="box">
-      <h2>Do zapłaty: ${zl(o.kw)}</h2>
-      <div class="pay">
-        <div><b>Przelew</b><span class="muted">Konto: ${esc(STUDIO.konto)}<br>Tytuł: <span class="code">${tyt}</span></span></div>
-        <div><b>BLIK na telefon</b><span class="muted">Numer: ${esc(STUDIO.blik)}<br>Tytuł: <span class="code">${tyt}</span></span></div>
-      </div>
-      <p class="muted" style="margin-top:14px">Te same dane są w mailu, który właśnie wysłaliśmy.</p>
-      <div class="mail">
-        <div class="mh">Od: <b>${esc(STUDIO.nazwa)}</b> · Do: <b>${esc(o.mail)}</b><br>Temat: <b>Zamówienie bonu nr ${o.nr}, dane do wpłaty</b></div>
-        Dzień dobry, dziękujemy za zamówienie bonu „${esc(nameOf(o))}” dla: ${esc(o.dla)}.<br><br>
-        Kwota: <b>${zl(o.kw)}</b><br>Przelew: ${esc(STUDIO.konto)} albo BLIK na ${esc(STUDIO.blik)}<br>Tytuł: ${tyt}<br><br>
-        Bon w PDF wyślemy na ten adres po zaksięgowaniu wpłaty.<br>${esc(STUDIO.nazwa)}, ${esc(STUDIO.telefon)}
-      </div>
-      <p class="muted" style="margin-top:14px">W demo nie wychodzi żaden mail. Żeby zobaczyć dalszy ciąg, przejdź do <a href="#/panel">panelu studia</a> i oznacz zamówienie jako opłacone.</p>
+      <h2>${o?"Do zapłaty: "+zl(o.kw):"Dane do wpłaty"}</h2>
+      ${pay}
+      <p class="muted" style="margin-top:14px">Te same dane wysłaliśmy mailem. Jeśli maila nie widać, zajrzyj do folderu Oferty albo Spam.</p>
+      ${DEMO?`<p class="muted" style="margin-top:14px">W demo nie wychodzi żaden mail. Żeby zobaczyć dalszy ciąg, przejdź do <a href="#/panel">panelu studia</a> (hasło: demo) i oznacz wpłatę.</p>`:""}
     </div>
-    <aside class="sticky"><div class="muted" style="margin-bottom:8px">Tak będzie wyglądał bon</div>${voucher(o,true)}</aside>
+    ${o?`<aside class="sticky"><div class="muted" style="margin-bottom:8px">Tak będzie wyglądał bon</div>${voucher(o,true)}</aside>`:""}
   </section>`;
 }
 
 /* ====== panel studia ====== */
+const KK="bon-klucz";
+function viewLogin(){
+  return `<section class="wrap hero" style="max-width:460px">
+    <h1 style="font-size:34px">Panel bonów</h1>
+    <form class="box" id="lf" style="margin-top:20px">
+      <label for="kl" style="margin-top:0">Hasło panelu</label>
+      <input id="kl" type="password" autocomplete="current-password">
+      <div class="err" id="lerr"></div>
+      <button class="btn full">Wejdź</button>
+      ${DEMO?`<p class="muted" style="margin-top:10px">W demo hasło to: <b>demo</b></p>`:""}
+    </form></section>`;
+}
+function bindLogin(){
+  $("#lf").onsubmit=async e=>{
+    e.preventDefault();const k=$("#kl").value;
+    try{await api("lista",{klucz:k});store.set(KK,k);render()}catch(x){$("#lerr").textContent=x.message}
+  };
+}
 function viewPanel(){
-  const paid=DB.filter(o=>o.st!=="wait");
+  const paid=PANEL.filter(o=>o.st!=="wait");
   const sum=paid.reduce((a,o)=>a+o.kw,0);
-  const czeka=DB.filter(o=>o.st==="wait");
-  const rows=[...DB].sort((a,b)=>b.t-a.t).map(o=>`<tr>
-    <td><b>${o.nr}</b><div class="muted">${dstr(o.t)}</div></td>
-    <td>${esc(o.kup)}<div class="muted">${esc(o.mail)}</div></td>
+  const rows=PANEL.map(o=>`<tr>
+    <td><b>${esc(o.nr)}</b><div class="muted">${dstr(o.t)}</div></td>
+    <td>${esc(o.kup)}<div class="muted">${esc(o.mail)}${o.tel?"<br>"+esc(o.tel):""}</div></td>
     <td>${esc(nameOf(o))}<div class="muted">dla: ${esc(o.dla)}</div></td>
     <td>${zl(o.kw)}</td>
     <td>${o.st==="wait"?'<span class="st wait">Czeka na wpłatę</span>':o.st==="paid"?'<span class="st paid">Opłacony</span>':`<span class="st used">Zrealizowany ${dstr(o.tu)}</span>`}
-      ${o.code?`<div class="muted code" style="margin-top:4px">${o.code}</div>`:""}</td>
+      ${o.code?`<div class="muted code" style="margin-top:4px">${esc(o.code)}</div>`:""}</td>
     <td style="text-align:right;white-space:nowrap">${o.st==="wait"
-      ?`<button class="btn sm" data-pay="${o.nr}">Oznacz wpłatę</button>`
-      :`<button class="btn sm ghost" data-pdf="${o.code}">PDF</button>`}</td>
-  </tr>`).join("");
+      ?`<button class="btn sm" data-pay="${esc(o.nr)}">Oznacz wpłatę</button>`
+      :`<button class="btn sm ghost" data-pdf="${esc(o.code)}">PDF</button> <button class="btn sm ghost" data-again="${esc(o.nr)}" title="Wyślij bon ponownie na e-mail">Wyślij</button>`}</td>
+  </tr>`).join("")||`<tr><td colspan="6" class="muted" style="padding:20px">Na razie brak zamówień.</td></tr>`;
   return `<section class="wrap hero" style="padding-bottom:0">
     <h1 style="font-size:clamp(28px,4vw,40px)">Panel bonów</h1>
-    <p class="lead">To widzi tylko studio. Jedna lista, dwa przyciski: oznacz wpłatę i zrealizuj kod.</p>
+    <p class="lead">Wpłata przyszła na konto: kliknij „Oznacz wpłatę”, bon w PDF wyśle się sam. Klient przyszedł z bonem: wpisz kod po prawej.</p>
     <div class="stats">
       <div class="stat"><b>${paid.length}</b><span>sprzedane bony</span></div>
       <div class="stat"><b>${zl(sum)}</b><span>wpłacone</span></div>
-      <div class="stat"><b>${czeka.length}</b><span>czeka na wpłatę</span></div>
-      <div class="stat"><b>${DB.filter(o=>o.st==="paid").length}</b><span>do wykorzystania</span></div>
+      <div class="stat"><b>${PANEL.filter(o=>o.st==="wait").length}</b><span>czeka na wpłatę</span></div>
+      <div class="stat"><b>${PANEL.filter(o=>o.st==="paid").length}</b><span>do wykorzystania</span></div>
     </div>
   </section>
   <section class="wrap pgrid">
@@ -339,54 +400,92 @@ function viewPanel(){
     </div>
     <aside class="box">
       <h2>Klient przyszedł z bonem</h2>
-      <p class="muted">Wpisz kod z bonu. System sprawdzi, czy jest opłacony i czy nie był już użyty.</p>
-      <div class="check" style="margin-top:12px"><input id="kod" placeholder="np. LU-K4MX" maxlength="7"><button class="btn" id="spr">Sprawdź</button></div>
+      <p class="muted">Wpisz kod z bonu. Sprawdzimy, czy jest opłacony, ważny i nieużyty.</p>
+      <div class="check" style="margin-top:12px"><input id="kod" placeholder="np. ${esc(STUDIO.prefiks)}-K4MX" maxlength="8"><button class="btn" id="spr">Sprawdź</button></div>
       <div class="res" id="res"></div>
       <hr style="border:0;border-top:1px solid var(--ln);margin:18px 0">
-      <p class="muted">Przykładowe kody do sprawdzenia: <span class="code">LU-K4MX</span> (opłacony), <span class="code">LU-7HQ2</span> (już użyty).</p>
-      <button class="btn ghost sm" id="reset" style="margin-top:12px">Przywróć dane przykładowe</button>
+      ${DEMO?`<p class="muted">Przykładowe kody: <span class="code">LU-K4MX</span> (opłacony), <span class="code">LU-7HQ2</span> (już użyty).</p>
+      <button class="btn ghost sm" id="reset" style="margin-top:12px">Przywróć dane przykładowe</button>`:""}
+      <button class="btn ghost sm" id="out" style="margin-top:12px">Wyloguj</button>
     </aside>
   </section>`;
 }
 function bindPanel(){
-  $("#app").addEventListener("click",e=>{
-    const p=e.target.closest("[data-pay]"),d=e.target.closest("[data-pdf]"),r=e.target.closest("[data-use]");
-    if(p){
-      const o=DB.find(x=>x.nr==p.dataset.pay);
-      let c;do{c=newCode()}while(DB.some(x=>x.code===c));
-      o.st="paid";o.code=c;o.tp=Date.now();save();
-      toast(`Bon ${c} wysłany na ${o.mail} (w demo: tylko symulacja)`);render();
-    }
-    if(d)printBon(d.dataset.pdf);
-    if(r){const o=DB.find(x=>x.code===r.dataset.use);o.st="used";o.tu=Date.now();save();toast(`Bon ${o.code} zrealizowany`);render()}
+  const kl=store.get(KK);
+  const busy=(b,t)=>{b.disabled=true;b.dataset.t=b.textContent;b.textContent=t};
+  $("#app").addEventListener("click",async e=>{
+    const p=e.target.closest("[data-pay]"),d=e.target.closest("[data-pdf]"),a=e.target.closest("[data-again]"),r=e.target.closest("[data-use]");
+    try{
+      if(p){
+        const o=PANEL.find(x=>x.nr==p.dataset.pay);
+        if(!confirm(`Wpłata ${zl(o.kw)} od: ${o.kup} jest na koncie? Bon zostanie wysłany na ${o.mail}.`))return;
+        busy(p,"Wysyłam…");const j=await api("oplac",{klucz:kl,nr:o.nr});
+        toast(`Bon ${j.o.code} wysłany na ${o.mail}${DEMO?" (w demo: tylko symulacja)":""}`);await render();
+      }
+      if(d)printBon(d.dataset.pdf);
+      if(a){busy(a,"…");const j=await api("ponow",{klucz:kl,nr:a.dataset.again});toast(`Bon wysłany ponownie na ${j.o.mail}${DEMO?" (symulacja)":""}`);a.disabled=false;a.textContent="Wyślij"}
+      if(r){busy(r,"…");const j=await api("realizuj",{klucz:kl,kod:r.dataset.use});toast(`Bon ${j.o.code} zrealizowany`);await render()}
+    }catch(x){toast(x.message);await render()}
   });
-  const chk=()=>{
-    const k=$("#kod").value.trim().toUpperCase().replace(/^([A-Z]{2})([A-Z0-9]{4})$/,"$1-$2");
-    const o=DB.find(x=>x.code===k);const r=$("#res");
-    if(!o){r.innerHTML=`<span class="bad">Nie ma takiego kodu.</span>`;return}
-    const info=`${esc(nameOf(o))}${o.typ==="kwota"?", "+zl(o.kw):""}<br><span class="muted">dla: ${esc(o.dla)}, ważny do ${dstr(addM(o.tp,STUDIO.waznosc))}</span>`;
-    if(o.st==="used"){r.innerHTML=`<span class="bad">Bon już wykorzystany ${dstr(o.tu)}.</span><br>${info}`;return}
-    if(Date.now()>addM(o.tp,STUDIO.waznosc)){r.innerHTML=`<span class="bad">Bon stracił ważność.</span><br>${info}`;return}
-    r.innerHTML=`<span class="ok">Bon ważny.</span><br>${info}<br><button class="btn sm" style="margin-top:10px" data-use="${o.code}">Zrealizuj</button>`;
+  const chk=async()=>{
+    const res=$("#res");res.textContent="Sprawdzam…";
+    try{
+      const {o}=await api("sprawdz",{klucz:kl,kod:$("#kod").value});
+      const info=`${esc(nameOf(o))}${o.typ==="kwota"?", "+zl(o.kw):""}<br><span class="muted">dla: ${esc(o.dla)}, ważny do ${dstr(addM(o.tp,STUDIO.waznosc))}</span>`;
+      if(o.st==="used")res.innerHTML=`<span class="bad">Bon już wykorzystany ${dstr(o.tu)}.</span><br>${info}`;
+      else if(o.st!=="paid")res.innerHTML=`<span class="bad">Bon nie jest opłacony.</span><br>${info}`;
+      else if(!o.wazny)res.innerHTML=`<span class="bad">Bon stracił ważność.</span><br>${info}`;
+      else res.innerHTML=`<span class="ok">Bon ważny.</span><br>${info}<br><button class="btn sm" style="margin-top:10px" data-use="${esc(o.code)}">Zrealizuj</button>`;
+    }catch(x){res.innerHTML=`<span class="bad">Nie ma takiego kodu.</span>`}
   };
   $("#spr").onclick=chk;$("#kod").onkeydown=e=>{if(e.key==="Enter")chk()};
-  $("#reset").onclick=()=>{DB=seed();save();render();toast("Przywrócono dane przykładowe")};
+  if($("#reset"))$("#reset").onclick=()=>{LOC=seed();saveLoc();render();toast("Przywrócono dane przykładowe")};
+  $("#out").onclick=()=>{store.del(KK);render()};
+}
+
+/* ====== stopka (ważna dla firm bez własnej strony) ====== */
+function footer(){
+  const l=[];
+  if(STRONA.instagram)l.push(`<a href="${esc(STRONA.instagram)}" rel="noopener">Instagram</a>`);
+  if(STRONA.facebook)l.push(`<a href="${esc(STRONA.facebook)}" rel="noopener">Facebook</a>`);
+  if(STRONA.mapa)l.push(`<a href="${esc(STRONA.mapa)}" rel="noopener">Dojazd i opinie w Google</a>`);
+  return `<div class="wrap fgrid">
+    <div><b>${esc(STUDIO.nazwa)}</b>${STRONA.opis?`<p class="muted" style="margin-top:6px;max-width:420px">${esc(STRONA.opis)}</p>`:""}</div>
+    <div class="muted">${esc(STUDIO.adres)}<br><a href="tel:${esc(STUDIO.telefon.replace(/\s/g,""))}">${esc(STUDIO.telefon)}</a>${l.length?"<br>"+l.join(" · "):""}</div>
+  </div>`;
 }
 
 /* ====== router ====== */
-function render(){
+async function render(){
   const h=location.hash.replace(/^#/,"")||"/";
   const isP=h.startsWith("/panel");
   $("#swK").classList.toggle("on",!isP);$("#swP").classList.toggle("on",isP);
   $("#nav").textContent=isP?"Panel studia":"Bon podarunkowy";
   const app=$("#app"),fresh=app.cloneNode(false);app.replaceWith(fresh);
   let m;
-  if(isP){fresh.innerHTML=viewPanel();bindPanel()}
+  if(isP){
+    const kl=store.get(KK);
+    if(!kl){fresh.innerHTML=viewLogin();bindLogin();return}
+    fresh.innerHTML=`<section class="wrap hero"><p class="muted">Wczytuję zamówienia…</p></section>`;
+    try{PANEL=(await api("lista",{klucz:kl})).lista}catch(x){store.del(KK);fresh.innerHTML=viewLogin();bindLogin();$("#lerr").textContent=x.message;return}
+    fresh.innerHTML=viewPanel();bindPanel();
+  }
   else if(m=h.match(/^\/zamowienie\/(\d+)/)){fresh.innerHTML=viewZamowienie(m[1])}
   else{fresh.innerHTML=viewKlient();bindKlient()}
 }
-addEventListener("hashchange",()=>{render();scrollTo(0,0)});
-render();
+async function start(){
+  if(!DEMO){
+    document.body.classList.add("live");
+    try{const r=await fetch(API+"?a=config");const j=await r.json();if(j.ok)STUDIO=j.studio}
+    catch(e){$("#app").innerHTML=`<section class="wrap hero"><h1 style="font-size:30px">Strona bonów chwilowo nie działa</h1><p class="lead">Zadzwoń: ${esc(STUDIO.telefon)}</p></section>`;return}
+  }
+  document.title=`Bon podarunkowy · ${STUDIO.nazwa}`;
+  $("#logo").innerHTML=`${esc(STUDIO.nazwa)}<small>${esc(STUDIO.podpis)}</small>`;
+  $("#foot").innerHTML=footer();
+  addEventListener("hashchange",()=>{render();scrollTo(0,0)});
+  render();
+}
+start();
 </script>
 </body>
 </html>
