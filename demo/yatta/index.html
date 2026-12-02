@@ -280,6 +280,9 @@ main{padding-bottom:10px}
 .pt .ptc{position:absolute;right:20px;top:14px;height:calc(100% - 28px);aspect-ratio:2/3;object-fit:cover;border:3px solid #000;border-radius:6px;box-shadow:5px 5px 0 rgba(0,0,0,.45);transform:rotate(4deg);z-index:3!important}
 .pt.hasc{padding-right:140px}
 @media (max-width:640px){.sl{padding:22px 18px 56px}.sl h1{font-size:44px}.sl p{font-size:15px}.sl.s1 p{font-size:22px!important;line-height:1.05!important}.sl .btn{margin-top:12px}.pt.hasc{padding-right:118px}.pt .ptc{right:14px}}
+.lbs{position:absolute;top:7px;right:7px;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:4px;max-width:calc(100% - 14px)}
+.lbs .lb{margin:0;font-size:12px;padding:3px 7px;border:2px solid #000;box-shadow:2px 2px 0 #000;white-space:nowrap}
+.im:has(.lbs) .cv em{right:auto;left:7px;top:46px}
 </style>
 </head>
 <body>
@@ -333,7 +336,7 @@ const S=[
  {id:'zielarki',t:'Zapiski zielarki',a:'Natsu Hyuuga, Nekokurage',g:'kryminał, historyczny',age:'14+',n:16,c:['#6a2c4a','#e7b9c9'],p:34.99,anime:1},
  {id:'zew',t:'Zew nocy',a:'Kotoyama',g:'romans, nadprzyrodzone',age:'16+',n:20,c:['#1d1b3a','#7c79d6'],p:29.99,anime:1,sp:[20]},
  {id:'kaiju',t:'Kaiju No.8',a:'Naoya Matsumoto',g:'akcja, sci-fi',age:'16+',n:12,c:['#3b3b3b','#f2a23a'],p:29.99,anime:1},
- {id:'hanako',t:'Hanako, duch ze szkolnej toalety',a:'AidaIro',g:'komedia, nadprzyrodzone',age:'12+',n:25,c:['#7a1f2b','#f4c06a'],p:29.99,anime:1,sp:[25]},
+ {id:'hanako',t:'Hanako, duch ze szkolnej toalety',a:'AidaIro',g:'komedia, nadprzyrodzone',age:'12+',n:25,c:['#7a1f2b','#f4c06a'],p:29.99,anime:1,sp:[25],spp:119.99},
  {id:'palac',t:'Paląc z tobą na tyłach sklepu',a:'Jinushi',g:'romans, okruchy życia',age:'16+',n:9,c:['#24414f','#e8d7b0'],p:34.99},
  {id:'haikyu',t:'Haikyu!!',a:'Haruichi Furudate',g:'sport',age:'12+',n:26,c:['#e26d1d','#1c2a48'],p:26.99,anime:1},
  {id:'pasozyt',t:'Pasożyt',a:'Hitoshi Iwaaki',g:'horror, sci-fi',age:'16+',n:8,c:['#a3312a','#f0d0c0'],p:39.99,anime:1}
@@ -357,7 +360,7 @@ const ST=[['Warszawa','Al. Solidarności 83/89','00-144','696 822 237','yatta_so
 const CITIES=[...new Set(ST.map(x=>x[0]))],SHOPS=CITIES;
 const pl=(n,a,b,c)=>n+' '+(n===1?a:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?b:c);
 const ZS=[['Frieren. U kresu drogi #01-10',10,262.43,349.90,'frieren'],['Zapiski zielarki #01-10',10,262.43,349.90,'zielarki'],['Lato, kiedy umarł Hikaru #01-05',5,119.96,149.95,'hikaru'],['Zew nocy #01-05',5,116.76,145.95,'zew'],['Paląc z tobą na tyłach sklepu #01-05',5,139.96,174.95,'palac'],['Kindergarten Wars #01-10',10,220.43,293.90],['Wind Breaker #01-10',10,218.93,291.90],['Bocchi the Rock! #01-05',5,131.96,164.95]].map(([t,n,pp,full,id],i)=>({zs:1,t:'Zestaw '+t,s:id?ser(id):P(t.split(' #')[0],{}),n,pp,full,d:Math.round((1-pp/full)*100),img:ZIMG[i]}));
-function setCard(z){const full=z.full,p=z.pp,k=slug(z.t);PR[k]={zs:1,z,t:z.t,p,s:z.s};return `<a class="pc zs" href="#/p/${k}" data-add='${JSON.stringify({t:z.t,p,c:z.s.c})}'><div class="im">${cv(Object.assign({},z.s,{zimg:z.img}),0,`<span class="disc">−${z.d}%</span><span class="zsn">${z.n} tomów</span>`)}</div><button class="addb" type="button">Do koszyka</button><span class="lb ed">Zestaw</span><b>${z.t}</b><div class="pr">${zl(p)}<s>${zl(full)}</s></div><div class="st">wysyłka do 3 dni</div></a>`}
+function setCard(z){const full=z.full,p=z.pp,k=slug(z.t);PR[k]={zs:1,z,t:z.t,p,s:z.s};return `<a class="pc zs" href="#/p/${k}" data-add='${JSON.stringify({t:z.t,p,c:z.s.c})}'><div class="im">${cv(Object.assign({},z.s,{zimg:z.img}),0,`<span class="disc">−${z.d}%</span><span class="zsn">${z.n} tomów</span>`)}<span class="lbs"><span class="lb ed">Zestaw</span></span></div><button class="addb" type="button">Do koszyka</button><b>${z.t}</b><div class="pr">${zl(p)}<s>${zl(full)}</s></div><div class="st">wysyłka do 3 dni</div></a>`}
 function xmas(){const d=new Date(),y=d.getFullYear(),dd=t=>Math.ceil((t-d)/864e5),m=new Date(y,11,6),w=new Date(y,11,24);if(d<m)return 'Do Mikołajek zostało '+pl(dd(m),'dzień','dni','dni');if(d<w)return 'Do Wigilii zostało '+pl(dd(w),'dzień','dni','dni');return ''}
 const h2=t=>{const [a,b]=t.split('-');return a+':00 do '+b+':00'};
 function hrs(x){return (x[6]?'pon. do pt. '+h2(x[5])+', sob. '+h2(x[6]):'pon. do sob. '+h2(x[5]))+', niedz. zamknięte'}
@@ -401,7 +404,7 @@ function note(t){return `<div class="note">${t}</div>`}
 function priceOf(s,v,d){const b=(s.spp&&s.sp&&s.sp.includes(+v))?s.spp:(s.p||29.99);return d?b*(1-d/100):b}
 function card(it){if(it&&it.zs)return setCard(it);if(!it.s)it={s:it};const s=it.s,v=it.v,lb=it.lb||s.lb;const p=s.pp!=null?s.pp:priceOf(s,v,it.d),d=it.d||(s.pp!=null&&s.pp<s.p?Math.round((1-s.pp/s.p)*100):0);const key=(s.id||s.t)+v;
  const nm=s.t+(v?' #'+pad(v):'');let href;if(s.id)href=`#/m/${s.id}/${v||1}`;else{const k=slug(nm);PR[k]={s,v,t:nm,p,d,lb};href='#/p/'+k}
- return `<a class="pc" href="${href}" data-add='${JSON.stringify({t:(s.t+(v?' #'+pad(v):'')),p:s.free?0:p,c:s.c})}'><div class="im">${cv(s,v,d?`<span class="disc">−${d}%</span>`:'')}</div><button class="addb" type="button">Do koszyka</button>${lb?`<span class="lb ${lb[0]}">${lb[1]}</span>`:''}<b>${s.t}${v?' #'+pad(v):''}</b><div class="pr">${s.free?'gratis':zl(p)}${d?`<s>${zl(s.p)}</s>`:''}</div>${s.dt?`<div class="st2">dostawa najwcześniej ${s.dt}</div>`:s.k==='e-manga'?'<div class="st">od razu w YattaReader</div>':lb&&lb[0]==='pre'?'':'<div class="st">wysyłka do 3 dni</div>'}</a>`}
+ return `<a class="pc" href="${href}" data-add='${JSON.stringify({t:(s.t+(v?' #'+pad(v):'')),p:s.free?0:p,c:s.c})}'><div class="im">${cv(s,v,d?`<span class="disc">−${d}%</span>`:'')}${lb?`<span class="lbs">${lb[1].split(', ').map(t=>`<span class="lb ${lb[0]}">${t[0].toUpperCase()+t.slice(1)}</span>`).join('')}</span>`:''}</div><button class="addb" type="button">Do koszyka</button><b>${s.t}${v?' #'+pad(v):''}</b><div class="pr">${s.free?'gratis':zl(p)}${d?`<s>${zl(s.p)}</s>`:''}</div>${s.dt?`<div class="st2">dostawa najwcześniej ${s.dt}</div>`:s.k==='e-manga'?'<div class="st">od razu w YattaReader</div>':lb&&lb[0]==='pre'?'':'<div class="st">wysyłka do 3 dni</div>'}</a>`}
 function row(items,id){return `<div class="rwrap"><button class="arr l" data-sc="${id}" data-d="-1" aria-label="Wstecz">‹</button><div class="rowx" id="${id}">${items.map(card).join('')}</div><button class="arr r" data-sc="${id}" data-d="1" aria-label="Dalej">›</button></div>`}
 function polItems(){if(tab==='Wszystko')return [].concat(POL['Mangi'].slice(0,4),POL['Książki / Light Novel'].slice(0,1),POL['Figurki'].slice(0,1),POL['Gadżety'].slice(1,2),POL['Japonia'].slice(0,1),POL['Komiksy'].slice(0,1));return POL[tab]||[]}
 function home(){return `<div class="w">
@@ -420,7 +423,7 @@ function home(){return `<div class="w">
   </div>
  </div>
  <section class="pan dark" id="zestawy"><div class="ph"><h2>Zestawy świąteczne do −25% <a href="#/kategoria">Wszystkie zestawy</a></h2><span class="cdn">${xmas()}</span></div><div class="pb">${row(ZS,'r1')}</div></section>
- ${note('Zestawy i rabaty do 25% jak dziś na Yatta.pl, ceny poszczególnych zestawów przykładowe. Przy rabacie od razu cena po rabacie, cena przed i najniższa cena z 30 dni. Licznik do Mikołajek liczy się na żywo.')}
+ ${note('Zestawy, ceny i rabaty do 25% jak dziś na Yatta.pl. Przy rabacie od razu cena po rabacie, cena przed i najniższa cena z 30 dni. Licznik do Mikołajek liczy się na żywo.')}
  <section class="pan"><div class="ph"><h2>Polecane</h2><div class="tabs" id="tabs">${['Wszystko'].concat(Object.keys(POL)).map(t=>`<button class="${t===tab?'on':''}">${t}</button>`).join('')}</div></div><div class="pb" id="polb">${row(polItems(),'r2')}</div></section>
  ${note('Zakładki nad listą filtrują produkty na miejscu, bez przeładowania strony.')}
  <div class="promo3">
