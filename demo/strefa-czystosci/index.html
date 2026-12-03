@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl">
+<script>document.documentElement.classList.add('js')</script>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -127,7 +128,7 @@ footer a{color:#fff}
 .callbar a{padding:15px;text-align:center;font-weight:800;font-style:italic;text-transform:uppercase;text-decoration:none;font-size:15px}
 @media(max-width:700px){.callbar{display:grid}}
 
-.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 </style>
@@ -258,8 +259,12 @@ footer a{color:#fff}
 <script>
 const top=document.getElementById('top');
 const onS=()=>top.classList.toggle('s',scrollY>40);onS();addEventListener('scroll',onS,{passive:true});
-const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const rv=[...document.querySelectorAll('.rv')];
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  rv.forEach(el=>io.observe(el));
+}
+setTimeout(()=>rv.forEach(el=>el.classList.add('in')),2500);
 </script>
 </body>
 </html>
