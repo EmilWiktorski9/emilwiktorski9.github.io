@@ -257,8 +257,8 @@ footer a{color:#fff}
 <div class="callbar"><a href="tel:+48572770711" style="background:#fff;color:#0a0a0b">Zadzwoń</a><a href="bon/" style="background:var(--red);color:#fff">Bon na prezent</a></div>
 
 <script>
-const top=document.getElementById('top');
-const onS=()=>top.classList.toggle('s',scrollY>40);onS();addEventListener('scroll',onS,{passive:true});
+const hdr=document.getElementById('top');
+const onS=()=>hdr.classList.toggle('s',scrollY>40);onS();addEventListener('scroll',onS,{passive:true});
 const rv=[...document.querySelectorAll('.rv')];
 if('IntersectionObserver' in window){
   const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
