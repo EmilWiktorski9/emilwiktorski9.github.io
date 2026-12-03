@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Voucher podarunkowy · Strefa Czystości Detailing Łódź</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0c0d0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0d0f'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' fill='%23e9c46a' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0a0a0b;--card:#151518;--ln:#2a2a30;--tx:#f4f4f5;--tx2:#a1a1aa;--ac:#e3101b;--ok:#4fbf7a;--warn:#e0a040;--bad:#e05a5a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.55 Saira,system-ui,sans-serif}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:min(1080px,100% - 32px);margin:0 auto}
+.dbar{background:#fff;color:#111;font-size:13px;padding:8px 0}
+.dbar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.dbar b{font-weight:700}
+.sw{display:flex;gap:4px;background:#eee;border-radius:8px;padding:3px}
+.sw a{text-decoration:none;padding:5px 12px;border-radius:6px;font-weight:600}
+.sw a.on{background:#111;color:#fff}
+header.top{border-bottom:1px solid var(--ln)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{text-decoration:none;display:flex;align-items:center}
+.logo img{height:40px;width:auto}
+.logo small{display:block;font-size:10px;letter-spacing:.2em;color:var(--tx2);font-weight:500}
+.top nav{font-size:14px;color:var(--tx2)}
+h1{font-size:clamp(36px,6vw,68px);line-height:.95;letter-spacing:-.01em;font-weight:900;font-style:italic;text-transform:uppercase}
+h1 em{font-style:italic;color:var(--ac)}
+h2{font-size:22px;letter-spacing:-.01em;font-weight:700;margin-bottom:14px}
+.lead{color:var(--tx2);max-width:560px;margin-top:14px;font-size:17px}
+.hero{padding:44px 0 24px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;padding-bottom:60px;align-items:start}
+.box{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:22px}
+.step{font-size:13px;color:var(--ac);font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.opt{border:1px solid var(--ln);border-radius:10px;padding:12px 14px;cursor:pointer;background:transparent;text-align:left;display:block;width:100%}
+.opt b{display:block;font-weight:650}
+.opt span{color:var(--tx2);font-size:14px}
+.opt.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac) inset}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{border:1px solid var(--ln);background:transparent;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+label{display:block;font-size:14px;color:var(--tx2);margin:12px 0 5px}
+input,textarea,select{width:100%;background:#0f1013;border:1px solid var(--ln);border-radius:9px;padding:11px 12px;outline:none}
+input:focus,textarea:focus{border-color:var(--ac)}
+textarea{resize:vertical;min-height:70px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--tx2);margin-top:14px}
+.chk input{width:auto;margin-top:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ac);color:#fff;font-style:italic;text-transform:uppercase;letter-spacing:.03em;border:0;border-radius:10px;padding:13px 20px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.full{width:100%;margin-top:16px}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--ln)}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.sum{display:flex;justify-content:space-between;border-top:1px solid var(--ln);margin-top:16px;padding-top:14px;font-weight:650}
+.muted{color:var(--tx2);font-size:14px}
+.sticky{position:sticky;top:16px}
+ul.why{list-style:none;margin-top:14px}
+ul.why li{padding:8px 0;border-top:1px solid var(--ln);font-size:14px;color:var(--tx2)}
+ul.why li b{color:var(--tx);font-weight:600}
+.err{color:var(--bad);font-size:13px;margin-top:8px;min-height:18px}
+
+/* bon */
+.vc{position:relative;aspect-ratio:1.414/1;border-radius:4px;overflow:hidden;background:radial-gradient(120% 90% at 85% 0%,#3a0306 0%,#0a0a0b 58%);color:#fff;padding:6% 7%;display:flex;flex-direction:column;justify-content:space-between;border:1px solid #2a2a30}
+.vc:before{content:"";position:absolute;top:0;bottom:0;right:17%;width:5.5%;background:#e3101b;box-shadow:0 0 30px rgba(227,16,27,.45)}
+.vc:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.4%;background:repeating-linear-gradient(-55deg,#e3101b 0 14px,transparent 14px 22px)}
+.vc>*{position:relative;z-index:1}
+.vc .vlogo{height:clamp(28px,6vw,52px);width:auto;align-self:flex-start;object-fit:contain;margin-left:-2%}
+.vc .vl{font-weight:800;letter-spacing:.22em;font-size:clamp(14px,2.4vw,20px)}
+.vc .vl small{display:block;font-size:.45em;letter-spacing:.25em;color:#b9ad8f;font-weight:500}
+.vc .vt{font-size:clamp(24px,5.4vw,48px);font-weight:900;font-style:italic;text-transform:uppercase;line-height:1;letter-spacing:-.01em}
+.vc .vt span{display:inline-block;background:#e3101b;padding:.08em .35em;margin-left:.2em;transform:skewX(-10deg);font-size:.42em;vertical-align:middle;letter-spacing:.04em}
+.vc .vs{font-size:clamp(14px,2.4vw,20px);font-weight:700;line-height:1.15;margin-top:8px;max-width:72%}
+.vc .vfor{font-size:clamp(12px,1.8vw,15px);color:#d4d4d8;margin-top:4px}
+.vc .vded{font-style:italic;font-size:clamp(11px,1.6vw,14px);color:#a1a1aa;margin-top:4px;max-width:72%}
+.vc .vb{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;font-size:clamp(9px,1.3vw,11.5px);color:#a1a1aa;max-width:80%}
+.vc .vcode{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(16px,2.8vw,24px);color:#fff;letter-spacing:.12em;font-weight:700}
+.vc .vamt{position:absolute;right:26%;top:7%;text-align:right;font-weight:900;font-style:italic;font-size:clamp(18px,3.6vw,32px);color:#fff;z-index:2}
+
+/* panel */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
+.stat{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:24px;font-weight:750}
+.stat span{font-size:13px;color:var(--tx2)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--tx2);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:8px 10px;border-bottom:1px solid var(--ln)}
+td{padding:11px 10px;border-bottom:1px solid var(--ln);vertical-align:middle}
+td .muted{font-size:12px}
+.st{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:650;white-space:nowrap}
+.st.wait{background:rgba(224,160,64,.15);color:var(--warn)}
+.st.paid{background:rgba(79,191,122,.15);color:var(--ok)}
+.st.used{background:#2a2d33;color:var(--tx2)}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em}
+.pgrid{display:grid;grid-template-columns:1fr 330px;gap:20px;align-items:start;padding-bottom:60px}
+.check{display:flex;gap:8px}
+.check input{text-transform:uppercase;font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em}
+.res{margin-top:12px;font-size:14px}
+.res .ok{color:var(--ok)}.res .bad{color:var(--bad)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:#fff;color:#111;padding:11px 16px;border-radius:10px;font-size:14px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:50;max-width:92vw}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.mail{background:#fff;color:#222;border-radius:12px;padding:18px;font-size:14px;margin-top:14px}
+.mail .mh{border-bottom:1px solid #e3e3e3;padding-bottom:8px;margin-bottom:10px;color:#666;font-size:12px}
+.mail .mh b{color:#222}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.pay div{border:1px solid var(--ln);border-radius:10px;padding:12px}
+.pay b{display:block;margin-bottom:4px}
+.tbl-wrap{overflow-x:auto}
+.foot{border-top:1px solid var(--ln);padding:26px 0 40px;font-size:14px}
+.fgrid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot a{color:var(--tx)}
+body.live .dbar{display:none}
+@media(max-width:1100px){.pgrid{grid-template-columns:1fr}}
+@media(max-width:860px){
+  .grid,.pgrid{grid-template-columns:1fr}
+  .sticky{position:static}
+  .stats{grid-template-columns:1fr 1fr}
+  .top nav{display:none}
+}
+@media(max-width:520px){.opts,.row2,.pay{grid-template-columns:1fr}}
+
+/* druk bonu */
+.printonly{display:none}
+@media print{
+  @page{size:A5 landscape;margin:0}
+  body{background:#fff}
+  body>*:not(#printv){display:none!important}
+  #printv{display:block!important;width:210mm;height:148mm}
+  #printv .vc{width:100%;height:100%;aspect-ratio:auto;border-radius:0;border:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printv .vc{padding:14mm}
+  #printv .vlogo{height:22mm}#printv .vt{font-size:15mm}#printv .vs{font-size:7mm}
+  #printv .vfor{font-size:5.5mm}#printv .vded{font-size:4.5mm}#printv .vb{font-size:3.6mm}
+  #printv .vcode{font-size:9mm}#printv .vamt{font-size:11mm;right:28%;top:14mm}
+}
+</style>
+</head>
+<body>
+
+<div class="dbar"><div class="wrap">
+  <span><b>Demo.</b> Strona przygotowana jako propozycja dla Strefy Czystości. Ceny usług są przykładowe. Zamówienia zapisują się tylko w tej przeglądarce. Hasło panelu: demo</span>
+  <span class="sw"><a href="#/" id="swK">Widok klienta</a><a href="#/panel" id="swP">Panel studia</a></span>
+</div></div>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="../" id="logo"><img src="../logo.png" alt="Strefa Czystości Detailing" width="640" height="270"></a>
+  <nav id="nav"><a href="../">Wróć na stronę</a></nav>
+</div></header>
+
+<main id="app"></main>
+<footer class="foot" id="foot"></footer>
+<div id="printv" class="printonly"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   USTAWIENIA STRONY BONU
+   API: adres aplikacji z Google Apps Script (kończy się na /exec).
+        Puste = tryb demo, wszystko zapisuje się tylko w tej przeglądarce.
+   W trybie z API nazwy, ceny i dane do wpłaty przychodzą ze skryptu,
+   więc blok STUDIO poniżej służy tylko do demo.
+   ===================================================================== */
+const API="";
+const STRONA={            // dla firm bez strony: kontakt i linki w stopce
+  instagram:"https://www.instagram.com/strefaczystosci",           // np. https://instagram.com/nazwa
+  facebook:"https://www.facebook.com/Strefaczystoscidetailing/",
+  mapa:"https://www.google.com/maps/search/?api=1&query=Strefa+Czysto%C5%9Bci+Detailing+%C5%81%C3%B3d%C5%BA",                // link do wizytówki Google
+  opis:""                 // jedno, dwa zdania o studiu; puste = brak
+};
+let STUDIO={
+  nazwa:"Strefa Czystości",podpis:"DETAILING ŁÓDŹ",adres:"ul. Anny Walentynowicz 3, Łódź",telefon:"572 770 711",
+  konto:"PL00 0000 0000 0000 0000 0000 0000",odbiorcaPrzelewu:"Strefa Czystości Detailing",blik:"572 770 711",waznosc:6,prefiks:"SC",
+  uslugi:[
+    {id:"wnetrze",n:"Czyszczenie wnętrza",o:"Pranie tapicerki, plastiki, impregnacja",c:400},
+    {id:"polerowanie",n:"Polerowanie lakieru",o:"Odświeżenie połysku i głębi koloru",c:900},
+    {id:"powloka",n:"Powłoka ochronna",o:"Ceramiczna z przygotowaniem lakieru",c:1800},
+    {id:"ppf",n:"Folia PPF na reflektory",o:"Polerowanie i zabezpieczenie folią",c:500}
+  ],
+  kwoty:[200,300,500,1000],
+  start:"kwota"
+};
+const DEMO=!API;
+
+/* ====== pomocnicze ====== */
+const LOGO=new URL("../logo.png",location.href).href;
+const $=s=>document.querySelector(s);
+const zl=n=>Number(n).toLocaleString("pl-PL")+" zł";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dstr=t=>new Date(t).toLocaleDateString("pl-PL",{day:"2-digit",month:"2-digit",year:"numeric"});
+function addM(t,m){const d=new Date(t);d.setMonth(d.getMonth()+m);return d.getTime()}
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._);t._=setTimeout(()=>t.classList.remove("on"),3000)}
+const nameOf=o=>o.typ==="usluga"?(o.usluga||(STUDIO.uslugi.find(u=>u.id===o.uid)||{}).n):"Bon kwotowy";
+const normKod=k=>String(k||"").trim().toUpperCase().replace(/\s/g,"").replace(/^([A-Z]{2})-?([A-Z0-9]{4})$/,"$1-$2");
+
+/* ====== warstwa danych: demo (przeglądarka) albo API (Google) ====== */
+const KEY="bon-demo-sc1";
+function seed(){
+  const now=Date.now(),day=864e5;
+  return [
+    {nr:1023,t:now-2*3600e3,kup:"Kasia (przykład)",mail:"kasia@example.com",tel:"",dla:"Paweł",ded:"Na święta, dla Twojego auta",typ:"usluga",usluga:"Czyszczenie wnętrza",kw:400,st:"wait",code:""},
+    {nr:1022,t:now-3*day,kup:"Marek (przykład)",mail:"marek@example.com",tel:"",dla:"Tata",ded:"",typ:"kwota",kw:300,st:"paid",code:"SC-K4MX",tp:now-3*day},
+    {nr:1021,t:now-5*day,kup:"Anna (przykład)",mail:"anna@example.com",tel:"",dla:"Tomek",ded:"Wszystkiego najlepszego!",typ:"usluga",usluga:"Powłoka ceramiczna",kw:1800,st:"used",code:"SC-7HQ2",tp:now-4*day,tu:now-1*day}
+  ];
+}
+let LOC=(()=>{try{const d=JSON.parse(store.get(KEY));if(d&&d.length)return d}catch(e){}return seed()})();
+const saveLoc=()=>store.set(KEY,JSON.stringify(LOC));
+function demoCode(){const a="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let k;do{k=STUDIO.prefiks+"-";for(let i=0;i<4;i++)k+=a[Math.floor(Math.random()*a.length)]}while(LOC.some(o=>o.code===k));return k}
+function cenaZ(d){return d.typ==="usluga"?(STUDIO.uslugi.find(u=>u.id===d.uid)||{}).c:Number(d.kw)}
+
+async function api(a,d={}){
+  if(DEMO)return demoApi(a,d);
+  const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({a,...d})});
+  const j=await r.json();
+  if(!j.ok)throw new Error(j.blad||"Coś poszło nie tak.");
+  return j;
+}
+function demoApi(a,d){
+  const find=f=>{const o=LOC.find(f);if(!o)throw new Error("Nie znaleziono.");return o};
+  if(a!=="zamow"&&d.klucz!=="demo")throw new Error("Złe hasło panelu. W demo hasło to: demo");
+  if(a==="zamow"){
+    const nr=Math.max(1020,...LOC.map(o=>o.nr))+1;
+    LOC.unshift({nr,t:Date.now(),kup:d.kup,mail:d.mail,tel:d.tel,dla:d.dla,ded:d.ded,typ:d.typ,usluga:d.typ==="usluga"?nameOf(d):"",kw:cenaZ(d),st:"wait",code:""});
+    saveLoc();return{nr};
+  }
+  if(a==="lista")return{lista:LOC};
+  if(a==="oplac"){const o=find(x=>x.nr==d.nr);if(o.st!=="wait")throw new Error("Już opłacone.");o.st="paid";o.code=demoCode();o.tp=Date.now();saveLoc();return{o}}
+  if(a==="ponow"){return{o:find(x=>x.nr==d.nr)}}
+  if(a==="sprawdz"){const o=find(x=>x.code===normKod(d.kod));o.wazny=o.st==="paid"&&Date.now()<=addM(o.tp,STUDIO.waznosc);return{o}}
+  if(a==="realizuj"){const o=find(x=>x.code===normKod(d.kod));if(o.st!=="paid")throw new Error(o.st==="used"?"Bon był już wykorzystany.":"Bon nie jest opłacony.");o.st="used";o.tu=Date.now();saveLoc();return{o}}
+  throw new Error("Nieznana akcja.");
+}
+
+/* ====== bon (karta) ====== */
+function voucher(o,preview){
+  const code=o.code||STUDIO.prefiks+"-····";
+  const wazny=dstr(addM(o.tp||Date.now(),STUDIO.waznosc));
+  return `<div class="vc">
+    <div class="vamt">${o.typ==="kwota"?zl(o.kw):""}</div>
+    <img class="vlogo" src="${LOGO}" alt="${esc(STUDIO.nazwa)}">
+    <div>
+      <div class="vt">Voucher<span>prezentowy</span></div>
+      <div class="vs">${esc(o.typ==="usluga"?nameOf(o):"Na dowolne usługi w studiu")}</div>
+      ${o.dla?`<div class="vfor">Dla: ${esc(o.dla)}</div>`:(preview?`<div class="vfor" style="opacity:.5">Dla: imię osoby</div>`:"")}
+      ${o.ded?`<div class="vded">„${esc(o.ded)}”</div>`:""}
+    </div>
+    <div class="vb">
+      <div>Kod bonu<div class="vcode">${esc(code)}</div></div>
+      <div style="text-align:right">Ważny do ${wazny}<br>${esc(STUDIO.adres)}<br>Rezerwacja: ${esc(STUDIO.telefon)}</div>
+    </div>
+  </div>`;
+}
+let PANEL=[];
+function printBon(code){
+  const o=PANEL.find(x=>x.code===code);if(!o)return;
+  $("#printv").innerHTML=voucher(o);
+  setTimeout(()=>window.print(),50);
+}
+
+/* ====== widok klienta ====== */
+let F={typ:"usluga",uid:"",kw:0,dla:"",ded:""};
+let LAST=null;
+function cena(){return cenaZ(F)}
+function viewKlient(){
+  if(!F.uid&&STUDIO.uslugi.length)F.uid=STUDIO.uslugi[0].id;
+  if(!F.kw)F.kw=STUDIO.kwoty[Math.min(1,STUDIO.kwoty.length-1)];
+  if(!STUDIO.uslugi.length)F.typ="kwota";
+  if(STUDIO.start&&!F._s){F.typ=STUDIO.start;F._s=1}
+  const opts=F.typ==="usluga"
+    ?STUDIO.uslugi.map(u=>`<button type="button" class="opt ${F.uid===u.id?"on":""}" data-u="${esc(u.id)}"><b>${esc(u.n)}</b><span>${esc(u.o)} · ${zl(u.c)}</span></button>`).join("")
+    :STUDIO.kwoty.map(k=>`<button type="button" class="opt ${F.kw===k?"on":""}" data-k="${k}"><b>${zl(k)}</b><span>na dowolne usługi</span></button>`).join("");
+  const tabs=STUDIO.uslugi.length&&STUDIO.kwoty.length?`<div class="tabs"><button type="button" data-t="usluga" class="${F.typ==="usluga"?"on":""}">Usługa</button><button type="button" data-t="kwota" class="${F.typ==="kwota"?"on":""}">Kwota</button></div>`:"";
+  return `<section class="wrap hero">
+    <h1>Voucher <em>prezentowy</em><br>na detailing</h1>
+    <p class="lead">Wybierz usługę albo kwotę, wpisz dla kogo. Po opłaceniu dostajesz bon w PDF na e-mail, gotowy do wydruku albo wysłania.</p>
+  </section>
+  <section class="wrap grid">
+    <form class="box" id="f" novalidate>
+      <div class="step">Krok 1</div><h2>Co ma być na bonie</h2>
+      ${tabs}
+      <div class="opts" id="opts">${opts}</div>
+      <label for="dla">Imię osoby, która dostanie bon</label>
+      <input id="dla" maxlength="40" value="${esc(F.dla)}" placeholder="np. Tomek">
+      <label for="ded">Dedykacja (opcjonalnie, do 90 znaków)</label>
+      <textarea id="ded" maxlength="90" placeholder="np. Wesołych Świąt!">${esc(F.ded)}</textarea>
+      <div class="step" style="margin-top:22px">Krok 2</div><h2>Twoje dane</h2>
+      <div class="row2">
+        <div><label for="kup">Imię i nazwisko</label><input id="kup" autocomplete="name" maxlength="80"></div>
+        <div><label for="tel">Telefon (opcjonalnie)</label><input id="tel" autocomplete="tel" inputmode="tel" maxlength="30"></div>
+      </div>
+      <label for="mail">E-mail, na który wyślemy bon</label>
+      <input id="mail" type="email" autocomplete="email" maxlength="120">
+      <input id="_gotcha" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <label class="chk"><input type="checkbox" id="zg"> <span>Akceptuję regulamin bonu: ważność ${STUDIO.waznosc} miesięcy od zakupu, termin usługi do uzgodnienia telefonicznie, bon nie podlega wymianie na gotówkę. Dane podaję w celu realizacji zamówienia, administratorem jest ${esc(STUDIO.nazwa)}.</span></label>
+      <div class="err" id="err"></div>
+      <button class="btn full" type="submit" id="sub">Zamawiam bon za <span id="cena">${zl(cena())}</span></button>
+      <p class="muted" style="margin-top:10px">Płatność przelewem${STUDIO.blik?" albo BLIK-iem":""}. Bon wysyłamy po zaksięgowaniu wpłaty.</p>
+    </form>
+    <aside class="sticky">
+      <div class="muted" style="margin-bottom:8px">Podgląd bonu</div>
+      <div id="prev">${voucher({...F,kw:cena()},true)}</div>
+      <ul class="why">
+        <li><b>PDF na e-mail</b>, można wydrukować albo wysłać dalej.</li>
+        <li><b>Ważny ${STUDIO.waznosc} miesięcy</b>, termin do ustalenia.</li>
+        <li><b>Pytania?</b> Zadzwoń: <a href="tel:${esc(STUDIO.telefon.replace(/\s/g,""))}">${esc(STUDIO.telefon)}</a></li>
+      </ul>
+    </aside>
+  </section>`;
+}
+function bindKlient(){
+  const upd=()=>{$("#prev").innerHTML=voucher({...F,kw:cena()},true);$("#cena").textContent=zl(cena())};
+  const keep=()=>{F.dla=$("#dla").value;F.ded=$("#ded").value};
+  $("#f").addEventListener("click",e=>{
+    const t=e.target.closest("[data-t]"),u=e.target.closest("[data-u]"),k=e.target.closest("[data-k]");
+    if(t){keep();F.typ=t.dataset.t;render();return}
+    if(u){F.uid=u.dataset.u;document.querySelectorAll("[data-u]").forEach(b=>b.classList.toggle("on",b===u));upd()}
+    if(k){F.kw=+k.dataset.k;document.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("on",b===k));upd()}
+  });
+  $("#dla").oninput=$("#ded").oninput=()=>{keep();upd()};
+  $("#f").onsubmit=async e=>{
+    e.preventDefault();keep();
+    const kup=$("#kup").value.trim(),mail=$("#mail").value.trim();
+    let er="";
+    if(!F.dla.trim())er="Wpisz imię osoby, która dostanie bon.";
+    else if(!kup)er="Wpisz swoje imię i nazwisko.";
+    else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail))er="Sprawdź adres e-mail.";
+    else if(!$("#zg").checked)er="Zaakceptuj regulamin bonu.";
+    $("#err").textContent=er;if(er)return;
+    const b=$("#sub");b.disabled=true;b.textContent="Wysyłam…";
+    const d={kup,mail,tel:$("#tel").value.trim(),dla:F.dla.trim(),ded:F.ded.trim(),typ:F.typ,uid:F.uid,kw:F.kw,zgoda:true,_gotcha:$("#_gotcha").value};
+    try{
+      const r=await api("zamow",d);
+      LAST={...d,nr:r.nr,kw:cena(),usluga:F.typ==="usluga"?nameOf(F):""};
+      F={typ:"usluga",uid:"",kw:0,dla:"",ded:""};
+      location.hash="#/zamowienie/"+r.nr;
+    }catch(x){$("#err").textContent=x.message+" Spróbuj jeszcze raz albo zadzwoń: "+STUDIO.telefon;b.disabled=false;b.innerHTML=`Zamawiam bon za ${zl(cena())}`}
+  };
+}
+
+function viewZamowienie(nr){
+  const o=LAST&&LAST.nr==nr?LAST:null;
+  const tyt=`Bon ${nr}`;
+  const pay=`<div class="pay">
+        <div><b>Przelew</b><span class="muted">Konto: ${esc(STUDIO.konto)}<br>Odbiorca: ${esc(STUDIO.odbiorcaPrzelewu||STUDIO.nazwa)}<br>Tytuł: <span class="code">${tyt}</span></span></div>
+        ${STUDIO.blik?`<div><b>BLIK na telefon</b><span class="muted">Numer: ${esc(STUDIO.blik)}<br>Tytuł: <span class="code">${tyt}</span></span></div>`:""}
+      </div>`;
+  return `<section class="wrap hero">
+    <h1>Dziękujemy, zamówienie nr ${esc(nr)}</h1>
+    <p class="lead">Zostało już tylko opłacenie. Po zaksięgowaniu wpłaty wyślemy bon w PDF${o?" na "+esc(o.mail):" na podany e-mail"}.</p>
+  </section>
+  <section class="wrap grid">
+    <div class="box">
+      <h2>${o?"Do zapłaty: "+zl(o.kw):"Dane do wpłaty"}</h2>
+      ${pay}
+      <p class="muted" style="margin-top:14px">Te same dane wysłaliśmy mailem. Jeśli maila nie widać, zajrzyj do folderu Oferty albo Spam.</p>
+      ${DEMO?`<p class="muted" style="margin-top:14px">W demo nie wychodzi żaden mail. Żeby zobaczyć dalszy ciąg, przejdź do <a href="#/panel">panelu studia</a> (hasło: demo) i oznacz wpłatę.</p>`:""}
+    </div>
+    ${o?`<aside class="sticky"><div class="muted" style="margin-bottom:8px">Tak będzie wyglądał bon</div>${voucher(o,true)}</aside>`:""}
+  </section>`;
+}
+
+/* ====== panel studia ====== */
+const KK="bon-klucz";
+function viewLogin(){
+  return `<section class="wrap hero" style="max-width:460px">
+    <h1 style="font-size:34px">Panel bonów</h1>
+    <form class="box" id="lf" style="margin-top:20px">
+      <label for="kl" style="margin-top:0">Hasło panelu</label>
+      <input id="kl" type="password" autocomplete="current-password">
+      <div class="err" id="lerr"></div>
+      <button class="btn full">Wejdź</button>
+      ${DEMO?`<p class="muted" style="margin-top:10px">W demo hasło to: <b>demo</b></p>`:""}
+    </form></section>`;
+}
+function bindLogin(){
+  $("#lf").onsubmit=async e=>{
+    e.preventDefault();const k=$("#kl").value;
+    try{await api("lista",{klucz:k});store.set(KK,k);render()}catch(x){$("#lerr").textContent=x.message}
+  };
+}
+function viewPanel(){
+  const paid=PANEL.filter(o=>o.st!=="wait");
+  const sum=paid.reduce((a,o)=>a+o.kw,0);
+  const rows=PANEL.map(o=>`<tr>
+    <td><b>${esc(o.nr)}</b><div class="muted">${dstr(o.t)}</div></td>
+    <td>${esc(o.kup)}<div class="muted">${esc(o.mail)}${o.tel?"<br>"+esc(o.tel):""}</div></td>
+    <td>${esc(nameOf(o))}<div class="muted">dla: ${esc(o.dla)}</div></td>
+    <td>${zl(o.kw)}</td>
+    <td>${o.st==="wait"?'<span class="st wait">Czeka na wpłatę</span>':o.st==="paid"?'<span class="st paid">Opłacony</span>':`<span class="st used">Zrealizowany ${dstr(o.tu)}</span>`}
+      ${o.code?`<div class="muted code" style="margin-top:4px">${esc(o.code)}</div>`:""}</td>
+    <td style="text-align:right;white-space:nowrap">${o.st==="wait"
+      ?`<button class="btn sm" data-pay="${esc(o.nr)}">Oznacz wpłatę</button>`
+      :`<button class="btn sm ghost" data-pdf="${esc(o.code)}">PDF</button> <button class="btn sm ghost" data-again="${esc(o.nr)}" title="Wyślij bon ponownie na e-mail">Wyślij</button>`}</td>
+  </tr>`).join("")||`<tr><td colspan="6" class="muted" style="padding:20px">Na razie brak zamówień.</td></tr>`;
+  return `<section class="wrap hero" style="padding-bottom:0">
+    <h1 style="font-size:clamp(28px,4vw,40px)">Panel bonów</h1>
+    <p class="lead">Wpłata przyszła na konto: kliknij „Oznacz wpłatę”, bon w PDF wyśle się sam. Klient przyszedł z bonem: wpisz kod po prawej.</p>
+    <div class="stats">
+      <div class="stat"><b>${paid.length}</b><span>sprzedane bony</span></div>
+      <div class="stat"><b>${zl(sum)}</b><span>wpłacone</span></div>
+      <div class="stat"><b>${PANEL.filter(o=>o.st==="wait").length}</b><span>czeka na wpłatę</span></div>
+      <div class="stat"><b>${PANEL.filter(o=>o.st==="paid").length}</b><span>do wykorzystania</span></div>
+    </div>
+  </section>
+  <section class="wrap pgrid">
+    <div class="box tbl-wrap" style="padding:8px 8px 4px">
+      <table><thead><tr><th>Nr</th><th>Kupujący</th><th>Bon</th><th>Kwota</th><th>Status</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+    </div>
+    <aside class="box">
+      <h2>Klient przyszedł z bonem</h2>
+      <p class="muted">Wpisz kod z bonu. Sprawdzimy, czy jest opłacony, ważny i nieużyty.</p>
+      <div class="check" style="margin-top:12px"><input id="kod" placeholder="np. ${esc(STUDIO.prefiks)}-K4MX" maxlength="8"><button class="btn" id="spr">Sprawdź</button></div>
+      <div class="res" id="res"></div>
+      <hr style="border:0;border-top:1px solid var(--ln);margin:18px 0">
+      ${DEMO?`<p class="muted">Przykładowe kody: <span class="code">SC-K4MX</span> (opłacony), <span class="code">SC-7HQ2</span> (już użyty).</p>
+      <button class="btn ghost sm" id="reset" style="margin-top:12px">Przywróć dane przykładowe</button>`:""}
+      <button class="btn ghost sm" id="out" style="margin-top:12px">Wyloguj</button>
+    </aside>
+  </section>`;
+}
+function bindPanel(){
+  const kl=store.get(KK);
+  const busy=(b,t)=>{b.disabled=true;b.dataset.t=b.textContent;b.textContent=t};
+  $("#app").addEventListener("click",async e=>{
+    const p=e.target.closest("[data-pay]"),d=e.target.closest("[data-pdf]"),a=e.target.closest("[data-again]"),r=e.target.closest("[data-use]");
+    try{
+      if(p){
+        const o=PANEL.find(x=>x.nr==p.dataset.pay);
+        if(!confirm(`Wpłata ${zl(o.kw)} od: ${o.kup} jest na koncie? Bon zostanie wysłany na ${o.mail}.`))return;
+        busy(p,"Wysyłam…");const j=await api("oplac",{klucz:kl,nr:o.nr});
+        toast(`Bon ${j.o.code} wysłany na ${o.mail}${DEMO?" (w demo: tylko symulacja)":""}`);await render();
+      }
+      if(d)printBon(d.dataset.pdf);
+      if(a){busy(a,"…");const j=await api("ponow",{klucz:kl,nr:a.dataset.again});toast(`Bon wysłany ponownie na ${j.o.mail}${DEMO?" (symulacja)":""}`);a.disabled=false;a.textContent="Wyślij"}
+      if(r){busy(r,"…");const j=await api("realizuj",{klucz:kl,kod:r.dataset.use});toast(`Bon ${j.o.code} zrealizowany`);await render()}
+    }catch(x){toast(x.message);await render()}
+  });
+  const chk=async()=>{
+    const res=$("#res");res.textContent="Sprawdzam…";
+    try{
+      const {o}=await api("sprawdz",{klucz:kl,kod:$("#kod").value});
+      const info=`${esc(nameOf(o))}${o.typ==="kwota"?", "+zl(o.kw):""}<br><span class="muted">dla: ${esc(o.dla)}, ważny do ${dstr(addM(o.tp,STUDIO.waznosc))}</span>`;
+      if(o.st==="used")res.innerHTML=`<span class="bad">Bon już wykorzystany ${dstr(o.tu)}.</span><br>${info}`;
+      else if(o.st!=="paid")res.innerHTML=`<span class="bad">Bon nie jest opłacony.</span><br>${info}`;
+      else if(!o.wazny)res.innerHTML=`<span class="bad">Bon stracił ważność.</span><br>${info}`;
+      else res.innerHTML=`<span class="ok">Bon ważny.</span><br>${info}<br><button class="btn sm" style="margin-top:10px" data-use="${esc(o.code)}">Zrealizuj</button>`;
+    }catch(x){res.innerHTML=`<span class="bad">Nie ma takiego kodu.</span>`}
+  };
+  $("#spr").onclick=chk;$("#kod").onkeydown=e=>{if(e.key==="Enter")chk()};
+  if($("#reset"))$("#reset").onclick=()=>{LOC=seed();saveLoc();render();toast("Przywrócono dane przykładowe")};
+  $("#out").onclick=()=>{store.del(KK);render()};
+}
+
+/* ====== stopka (ważna dla firm bez własnej strony) ====== */
+function footer(){
+  const l=[];
+  if(STRONA.instagram)l.push(`<a href="${esc(STRONA.instagram)}" rel="noopener">Instagram</a>`);
+  if(STRONA.facebook)l.push(`<a href="${esc(STRONA.facebook)}" rel="noopener">Facebook</a>`);
+  if(STRONA.mapa)l.push(`<a href="${esc(STRONA.mapa)}" rel="noopener">Dojazd i opinie w Google</a>`);
+  return `<div class="wrap fgrid">
+    <div><b>${esc(STUDIO.nazwa)}</b>${STRONA.opis?`<p class="muted" style="margin-top:6px;max-width:420px">${esc(STRONA.opis)}</p>`:""}</div>
+    <div class="muted">${esc(STUDIO.adres)}<br><a href="tel:${esc(STUDIO.telefon.replace(/\s/g,""))}">${esc(STUDIO.telefon)}</a>${l.length?"<br>"+l.join(" · "):""}</div>
+  </div>`;
+}
+
+/* ====== router ====== */
+async function render(){
+  const h=location.hash.replace(/^#/,"")||"/";
+  const isP=h.startsWith("/panel");
+  $("#swK").classList.toggle("on",!isP);$("#swP").classList.toggle("on",isP);
+  $("#nav").innerHTML=isP?"Panel studia":'<a href="../">Wróć na stronę studia</a>';
+  const app=$("#app"),fresh=app.cloneNode(false);app.replaceWith(fresh);
+  let m;
+  if(isP){
+    const kl=store.get(KK);
+    if(!kl){fresh.innerHTML=viewLogin();bindLogin();return}
+    fresh.innerHTML=`<section class="wrap hero"><p class="muted">Wczytuję zamówienia…</p></section>`;
+    try{PANEL=(await api("lista",{klucz:kl})).lista}catch(x){store.del(KK);fresh.innerHTML=viewLogin();bindLogin();$("#lerr").textContent=x.message;return}
+    fresh.innerHTML=viewPanel();bindPanel();
+  }
+  else if(m=h.match(/^\/zamowienie\/(\d+)/)){fresh.innerHTML=viewZamowienie(m[1])}
+  else{fresh.innerHTML=viewKlient();bindKlient()}
+}
+async function start(){
+  if(!DEMO){
+    document.body.classList.add("live");
+    try{const r=await fetch(API+"?a=config");const j=await r.json();if(j.ok)STUDIO=j.studio}
+    catch(e){$("#app").innerHTML=`<section class="wrap hero"><h1 style="font-size:30px">Strona bonów chwilowo nie działa</h1><p class="lead">Zadzwoń: ${esc(STUDIO.telefon)}</p></section>`;return}
+  }
+  document.title=`Bon podarunkowy · ${STUDIO.nazwa}`;
+  
+  $("#foot").innerHTML=footer();
+  addEventListener("hashchange",()=>{render();scrollTo(0,0)});
+  render();
+}
+start();
+</script>
+</body>
+</html>
