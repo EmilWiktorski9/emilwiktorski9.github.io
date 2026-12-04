@@ -257,7 +257,7 @@ dialog.wide{max-width:min(92vw,1100px)}
  footer .bot{flex-direction:column}
 }
 </style>
-<style>.logo{font-size:25px}.where div{font-size:15px}.pwz{font-size:13px;color:var(--mut);margin-top:6px}</style>
+<style>.jak{border-top:1px solid var(--line)}.kroki{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}.kroki li{border-top:1px solid var(--line);padding-top:22px}.kroki b{font-family:Se;font-weight:400;color:var(--acc);font-size:22px}.kroki h3{font-size:30px;margin:12px 0 10px}.kroki p{color:var(--mut);font-size:15.5px}@media(max-width:900px){.kroki{grid-template-columns:1fr 1fr}}@media(max-width:560px){.kroki{grid-template-columns:1fr}}.logo{font-size:25px}.where div{font-size:15px}.pwz{font-size:13px;color:var(--mut);margin-top:6px}</style>
 </head>
 <body>
 
@@ -278,7 +278,7 @@ dialog.wide{max-width:min(92vw,1100px)}
   <div class="quote">
    <h1>Ruch jest lekiem. <em>Trzeba go dobrze dobrać.</em></h1>
    <div class="sig"><small>fizjoterapeuta i trener<br>przygotowania motorycznego · Łódź</small></div>
-   <a class="btn or" href="#kontakt">Umów wizytę <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn or" href="#kontakt">Umów wizytę <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ln" href="#jak">Jak wygląda wizyta</a></div>
   </div>
   <button class="hv" data-img="img/olimpijska.webp" data-cap="Nominacja olimpijska, Igrzyska w Paryżu 2024" aria-label="Powiększ zdjęcie nominacji olimpijskiej">
    <span class="t"><img src="img/olimpijska.webp" alt="Nominacja olimpijska Marka Jędrzejewskiego, Paryż 2024"></span>
@@ -307,7 +307,7 @@ dialog.wide{max-width:min(92vw,1100px)}
   <article class="pc rv">
    <img src="img/usg-kolano.webp" alt="Badanie kolana pod kontrolą USG" loading="lazy" style="object-position:50% 45%">
    <h3>Fizjoterapia</h3>
-   <p>Badanie układu ruchu, terapia manualna i dobrane ćwiczenia. Bóle kręgosłupa, barku, biodra i kolana, urazy sportowe, powrót do treningu.</p>
+   <p>Badanie układu ruchu, terapia manualna i dobrane ćwiczenia. Bóle kręgosłupa, barku, biodra i kolana, urazy sportowe, stany pooperacyjne, powrót do treningu.</p>
    <div class="meta"><b>250 zł</b> · konsultacja · dorośli i dzieci</div>
    <div><a class="btn" href="#kontakt">Umów wizytę</a></div>
   </article>
@@ -315,10 +315,20 @@ dialog.wide{max-width:min(92vw,1100px)}
    <img src="img/reprezentacja.webp" alt="Sztab i zawodnicy reprezentacji Polski 3x3 z pucharem" loading="lazy" style="object-position:50% 50%">
    <h3>Przygotowanie motoryczne</h3>
    <p>Trening dla zawodników i amatorów: prewencja urazów, siła, szybkość i sprawność. Ta sama praca, którą robię z kadrą.</p>
-   <div class="meta"><b>Cena do ustalenia</b> · indywidualnie albo z drużyną</div>
+   <div class="meta"><b>180 zł</b> · trening funkcjonalny · drużyny wycena indywidualna</div>
    <div><a class="btn" href="#kontakt">Zapytaj o termin</a></div>
   </article>
  </div>
+</div></section>
+
+<section class="sec jak" id="jak"><div class="wrap">
+ <h2 class="rv">Jak wygląda <em>wizyta.</em></h2>
+ <ol class="kroki rv">
+  <li><b>01</b><h3>Wywiad i badanie</h3><p>Rozmowa o tym, co boli i od kiedy, badanie ruchu, a gdy trzeba, USG na miejscu.</p></li>
+  <li><b>02</b><h3>Terapia</h3><p>Praca manualna i zabiegi dobrane do etapu: fala uderzeniowa, fizykoterapia, Game Ready.</p></li>
+  <li><b>03</b><h3>Ćwiczenia pod okiem</h3><p>Ćwiczenia robisz od razu na wizycie, żeby w domu technika była dobra.</p></li>
+  <li><b>04</b><h3>Plan na kolejne tygodnie</h3><p>Wychodzisz z planem i wiesz, co mogło być przyczyną. Cel: powrót do sprawności i do sportu.</p></li>
+ </ol>
 </div></section>
 
 <section class="sec sala" id="sala">
@@ -333,7 +343,7 @@ dialog.wide{max-width:min(92vw,1100px)}
   <button class="ev tall" data-img="img/gameready.webp" data-cap="Game Ready"><div class="im"><img src="img/gameready.webp" alt="Urządzenie Game Ready" loading="lazy"></div><h3>Game Ready</h3><p>Zimno i ucisk po urazie i zabiegu, ten sam sprzęt co w klubach.</p></button>
   <button class="ev tall" data-img="img/aparat.webp" data-cap="Fizykoterapia"><div class="im"><img src="img/aparat.webp" alt="Aparat do fizykoterapii" loading="lazy"></div><h3>Fizykoterapia</h3><p>Zabiegi dobrane do etapu leczenia, nie z rozpędu.</p></button>
   <button class="ev tall" data-img="img/usg-brzuch.webp" data-cap="Diagnostyka USG"><div class="im"><img src="img/usg-brzuch.webp" alt="Badanie USG pachwiny" loading="lazy"></div><h3>Diagnostyka</h3><p>Najpierw przyczyna, potem plan.</p></button>
-  <button class="ev tall" data-img="img/olimpijska.webp" data-cap="Nominacja olimpijska, Paryż 2024"><div class="im"><img src="img/olimpijska.webp" alt="Nominacja olimpijska" loading="lazy"></div><h3>Paryż 2024</h3><p>Powołanie do olimpijskiej reprezentacji Polski.</p></button>
+  <button class="ev tall" data-img="img/olimpijska.webp" data-cap="Nominacja olimpijska, Paryż 2024"><div class="im"><img src="img/olimpijska.webp" alt="Nominacja olimpijska" loading="lazy"></div><h3>Paryż 2024</h3><p>Powołanie do olimpijskiej reprezentacji Polski. Kadra 3x3 zajęła 6. miejsce.</p></button>
  </div>
 </section>
 
@@ -371,7 +381,8 @@ dialog.wide{max-width:min(92vw,1100px)}
   <ul class="price">
    <li><span><b>Konsultacja fizjoterapeutyczna</b><small>wywiad, badanie, terapia, plan ćwiczeń</small></span><strong>250 zł</strong></li>
    <li><span><b>Badanie kręgosłupa · badanie układu ruchu</b><small>także dzieci</small></span><strong>250 zł</strong></li>
-   <li><span><b>Przygotowanie motoryczne</b><small>zawodnicy, amatorzy, drużyny</small></span><strong class="s">do ustalenia</strong></li>
+   <li><span><b>Trening funkcjonalny</b><small>przygotowanie motoryczne, zawodnicy i amatorzy</small></span><strong>180 zł</strong></li>
+   <li><span><b>Taping (plastrowanie)</b></span><strong>100 zł</strong></li>
   </ul>
   <a class="btn or" href="https://www.znanylekarz.pl/profil/marek-jedrzejewski-2" target="_blank" rel="noopener">Umów wizytę online <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
   <div class="where">
@@ -386,7 +397,7 @@ dialog.wide{max-width:min(92vw,1100px)}
  <div class="wrap">
   <div class="cols">
    <div><p class="claim">Ruch jest lekiem. <em>Trzeba go dobrze dobrać.</em></p></div>
-   <div><h4>Strona</h4><ul><li><a href="#pomoc">Jak pracuję</a></li><li><a href="#sala">W gabinecie</a></li><li><a href="#o-mnie">O mnie</a></li><li><a href="#opinie">Opinie</a></li></ul></div>
+   <div><h4>Strona</h4><ul><li><a href="#pomoc">Jak pracuję</a></li><li><a href="#jak">Wizyta</a></li><li><a href="#sala">W gabinecie</a></li><li><a href="#o-mnie">O mnie</a></li><li><a href="#opinie">Opinie</a></li></ul></div>
    <div><h4>Gabinet</h4><ul><li>Gabinet Fizjoterapii i Treningu</li><li>al. 1 Maja 119/121</li><li>90-766 Łódź</li></ul></div>
    <div><h4>Umów się</h4><ul><li><a href="https://www.znanylekarz.pl/profil/marek-jedrzejewski-2" target="_blank" rel="noopener">ZnanyLekarz ↗</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=51.7681313,19.4283428" target="_blank" rel="noopener">Dojazd ↗</a></li></ul></div>
   </div>
