@@ -258,7 +258,7 @@ dialog.wide{max-width:min(92vw,1100px)}
 <style>h1,h2,h3,.se,.logo,.facts strong,.price strong,.q blockquote,footer .claim,footer .mega{font-weight:700;font-stretch:86%;letter-spacing:-.02em}
 h1,h2,h3{line-height:1.02}.quote h1{font-size:clamp(42px,min(4.4vw,8vh),74px)}.sec>.wrap>h2,.sala .top h2{font-size:clamp(38px,4.6vw,72px)}.about h2,.kontakt h2{font-size:clamp(38px,4.4vw,68px)}.pc h3{font-size:clamp(32px,2.8vw,44px)}.ev h3{font-size:24px}.kroki h3{font-size:24px!important}.q blockquote{font-size:clamp(28px,3.4vw,50px);font-weight:600}.facts strong{font-size:42px}.price strong{font-size:30px}footer .claim{font-size:32px}.zaufali p{font-style:normal;font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
 .kt{font-size:28px;margin:44px 0 8px}.ks{color:var(--mut);font-size:15px;margin-bottom:18px}.zlw{background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px;min-height:120px}.zlw>a{display:block;padding:20px;text-decoration:underline}
-.logo,nav .btn{white-space:nowrap}@media(max-width:760px){.logo{font-size:19px!important}nav .btn{padding:9px 14px}}.frm{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}.frm .w{grid-column:1/-1}.frm label{display:grid;gap:6px;font-size:14px;font-weight:500}.frm small{color:var(--mut);font-weight:400}.frm input,.frm select{font:inherit;font-size:16px;padding:13px 14px;border:1px solid rgba(11,19,34,.2);border-radius:6px;background:#fff;color:var(--ink)}.frm .ch{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px;color:var(--mut)}.frm .ch input{margin-top:3px;width:auto}.frm .btn{justify-content:center;border:0;cursor:pointer}.ok{background:#fff;border-radius:6px;padding:14px;font-size:14px}@media(max-width:560px){.frm{grid-template-columns:1fr}}
+.logo,nav .btn{white-space:nowrap}@media(max-width:760px){.logo{font-size:19px!important}nav .btn{padding:9px 14px}}.kontakt{display:block}.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:72px;padding-top:110px;padding-bottom:110px;align-items:start}.kgrid .kt{margin-top:0}.kgrid .price{margin-bottom:0}.kgrid .where{margin-top:32px}.cb{margin-top:20px;border:1px solid rgba(11,19,34,.14);border-radius:6px;background:#fff}.cb summary{cursor:pointer;list-style:none;padding:18px 20px;font-weight:600;display:flex;justify-content:space-between;gap:12px}.cb summary::-webkit-details-marker{display:none}.cb summary span{font-weight:400;color:var(--mut);font-size:14px}.cb summary span::after{content:" +"}.cb[open] summary span::after{content:" −"}.cb .frm{padding:0 20px 20px}@media(max-width:1100px){.kgrid{grid-template-columns:1fr;gap:48px;padding-top:80px;padding-bottom:80px}}.frm{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}.frm .w{grid-column:1/-1}.frm label{display:grid;gap:6px;font-size:14px;font-weight:500}.frm small{color:var(--mut);font-weight:400}.frm input,.frm select{font:inherit;font-size:16px;padding:13px 14px;border:1px solid rgba(11,19,34,.2);border-radius:6px;background:#fff;color:var(--ink)}.frm .ch{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px;color:var(--mut)}.frm .ch input{margin-top:3px;width:auto}.frm .btn{justify-content:center;border:0;cursor:pointer}.ok{background:#fff;border-radius:6px;padding:14px;font-size:14px}@media(max-width:560px){.frm{grid-template-columns:1fr}}
 </style>
 <style>.jak{border-top:1px solid var(--line)}.kroki{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}.kroki li{border-top:1px solid var(--line);padding-top:22px}.kroki b{font-family:Ar;font-weight:400;color:var(--acc);font-size:22px}.kroki h3{font-size:30px;margin:12px 0 10px}.kroki p{color:var(--mut);font-size:15.5px}@media(max-width:900px){.kroki{grid-template-columns:1fr 1fr}}@media(max-width:560px){.kroki{grid-template-columns:1fr}}.logo{font-size:25px}.where div{font-size:15px}.pwz{font-size:13px;color:var(--mut);margin-top:6px}</style>
 </head>
@@ -377,9 +377,8 @@ h1,h2,h3{line-height:1.02}.quote h1{font-size:clamp(42px,min(4.4vw,8vh),74px)}.s
  <p class="zl"><b>5,0</b><span class="st">★★★★★</span>251 opinii na ZnanyLekarz · <a href="https://www.znanylekarz.pl/profil/marek-jedrzejewski-2" target="_blank" rel="noopener">przeczytaj wszystkie</a></p>
 </div></section>
 
-<section class="kontakt lt" id="kontakt">
- <figure class="kph"><img src="img/fala.webp" alt="Marek Jędrzejewski podczas zabiegu" width="895" height="1341" loading="lazy" style="object-position:50% 30%"></figure>
- <div class="kin rv">
+<section class="kontakt lt" id="kontakt"><div class="wrap kgrid">
+ <div class="kl rv">
   <h2>Pierwszy krok to <em>jedna konsultacja.</em></h2>
   <p class="lead">Na pierwszej wizycie badam, szukam przyczyny i dostajesz plan ćwiczeń do domu. Wizytę umówisz online, wolne terminy widać od razu.</p>
   <ul class="price">
@@ -388,11 +387,17 @@ h1,h2,h3{line-height:1.02}.quote h1{font-size:clamp(42px,min(4.4vw,8vh),74px)}.s
    <li><span><b>Trening funkcjonalny</b><small>przygotowanie motoryczne, zawodnicy i amatorzy</small></span><strong>180 zł</strong></li>
    <li><span><b>Taping (plastrowanie)</b></span><strong>100 zł</strong></li>
   </ul>
+  <div class="where">
+   <div><b>Gabinet</b>al. 1 Maja 119/121, Łódź Polesie</div>
+   <div><b>Płatność</b>karta, gotówka, BLIK</div>
+   <div><b>Pacjenci</b>dorośli i dzieci, prywatnie</div>
+  </div>
+ </div>
+ <div class="kr rv">
   <h3 class="kt">Wybierz termin</h3>
   <p class="ks">Kalendarz jest ten sam co na ZnanyLekarz, więc zajęty termin znika w obu miejscach.</p>
   <div class="zlw"><a id="zl-url" class="zl-url" href="https://www.znanylekarz.pl/profil/marek-jedrzejewski-2" rel="nofollow" data-zlw-doctor="marek-jedrzejewski-2" data-zlw-type="big_with_calendar" data-zlw-opinion="false" data-zlw-hide-branding="true" data-zlw-saas-only="false" data-zlw-a11y-title="Widget umówienia wizyty">Umów wizytę na ZnanyLekarz</a></div>
-  <h3 class="kt">Wolisz, żebym oddzwonił?</h3>
-  <p class="ks">Zostaw numer, odezwę się i razem dobierzemy termin.</p>
+  <details class="cb"><summary>Wolisz, żebym oddzwonił? <span>Zostaw numer</span></summary>
   <form class="frm" id="frm" action="#" method="post">
    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
    <label>Imię<input name="imie" required autocomplete="given-name"></label>
@@ -404,13 +409,9 @@ h1,h2,h3{line-height:1.02}.quote h1{font-size:clamp(42px,min(4.4vw,8vh),74px)}.s
    <button class="btn or w" type="submit">Wyślij prośbę o kontakt</button>
    <p class="ok w" id="ok" hidden>To jest demo, formularz nic nie wysyła. Na gotowej stronie wiadomość trafi na maila gabinetu.</p>
   </form>
-  <div class="where">
-   <div><b>Gabinet</b>al. 1 Maja 119/121, Łódź Polesie</div>
-   <div><b>Płatność</b>karta, gotówka, BLIK</div>
-   <div><b>Pacjenci</b>dorośli i dzieci, prywatnie</div>
-  </div>
+  </details>
  </div>
-</section>
+</div></section>
 
 <footer>
  <div class="wrap">
