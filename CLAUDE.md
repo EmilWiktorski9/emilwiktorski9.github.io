@@ -69,6 +69,9 @@ Prosta wizytówka: im mniej, tym lepiej.
   na telefonie formularz pod spodem. Ikona Facebooka pokazuje się tylko, gdy
   w `_config.yml` jest link.
 - Bez emotek, bez stockowej dekoracji, bez placeholderów typu "wkrótce".
+- Dotyczy też dem w `demo/`: bez małych etykiet nad nagłówkami (rozstrzelone
+  wielkie litery typu "KONTAKT"), bez kresek i linii przed nimi, bez numerów
+  sekcji 01, 02. To wygląda jak strona z AI. Nagłówek stoi sam.
 
 ## Formularz kontaktowy
 
