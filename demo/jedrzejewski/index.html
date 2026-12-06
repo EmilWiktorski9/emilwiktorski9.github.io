@@ -275,6 +275,10 @@ h1.sig{display:block;font-family:In;font-weight:400;font-stretch:100%;letter-spa
 .demo{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#070d18;color:#94a1b4;font-size:12px;text-align:center;padding:6px 10px}footer{padding-bottom:60px}
 @media(max-width:900px){.pf{grid-template-columns:1fr 1fr}.tm{grid-template-columns:1fr}}@media(max-width:560px){.nlf{grid-template-columns:1fr}.faq summary{font-size:21px}.pf strong{font-size:38px}}
 </style>
+<style>.pf{text-align:center}.pf strong{font-size:clamp(28px,2.6vw,40px)!important;line-height:1.05}.pf span{margin:10px auto 0}
+.nums{border-top:1px solid var(--line)}.nm{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:center}.nm strong{display:block;font-family:Ar;font-weight:700;font-stretch:86%;font-size:clamp(70px,8vw,120px);line-height:1}.nm span{display:block;color:var(--mut);margin-top:10px}.note2{font-size:13px;color:var(--mut);margin-top:34px;text-align:center}
+.about .sub{font-size:15px;color:#5d687a}.about .sub a{color:#0b1322;text-decoration:underline}
+@media(max-width:760px){.nm{grid-template-columns:1fr}}</style>
 </head>
 <body>
 
@@ -301,14 +305,13 @@ h1.sig{display:block;font-family:In;font-weight:400;font-stretch:100%;letter-spa
 </section>
 
 <section class="proof"><div class="wrap">
- <div class="pf"><div><strong>5,0</strong><span>średnia z 251 opinii na ZnanyLekarz</span></div><div><strong>3x3</strong><span>reprezentacja Polski od 2022: seniorzy, U23 i U21</span></div><div><strong>Paryż</strong><span>igrzyska 2024 w sztabie kadry, 6. miejsce</span></div><div><strong>Brąz</strong><span>Igrzyska Europejskie, Kraków 2023</span></div></div>
- <p class="clubs">Pracowałem też z: ŁKS Łódź (piłka nożna), ŁKS Koszykówka, Masterpharm Budowlani Łódź.</p>
+ <div class="pf"><div><strong>5,0</strong><span>średnia z 251 opinii na ZnanyLekarz</span></div><div><strong>Reprezentacja Polski</strong><span>fizjoterapeuta kadry 3x3 od 2022: seniorzy, U23 i U21</span></div><div><strong>Igrzyska</strong><span>Paryż 2024 w sztabie kadry, 6. miejsce</span></div><div><strong>Brąz</strong><span>Igrzyska Europejskie, Kraków 2023</span></div></div>
 </div></section>
 
 <section class="sec lt" id="pomoc"><div class="wrap">
  <h2 class="rv">Z czym <em>przychodzisz?</em></h2>
  <div class="two">
-  <article class="pc rv"><img src="img/usg-kolano.webp" alt="Badanie USG kolana" loading="lazy"><h3>Boli</h3><p>Kręgosłup, bark, biodro, kolano. Szukam przyczyny, nie tylko miejsca, które boli.</p><div><a class="btn" href="#kontakt">Umów wizytę</a></div></article>
+  <article class="pc rv"><img src="img/usg-kolano.webp" alt="Badanie USG kolana" loading="lazy"><h3>Ból</h3><p>Kręgosłup, bark, biodro, kolano. Szukam przyczyny, nie tylko miejsca, które boli.</p><div><a class="btn" href="#kontakt">Umów wizytę</a></div></article>
   <article class="pc rv"><img src="img/gameready.webp" alt="Urządzenie Game Ready w gabinecie" loading="lazy"><h3>Po urazie lub operacji</h3><p>Plan od pierwszych dni po urazie do pełnego treningu.</p><div><a class="btn" href="#kontakt">Umów wizytę</a></div></article>
   <article class="pc rv"><video src="vid/trening-wyciag.mp4" poster="vid/trening-wyciag.webp" muted loop playsinline autoplay preload="metadata" aria-label="Trening na wyciągu"></video><h3>Chcę grać lepiej</h3><p>Siła, szybkość i mniej kontuzji. Ta sama praca, którą robię z kadrą.</p><div><a class="btn" href="#kontakt">Umów wizytę</a></div></article>
   <article class="pc rv"><img src="img/u21.webp" alt="Młodzi zawodnicy kadry U21 z flagą" loading="lazy"><h3>Dziecko trenuje</h3><p>Badanie i opieka nad młodym sportowcem, także po urazie.</p><div><a class="btn" href="#kontakt">Umów wizytę</a></div></article>
@@ -325,28 +328,19 @@ h1.sig{display:block;font-family:In;font-weight:400;font-stretch:100%;letter-spa
  </ol>
 </div></section>
 
-<section class="sec sala" id="sala">
- <div class="wrap top rv">
-  <h2>Na <em>boisku.</em></h2>
- </div>
- <div class="rwrap"><button class="sa l" id="rp" aria-label="Wstecz" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="sa r" id="rn" aria-label="Dalej"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
- <div class="rail" id="rail">
-  <button class="ev" data-img="img/paryz.webp" data-cap="Paryż 2024"><div class="im"><img src="img/paryz.webp" alt="Mecz reprezentacji Polski 3x3 w Paryżu" loading="lazy" style="object-position:30% 50%"></div><h3>Paryż 2024</h3><p>Igrzyska Olimpijskie, w sztabie kadry 3x3. Polska zajęła 6. miejsce.</p></button>
-  <button class="ev tall" data-img="img/medal.webp" data-cap="Brąz, Kraków 2023"><div class="im"><img src="img/medal.webp" alt="Marek Jędrzejewski z medalem Igrzysk Europejskich" loading="lazy" style="object-position:50% 30%"></div><h3>Brąz, Kraków 2023</h3><p>Igrzyska Europejskie, medal kadry 3x3.</p></button>
-  <button class="ev tall" data-img="img/wieden.webp" data-cap="Wiedeń 2023"><div class="im"><img src="img/wieden.webp" alt="Marek Jędrzejewski z akredytacją mistrzostw świata w Wiedniu" loading="lazy" style="object-position:50% 50%"></div><h3>Wiedeń 2023</h3><p>Mistrzostwa świata 3x3 z reprezentacją seniorów.</p></button>
-  <button class="ev" data-img="img/hannover.webp" data-cap="Hanower"><div class="im"><img src="img/hannover.webp" alt="Kadra po wygranym turnieju w Hanowerze" loading="lazy" style="object-position:50% 50%"></div><h3>Hanower</h3><p>Wygrany turniej FIBA 3x3 Nations League.</p></button>
-  <button class="ev tall" data-img="img/krakow-u23.webp" data-cap="Kraków 2023, U23"><div class="im"><img src="img/krakow-u23.webp" alt="Kadra U23 z tablicą zwycięzców turnieju w Krakowie" loading="lazy" style="object-position:50% 50%"></div><h3>Kraków 2023, U23</h3><p>Wygrany turniej Nations League U23.</p></button>
-  <button class="ev tall" data-img="img/pzkosz.webp" data-cap="PZKosz"><div class="im"><img src="img/pzkosz.webp" alt="Marek Jędrzejewski z dyplomem PZKosz" loading="lazy" style="object-position:50% 50%"></div><h3>PZKosz</h3><p>Dyplom od Polskiego Związku Koszykówki.</p></button>
- </div></div>
-</section>
+<section class="sec nums" id="liczby"><div class="wrap">
+ <h2 class="rv">Doświadczenie <em>w liczbach.</em></h2>
+ <div class="nm rv"><div><strong>1 000+</strong><span>pacjentów</span></div><div><strong>15</strong><span>lat doświadczenia</span></div><div><strong>3</strong><span>kadry narodowe</span></div></div>
+ <p class="note2">Dwie pierwsze liczby to przykład, do potwierdzenia przez Marka. Trzy kadry: seniorzy, U23 i U21.</p>
+</div></section>
 
 <section class="about" id="o-mnie"><div class="wrap">
  <img class="rv" src="img/portret-pilka.webp" alt="Marek Jędrzejewski w koszulce reprezentacji z piłką" width="960" height="959" loading="lazy" style="object-position:50% 0%">
  <div class="rv">
   <h2>Łączę wiedzę medyczną <em>z trenerską.</em></h2>
-  <p>Jestem fizjoterapeutą, terapeutą manualnym i trenerem przygotowania motorycznego. Zajmuję się prewencją urazów sportowych, ich leczeniem i poprawą sprawności, zarówno zawodowców, jak i amatorów.</p>
-  <p>Do 2022 roku odpowiadałem za sztab medyczny i przygotowanie motoryczne w ŁKS Łódź (piłka nożna). Pracowałem też z ŁKS Koszykówka i Masterpharm Budowlani Łódź. Od 2022 roku jestem fizjoterapeutą Reprezentacji Polski w koszykówce 3x3: kadra seniorów, U23 i U21. Byłem w sztabie, gdy Polska awansowała na igrzyska w Paryżu.</p>
-  <p>Założyłem <a href="https://www.rehaedukacja.pl/" target="_blank" rel="noopener">RehaEdukację</a>, platformę szkoleniową dla fizjoterapeutów i trenerów. Sprowadzamy do Polski ekspertów z zagranicy, m.in. Adama Meakinsa, Toma Gooma i Jeremy'ego Lewisa.</p>
+  <p>Jestem fizjoterapeutą, terapeutą manualnym i trenerem przygotowania motorycznego. Leczę urazy sportowe, zapobiegam im i poprawiam sprawność zawodowców i amatorów.</p>
+  <p>Do 2022 roku prowadziłem sztab medyczny i przygotowanie motoryczne w ŁKS Łódź. Od 2022 roku jestem fizjoterapeutą reprezentacji Polski w koszykówce 3x3. Byłem w sztabie, gdy kadra awansowała na igrzyska w Paryżu.</p>
+  <p class="sub">Pracowałem też z ŁKS Koszykówka, Masterpharm Budowlani Łódź oraz kadrami 3x3 U23 i U21. Założyłem <a href="https://www.rehaedukacja.pl/" target="_blank" rel="noopener">RehaEdukację</a>, platformę szkoleniową, która sprowadza do Polski ekspertów takich jak Adam Meakins, Tom Goom i Jeremy Lewis.</p>
  </div>
 </div></section>
 
@@ -411,7 +405,7 @@ h1.sig{display:block;font-family:In;font-weight:400;font-stretch:100%;letter-spa
  <div class="wrap">
   <div class="cols">
    <div><p class="claim">Ruch jest lekiem. <em>Trzeba go dobrze dobrać.</em></p></div>
-   <div><h4>Strona</h4><ul><li><a href="#pomoc">Z czym przychodzisz</a></li><li><a href="#jak">Jak zacząć</a></li><li><a href="#sala">Na boisku</a></li><li><a href="#o-mnie">O mnie</a></li><li><a href="#opinie">Opinie</a></li></ul></div>
+   <div><h4>Strona</h4><ul><li><a href="#pomoc">Z czym przychodzisz</a></li><li><a href="#jak">Jak zacząć</a></li><li><a href="#liczby">W liczbach</a></li><li><a href="#o-mnie">O mnie</a></li><li><a href="#opinie">Opinie</a></li></ul></div>
    <div><h4>Gabinet</h4><ul><li>Gabinet Fizjoterapii i Treningu</li><li>al. 1 Maja 119/121</li><li>90-766 Łódź</li></ul></div>
    <div><h4>Umów się</h4><ul><li><a href="https://www.znanylekarz.pl/profil/marek-jedrzejewski-2" target="_blank" rel="noopener">ZnanyLekarz ↗</a></li><li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=51.7681313,19.4283428" target="_blank" rel="noopener">Wyznacz trasę ↗</a></li></ul></div>
   </div>
@@ -434,9 +428,6 @@ document.querySelectorAll('[data-video]').forEach(function(b){b.addEventListener
 document.querySelectorAll('[data-img]').forEach(function(b){b.addEventListener('click',function(){var im=di.querySelector('img');im.src=b.dataset.img;im.alt=b.dataset.cap||'';di.querySelector('p').textContent=b.dataset.cap||'';di.showModal()})});
 [dv,di].forEach(function(d){d.addEventListener('click',function(e){if(e.target===d||e.target.classList.contains('x'))d.close()});d.addEventListener('close',function(){var v=d.querySelector('video');if(v)v.pause()})});
 document.querySelectorAll('.rail video').forEach(function(v){new IntersectionObserver(function(es){es[0].isIntersecting?v.play().catch(function(){}):v.pause()}).observe(v)});
-var rail=document.getElementById('rail');
-function step(d){rail.scrollBy({left:d*Math.min(580,rail.clientWidth*.8),behavior:'smooth'})}
-var rn=document.getElementById('rn'),rp=document.getElementById('rp');rn.onclick=function(){step(1)};rp.onclick=function(){step(-1)};function ar(){rp.hidden=rail.scrollLeft<10;rn.hidden=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-10}rail.addEventListener('scroll',ar,{passive:true});ar();
 var qs=document.querySelectorAll('.q'),qd=document.getElementById('qd'),i=0,tm;
 qs.forEach(function(_,k){var d=document.createElement('i');if(!k)d.className='on';d.style.cursor='pointer';d.onclick=function(){go(k)};qd.appendChild(d)});
 function go(n){qs[i].classList.remove('on');qd.children[i].classList.remove('on');i=(n+qs.length)%qs.length;qs[i].classList.add('on');qd.children[i].classList.add('on');clearInterval(tm);tm=setInterval(function(){go(i+1)},5000)}

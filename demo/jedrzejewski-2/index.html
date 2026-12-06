@@ -193,12 +193,35 @@ footer a:hover{color:#fff}
 @media(max-width:1000px){.pf{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.hero .in{bottom:84px}.nlf,.frm{grid-template-columns:1fr}.hero .btn{width:auto}}
 </style>
+<style>
+nav{font-family:Ar,sans-serif}nav .wrap{height:62px}nav .l,nav .r{font-size:15px;font-weight:500;font-stretch:100%;gap:28px}nav .l{opacity:.9}
+nav .logo{font-family:Ar,sans-serif;font-weight:700;font-stretch:100%;font-size:21px;letter-spacing:-.01em;text-transform:none}
+nav .cta{border:0;border-radius:40px;padding:10px 20px;background:#fff;color:var(--ink);font-weight:600}nav.s .cta{background:var(--navy);color:#fff}
+.hero .btn{border-radius:40px}
+.pf{text-align:center}.pf b{font-size:clamp(30px,2.8vw,48px);line-height:.95;min-height:1.9em;display:flex;align-items:flex-end;justify-content:center}.pf span{margin:12px auto 0}
+.cnt{position:relative;height:300vh;background:var(--navy);color:#e9e7e3}.cpin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 40px;text-align:center}
+.cnt h2{font-size:clamp(30px,3vw,48px)}.crow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:40px;width:100%;max-width:var(--w);margin:10px 0}
+.cn{font-size:clamp(150px,22vw,330px);line-height:.86;font-variant-numeric:tabular-nums;min-width:3ch}.cl{text-align:left;font-size:15px;color:#aab3c0}.cr{text-align:right;font-size:clamp(30px,3vw,50px)}
+.cb2{display:flex;gap:14px;justify-content:center}.btn.o{border:1px solid rgba(255,255,255,.6);color:#fff}.cnt .btn{border-radius:40px}.cnote{font-size:13px;color:#8d97a6;margin-top:24px}
+.ab{position:relative;height:200vh;background:#1c2128;color:#e9e7e3}.apin{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding:70px 0 40px}
+.ab .g{grid-template-columns:4fr 7fr;gap:70px;width:100%}.ab .ph{aspect-ratio:4/5;max-height:calc(100vh - 150px)}
+.ab .lit{margin:0;max-width:none;font-size:clamp(28px,2.7vw,46px);line-height:1.04;color:rgba(255,255,255,.16)}.ab .lit span.on{color:#f2f0ec}
+.ab .sub{color:#9aa3ae;font-size:15px;margin-top:26px;max-width:46em}.ab .sub a{color:#e9e7e3;text-decoration:underline}
+.op .q{background:none;padding:0;min-height:0;display:block}.op{background:var(--navy);color:#e9e7e3;padding:130px 0 110px;text-align:center}.qwrap{display:grid;max-width:1100px;margin:0 auto}
+.q{grid-area:1/1;opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s;pointer-events:none}.q.on{opacity:1;transform:none;pointer-events:auto}
+.q blockquote{font-size:clamp(40px,5vw,80px);line-height:.98}.q figcaption{margin-top:30px;font-size:15px;color:#aab3c0}.q figcaption b{color:#fff;font-weight:500}
+.op .dots{display:flex;gap:8px;justify-content:center;margin-top:40px}.op .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);cursor:pointer;transition:width .3s,background .3s}.op .dots i.on{width:26px;border-radius:5px;background:#fff}
+.op .src{margin-top:30px;font-size:15px;color:#aab3c0}.op .src a{text-decoration:underline;color:#fff}
+@media(max-width:1000px){.cnt{height:auto}.cpin{position:static;height:auto;padding:100px 22px}.crow{grid-template-columns:1fr;gap:6px}.cl,.cr{text-align:center}
+ .ab{height:auto}.apin{position:static;height:auto;padding:90px 0}.ab .g{grid-template-columns:1fr;gap:40px}.ab .ph{max-height:none}}
+@media(max-width:600px){nav .wrap{height:56px}.cb2{flex-direction:column;width:100%}.cnt .btn{width:100%}.pf b{font-size:30px}}
+</style>
 </head>
 <body>
 
 <nav id="nav"><div class="wrap">
- <div class="l"><a href="#pomoc">Z czym przychodzisz</a><a href="#jak">Jak zacząć</a><a href="#galeria">Na boisku</a></div>
- <a class="logo H" href="#top">Jędrzejewski</a>
+ <div class="l"><a href="#pomoc">Z czym przychodzisz</a><a href="#jak">Jak zacząć</a><a href="#opinie">Opinie</a></div>
+ <a class="logo" href="#top">Jędrzejewski</a>
  <div class="r"><a href="#o-mnie">O mnie</a><a href="#faq">Pytania</a><a class="cta" href="#kontakt">Umów wizytę</a></div>
 </div></nav>
 
@@ -214,14 +237,13 @@ footer a:hover{color:#fff}
 </header>
 
 <section class="proof"><div class="wrap">
- <div class="pf"><div><b class="H">5,0</b><span>średnia z 251 opinii na ZnanyLekarz</span></div><div><b class="H">3x3</b><span>reprezentacja Polski od 2022: seniorzy, U23 i U21</span></div><div><b class="H">Paryż</b><span>igrzyska 2024 w sztabie kadry, 6. miejsce</span></div><div><b class="H">Brąz</b><span>Igrzyska Europejskie, Kraków 2023</span></div></div>
- <p class="clubs">Pracowałem też z: ŁKS Łódź (piłka nożna), ŁKS Koszykówka, Masterpharm Budowlani Łódź.</p>
+ <div class="pf"><div><b class="H">5,0</b><span>średnia z 251 opinii na ZnanyLekarz</span></div><div><b class="H">Reprezentacja Polski</b><span>fizjoterapeuta kadry 3x3 od 2022: seniorzy, U23 i U21</span></div><div><b class="H">Igrzyska</b><span>Paryż 2024 w sztabie kadry, 6. miejsce</span></div><div><b class="H">Brąz</b><span>Igrzyska Europejskie, Kraków 2023</span></div></div>
 </div></section>
 
 <section class="hs" id="pomoc" data-hs><div class="pin">
  <div class="wrap head"><h2 class="H">Z czym przychodzisz?</h2></div>
  <div class="track">
-  <a class="tile" href="#kontakt"><img src="../jedrzejewski/img/usg-kolano.webp" alt="Badanie USG kolana" loading="lazy"><div class="t"><b class="H">Boli</b><span>Kręgosłup, bark, biodro, kolano. Szukam przyczyny, nie tylko miejsca, które boli.</span></div></a>
+  <a class="tile" href="#kontakt"><img src="../jedrzejewski/img/usg-kolano.webp" alt="Badanie USG kolana" loading="lazy"><div class="t"><b class="H">Ból</b><span>Kręgosłup, bark, biodro, kolano. Szukam przyczyny, nie tylko miejsca, które boli.</span></div></a>
   <a class="tile" href="#kontakt"><img src="../jedrzejewski/img/gameready.webp" alt="Urządzenie Game Ready w gabinecie" loading="lazy"><div class="t"><b class="H">Po urazie lub operacji</b><span>Plan od pierwszych dni po urazie do pełnego treningu.</span></div></a>
   <a class="tile" href="#kontakt"><video src="../jedrzejewski/vid/trening-wyciag.mp4" poster="../jedrzejewski/vid/trening-wyciag.webp" muted loop playsinline autoplay preload="metadata"></video><div class="t"><b class="H">Chcę grać lepiej</b><span>Siła, szybkość i mniej kontuzji. Ta sama praca, którą robię z kadrą.</span></div></a>
   <a class="tile" href="#kontakt"><img src="../jedrzejewski/img/u21.webp" alt="Młodzi zawodnicy kadry U21 z flagą" loading="lazy"><div class="t"><b class="H">Dziecko trenuje</b><span>Badanie i opieka nad młodym sportowcem, także po urazie.</span></div></a>
@@ -236,7 +258,7 @@ footer a:hover{color:#fff}
     <img class="on" src="../jedrzejewski/img/portret.webp" alt="Marek Jędrzejewski"><img src="../jedrzejewski/img/usg-brzuch.webp" alt="Badanie USG"><img src="../jedrzejewski/img/fala.webp" alt="Terapia falą uderzeniową"><video src="../jedrzejewski/vid/trening-wioslowanie.mp4" poster="../jedrzejewski/vid/trening-wioslowanie.webp" muted loop playsinline preload="none"></video>
    </div>
    <div class="steps" id="steps">
-    <div class="ln"><i id="lnf"></i></div>
+    <div class="ln" id="ln"><i id="lnf"></i></div>
     <div class="st on"><h3 class="H">Napisz albo zadzwoń</h3><p>Opisz w kilku słowach, co boli i od kiedy. Termin wybierzesz w kalendarzu online, wolne godziny widać od razu.</p><img class="mob" src="../jedrzejewski/img/portret.webp" alt="" loading="lazy"></div>
     <div class="st"><h3 class="H">Badanie</h3><p>Wywiad, badanie ruchu, a gdy trzeba, USG na miejscu. Szukam przyczyny, nie tylko miejsca, które boli.</p><img class="mob" src="../jedrzejewski/img/usg-brzuch.webp" alt="" loading="lazy"></div>
     <div class="st"><h3 class="H">Terapia</h3><p>Praca manualna i zabiegi dobrane do etapu: fala uderzeniowa, fizykoterapia, Game Ready.</p><img class="mob" src="../jedrzejewski/img/fala.webp" alt="" loading="lazy"></div>
@@ -246,27 +268,20 @@ footer a:hover{color:#fff}
  </div>
 </section>
 
-<section class="hs gal" id="galeria" data-hs><div class="pin">
- <div class="wrap head"><h2 class="H">Na boisku</h2></div>
- <div class="track">
-  <div class="tile wd"><img src="../jedrzejewski/img/paryz.webp" alt="Mecz reprezentacji Polski 3x3 w Paryżu" loading="lazy" style="object-position:30% 50%"><div class="t"><b class="H">Paryż 2024</b><span>Igrzyska Olimpijskie, w sztabie kadry 3x3. Polska zajęła 6. miejsce.</span></div></div>
-  <div class="tile"><img src="../jedrzejewski/img/medal.webp" alt="Marek Jędrzejewski z medalem Igrzysk Europejskich" loading="lazy" style="object-position:50% 30%"><div class="t"><b class="H">Brąz, Kraków 2023</b><span>Igrzyska Europejskie, medal kadry 3x3.</span></div></div>
-  <div class="tile"><img src="../jedrzejewski/img/wieden.webp" alt="Marek Jędrzejewski z akredytacją mistrzostw świata w Wiedniu" loading="lazy" style="object-position:50% 50%"><div class="t"><b class="H">Wiedeń 2023</b><span>Mistrzostwa świata 3x3 z reprezentacją seniorów.</span></div></div>
-  <div class="tile wd"><img src="../jedrzejewski/img/hannover.webp" alt="Kadra po wygranym turnieju w Hanowerze" loading="lazy" style="object-position:50% 50%"><div class="t"><b class="H">Hanower</b><span>Wygrany turniej FIBA 3x3 Nations League.</span></div></div>
-  <div class="tile"><img src="../jedrzejewski/img/krakow-u23.webp" alt="Kadra U23 z tablicą zwycięzców turnieju w Krakowie" loading="lazy" style="object-position:50% 50%"><div class="t"><b class="H">Kraków 2023, U23</b><span>Wygrany turniej Nations League U23.</span></div></div>
-  <div class="tile"><img src="../jedrzejewski/img/pzkosz.webp" alt="Marek Jędrzejewski z dyplomem PZKosz" loading="lazy" style="object-position:50% 50%"><div class="t"><b class="H">PZKosz</b><span>Dyplom od Polskiego Związku Koszykówki.</span></div></div>
- </div>
+<section class="cnt" id="liczby"><div class="cpin">
+ <h2 class="H">Doświadczenie w liczbach</h2>
+ <div class="crow"><p class="cl">Przykładowe liczby</p><div class="cn H" id="cn" aria-live="off">0</div><p class="cr H" id="cr">pacjentów</p></div>
+ <div class="cb2"><a class="btn w" href="#kontakt">Umów wizytę</a><a class="btn o" href="#o-mnie">O mnie</a></div>
+ <p class="cnote">Dwie pierwsze liczby to przykład, do potwierdzenia przez Marka. Trzy kadry: seniorzy, U23 i U21.</p>
 </div></section>
 
-<section class="sec ab" id="o-mnie"><div class="wrap g">
- <div class="ph rv"><img src="../jedrzejewski/img/portret-pilka.webp" alt="Marek Jędrzejewski w koszulce reprezentacji" loading="lazy"></div>
- <div class="rv">
-  <h2 class="H">Łączę wiedzę medyczną z trenerską</h2>
-  <p>Jestem fizjoterapeutą, terapeutą manualnym i trenerem przygotowania motorycznego. Zajmuję się prewencją urazów sportowych, ich leczeniem i poprawą sprawności, zarówno zawodowców, jak i amatorów.</p>
-  <p>Do 2022 roku odpowiadałem za sztab medyczny i przygotowanie motoryczne w ŁKS Łódź (piłka nożna). Pracowałem też z ŁKS Koszykówka i Masterpharm Budowlani Łódź. Od 2022 roku jestem fizjoterapeutą Reprezentacji Polski w koszykówce 3x3: kadra seniorów, U23 i U21. Byłem w sztabie, gdy Polska awansowała na igrzyska w Paryżu.</p>
-  <p>Założyłem <a href="https://www.rehaedukacja.pl/" target="_blank" rel="noopener">RehaEdukację</a>, platformę szkoleniową dla fizjoterapeutów i trenerów. Sprowadzamy do Polski ekspertów z zagranicy, m.in. Adama Meakinsa, Toma Gooma i Jeremy'ego Lewisa.</p>
+<section class="ab" id="o-mnie"><div class="apin"><div class="wrap g">
+ <div class="ph"><img src="../jedrzejewski/img/portret-pilka.webp" alt="Marek Jędrzejewski w koszulce reprezentacji" loading="lazy"></div>
+ <div>
+  <p class="lit H" id="lit">Jestem fizjoterapeutą, terapeutą manualnym i trenerem przygotowania motorycznego. Leczę urazy sportowe, zapobiegam im i poprawiam sprawność zawodowców i amatorów. Do 2022 roku prowadziłem sztab medyczny i przygotowanie motoryczne w ŁKS Łódź. Od 2022 roku jestem fizjoterapeutą reprezentacji Polski w koszykówce 3x3. Byłem w sztabie, gdy kadra awansowała na igrzyska w Paryżu.</p>
+  <p class="sub">Pracowałem też z ŁKS Koszykówka, Masterpharm Budowlani Łódź oraz kadrami 3x3 U23 i U21. Założyłem <a href="https://www.rehaedukacja.pl/" target="_blank" rel="noopener">RehaEdukację</a>, platformę szkoleniową, która sprowadza do Polski ekspertów takich jak Adam Meakins, Tom Goom i Jeremy Lewis.</p>
  </div>
-</div></section>
+</div></div></section>
 
 <section class="sec co" id="wspolpraca"><div class="wrap">
  <h2 class="H rv">Z kim współpracuję</h2>
@@ -277,15 +292,15 @@ footer a:hover{color:#fff}
  </div>
 </div></section>
 
-<section class="sec op" id="opinie"><div class="wrap">
- <h2 class="H rv">5,0 na ZnanyLekarz</h2>
- <div class="g">
-  <figure class="rv"><blockquote>„Przychodzę z problemem, wychodzę z rozwiązaniem.”</blockquote><figcaption>Kamil, pacjent</figcaption></figure>
-  <figure class="rv"><blockquote>„Wyszłam z konkretnym planem na dalsze miesiące.”</blockquote><figcaption>Kinga, pacjentka</figcaption></figure>
-  <figure class="rv"><blockquote>„Dzięki zabiegom i ćwiczeniom syn szybko wrócił na treningi.”</blockquote><figcaption>P.KW, rodzic</figcaption></figure>
-  <figure class="rv"><blockquote>„Super, pełen profesjonalizm, badanie na miejscu i świetne podejście.”</blockquote><figcaption>Oskar, pacjent</figcaption></figure>
+<section class="op" id="opinie"><div class="wrap">
+ <div class="qwrap">
+  <figure class="q on"><blockquote class="H">„Przychodzę z problemem, wychodzę z rozwiązaniem.”</blockquote><figcaption><b>Kamil</b>, pacjent</figcaption></figure>
+  <figure class="q"><blockquote class="H">„Wyszłam z konkretnym planem na dalsze miesiące.”</blockquote><figcaption><b>Kinga</b>, pacjentka</figcaption></figure>
+  <figure class="q"><blockquote class="H">„Dzięki zabiegom i ćwiczeniom syn szybko wrócił na treningi.”</blockquote><figcaption><b>P.KW</b>, rodzic</figcaption></figure>
+  <figure class="q"><blockquote class="H">„Super, pełen profesjonalizm, badanie na miejscu i świetne podejście.”</blockquote><figcaption><b>Oskar</b>, pacjent</figcaption></figure>
  </div>
- <p class="src">251 opinii, średnia 5,0 · <a href="https://www.znanylekarz.pl/profil/marek-jedrzejewski-2" target="_blank" rel="noopener">przeczytaj wszystkie na ZnanyLekarz</a></p>
+ <div class="dots" id="qd"></div>
+ <p class="src">5,0 · 251 opinii na ZnanyLekarz · <a href="https://www.znanylekarz.pl/profil/marek-jedrzejewski-2" target="_blank" rel="noopener">przeczytaj wszystkie</a></p>
 </div></section>
 
 <section class="nl"><div class="wrap">
@@ -351,6 +366,21 @@ function all(){move();path()}
 addEventListener('scroll',all,{passive:true});addEventListener('resize',function(){size();all()});
 size();all();addEventListener('load',function(){size();all()});
 ['frm','nlf'].forEach(function(id){var f=document.getElementById(id);if(f)f.addEventListener('submit',function(e){e.preventDefault();document.getElementById(id=='frm'?'ok':'nlok').hidden=false})});
+
+var lit=document.getElementById('lit'),ab=document.getElementById('o-mnie');
+lit.innerHTML=lit.textContent.split('').map(function(c){return c==' '?' ':'<span>'+c+'</span>'}).join('');
+var ls=lit.querySelectorAll('span'),lk=-1;
+function litUp(){var r=ab.getBoundingClientRect(),p;if(mq.matches){var lr=lit.getBoundingClientRect();p=(innerHeight*.85-lr.top)/(lr.height+innerHeight*.35)}else{p=-r.top/Math.max(1,ab.offsetHeight-innerHeight)*1.15}p=Math.min(1,Math.max(0,p));var k=Math.round(p*ls.length);if(k===lk)return;for(var i=0;i<ls.length;i++)ls[i].classList.toggle('on',i<k);lk=k}
+var cnt=document.getElementById('liczby'),cn=document.getElementById('cn'),cr=document.getElementById('cr'),NUMS=[[1000, "+", "pacjentów"], [15, "", "lat doświadczenia"], [3, "", "kadry narodowe"]],ci=-1;
+function count(){var r=cnt.getBoundingClientRect(),p;if(mq.matches){p=(innerHeight*.7-r.top)/(cnt.offsetHeight);}else{p=-r.top/Math.max(1,cnt.offsetHeight-innerHeight)}p=Math.min(.9999,Math.max(0,p));var n=NUMS.length,i=Math.floor(p*n),f=Math.min(1,(p*n-i)*1.8),v=Math.round(NUMS[i][0]*(1-Math.pow(1-f,3)));cn.textContent=v.toLocaleString('pl-PL')+NUMS[i][1];if(i!==ci){cr.textContent=NUMS[i][2];ci=i}}
+var ln=document.getElementById('ln');
+function lnSize(){var st=document.querySelectorAll('.st'),last=st[st.length-1];ln.style.bottom='auto';ln.style.height=(last.offsetTop+18-30)+'px'}
+var qs=document.querySelectorAll('.q'),qd=document.getElementById('qd'),qi=0,tm;
+qs.forEach(function(_,k){var d=document.createElement('i');if(!k)d.className='on';d.onclick=function(){go(k)};qd.appendChild(d)});
+function go(n){qs[qi].classList.remove('on');qd.children[qi].classList.remove('on');qi=(n+qs.length)%qs.length;qs[qi].classList.add('on');qd.children[qi].classList.add('on');clearInterval(tm);tm=setInterval(function(){go(qi+1)},5000)}
+tm=setInterval(function(){go(qi+1)},5000);
+function extra(){litUp();count()}
+addEventListener('scroll',extra,{passive:true});addEventListener('resize',function(){lnSize();extra()});lnSize();extra();
 document.querySelectorAll('.mm').forEach(function(p){p.addEventListener('click',function(){p.classList.toggle('on')})});
 })();
 </script>
