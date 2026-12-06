@@ -216,6 +216,17 @@ nav .cta{border:0;border-radius:40px;padding:10px 20px;background:#fff;color:var
  .ab{height:auto}.apin{position:static;height:auto;padding:90px 0}.ab .g{grid-template-columns:1fr;gap:40px}.ab .ph{max-height:none}}
 @media(max-width:600px){nav .wrap{height:56px}.cb2{flex-direction:column;width:100%}.cnt .btn{width:100%}.pf b{font-size:30px}}
 </style>
+<style>
+.op{position:relative;min-height:100vh;padding:0;background:#0b0f16;color:#fff;text-align:left;overflow:hidden;display:flex}
+.obg{position:absolute;top:0;bottom:0;left:0;width:64%;opacity:0;transition:opacity 1s}.obg.on{opacity:1}.obg img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 7s linear}.obg.on img{transform:scale(1)}
+.op:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,15,22,.1) 0%,rgba(11,15,22,.25) 35%,#0b0f16 64%),linear-gradient(0deg,rgba(11,15,22,.85) 0%,rgba(11,15,22,0) 35%)}
+.oin{position:relative;z-index:2;width:100%;max-width:1400px;margin:0 auto;padding:120px 40px 50px;display:flex;flex-direction:column;justify-content:space-between;min-height:100vh}
+.op .qwrap{margin:auto 0 auto auto;max-width:720px;width:52%}.op .q blockquote{font-family:Ar,sans-serif;font-weight:600;font-stretch:88%;text-transform:none;font-size:clamp(30px,3vw,52px);line-height:1.04;letter-spacing:-.02em}
+.who{display:flex;justify-content:flex-end;gap:46px;margin-top:50px}.pp{background:none;border:0;color:#fff;cursor:pointer;display:grid;justify-items:center;gap:6px;opacity:.45;transition:opacity .3s;font:inherit;min-height:0;padding:0}.pp.on,.pp:hover{opacity:1}
+.pp img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid transparent;transition:border-color .3s}.pp.on img{border-color:#fff}.pp b{font-size:17px;font-weight:600}.pp span{font-size:13px;color:#c9d0da}
+.op .src{text-align:right;font-size:13px;color:#aab3c0;margin-top:22px}.op .src a{color:#fff;text-decoration:underline}
+@media(max-width:1000px){.op .qwrap{width:100%;margin:auto 0 0}.op:after{background:linear-gradient(0deg,rgba(11,15,22,.95) 0%,rgba(11,15,22,.6) 55%,rgba(11,15,22,.2) 100%)}.who{justify-content:space-between;gap:10px}.pp img{width:60px;height:60px}.pp b{font-size:14px}.pp span{font-size:11px;text-align:center}.op .src{text-align:left}.oin{padding:90px 22px 100px}.obg{width:100%}}
+</style>
 </head>
 <body>
 
@@ -292,16 +303,27 @@ nav .cta{border:0;border-radius:40px;padding:10px 20px;background:#fff;color:var
  </div>
 </div></section>
 
-<section class="op" id="opinie"><div class="wrap">
- <div class="qwrap">
-  <figure class="q on"><blockquote class="H">„Przychodzę z problemem, wychodzę z rozwiązaniem.”</blockquote><figcaption><b>Kamil</b>, pacjent</figcaption></figure>
-  <figure class="q"><blockquote class="H">„Wyszłam z konkretnym planem na dalsze miesiące.”</blockquote><figcaption><b>Kinga</b>, pacjentka</figcaption></figure>
-  <figure class="q"><blockquote class="H">„Dzięki zabiegom i ćwiczeniom syn szybko wrócił na treningi.”</blockquote><figcaption><b>P.KW</b>, rodzic</figcaption></figure>
-  <figure class="q"><blockquote class="H">„Super, pełen profesjonalizm, badanie na miejscu i świetne podejście.”</blockquote><figcaption><b>Oskar</b>, pacjent</figcaption></figure>
+<section class="op" id="opinie">
+ <div class="obg on"><img src="../jedrzejewski/img/opinia-1.webp" alt="" loading="lazy" style="object-position:50% 30%"></div>
+ <div class="obg"><img src="../jedrzejewski/img/opinia-2.webp" alt="" loading="lazy" style="object-position:45% 30%"></div>
+ <div class="obg"><img src="../jedrzejewski/img/opinia-1.webp" alt="" loading="lazy" style="object-position:60% 35%"></div>
+ <div class="obg"><img src="../jedrzejewski/img/opinia-2.webp" alt="" loading="lazy" style="object-position:55% 30%"></div>
+ <div class="oin">
+  <div class="qwrap">
+   <figure class="q on"><blockquote>„Po kontuzji kolana bałem się wrócić pod kosz. Marek rozpisał mi plan tydzień po tygodniu i po trzech miesiącach grałem pełne mecze.”</blockquote></figure>
+   <figure class="q"><blockquote>„Biegam po parkiecie kilka razy w tygodniu. Dzięki ćwiczeniom od Marka plecy przestały mi siadać po meczach.”</blockquote></figure>
+   <figure class="q"><blockquote>„Wysyłam do Marka zawodników przed sezonem. Wracają z jasnym planem, a ja wiem, nad czym z nimi pracować.”</blockquote></figure>
+   <figure class="q"><blockquote>„Konkretnie, bez lania wody. Badanie, terapia i ćwiczenia na jednej wizycie, a potem plan do domu.”</blockquote></figure>
+  </div>
+  <div class="who" id="qd">
+   <button class="pp on" type="button"><img src="../jedrzejewski/img/av-1.webp" alt=""><b>XYZ</b><span>koszykarz, reprezentant Polski</span></button>
+   <button class="pp" type="button"><img src="../jedrzejewski/img/av-2.webp" alt=""><b>XYZ</b><span>sędzia koszykówki</span></button>
+   <button class="pp" type="button"><img src="../jedrzejewski/img/av-3.webp" alt=""><b>XYZ</b><span>trener drużyny</span></button>
+   <button class="pp" type="button"><img src="../jedrzejewski/img/av-4.webp" alt=""><b>XYZ</b><span>zawodniczka 3x3</span></button>
+  </div>
+  <p class="src">Przykład do demo: osoby, zdjęcia i opinie do podmiany na prawdziwe. Prawdziwe opinie pacjentów: 5,0 z 251 na <a href="https://www.znanylekarz.pl/profil/marek-jedrzejewski-2" target="_blank" rel="noopener">ZnanyLekarz</a>.</p>
  </div>
- <div class="dots" id="qd"></div>
- <p class="src">5,0 · 251 opinii na ZnanyLekarz · <a href="https://www.znanylekarz.pl/profil/marek-jedrzejewski-2" target="_blank" rel="noopener">przeczytaj wszystkie</a></p>
-</div></section>
+</section>
 
 <section class="nl"><div class="wrap">
  <div class="nlin"><h2>Rozgrzewka przed koszykówką w 10 minut</h2><p>Zostaw maila, a wyślę Ci plan rozgrzewki z krótkimi filmami. Raz w miesiącu dostaniesz jeden mail z ćwiczeniami. Wypisać się możesz jednym kliknięciem.</p>
@@ -375,10 +397,9 @@ var cnt=document.getElementById('liczby'),cn=document.getElementById('cn'),cr=do
 function count(){var r=cnt.getBoundingClientRect(),p;if(mq.matches){p=(innerHeight*.7-r.top)/(cnt.offsetHeight);}else{p=-r.top/Math.max(1,cnt.offsetHeight-innerHeight)}p=Math.min(.9999,Math.max(0,p));var n=NUMS.length,i=Math.floor(p*n),f=Math.min(1,(p*n-i)*1.8),v=Math.round(NUMS[i][0]*(1-Math.pow(1-f,3)));cn.textContent=v.toLocaleString('pl-PL')+NUMS[i][1];if(i!==ci){cr.textContent=NUMS[i][2];ci=i}}
 var ln=document.getElementById('ln');
 function lnSize(){var st=document.querySelectorAll('.st'),last=st[st.length-1];ln.style.bottom='auto';ln.style.height=(last.offsetTop+18-30)+'px'}
-var qs=document.querySelectorAll('.q'),qd=document.getElementById('qd'),qi=0,tm;
-qs.forEach(function(_,k){var d=document.createElement('i');if(!k)d.className='on';d.onclick=function(){go(k)};qd.appendChild(d)});
-function go(n){qs[qi].classList.remove('on');qd.children[qi].classList.remove('on');qi=(n+qs.length)%qs.length;qs[qi].classList.add('on');qd.children[qi].classList.add('on');clearInterval(tm);tm=setInterval(function(){go(qi+1)},5000)}
-tm=setInterval(function(){go(qi+1)},5000);
+var qs=document.querySelectorAll('.q'),ob=document.querySelectorAll('.obg'),pp=document.querySelectorAll('.pp'),qi=0,tm;
+function go(n){[qs,ob,pp].forEach(function(l){l[qi].classList.remove('on')});qi=(n+qs.length)%qs.length;[qs,ob,pp].forEach(function(l){l[qi].classList.add('on')});clearInterval(tm);tm=setInterval(function(){go(qi+1)},7000)}
+pp.forEach(function(b,k){b.onclick=function(){go(k)}});tm=setInterval(function(){go(qi+1)},7000);
 function extra(){litUp();count()}
 addEventListener('scroll',extra,{passive:true});addEventListener('resize',function(){lnSize();extra()});lnSize();extra();
 document.querySelectorAll('.mm').forEach(function(p){p.addEventListener('click',function(){p.classList.toggle('on')})});
