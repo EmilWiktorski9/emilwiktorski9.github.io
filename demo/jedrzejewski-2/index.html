@@ -255,6 +255,16 @@ footer{padding:56px 0 70px;font-size:14px}.fg{display:grid;grid-template-columns
 </style>
 <style>.st p{color:var(--ink);font-size:19px;line-height:1.55}</style>
 <style>.hero{background:#0c1219}.hero .bg img.blur{display:none}.hero .bg img.main{right:4%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 82%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 82%,transparent 100%)}@media(max-width:1000px){.hero .bg img.main{right:auto;-webkit-mask-image:none;mask-image:none}}</style>
+<style>
+.hero{background:#0c1219}
+.tri{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.tri figure{margin:0;overflow:hidden;clip-path:inset(100% 0 0 0);animation:tri 1.1s cubic-bezier(.7,0,.2,1) forwards}
+.tri figure:nth-child(1){animation-delay:.2s}.tri figure:nth-child(2){animation-delay:1.1s}.tri figure:nth-child(3){animation-delay:2s}
+.tri img{width:100%;height:100%;object-fit:cover;transform:scale(1.18);animation:triz 1.8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:inherit}
+@keyframes tri{to{clip-path:inset(0 0 0 0)}}@keyframes triz{to{transform:scale(1)}}
+.hero .in{opacity:0;animation:hin .9s ease forwards 2.8s}@keyframes hin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.tri figure,.tri img,.hero .in{animation:none;clip-path:none;transform:none;opacity:1}}
+</style>
 </head>
 <body>
 
@@ -265,7 +275,7 @@ footer{padding:56px 0 70px;font-size:14px}.fg{display:grid;grid-template-columns
 </div></nav>
 
 <header class="hero" id="top">
- <div class="bg"><img class="blur" src="../jedrzejewski/img/sala.webp" alt=""><img class="main" src="../jedrzejewski/img/sala.webp" alt="Marek Jędrzejewski na sali treningowej"></div>
+ <div class="tri"><figure><img src="../jedrzejewski/img/sala.webp" alt="Marek Jędrzejewski na sali treningowej" style="object-position:50% 35%"></figure><figure><img src="../jedrzejewski/img/medal-u23.webp" alt="Marek Jędrzejewski ze złotym medalem mistrzostw świata 3x3 U23, Bukareszt 2022" style="object-position:62% 40%"></figure><figure><img src="../jedrzejewski/img/portret-pilka.webp" alt="Marek Jędrzejewski w koszulce reprezentacji z piłką" style="object-position:50% 20%"></figure></div>
  <div class="in"><div class="wrap">
   <div class="hq">
    <p class="qt">„Ruch jest lekiem. Trzeba go dobrze dobrać.”</p>
@@ -294,11 +304,11 @@ footer{padding:56px 0 70px;font-size:14px}.fg{display:grid;grid-template-columns
   <h2 class="H rv" style="margin-bottom:70px">Jak zacząć</h2>
   <div class="g">
    <div class="pic" id="pic">
-    <img class="on" src="../jedrzejewski/img/portret.webp" alt="Marek Jędrzejewski" style="object-position:50% 0%"><img src="../jedrzejewski/img/usg-brzuch.webp" alt="Badanie USG"><img src="../jedrzejewski/img/fala.webp" alt="Terapia falą uderzeniową"><video src="../jedrzejewski/vid/trening-wioslowanie.mp4" poster="../jedrzejewski/vid/trening-wioslowanie.webp" muted loop playsinline preload="none"></video>
+    <img class="on" src="../jedrzejewski/img/aparat.webp" alt="Aparat do badania w gabinecie"><img src="../jedrzejewski/img/usg-brzuch.webp" alt="Badanie USG"><img src="../jedrzejewski/img/fala.webp" alt="Terapia falą uderzeniową"><video src="../jedrzejewski/vid/trening-wioslowanie.mp4" poster="../jedrzejewski/vid/trening-wioslowanie.webp" muted loop playsinline preload="none"></video>
    </div>
    <div class="steps" id="steps">
     <div class="ln" id="ln"><i id="lnf"></i></div>
-    <div class="st on"><h3 class="H">Napisz albo zadzwoń</h3><p>Opisz w kilku słowach, co boli i od kiedy. Termin wybierzesz w kalendarzu online, wolne godziny widać od razu.</p><img class="mob" src="../jedrzejewski/img/portret.webp" alt="" loading="lazy"></div>
+    <div class="st on"><h3 class="H">Napisz albo zadzwoń</h3><p>Opisz w kilku słowach, co boli i od kiedy. Termin wybierzesz w kalendarzu online, wolne godziny widać od razu.</p><img class="mob" src="../jedrzejewski/img/aparat.webp" alt="" loading="lazy"></div>
     <div class="st"><h3 class="H">Badanie</h3><p>Wywiad, badanie ruchu, a gdy trzeba, USG na miejscu. Szukam przyczyny, nie tylko miejsca, które boli.</p><img class="mob" src="../jedrzejewski/img/usg-brzuch.webp" alt="" loading="lazy"></div>
     <div class="st"><h3 class="H">Terapia</h3><p>Praca manualna i zabiegi dobrane do etapu: fala uderzeniowa, fizykoterapia, Game Ready.</p><img class="mob" src="../jedrzejewski/img/fala.webp" alt="" loading="lazy"></div>
     <div class="st"><h3 class="H">Trening i powrót</h3><p>Ćwiczenia robisz od razu na wizycie i wychodzisz z planem na kolejne tygodnie. Cel: sprawność i powrót do sportu.</p><img class="mob" src="../jedrzejewski/vid/trening-wioslowanie.webp" alt="" loading="lazy"></div>
@@ -315,7 +325,7 @@ footer{padding:56px 0 70px;font-size:14px}.fg{display:grid;grid-template-columns
 </div></section>
 
 <section class="ab" id="o-mnie"><div class="apin"><div class="wrap g">
- <div class="ph"><img src="../jedrzejewski/img/portret-pilka.webp" alt="Marek Jędrzejewski w koszulce reprezentacji" loading="lazy"></div>
+ <div class="ph"><img src="../jedrzejewski/img/portret.webp" alt="Marek Jędrzejewski" loading="lazy" style="object-position:50% 0%"></div>
  <div>
   <p class="lit H" id="lit">Jestem fizjoterapeutą, terapeutą manualnym i trenerem przygotowania motorycznego. Leczę urazy sportowe, zapobiegam im i poprawiam sprawność zawodowców i amatorów. Do 2022 roku prowadziłem sztab medyczny i przygotowanie motoryczne w ŁKS Łódź. Od 2022 roku jestem fizjoterapeutą reprezentacji Polski w koszykówce 3x3. Byłem w sztabie, gdy kadra awansowała na igrzyska w Paryżu.</p>
   <p class="sub">Z kadrą U23 zdobyliśmy złoto mistrzostw świata 3x3 w 2022 roku. Pracowałem też z ŁKS Koszykówka, Masterpharm Budowlani Łódź oraz kadrami 3x3 U23 i U21. Założyłem <a href="https://www.rehaedukacja.pl/" target="_blank" rel="noopener">RehaEdukację</a>, platformę szkoleniową, która sprowadza do Polski ekspertów takich jak Adam Meakins, Tom Goom i Jeremy Lewis.</p>
