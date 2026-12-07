@@ -248,6 +248,11 @@ footer{padding:56px 0 70px;font-size:14px}.fg{display:grid;grid-template-columns
 </style>
 <style>.cbar{position:absolute;left:40px;right:40px;bottom:48px;height:3px;background:rgba(255,255,255,.12)}.cbar i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}.cpin{position:sticky}</style>
 <style>.hero{height:100vh;height:100svh}.hero .in{bottom:64px}@keyframes kb{from{transform:scale(1)}to{transform:scale(1.05)}}footer{padding-bottom:40px}</style>
+<style>
+.hero .bg img.blur{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(28px) brightness(.45) saturate(1.2);animation:none}
+.hero .bg img.main{position:absolute;right:6%;top:0;height:100%;width:auto;max-width:none;object-fit:contain;animation:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
+@media(max-width:1000px){.hero .bg img.blur{display:none}.hero .bg img.main{right:auto;left:0;width:100%;object-fit:cover;object-position:55% 30%;-webkit-mask-image:none;mask-image:none}}
+</style>
 </head>
 <body>
 
@@ -258,7 +263,7 @@ footer{padding:56px 0 70px;font-size:14px}.fg{display:grid;grid-template-columns
 </div></nav>
 
 <header class="hero" id="top">
- <div class="bg"><img src="../jedrzejewski/img/wieden.webp" alt="Marek Jędrzejewski na mistrzostwach świata 3x3 w Wiedniu" style="object-position:50% 0%"></div>
+ <div class="bg"><img class="blur" src="../jedrzejewski/img/medal-u23.webp" alt=""><img class="main" src="../jedrzejewski/img/medal-u23.webp" alt="Marek Jędrzejewski ze złotym medalem mistrzostw świata 3x3 U23, Bukareszt 2022"></div>
  <div class="in"><div class="wrap">
   <div class="hq">
    <p class="qt">„Ruch jest lekiem. Trzeba go dobrze dobrać.”</p>
