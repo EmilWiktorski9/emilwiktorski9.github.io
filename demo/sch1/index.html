@@ -610,14 +610,14 @@ const P = [
 ];
 P.forEach(x=>{ if(!x.line) x.line="black"; });
 const LINES = {
-  black:{img:"kat-auto", title:"Samochód i myjnia", line:"Linia BLACK Car Cosmetics", name:"BLACK, kosmetyki samochodowe", group:"Samochód", desc:"Piany, szampony, felgi, wnętrze i szyby. Butelka do garażu albo kanister do myjni, każdy produkt ze wszystkimi pojemnościami w jednym miejscu."},
+  black:{img:"kat-auto", ban:"ban-auto", pos:"center 78%", title:"Samochód i myjnia", line:"Linia BLACK Car Cosmetics", name:"BLACK, kosmetyki samochodowe", group:"Samochód", desc:"Piany, szampony, felgi, wnętrze i szyby. Butelka do garażu albo kanister do myjni, każdy produkt ze wszystkimi pojemnościami w jednym miejscu."},
   aqua:{img:"kat-basen", title:"Baseny i aquaparki", line:"Linia DEEP AQUA", name:"DEEP AQUA, baseny i aquaparki", group:"Baseny", desc:"Chemia do niecek, posadzek, natrysków i szkła. Butelka 1 l do próby, kanister 10 l do codziennej pracy."},
   toil:{img:"kat-toalety", title:"Toalety mobilne i kontenery", line:"Linia BLUE TOIL", name:"BLUE TOIL, toalety mobilne", group:"Obiekty", desc:"Preparaty do mycia, odkamieniania i usuwania graffiti z kabin oraz kontenerów."},
   all:{name:"Wyniki wyszukiwania", group:"Sklep", desc:"Szukamy we wszystkich liniach."},
   eco:{name:"ECO CARS, chemia motoryzacyjna", group:"Samochód"}, eko:{img:"kat-obiekt", name:"EKO INDUSTRIAL, chemia obiektowa", group:"Obiekty"},
-  pure:{name:"PURE MILD, innowacyjna chemia obiektowa", group:"Obiekty"}, hyg:{img:"kat-dezynfekcja", name:"HYGISEPT, dezynfekcja", group:"Higiena"},
+  pure:{name:"PURE MILD, innowacyjna chemia obiektowa", group:"Obiekty"}, hyg:{img:"kat-dezynfekcja", ban:"ban-dezynfekcja", pos:"center 45%", name:"HYGISEPT, dezynfekcja", group:"Higiena"},
   food:{img:"kat-kuchnia", name:"FOOD & HORECA, chemia domowa", group:"Higiena"}, special:{name:"SPECIAL CHEMIE, chemia przemysłowa", group:"Higiena"},
-  akc:{name:"Akcesoria i urządzenia", group:"Akcesoria"}
+  akc:{img:"kat-akcesoria", ban:"ban-akcesoria", name:"Akcesoria i urządzenia", group:"Akcesoria"}
 };
 let curLine = "black", catShow = 9;
 
@@ -670,7 +670,7 @@ function renderCat(){ setTimeout(()=>i18n(document.getElementById("v-cat")),0);
   document.getElementById("catTitle").textContent = L.title || L.name.split(", ")[1].replace(/^./,c=>c.toUpperCase());
   document.getElementById("catLine").textContent = L.line || "Linia "+L.name.split(",")[0];
   document.getElementById("catDesc").textContent = L.desc || "Chemia profesjonalna SCH1.";
-  document.getElementById("catBan").style.backgroundImage = L.img ? `url(img/${L.img}.jpg)` : "none";
+  const cb=document.getElementById("catBan"); cb.style.backgroundImage = (L.ban||L.img) ? `url(img/${L.ban||L.img}.jpg)` : "none"; cb.style.backgroundPosition = L.pos || "";
   document.getElementById("catCrumbs").innerHTML = `<a href="#/">Strona główna</a> / ${L.group} / ${L.name.split(",")[0]}`;
   document.getElementById("fuse").style.display = curLine==="black" ? "" : "none";
   if (!L.desc){
