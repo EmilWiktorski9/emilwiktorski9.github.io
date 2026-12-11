@@ -167,7 +167,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdro
 .card .price{margin-top:auto;display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-top:8px}
 .card .price b{font-size:18px}
 .card .price small{color:var(--ink2);font-size:13px}
-.empty{padding:40px;border:1px dashed var(--line);border-radius:var(--r);color:var(--ink2)}
+.empty{grid-column:1/-1;padding:40px;border:1px dashed var(--line);border-radius:var(--r);color:var(--ink2)}
 
 /* Karta produktu */
 .pp{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;padding:20px 0 56px}
@@ -617,8 +617,9 @@ function renderCat(){
   document.getElementById("fuse").style.display = curLine==="black" ? "" : "none";
   if (!L.desc){
     document.getElementById("grid").innerHTML = `<div class="empty">W demo przeniosłem trzy linie: <a href="#/c/black"><b>BLACK</b></a>, <a href="#/c/aqua"><b>DEEP AQUA</b></a> i <a href="#/c/toil"><b>BLUE TOIL</b></a>. Produkty tej linii przeniesiemy z obecnego sklepu przy wdrożeniu.</div>`;
-    document.getElementById("count").textContent = ""; return;
+    document.getElementById("count").textContent = ""; document.getElementById("filters").style.display="none"; document.getElementById("sort").style.display="none"; return;
   }
+  document.getElementById("filters").style.display=""; document.getElementById("sort").style.display="";
   let list = P.filter(pr => match(pr));
   if (document.getElementById("sort").value === "price") list.sort((a,b)=>minPerL(a)-minPerL(b));
   else list.sort((a,b)=>a.name.localeCompare(b.name,"pl"));
