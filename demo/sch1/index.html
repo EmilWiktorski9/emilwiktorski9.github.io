@@ -812,7 +812,8 @@ function i18n(root){
       if ((m=k.match(/^od (.+)$/))) t="ab "+m[1];
       else if ((m=k.match(/^(.+) za litr$/))) t=m[1]+" pro Liter";
       else if ((m=k.match(/^(\d+) dni$/))) t=m[1]+" Tage";
-      else if ((m=k.match(/^(\d+) produkt\w*, ceny (brutto|netto)$/))) t=m[1]+" Produkte, Preise "+m[2];
+      else if ((m=k.match(/^\/ (\S+) \/ (.+)$/))) t="/ "+(DE[m[1]]||m[1])+" / "+m[2];
+      else if ((m=k.match(/^(\d+) produkt[^,]*, ceny (brutto|netto)$/))) t=m[1]+" Produkte, Preise "+m[2];
       else if ((m=k.match(/^Wyświetlono (\d+) z (\d+) produktów$/))) t=m[1]+" von "+m[2]+" Produkten angezeigt";
     }
     if (t) n.nodeValue = o.replace(o.trim(), t);
