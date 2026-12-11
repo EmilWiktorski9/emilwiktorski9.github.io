@@ -19,24 +19,24 @@
 <link rel="icon" href="img/logo-sch1.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#14180f; --ink2:#454b42; --line:#e6e6e3; --bg:#ffffff; --soft:#f4f4f2;
   --green:#2f6b2a; --green-d:#24561f; --green2:#599449; --green-soft:#edf4ea; --green-bg:#f4f8f2;
-  --r:10px; --wrap:1200px;
+  --r:4px; --wrap:1200px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+body{font-family:"Archivo",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Archivo",sans-serif;font-stretch:78%;font-weight:800;line-height:1.02;letter-spacing:-.005em;text-wrap:balance}
 p{text-wrap:pretty}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 img{display:block;max-width:100%}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
 .muted{color:var(--ink2)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;background:var(--green);color:#fff;font-weight:600;transition:background .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:3px;background:var(--green);color:#fff;font-weight:600;transition:background .2s}
 .btn:hover{background:var(--green-d)}
 .btn.light{background:#fff;color:var(--green)}
 .btn.light:hover{background:var(--green-soft)}
@@ -46,10 +46,10 @@ img{display:block;max-width:100%}
 /* Nagłówek */
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .hbar{display:flex;align-items:center;gap:20px;height:68px}
-.logo{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque";font-weight:700;font-size:22px;white-space:nowrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Archivo";font-stretch:78%;font-weight:700;font-size:22px;white-space:nowrap}
 .logo img{height:40px;width:auto}
 .logo .mark{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:8px;background:var(--green);color:#fff;font-size:15px}
-.logo small{font-family:"Instrument Sans";font-weight:500;font-size:13px;color:var(--ink2)}
+.logo small{font-family:"Archivo";font-weight:500;font-size:13px;color:var(--ink2)}
 .navbtn{font-weight:600;padding:8px 4px}
 .search{flex:1;max-width:460px;position:relative}
 .search input{width:100%;height:44px;border:1px solid var(--line);border-radius:999px;padding:0 18px 0 44px;font:inherit;background:var(--soft)}
@@ -70,76 +70,60 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdro
 .mega a.live{color:var(--green);font-weight:600}
 
 /* Strona główna */
-.slider{max-width:var(--wrap);margin:24px auto 8px;padding:0 24px;position:relative}
-.slides{position:relative;aspect-ratio:7/3;min-height:360px;border-radius:16px;overflow:hidden;background:var(--green)}
-.slide{position:absolute;inset:0;display:block;color:#fff;opacity:0;transition:opacity .7s;pointer-events:none;
-  background:linear-gradient(90deg,rgba(25,60,22,.92) 0%,rgba(25,60,22,.7) 38%,rgba(25,60,22,0) 70%),var(--bg) center/cover,linear-gradient(120deg,#2f6b2a,#599449)}
-.slide.on{opacity:1;pointer-events:auto}
-.slide .txt{position:absolute;left:6%;top:50%;transform:translateY(-50%);width:46%;z-index:2}
-.slide h1,.slide h2{font-size:clamp(30px,3.6vw,50px);max-width:520px}
-.slide p{margin:14px 0 24px;font-size:18px;color:#e9f2e6;max-width:440px}
-.slide .code{background:#fff;color:var(--green);padding:2px 10px;border-radius:6px;letter-spacing:.04em}
-.slide .prods{position:absolute;right:5%;bottom:9%;height:74%;width:42%;display:flex;align-items:flex-end;justify-content:center;gap:4%}
-.slide .prods img{height:64%;width:auto;max-width:30%;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(0,0,0,.35))}
-.slide .prods img.big{height:100%;max-width:60%}
-.slide.light{background:var(--bg) center/cover,linear-gradient(160deg,#dfe9e4,#b9cdc4);color:var(--ink)}
-.slide.light h1,.slide.light h2{color:#1f4a1c}
-.slide.light p{color:#2c3a29}
-.slide.light .code{background:var(--green);color:#fff}
-.xmas .txt{left:17%;width:36%;top:36%}
-.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-.dots{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px}
-.dots button{width:10px;height:10px;border-radius:5px;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(31,74,28,.25);transition:width .3s}
-.dots button.on{width:28px;background:#fff}
-.hero{padding:56px 0 40px}
-.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
-.hero h1{font-size:clamp(34px,4.4vw,56px)}
-.hero p{margin:18px 0 28px;font-size:18px;color:var(--ink2);max-width:520px}
-.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.hero .pic{aspect-ratio:4/3;border-radius:16px;background:radial-gradient(120% 90% at 50% 30%,#fbfbfa,#e4e4e0);position:relative;overflow:hidden;display:grid;place-items:center}
-.hero .pic .row{display:flex;align-items:flex-end;justify-content:center;gap:4%;padding:6% 5%;width:100%;height:100%}
-.hero .pic .ph{width:20%;height:78%;background:transparent}
-.hero .pic .ph.big{width:48%;height:92%}
-.hero .pic::after{content:"";position:absolute;left:14%;right:14%;bottom:12%;height:26px;background:radial-gradient(closest-side,rgba(0,0,0,.18),transparent);pointer-events:none}
-.hero .pic .ph img{padding:0;object-position:bottom}
-
-.uses{padding:24px 0 64px}
-.shead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:22px}
-.shead h2{font-size:clamp(26px,2.6vw,34px)}
-.shead h2 span{color:var(--green2)}
-.shead a{font-weight:600;white-space:nowrap;color:var(--green)}
-.usegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.use{display:block;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#7fae70,#2f6b2a);position:relative;aspect-ratio:3/2;isolation:isolate}
-.use img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s;z-index:-1}
-.use:hover img{transform:scale(1.04)}
-.use::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,40,18,0) 40%,rgba(20,40,18,.78));z-index:-1}
-.use .t{position:absolute;left:18px;right:18px;bottom:16px;color:#fff}
-.use strong{display:block;font-family:"Bricolage Grotesque";font-size:21px;line-height:1.15}
-.use span{font-size:14px;color:#e3eee0}
-
-.lines{padding:64px 0;background:var(--green-bg)}
-.linelist{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px}
-.linelist a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid #d6e3d1}
-.linelist strong{font-family:"Bricolage Grotesque";font-size:20px}
-.linelist span{color:var(--ink2);font-size:15px}
-.linelist a:hover strong{color:var(--green)}
-.linelist strong{color:var(--ink)}
-
-.blackband{background:var(--green);color:#fff;padding:72px 0}
-.blackband .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center}
-.blackband h2{font-size:clamp(30px,3.4vw,44px)}
-.blackband p{color:#e3eee0;margin:16px 0 26px;max-width:460px}
-.bbrow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.bbrow a{background:radial-gradient(120% 90% at 50% 25%,#fafaf9,#dddcd8);color:var(--ink);border-radius:var(--r);padding:16px;display:block}
-.bbrow .ph{height:180px;background:transparent}
-.bbrow strong{display:block;margin-top:10px;font-size:15px}
-.bbrow span{font-size:14px;color:var(--ink2)}
-
-.firms{padding:72px 0}
-.firmgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
-.firmgrid svg{color:var(--green)}
-.firmgrid strong{display:block;font-family:"Bricolage Grotesque";font-size:19px;margin:12px 0 6px}
-.firmgrid p{color:var(--ink2);font-size:15px}
+.promo{background:#111;color:#e8e8e4;font-size:14px;text-align:center;padding:9px 16px}
+.promo b{color:#fff}
+.promo code{font:inherit;font-weight:700;color:#111;background:#b9e29f;padding:1px 7px;border-radius:2px;margin:0 2px}
+.top{background:#ecebe7}
+.top .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:end;padding-top:64px}
+.top .copy{padding-bottom:72px}
+.top h1{font-size:clamp(44px,6.2vw,88px);line-height:.9;text-transform:uppercase}
+.top p{margin:22px 0 28px;font-size:18px;color:var(--ink2);max-width:470px}
+.top .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.shelf{position:relative;height:470px;display:flex;align-items:flex-end;justify-content:center;gap:3%;padding:0 4%}
+.shelf::after{content:"";position:absolute;left:0;right:-24px;bottom:0;height:16px;background:#d6d4cd;border-top:1px solid #c4c2ba;z-index:0}
+.item{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;padding-bottom:16px}
+.item img{width:auto;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(0,0,0,.18))}
+.item .tagp{position:absolute;bottom:-34px;background:#fff;border:1px solid #c4c2ba;padding:4px 8px;font-size:12px;line-height:1.25;white-space:nowrap;text-align:left}
+.item .tagp b{display:block;font-size:14px}
+.top .under{height:56px}
+.idx{padding:80px 0 72px}
+.idx h2,.firms h2,.blackband h2{font-size:clamp(30px,3.4vw,46px);text-transform:uppercase}
+.idx .intro{color:var(--ink2);max-width:520px;margin:10px 0 28px}
+.idxlist a{display:grid;grid-template-columns:1.1fr .9fr 1.5fr 24px;gap:24px;align-items:baseline;padding:18px 8px;border-top:1px solid var(--ink)}
+.idxlist a:last-child{border-bottom:1px solid var(--ink)}
+.idxlist strong{font-family:"Archivo";font-stretch:78%;font-weight:800;font-size:24px;text-transform:uppercase;line-height:1.1}
+.idxlist .ln{font-weight:600;font-size:15px}
+.idxlist .ds{color:var(--ink2);font-size:15px}
+.idxlist .ar{color:var(--green);font-weight:700}
+.idxlist a:hover{background:#f4f4f2}
+.idxlist a:hover strong{color:var(--green)}
+.blackband{background:#111;color:#fff;padding:76px 0}
+.bhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px}
+.bhead p{color:#b8b8b2;margin-top:10px;max-width:520px}
+.bhead a{color:#b9e29f;font-weight:600;white-space:nowrap}
+.blackband .grid{grid-template-columns:repeat(4,1fr)}
+.blackband .card{background:#1a1a1a;border-color:#2c2c2c}
+.blackband .card:hover{border-color:#b9e29f}
+.blackband .card .ph{background:#e9e8e4}
+.blackband .card .sub,.blackband .card .price small{color:#a9a9a3}
+.blackband .sizes span{border-color:#3a3a3a}
+.firms{padding:80px 0}
+.firms .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.firms .lead{color:var(--ink2);margin:12px 0 26px;max-width:480px;font-size:17px}
+.flist div{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+.flist div:last-child{border-bottom:1px solid var(--line)}
+.flist dt{font-weight:700}
+.flist dd{color:var(--ink2)}
+.order{border:1px solid var(--ink);padding:26px 26px 22px;background:#fff}
+.order h3{font-size:22px;text-transform:uppercase}
+.order .when{font-size:14px;color:var(--ink2);margin:4px 0 16px}
+.order table{width:100%;border-collapse:collapse;font-size:15px}
+.order td{padding:10px 0;border-top:1px dashed #cfcfca;vertical-align:top}
+.order td:nth-child(2){text-align:center;color:var(--ink2);width:48px}
+.order td:last-child{text-align:right;white-space:nowrap;font-weight:600}
+.order small{display:block;color:var(--ink2);font-size:13px;font-weight:400}
+.order .sum td{border-top:1px solid var(--ink);font-size:17px;padding-top:14px}
+.order .btn{width:100%;margin-top:18px}
 
 /* Kategoria */
 .crumbs{font-size:14px;color:var(--ink2);padding:22px 0 8px}
@@ -236,31 +220,30 @@ footer .social a{display:inline-grid;place-items:center;width:40px;height:40px;b
 .view.on{display:block}
 
 @media (max-width:960px){
-  .hero .wrap,.blackband .wrap,.pp,.details{grid-template-columns:1fr;gap:28px}
-  .usegrid{grid-template-columns:1fr 1fr}
+  .top .wrap,.firms .wrap,.pp,.details{grid-template-columns:1fr;gap:28px}
+  .top .copy{padding-bottom:0}
+  .shelf{height:330px;margin-bottom:34px}
+  .idxlist a{grid-template-columns:1fr 24px;gap:4px 12px}
+  .idxlist .ln,.idxlist .ds{grid-column:1}
+  .idxlist .ar{grid-row:1;grid-column:2}
+  .blackband .grid{grid-template-columns:1fr 1fr}
+  .bhead{flex-direction:column;align-items:flex-start}
+  .flist div{grid-template-columns:1fr;gap:2px}
+  .hbar{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;row-gap:10px}
+  .search{order:9;flex-basis:100%;max-width:none}
+  .mega{top:100%}
   .fcols{grid-template-columns:1fr 1fr}
-  .slides{aspect-ratio:auto;height:560px}
-  .slide .txt{top:32px;transform:none;width:auto;right:6%}
-  .slide .prods{height:42%;width:auto;left:6%;right:6%;bottom:48px}
-  .slides .slide{background:linear-gradient(180deg,var(--top) 34%,transparent 48%),var(--bg) var(--mx,71%) 100%/auto 66% no-repeat,var(--top)}
-  .xmas h1,.xmas h2{color:#fff!important}
-  .xmas p{color:#f1f5f0!important}
-  .xmas .code{background:#fff!important;color:var(--green)!important}
-  .xmas .txt{left:6%;right:6%;width:auto;top:28px}
-  .linelist{grid-template-columns:1fr}
-  .firmgrid{grid-template-columns:1fr 1fr}
   .catbody{grid-template-columns:1fr}
   .grid{grid-template-columns:1fr 1fr}
   .match .grid{grid-template-columns:1fr 1fr}
   .mega .wrap{grid-template-columns:1fr 1fr}
-  .search{display:none}
   .navbtn.hide-m{display:none}
 }
 @media (max-width:560px){
-  .usegrid,.firmgrid,.bbrow{grid-template-columns:1fr}
+  .shelf{height:270px;gap:1%}
+  .item .tagp{font-size:11px}
+  .item .tagp b{font-size:12px}
   .fcols{grid-template-columns:1fr}
-  .slider{padding:0 16px}
-  .slide p{font-size:16px}
   .grid,.match .grid{grid-template-columns:1fr}
   .logo small{display:none}
   .hbar{gap:12px}
@@ -308,84 +291,59 @@ footer .social a{display:inline-grid;place-items:center;width:40px;height:40px;b
 <main>
 <!-- STRONA GŁÓWNA -->
 <section class="view" id="v-home">
-  <div class="slider" id="slider">
-    <div class="slides">
-      <a class="slide on light xmas" href="#/black" style="--bg:url(img/baner-swieta.jpg);--top:#7f9c9c">
-        <canvas class="snow" aria-hidden="true"></canvas>
-        <div class="txt">
-          <h1>Na święta 20% taniej</h1>
-          <p>Z&nbsp;kodem <b class="code">SWIETA20</b> na całą linię BLACK, do 24 grudnia.</p>
-          <span class="btn">Wybierz prezent dla auta</span>
-        </div>
-      </a>
-      <a class="slide" href="#/p/detailer-foam-plus" style="--bg:url(img/baner-myjnia.jpg);--top:#26292a;--mx:74%">
-        <div class="txt">
-          <h2>Piana, która trzyma się karoserii</h2>
-          <p>Detailer Foam Plus w&nbsp;butelce 1&nbsp;l albo w&nbsp;kanistrze 5&nbsp;l do myjni.</p>
-          <span class="btn light">Zobacz produkt</span>
-        </div>
-      </a>
-      <a class="slide light" href="#/" data-scroll="firmy" style="--bg:url(img/baner-firmy.jpg);--top:#e8eef0;--mx:82%">
-        <div class="txt">
-          <h2>Kanistry 5&nbsp;l w&nbsp;cenach netto</h2>
-          <p>Ceny netto jednym kliknięciem, faktura VAT i&nbsp;przypomnienie, zanim skończy się zapas.</p>
-          <span class="btn">Jak to działa</span>
-        </div>
-      </a>
+  <div class="promo"><b>Do 24 grudnia:</b> 20% taniej na całą linię BLACK z&nbsp;kodem <code>SWIETA20</code></div>
+  <div class="top">
+    <div class="wrap">
+      <div class="copy">
+        <h1>Chemia do pracy, nie do szafki</h1>
+        <p>Myjnie, obiekty, baseny, gastronomia. Osiem linii, butelki do spróbowania i&nbsp;kanistry do codziennej pracy. Firmy widzą ceny netto jednym kliknięciem.</p>
+        <div class="ctas"><a class="btn" href="#/black">Zobacz linię BLACK</a><a class="btn ghost" href="#/" data-scroll="firmy">Ceny dla firm</a></div>
+      </div>
+      <div class="shelf" id="shelf"></div>
     </div>
-    <div class="dots" role="tablist" aria-label="Banery"><button class="on" aria-label="Baner 1"></button><button aria-label="Baner 2"></button><button aria-label="Baner 3"></button></div>
+    <div class="under"></div>
   </div>
 
-  <div class="uses" id="uses">
+  <div class="idx">
     <div class="wrap">
-      <div class="shead"><h2>Do czego potrzebujesz? <span>Zacznij od miejsca.</span></h2></div>
-      <div class="usegrid">
-        <a class="use" href="#/black"><img src="img/kat-auto.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="t"><strong>Samochód i&nbsp;myjnia</strong><span>BLACK, ECO CARS, zapachy</span></span></a>
-        <a class="use" href="#/black"><img src="img/kat-basen.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="t"><strong>Basen i&nbsp;aquapark</strong><span>DEEP AQUA</span></span></a>
-        <a class="use" href="#/black"><img src="img/kat-toalety.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="t"><strong>Toalety mobilne</strong><span>BLUE TOIL</span></span></a>
-        <a class="use" href="#/black"><img src="img/kat-obiekt.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="t"><strong>Obiekt i&nbsp;biuro</strong><span>EKO INDUSTRIAL, PURE MILD</span></span></a>
-        <a class="use" href="#/black"><img src="img/kat-dezynfekcja.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="t"><strong>Dezynfekcja</strong><span>HYGISEPT</span></span></a>
-        <a class="use" href="#/black"><img src="img/kat-kuchnia.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="t"><strong>Kuchnia i&nbsp;HoReCa</strong><span>FOOD &amp; HORECA</span></span></a>
+      <h2>Wybierz po miejscu pracy</h2>
+      <p class="intro">Każda linia powstała do innego zadania. Zacznij od tego, co sprzątasz.</p>
+      <div class="idxlist">
+        <a href="#/black"><strong>Samochód i&nbsp;myjnia</strong><span class="ln">BLACK, ECO CARS</span><span class="ds">kosmetyki do myjni i&nbsp;detailingu, chemia motoryzacyjna, zapachy</span><span class="ar">→</span></a>
+        <a href="#/black"><strong>Baseny i&nbsp;aquaparki</strong><span class="ln">DEEP AQUA</span><span class="ds">higiena basenów i&nbsp;aquaparków</span><span class="ar">→</span></a>
+        <a href="#/black"><strong>Toalety mobilne</strong><span class="ln">BLUE TOIL</span><span class="ds">higiena toalet przenośnych i&nbsp;kontenerów</span><span class="ar">→</span></a>
+        <a href="#/black"><strong>Obiekty i&nbsp;biura</strong><span class="ln">EKO INDUSTRIAL, PURE MILD</span><span class="ds">chemia obiektowa do codziennego sprzątania</span><span class="ar">→</span></a>
+        <a href="#/black"><strong>Dezynfekcja</strong><span class="ln">HYGISEPT</span><span class="ds">preparaty do dezynfekcji powierzchni i&nbsp;rąk</span><span class="ar">→</span></a>
+        <a href="#/black"><strong>Kuchnia i&nbsp;gastronomia</strong><span class="ln">FOOD &amp; HORECA</span><span class="ds">chemia do kuchni, zaplecza i&nbsp;domu</span><span class="ar">→</span></a>
+        <a href="#/black"><strong>Przemysł</strong><span class="ln">SPECIAL CHEMIE</span><span class="ds">chemia przemysłowa</span><span class="ar">→</span></a>
+        <a href="#/black"><strong>Akcesoria</strong><span class="ln">pady, urządzenia</span><span class="ds">pady z&nbsp;melaminy, maszynowe i&nbsp;ręczne</span><span class="ar">→</span></a>
       </div>
     </div>
   </div>
 
   <div class="blackband">
     <div class="wrap">
-      <div>
-        <h2>BLACK Car Cosmetics</h2>
-        <p>Kosmetyki samochodowe do myjni, detailingu i&nbsp;garażu. Małe butelki do spróbowania i&nbsp;kanistry do codziennej pracy.</p>
-        <a class="btn light" href="#/black">Cała linia BLACK</a>
+      <div class="bhead">
+        <div><h2>BLACK Car Cosmetics</h2><p>Najczęściej zamawiane przez myjnie. Ta sama chemia w&nbsp;butelce do garażu i&nbsp;w&nbsp;kanistrze do pracy na zmiany.</p></div>
+        <a href="#/black">Cała linia BLACK →</a>
       </div>
-      <div class="bbrow" id="bbrow"></div>
-    </div>
-  </div>
-
-  <div class="lines">
-    <div class="wrap">
-      <div class="shead"><h2>Nasze linie <span>Każda do innej pracy.</span></h2></div>
-      <div class="linelist">
-        <a href="#/black"><strong>BLACK</strong><span>kosmetyki samochodowe</span></a>
-        <a href="#/black"><strong>ECO CARS</strong><span>chemia motoryzacyjna</span></a>
-        <a href="#/black"><strong>DEEP AQUA</strong><span>baseny i aquaparki</span></a>
-        <a href="#/black"><strong>BLUE TOIL</strong><span>toalety mobilne</span></a>
-        <a href="#/black"><strong>HYGISEPT</strong><span>preparaty do dezynfekcji</span></a>
-        <a href="#/black"><strong>EKO INDUSTRIAL</strong><span>chemia obiektowa</span></a>
-        <a href="#/black"><strong>PURE MILD</strong><span>innowacyjna chemia obiektowa</span></a>
-        <a href="#/black"><strong>SPECIAL CHEMIE</strong><span>chemia przemysłowa</span></a>
-      </div>
+      <div class="grid" id="bgrid"></div>
     </div>
   </div>
 
   <div class="firms" id="firmy">
     <div class="wrap">
-      <div class="shead"><h2>Kupujesz dla firmy? <span>Konto firmowe to ułatwia.</span></h2></div>
-      <div class="firmgrid">
-        <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg><strong>Ceny netto</strong><p>Jednym kliknięciem przełączasz ceny w&nbsp;całym sklepie. Faktura VAT na firmę.</p></div>
-        <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg><strong>Zamów ponownie</strong><p>Twoje poprzednie zamówienia w&nbsp;jednym miejscu. Ten sam koszyk w&nbsp;kilka sekund.</p></div>
-        <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg><strong>Przypomnienie o&nbsp;zapasie</strong><p>Ustaw, co ile dni zużywasz kanister. Napiszemy, zanim zabraknie.</p></div>
-        <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg><strong>Karty charakterystyki</strong><p>Dokumenty każdego produktu do pobrania przy karcie, bez pisania maili.</p></div>
+      <div>
+        <h2>Kupujesz na firmę?</h2>
+        <p class="lead">Ceny netto w&nbsp;całym sklepie, faktura VAT i&nbsp;zamówienie, które powtarzasz jednym kliknięciem.</p>
+        <dl class="flist">
+          <div><dt>Ceny netto</dt><dd>Przełącznik u&nbsp;góry strony. Działa na kartach, w&nbsp;kategoriach i&nbsp;w&nbsp;koszyku.</dd></div>
+          <div><dt>Zamów ponownie</dt><dd>Ostatnie zamówienie wraca do koszyka w&nbsp;kilka sekund.</dd></div>
+          <div><dt>Przypomnienie o&nbsp;zapasie</dt><dd>Ustawiasz, co ile dni kończy się kanister. Mail przychodzi z&nbsp;gotowym koszykiem.</dd></div>
+          <div><dt>Karty charakterystyki</dt><dd>PDF przy każdym produkcie, bez pisania maili.</dd></div>
+        </dl>
       </div>
+      <div class="order" id="order"></div>
     </div>
   </div>
 </section>
@@ -527,13 +485,21 @@ function renderCat(){
 
 /* strona główna */
 function renderHome(){
-  document.getElementById("bbrow").innerHTML = ["detailer-foam-plus","felga-acid","cockpit-shine"].map(id=>{
-    const pr = P.find(x=>x.id===id);
-    return `<a href="#/p/${pr.id}">${ph(pr.img, pr.can)}<strong>${pr.name}</strong><span>${pr.v.map(x=>x.s).join(", ")}</span></a>`;
+  const shelf=[["detailer-foam-plus",0,"74%"],["detailer-foam-plus",1,"100%"],["felga-acid",0,"62%"],["cockpit-shine",0,"58%"]];
+  document.getElementById("shelf").innerHTML = shelf.map(([id,i,h])=>{
+    const pr=P.find(x=>x.id===id), v=pr.v[i];
+    return `<a class="item" href="#/p/${pr.id}" style="height:${h}"><img src="${v.img||pr.img}" alt="${pr.name} ${v.s}" style="height:100%"><span class="tagp">${pr.name} ${v.s}<b>${fmt(price(v.p))}</b></span></a>`;
   }).join("");
-  document.querySelectorAll("#v-home .pic .ph").forEach(el=>{
-    if (!el.querySelector("img")) el.insertAdjacentHTML("beforeend", `<img src="${el.dataset.img}" alt="" onload="this.previousElementSibling&&this.previousElementSibling.remove()" onerror="this.remove()">`);
-  });
+  document.getElementById("bgrid").innerHTML = ["detailer-foam-plus","auto-szampon-bl","felga-alkaline","apc-go"].map(id=>card(P.find(x=>x.id===id))).join("");
+  const rows=[["detailer-foam-plus","5 l",2],["auto-szampon-bl","5 l",2],["felga-alkaline","5 l",1]];
+  let sum=0;
+  const tr=rows.map(([id,s,n])=>{ const pr=P.find(x=>x.id===id), v=pr.v.find(x=>x.s===s), t=price(v.p)*n; sum+=t;
+    return `<tr><td>${pr.name} ${s}<small>${fmt(perL(v))} za litr</small></td><td>×${n}</td><td>${fmt(t)}</td></tr>`; }).join("");
+  document.getElementById("order").innerHTML = `<h3>Przykład: zamówienie myjni</h3><div class="when">Ostatnio zamówione 14 dni temu. Ceny ${tag()}.</div>
+    <table>${tr}<tr class="sum"><td>Razem</td><td></td><td>${fmt(sum)}</td></tr></table>
+    <button class="btn" id="reorder">Zamów ponownie</button>`;
+  document.getElementById("reorder").onclick=()=>{ cart+=5; document.getElementById("cartN").textContent=cart; toast("Ostatnie zamówienie jest w koszyku"); };
+  fixOrphans(document.getElementById("v-home"));
 }
 
 /* karta produktu */
@@ -598,7 +564,7 @@ function renderProd(id){
       </div>
     </div>
     <div class="match">
-      <div class="shead"><h2>Pasuje do tego <span>Z tej samej linii.</span></h2></div>
+      <div class="shead"><h2>Z tej samej linii</h2></div>
       <div class="grid">${others.map(card).join("")}</div>
     </div>`;
 
@@ -642,7 +608,7 @@ document.querySelectorAll("[data-scroll]").forEach(a=>a.addEventListener("click"
 document.querySelectorAll("[data-vat]").forEach(b=>b.onclick=()=>{
   mode=b.dataset.vat;
   document.querySelectorAll("[data-vat]").forEach(x=>x.classList.toggle("on", x===b));
-  const h = location.hash; if (h.includes("p/")) renderProd(h.split("p/")[1]); else if (h.includes("black")) renderCat();
+  const h = location.hash; if (h.includes("p/")) renderProd(h.split("p/")[1]); else if (h.includes("black")) renderCat(); else renderHome();
   toast(`Ceny ${tag()} w całym sklepie`);
 });
 document.getElementById("filters").addEventListener("change", renderCat);
@@ -658,23 +624,6 @@ function fixOrphans(root){
   let n; while ((n = w.nextNode())) n.nodeValue = n.nodeValue.replace(/(^|\s)([aiouwzAIOUWZ])\s/g, "$1$2 ");
 }
 fixOrphans(document.body);
-(function(){
-  const c=document.querySelector(".snow"); if(!c || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const x=c.getContext("2d"); let W,H,fl=[];
-  const size=()=>{ const r=c.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2); W=c.width=r.width*d; H=c.height=r.height*d;
-    fl=Array.from({length:Math.round(r.width/9)},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*2.2+.8)*d,v:(Math.random()*.6+.35)*d,w:Math.random()*6.28})); };
-  size(); addEventListener("resize",size);
-  (function f(){ x.clearRect(0,0,W,H); x.fillStyle="rgba(255,255,255,.9)";
-    for(const p of fl){ p.y+=p.v; p.w+=.01; p.x+=Math.sin(p.w)*.35; if(p.y>H){p.y=-5;p.x=Math.random()*W;}
-      x.beginPath(); x.arc(p.x,p.y,p.r,0,6.28); x.fill(); }
-    requestAnimationFrame(f); })();
-})();
-(function(){
-  const sl=[...document.querySelectorAll(".slide")], ds=[...document.querySelectorAll(".dots button")];
-  let i=0, t; const go=n=>{ i=(n+sl.length)%sl.length; sl.forEach((x,k)=>x.classList.toggle("on",k===i)); ds.forEach((x,k)=>x.classList.toggle("on",k===i)); };
-  ds.forEach((d,k)=>d.onclick=()=>{ go(k); clearInterval(t); });
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) t=setInterval(()=>go(i+1),6000);
-})();
 route();
 </script>
 </body>
