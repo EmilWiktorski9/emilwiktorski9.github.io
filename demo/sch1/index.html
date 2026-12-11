@@ -469,12 +469,12 @@ footer .social a{border-radius:4px}
     <div class="wrap">
       <div class="shead"><h2>Kategorie</h2></div>
       <div class="usegrid">
-        <a class="use" href="#/c/black"><img src="img/kafel-auto.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="t"><strong>Samochód i&nbsp;myjnia</strong><span>BLACK, ECO CARS, zapachy</span></span></a>
-        <a class="use" href="#/c/aqua"><img src="img/kafel-basen.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="t"><strong>Basen i&nbsp;aquapark</strong><span>DEEP AQUA</span></span></a>
-        <a class="use" href="#/c/toil"><img src="img/kafel-toalety.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="t"><strong>Toalety mobilne</strong><span>BLUE TOIL</span></span></a>
-        <a class="use" href="#/c/eko"><img src="img/kafel-obiekt.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="t"><strong>Obiekt i&nbsp;biuro</strong><span>EKO INDUSTRIAL, PURE MILD</span></span></a>
-        <a class="use" href="#/c/hyg"><img src="img/kafel-dezynfekcja.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="t"><strong>Dezynfekcja</strong><span>HYGISEPT</span></span></a>
-        <a class="use" href="#/c/food"><img src="img/kafel-kuchnia.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="t"><strong>Kuchnia i&nbsp;HoReCa</strong><span>FOOD &amp; HORECA</span></span></a>
+        <a class="use" href="#/c/black"><img src="img/kat-auto.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="t"><strong>Samochód i&nbsp;myjnia</strong><span>BLACK, ECO CARS, zapachy</span></span></a>
+        <a class="use" href="#/c/aqua"><img src="img/kat-basen.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="t"><strong>Basen i&nbsp;aquapark</strong><span>DEEP AQUA</span></span></a>
+        <a class="use" href="#/c/toil"><img src="img/kat-toalety.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="t"><strong>Toalety mobilne</strong><span>BLUE TOIL</span></span></a>
+        <a class="use" href="#/c/eko"><img src="img/kat-obiekt.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="t"><strong>Obiekt i&nbsp;biuro</strong><span>EKO INDUSTRIAL, PURE MILD</span></span></a>
+        <a class="use" href="#/c/hyg"><img src="img/kat-dezynfekcja.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="t"><strong>Dezynfekcja</strong><span>HYGISEPT</span></span></a>
+        <a class="use" href="#/c/food"><img src="img/kat-kuchnia.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="t"><strong>Kuchnia i&nbsp;HoReCa</strong><span>FOOD &amp; HORECA</span></span></a>
       </div>
     </div>
   </div>
@@ -610,13 +610,13 @@ const P = [
 ];
 P.forEach(x=>{ if(!x.line) x.line="black"; });
 const LINES = {
-  black:{img:"ban-auto", title:"Samochód i myjnia", line:"Linia BLACK Car Cosmetics", name:"BLACK, kosmetyki samochodowe", group:"Samochód", desc:"Piany, szampony, felgi, wnętrze i szyby. Butelka do garażu albo kanister do myjni, każdy produkt ze wszystkimi pojemnościami w jednym miejscu."},
-  aqua:{img:"ban-basen", title:"Baseny i aquaparki", line:"Linia DEEP AQUA", name:"DEEP AQUA, baseny i aquaparki", group:"Baseny", desc:"Chemia do niecek, posadzek, natrysków i szkła. Butelka 1 l do próby, kanister 10 l do codziennej pracy."},
-  toil:{img:"ban-toalety", title:"Toalety mobilne i kontenery", line:"Linia BLUE TOIL", name:"BLUE TOIL, toalety mobilne", group:"Obiekty", desc:"Preparaty do mycia, odkamieniania i usuwania graffiti z kabin oraz kontenerów."},
+  black:{img:"kat-auto", title:"Samochód i myjnia", line:"Linia BLACK Car Cosmetics", name:"BLACK, kosmetyki samochodowe", group:"Samochód", desc:"Piany, szampony, felgi, wnętrze i szyby. Butelka do garażu albo kanister do myjni, każdy produkt ze wszystkimi pojemnościami w jednym miejscu."},
+  aqua:{img:"kat-basen", title:"Baseny i aquaparki", line:"Linia DEEP AQUA", name:"DEEP AQUA, baseny i aquaparki", group:"Baseny", desc:"Chemia do niecek, posadzek, natrysków i szkła. Butelka 1 l do próby, kanister 10 l do codziennej pracy."},
+  toil:{img:"kat-toalety", title:"Toalety mobilne i kontenery", line:"Linia BLUE TOIL", name:"BLUE TOIL, toalety mobilne", group:"Obiekty", desc:"Preparaty do mycia, odkamieniania i usuwania graffiti z kabin oraz kontenerów."},
   all:{name:"Wyniki wyszukiwania", group:"Sklep", desc:"Szukamy we wszystkich liniach."},
-  eco:{name:"ECO CARS, chemia motoryzacyjna", group:"Samochód"}, eko:{img:"ban-obiekt", name:"EKO INDUSTRIAL, chemia obiektowa", group:"Obiekty"},
-  pure:{name:"PURE MILD, innowacyjna chemia obiektowa", group:"Obiekty"}, hyg:{img:"ban-dezynfekcja", name:"HYGISEPT, dezynfekcja", group:"Higiena"},
-  food:{img:"ban-kuchnia", name:"FOOD & HORECA, chemia domowa", group:"Higiena"}, special:{name:"SPECIAL CHEMIE, chemia przemysłowa", group:"Higiena"},
+  eco:{name:"ECO CARS, chemia motoryzacyjna", group:"Samochód"}, eko:{img:"kat-obiekt", name:"EKO INDUSTRIAL, chemia obiektowa", group:"Obiekty"},
+  pure:{name:"PURE MILD, innowacyjna chemia obiektowa", group:"Obiekty"}, hyg:{img:"kat-dezynfekcja", name:"HYGISEPT, dezynfekcja", group:"Higiena"},
+  food:{img:"kat-kuchnia", name:"FOOD & HORECA, chemia domowa", group:"Higiena"}, special:{name:"SPECIAL CHEMIE, chemia przemysłowa", group:"Higiena"},
   akc:{name:"Akcesoria i urządzenia", group:"Akcesoria"}
 };
 let curLine = "black", catShow = 9;
