@@ -370,14 +370,14 @@ footer .social a{border-radius:4px}
       </a>
     </div>
   </div>
-  <div class="catnav"><div class="wrap"><button id="menuBtn" aria-expanded="false">Wszystkie produkty</button><a href="#/c/black">Samochód</a><a href="#/c/black">Obiekty</a><a href="#/c/black">Baseny</a><a href="#/c/black">Higiena</a><a href="#/c/black">Akcesoria</a><a href="#/c/black" class="promo">Promocje</a><a href="#/" data-scroll="firmy" class="b2b">Dla firm</a></div></div>
+  <div class="catnav"><div class="wrap"><button id="menuBtn" aria-expanded="false">Wszystkie produkty</button><a href="#/c/black">Samochód</a><a href="#/c/aqua">Baseny</a><a href="#/c/toil">Toalety mobilne</a><a href="#/c/eko">Obiekty</a><a href="#/c/hyg">Higiena</a><a href="#/c/akc">Akcesoria</a><a href="#/c/black" class="promo">Promocje</a><a href="#/" data-scroll="firmy" class="b2b">Dla firm</a></div></div>
   <nav class="mega" id="mega" aria-label="Kategorie">
     <div class="wrap">
-      <div><h3>Samochód</h3><a class="live" href="#/c/black">BLACK, kosmetyki samochodowe</a><a href="#/c/black">ECO CARS, chemia motoryzacyjna</a><a href="#/c/black">Zapachy samochodowe</a><a href="#/c/black">Zima</a></div>
-      <div><h3>Obiekty</h3><a href="#/c/black">EKO INDUSTRIAL, chemia obiektowa</a><a href="#/c/black">PURE MILD, innowacyjna chemia obiektowa</a><a href="#/c/black">BLUE TOIL, toalety mobilne</a></div>
-      <div><h3>Baseny</h3><a href="#/c/black">DEEP AQUA, baseny i aquaparki</a></div>
-      <div><h3>Higiena</h3><a href="#/c/black">HYGISEPT, dezynfekcja</a><a href="#/c/black">FOOD &amp; HORECA, chemia domowa</a><a href="#/c/black">SPECIAL CHEMIE, chemia przemysłowa</a></div>
-      <div><h3>Akcesoria</h3><a href="#/c/black">Akcesoria i urządzenia</a><a href="#/c/black">Pady z melaminy, maszynowe i ręczne</a><a href="#/c/black">Promocje</a></div>
+      <div><h3>Samochód</h3><a class="live" href="#/c/black">BLACK, kosmetyki samochodowe</a><a href="#/c/eco">ECO CARS, chemia motoryzacyjna</a><a href="#/c/eco">Zapachy samochodowe</a><a href="#/c/eco">Zima</a></div>
+      <div><h3>Obiekty</h3><a href="#/c/eko">EKO INDUSTRIAL, chemia obiektowa</a><a href="#/c/pure">PURE MILD, innowacyjna chemia obiektowa</a><a class="live" href="#/c/toil">BLUE TOIL, toalety mobilne</a></div>
+      <div><h3>Baseny</h3><a class="live" href="#/c/aqua">DEEP AQUA, baseny i aquaparki</a></div>
+      <div><h3>Higiena</h3><a href="#/c/hyg">HYGISEPT, dezynfekcja</a><a href="#/c/food">FOOD &amp; HORECA, chemia domowa</a><a href="#/c/special">SPECIAL CHEMIE, chemia przemysłowa</a></div>
+      <div><h3>Akcesoria</h3><a href="#/c/akc">Akcesoria i urządzenia</a><a href="#/c/akc">Pady z melaminy, maszynowe i ręczne</a><a href="#/c/black">Promocje</a></div>
     </div>
   </nav>
 </header>
@@ -454,17 +454,17 @@ footer .social a{border-radius:4px}
 <!-- KATEGORIA -->
 <section class="view" id="v-cat">
   <div class="wrap">
-    <div class="crumbs"><a href="#/">Strona główna</a> / <a href="#/">Samochód</a> / BLACK</div>
+    <div class="crumbs" id="catCrumbs"></div>
     <div class="cathead">
       <div>
-        <h1>BLACK, kosmetyki samochodowe</h1>
-        <p>Każdy produkt raz, ze wszystkimi pojemnościami w&nbsp;jednym miejscu. Filtruj po tym, co myjesz.</p>
+        <h1 id="catTitle"></h1>
+        <p id="catDesc"></p>
       </div>
       <a class="btn ghost" href="#/" data-scroll="firmy">Ceny dla firm</a>
     </div>
     <div class="catbody">
       <aside class="filters" id="filters">
-        <div class="fgroup"><h3>Co myjesz</h3>
+        <div class="fgroup" id="fuse"><h3>Co myjesz</h3>
           <label><input type="checkbox" data-f="use" value="nadwozie"> Nadwozie <em></em></label>
           <label><input type="checkbox" data-f="use" value="felgi"> Felgi i&nbsp;kołpaki <em></em></label>
           <label><input type="checkbox" data-f="use" value="wnetrze"> Wnętrze i&nbsp;kokpit <em></em></label>
@@ -529,8 +529,44 @@ const P = [
   { id:"cockpit-shine", name:"Cockpit Cleaner Shine", sub:"Pielęgnacja kokpitu, satynowy połysk", use:"wnetrze",
     img:"img/cockpit-shine.webp", v:[{s:"500 ml",l:.5,p:29.31,img:"img/cockpit-shine.webp"},{s:"5 l",l:5,p:203.38}] },
   { id:"letni-koncentrat", name:"Letni koncentrat", sub:"Koncentrat letniego płynu do spryskiwaczy", use:"szyby",
-    img:"img/letni-koncentrat.webp", v:[{s:"2 l",l:2,p:10.46,img:"img/letni-koncentrat.webp"}] }
+    img:"img/letni-koncentrat.webp", v:[{s:"2 l",l:2,p:10.46,img:"img/letni-koncentrat.webp"}] },
+  { id:"detailer-foam", name:"Detailer Foam", sub:"Neutralna nano-piana", use:"nadwozie",
+    img:"img/detailer-foam.webp", v:[{s:"1 l",l:1,p:27.20},{s:"5 l",l:5,p:131.75,img:"img/detailer-foam.webp"}] },
+  { id:"felga-neutral", name:"Felga Neutral", sub:"Mycie felg i kołpaków z efektem czerwonych łez", use:"felgi",
+    img:"img/felga-neutral.webp", v:[{s:"700 ml",l:.7,p:25.99},{s:"5 l",l:5,p:152.12,img:"img/felga-neutral.webp"}] },
+  { id:"glass-cleaner", name:"Glass Cleaner", sub:"Mycie szyb, lusterek i reflektorów", use:"szyby",
+    img:"img/glass-cleaner.webp", v:[{s:"700 ml",l:.7,p:14.25},{s:"5 l",l:5,p:77.46,img:"img/glass-cleaner.webp"}] },
+  { id:"leather-cleaner", name:"Leather Cleaner", sub:"Czyszczenie tapicerki skórzanej", use:"wnetrze",
+    img:"img/leather-cleaner.webp", v:[{s:"5 l",l:5,p:99.93,img:"img/leather-cleaner.webp"}] },
+  { id:"acidcleaner-gl", line:"aqua", name:"Acidcleaner GL", sub:"Kwaśny preparat myjący", app:"baseny, aquaparki, natryski",
+    img:"img/acidcleaner-10l.webp", v:[{s:"1 l",l:1,p:31.74,img:"img/acidcleaner-1l.webp"},{s:"10 l",l:10,p:308.90,img:"img/acidcleaner-10l.webp"}] },
+  { id:"floorcleaner-serwis", line:"aqua", name:"Floorcleaner Serwis", sub:"Preparat do mycia posadzek", app:"posadzki i powierzchnie twarde",
+    img:"img/floorcleaner-10l.webp", v:[{s:"1 l",l:1,p:17.96,img:"img/floorcleaner-1l.webp"},{s:"10 l",l:10,p:171.77,img:"img/floorcleaner-10l.webp"}] },
+  { id:"hardcleaner", line:"aqua", name:"Hardcleaner", sub:"Silnie alkaliczny preparat myjący", app:"silne zabrudzenia, powierzchnie twarde",
+    img:"img/hardcleaner-10l.webp", v:[{s:"1 l",l:1,p:24.47},{s:"10 l",l:10,p:236.07,img:"img/hardcleaner-10l.webp"}] },
+  { id:"glasscleaner-br", line:"aqua", name:"GlassCleaner BR", sub:"Uniwersalny preparat do mycia powierzchni twardych", app:"szkło i powierzchnie twarde",
+    img:"img/glasscleaner-10l.webp", v:[{s:"1 l",l:1,p:14.09},{s:"10 l",l:10,p:133.93,img:"img/glasscleaner-10l.webp"}] },
+  { id:"clean-acid", line:"toil", name:"Clean Acid", sub:"Kwaśny preparat myjący", app:"kabiny toaletowe i kontenery",
+    img:"img/clean-acid.webp", v:[{s:"5 l",l:5,p:73.85,img:"img/clean-acid.webp"}] },
+  { id:"clean-alkalinet", line:"toil", name:"Clean Alkalinet Strong", sub:"Silnie alkaliczna piana aktywna", app:"kabiny toaletowe i kontenery",
+    img:"img/clean-alkalinet.webp", v:[{s:"5 l",l:5,p:61.70,img:"img/clean-alkalinet.webp"}] },
+  { id:"servis-acid", line:"toil", name:"Servis Acid", sub:"Lekko kwaśny preparat odkamieniający", app:"serwisowe odkamienianie toalet",
+    img:"img/servis-acid.webp", v:[{s:"5 l",l:5,p:61.00,img:"img/servis-acid.webp"}] },
+  { id:"graffiti-clean", line:"toil", name:"Graffiti Clean CHM", sub:"Preparat do usuwania graffiti", app:"kabiny, kontenery, elewacje",
+    img:"img/graffiti-5l.webp", v:[{s:"1 l",l:1,p:33.90,img:"img/graffiti-1l.webp"},{s:"5 l",l:5,p:169.50,img:"img/graffiti-5l.webp"}] }
 ];
+P.forEach(x=>{ if(!x.line) x.line="black"; });
+const LINES = {
+  black:{name:"BLACK, kosmetyki samochodowe", group:"Samochód", desc:"Każdy produkt raz, ze wszystkimi pojemnościami w jednym miejscu. Filtruj po tym, co myjesz."},
+  aqua:{name:"DEEP AQUA, baseny i aquaparki", group:"Baseny", desc:"Chemia do niecek, posadzek, natrysków i szkła. Butelka 1 l do próby, kanister 10 l do codziennej pracy."},
+  toil:{name:"BLUE TOIL, toalety mobilne", group:"Obiekty", desc:"Preparaty do mycia, odkamieniania i usuwania graffiti z kabin oraz kontenerów."},
+  all:{name:"Wyniki wyszukiwania", group:"Sklep", desc:"Szukamy we wszystkich liniach."},
+  eco:{name:"ECO CARS, chemia motoryzacyjna", group:"Samochód"}, eko:{name:"EKO INDUSTRIAL, chemia obiektowa", group:"Obiekty"},
+  pure:{name:"PURE MILD, innowacyjna chemia obiektowa", group:"Obiekty"}, hyg:{name:"HYGISEPT, dezynfekcja", group:"Higiena"},
+  food:{name:"FOOD & HORECA, chemia domowa", group:"Higiena"}, special:{name:"SPECIAL CHEMIE, chemia przemysłowa", group:"Higiena"},
+  akc:{name:"Akcesoria i urządzenia", group:"Akcesoria"}
+};
+let curLine = "black";
 
 const fmt = n => n.toFixed(2).replace(".", ",") + " zł";
 const price = p => mode === "netto" ? p / VAT : p;
@@ -557,7 +593,8 @@ function card(pr){
 /* filtry */
 function active(f){ return [...document.querySelectorAll(`[data-f="${f}"]:checked`)].map(i=>i.value); }
 function match(pr, skip){
-  const u = active("use"), s = active("size"), f = active("finish");
+  if (curLine!=="all" && pr.line!==curLine) return false;
+  const u = curLine==="black" ? active("use") : [], s = active("size"), f = active("finish");
   const q = (document.getElementById("q").value||"").trim().toLowerCase();
   if (skip!=="use" && u.length && !u.includes(pr.use)) return false;
   if (skip!=="finish" && f.length && !f.includes(pr.finish)) return false;
@@ -567,12 +604,21 @@ function match(pr, skip){
   }
   if (q){
     const hay = (pr.name+" "+pr.sub+" "+pr.use+" "+(pr.finish||"")).toLowerCase()
-      .replace("wnetrze","wnętrze kokpit tapicerka plastik").replace("nadwozie","nadwozie myjnia piana szampon").replace("szyby","szyby spryskiwacze płyn").replace("felgi","felgi kołpaki opony");
+      .replace("wnetrze","wnętrze kokpit tapicerka plastik").replace("nadwozie","nadwozie myjnia piana szampon").replace("szyby","szyby spryskiwacze płyn").replace("felgi","felgi kołpaki opony")+" "+(pr.app||"")+" "+LINES[pr.line].name.toLowerCase();
     if (!q.split(/\s+/).every(w => hay.includes(w))) return false;
   }
   return true;
 }
 function renderCat(){
+  const L = LINES[curLine] || LINES.black;
+  document.getElementById("catTitle").textContent = L.name;
+  document.getElementById("catDesc").textContent = L.desc || "";
+  document.getElementById("catCrumbs").innerHTML = `<a href="#/">Strona główna</a> / ${L.group} / ${L.name.split(",")[0]}`;
+  document.getElementById("fuse").style.display = curLine==="black" ? "" : "none";
+  if (!L.desc){
+    document.getElementById("grid").innerHTML = `<div class="empty">W demo przeniosłem trzy linie: <a href="#/c/black"><b>BLACK</b></a>, <a href="#/c/aqua"><b>DEEP AQUA</b></a> i <a href="#/c/toil"><b>BLUE TOIL</b></a>. Produkty tej linii przeniesiemy z obecnego sklepu przy wdrożeniu.</div>`;
+    document.getElementById("count").textContent = ""; return;
+  }
   let list = P.filter(pr => match(pr));
   if (document.getElementById("sort").value === "price") list.sort((a,b)=>minPerL(a)-minPerL(b));
   else list.sort((a,b)=>a.name.localeCompare(b.name,"pl"));
@@ -589,7 +635,7 @@ function renderCat(){
 
 /* strona główna */
 function renderHome(){
-  document.getElementById("bgrid").innerHTML = ["detailer-foam-plus","auto-szampon-bl","felga-alkaline","apc-go"].map(id=>card(P.find(x=>x.id===id))).join("");
+  document.getElementById("bgrid").innerHTML = ["detailer-foam-plus","felga-alkaline","hardcleaner","clean-acid"].map(id=>card(P.find(x=>x.id===id))).join("");
 }
 
 /* karta produktu */
@@ -603,17 +649,17 @@ function renderProd(id){
       <span class="unit">${x.p==null ? "cena na zapytanie" : fmt(perL(x))+" za litr"}</span>
       <span class="p">${x.p==null ? "Zapytaj" : fmt(price(x.p))}<small>${x.p==null ? "" : tag()}</small></span>
     </button>`).join("");
-  const others = P.filter(x=>x.id!==pr.id).slice(0,4);
+  const others = P.filter(x=>x.id!==pr.id && x.line===pr.line).slice(0,4);
   const spec = [
     ["Pojemności", pr.v.map(x=>x.s).join(", ")],
-    ["Zastosowanie", {nadwozie:"samochody, autokary, kempingi",felgi:"felgi i kołpaki",wnetrze:"wnętrze pojazdu",szyby:"spryskiwacze"}[pr.use]],
+    ["Zastosowanie", pr.app || {nadwozie:"samochody, autokary, kempingi",felgi:"felgi i kołpaki",wnetrze:"wnętrze pojazdu",szyby:"spryskiwacze"}[pr.use]],
     ["Mycie", pr.how ? "ręczne i mechaniczne" : null],
     ["pH", pr.ph || null],
     ["Rozcieńczenie", null],
     ["Biodegradowalność", pr.ph ? "łatwo biodegradowalny" : null]
   ];
   document.getElementById("prodWrap").innerHTML = `
-    <div class="crumbs"><a href="#/">Strona główna</a> / <a href="#/c/black">BLACK</a> / ${pr.name}</div>
+    <div class="crumbs"><a href="#/">Strona główna</a> / <a href="#/c/${pr.line}">${LINES[pr.line].name.split(",")[0]}</a> / ${pr.name}</div>
     <div class="pp">
       <div class="gal">
         ${ph(pr.v[sel].img || pr.img, pr.can, "main")}
@@ -622,7 +668,7 @@ function renderProd(id){
       <div class="buy">
         <h1>${pr.name}</h1>
         <div class="lead">${pr.sub}</div>
-        <div class="facts">${pr.avail?`<span class="ok">${pr.avail}</span>`:""}${pr.ph?`<span>pH ${pr.ph}</span>`:""}<span>${{nadwozie:"Nadwozie",felgi:"Felgi",wnetrze:"Wnętrze",szyby:"Szyby"}[pr.use]}</span></div>
+        <div class="facts">${pr.avail?`<span class="ok">${pr.avail}</span>`:""}${pr.ph?`<span>pH ${pr.ph}</span>`:""}${pr.use?`<span>${{nadwozie:"Nadwozie",felgi:"Felgi",wnetrze:"Wnętrze",szyby:"Szyby"}[pr.use]}</span>`:`<span>${LINES[pr.line].name.split(",")[0]}</span>`}</div>
         <div class="vlist" id="vlist">${vs}</div>
         <div class="qtyrow">
           <div class="qty"><button data-q="-1" aria-label="Mniej">−</button><input id="qty" value="1" inputmode="numeric" aria-label="Ilość"><button data-q="1" aria-label="Więcej">+</button></div>
@@ -680,7 +726,7 @@ function route(){
   const h = location.hash.replace(/^#\/?/, "");
   document.getElementById("mega").classList.remove("open");
   if (h.startsWith("p/")){ show("v-prod"); renderProd(h.slice(2)); }
-  else if (h.startsWith("black")){ show("v-cat"); renderCat(); }
+  else if (h.startsWith("c/") || h.startsWith("black")){ curLine = h.startsWith("c/") ? h.slice(2) : "black"; if(!LINES[curLine]) curLine="black"; show("v-cat"); renderCat(); }
   else { show("v-home"); renderHome(); }
   window.scrollTo(0,0);
 }
@@ -698,12 +744,12 @@ document.querySelectorAll("[data-scroll]").forEach(a=>a.addEventListener("click"
 document.querySelectorAll("[data-vat]").forEach(b=>b.onclick=()=>{
   mode=b.dataset.vat;
   document.querySelectorAll("[data-vat]").forEach(x=>x.classList.toggle("on", x===b));
-  const h = location.hash; if (h.includes("p/")) renderProd(h.split("p/")[1]); else if (h.includes("black")) renderCat(); else renderHome();
+  const h = location.hash; if (h.includes("p/")) renderProd(h.split("p/")[1]); else if (h.includes("c/")||h.includes("black")) renderCat(); else renderHome();
   toast(`Ceny ${tag()} w całym sklepie`);
 });
 document.getElementById("filters").addEventListener("change", renderCat);
 document.getElementById("sort").addEventListener("change", renderCat);
-document.getElementById("q").addEventListener("input", ()=>{ if (!location.hash.includes("black")) location.hash="#/black"; else renderCat(); });
+document.getElementById("q").addEventListener("input", ()=>{ if (location.hash!=="#/c/all") location.hash="#/c/all"; else renderCat(); });
 
 let tt;
 function toast(t){ const el=document.getElementById("toast"); el.textContent=t; el.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove("show"),2200); }
