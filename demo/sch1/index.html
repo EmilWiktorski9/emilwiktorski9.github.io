@@ -87,8 +87,6 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdro
 .slide.light p{color:#2c3a29}
 .slide.light .code{background:var(--green);color:#fff}
 .xmas .txt{left:17%;width:36%;top:36%}
-.xmas .prods{left:51%;right:auto;width:39%;bottom:19%;height:47%}
-.xmas .prods img{filter:drop-shadow(0 14px 12px rgba(30,50,40,.35))}
 .snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .dots{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px}
 .dots button{width:10px;height:10px;border-radius:5px;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(31,74,28,.25);transition:width .3s}
@@ -244,9 +242,11 @@ footer .social a{display:inline-grid;place-items:center;width:40px;height:40px;b
   .slides{aspect-ratio:auto;height:560px}
   .slide .txt{top:32px;transform:none;width:auto;right:6%}
   .slide .prods{height:42%;width:auto;left:6%;right:6%;bottom:48px}
-  .slide.light{background:var(--bg) 70% center/cover,#dfe9e4}
+  .slide.light{background:linear-gradient(180deg,#7f9c9c 34%,rgba(127,156,156,0) 48%),var(--bg) 71% 100%/auto 66% no-repeat,#7f9c9c}
+  .slide.light h1,.slide.light h2{color:#fff}
+  .slide.light p{color:#f1f5f0}
+  .slide.light .code{background:#fff;color:var(--green)}
   .xmas .txt{left:6%;right:6%;width:auto;top:28px}
-  .xmas .prods{left:8%;width:84%;bottom:56px;height:40%}
   .slide{background:linear-gradient(180deg,rgba(25,60,22,.92) 0%,rgba(25,60,22,.6) 50%,rgba(25,60,22,.1) 100%),var(--bg) center/cover,linear-gradient(160deg,#2f6b2a,#599449)}
   .linelist{grid-template-columns:1fr}
   .firmgrid{grid-template-columns:1fr 1fr}
@@ -318,7 +318,6 @@ footer .social a{display:inline-grid;place-items:center;width:40px;height:40px;b
           <p>Z&nbsp;kodem <b class="code">SWIETA20</b> na całą linię BLACK, do 24 grudnia.</p>
           <span class="btn">Wybierz prezent dla auta</span>
         </div>
-        <div class="prods"><img src="img/cockpit-shine.webp" alt=""><img class="big" src="img/detailer-foam-plus.webp" alt=""><img src="img/apc-go-700.webp" alt=""></div>
       </a>
       <a class="slide" href="#/p/detailer-foam-plus" style="--bg:url(img/baner-myjnia.jpg)">
         <div class="txt">
