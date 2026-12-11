@@ -79,13 +79,14 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdro
 .top h1{font-size:clamp(44px,6.2vw,88px);line-height:.9;text-transform:uppercase}
 .top p{margin:22px 0 28px;font-size:18px;color:var(--ink2);max-width:470px}
 .top .ctas{display:flex;gap:10px;flex-wrap:wrap}
-.shelf{position:relative;height:470px;display:flex;align-items:flex-end;justify-content:center;gap:3%;padding:0 4%}
+.shelf{position:relative;height:470px;display:flex;align-items:flex-end;justify-content:center;gap:5%;padding:0 4%;margin-bottom:0}
 .shelf::after{content:"";position:absolute;left:0;right:-24px;bottom:0;height:16px;background:#d6d4cd;border-top:1px solid #c4c2ba;z-index:0}
-.item{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;padding-bottom:16px}
+.item{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;padding-bottom:16px;flex:0 1 auto}
+.item img{max-width:100%}
 .item img{width:auto;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(0,0,0,.18))}
-.item .tagp{position:absolute;bottom:-34px;background:#fff;border:1px solid #c4c2ba;padding:4px 8px;font-size:12px;line-height:1.25;white-space:nowrap;text-align:left}
+.item .tagp{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);width:max-content;max-width:118px;background:#fff;border:1px solid #c4c2ba;padding:4px 8px;font-size:11.5px;line-height:1.25;text-align:left}
 .item .tagp b{display:block;font-size:14px}
-.top .under{height:56px}
+.top .under{height:72px}
 .idx{padding:80px 0 72px}
 .idx h2,.firms h2,.blackband h2{font-size:clamp(30px,3.4vw,46px);text-transform:uppercase}
 .idx .intro{color:var(--ink2);max-width:520px;margin:10px 0 28px}
@@ -222,7 +223,7 @@ footer .social a{display:inline-grid;place-items:center;width:40px;height:40px;b
 @media (max-width:960px){
   .top .wrap,.firms .wrap,.pp,.details{grid-template-columns:1fr;gap:28px}
   .top .copy{padding-bottom:0}
-  .shelf{height:330px;margin-bottom:34px}
+  .shelf{height:330px;margin-bottom:60px}
   .idxlist a{grid-template-columns:1fr 24px;gap:4px 12px}
   .idxlist .ln,.idxlist .ds{grid-column:1}
   .idxlist .ar{grid-row:1;grid-column:2}
@@ -241,7 +242,7 @@ footer .social a{display:inline-grid;place-items:center;width:40px;height:40px;b
 }
 @media (max-width:560px){
   .shelf{height:270px;gap:1%}
-  .item .tagp{font-size:11px}
+  .item .tagp{font-size:10.5px;max-width:86px;padding:3px 5px}
   .item .tagp b{font-size:12px}
   .fcols{grid-template-columns:1fr}
   .grid,.match .grid{grid-template-columns:1fr}
