@@ -160,6 +160,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdro
 .card{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s}
 .card:hover{border-color:var(--green2)}
 .card .ph{height:240px;background:var(--soft)}
+.card{position:relative}
+.card .ph img{transition:transform .35s ease,opacity .25s}
+.card .ph .alt{background:var(--soft);opacity:0;transition:opacity .25s}
+@media (hover:hover){.card:hover .alt{opacity:1}.card:hover .ph img:not(.alt){transform:scale(1.05)}}
 .card .info{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3{font-size:18px}
 .card .sub{font-size:14px;color:var(--ink2)}
@@ -636,7 +640,7 @@ function ph(src, can, cls){
 }
 function card(pr){
   return `<a class="card" href="#/p/${pr.id}">
-    ${ph(pr.img, pr.can)}
+    ${(()=>{const alt=[...new Set(pr.v.map(x=>x.img).filter(Boolean))].find(x=>x!==pr.img);return ph(pr.img, pr.can).replace(/<\/div>$/, (alt?`<img class="alt" src="${alt}" alt="" loading="lazy" onerror="this.remove()">`:"")+"</div>");})()}
     <div class="info">
       <h3>${pr.name}</h3>
       <div class="sub">${pr.sub}</div>
