@@ -164,7 +164,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdro
 .card .sub{font-size:14px;color:var(--ink2)}
 .sizes{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
 .sizes span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
-.card .price{margin-top:auto;display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-top:8px}
+.card .price{margin-top:auto;display:flex;flex-direction:column;gap:2px;padding-top:8px}
+.card .price i{font-style:normal;font-weight:400;font-size:13px;color:var(--ink2)}
 .card .price b{font-size:18px}
 .card .price small{color:var(--ink2);font-size:13px}
 .catban{position:relative;border-radius:4px;overflow:hidden;min-height:240px;display:flex;align-items:center;margin:4px 0 8px;background:var(--green) center/cover no-repeat;color:#fff}
@@ -588,6 +589,7 @@ const price = p => mode === "netto" ? p / VAT : p;
 const perL = x => x.p == null ? null : price(x.p) / x.l;
 const minPerL = pr => Math.min(...pr.v.filter(x => x.p != null).map(perL));
 const minPrice = pr => Math.min(...pr.v.filter(x => x.p != null).map(x => price(x.p)));
+const bestL = pr => { const v = pr.v.filter(x=>x.p!=null).reduce((a,b)=>perL(b)<perL(a)?b:a); return `przy ${v.s}: ${fmt(perL(v))} za litr`; };
 const tag = () => mode === "netto" ? "netto" : "brutto";
 
 function ph(src, can, cls){
@@ -600,7 +602,7 @@ function card(pr){
       <h3>${pr.name}</h3>
       <div class="sub">${pr.sub}</div>
       <div class="sizes">${pr.v.map(x=>`<span>${x.s}</span>`).join("")}</div>
-      <div class="price"><b>od ${fmt(minPrice(pr))}</b><small>${fmt(minPerL(pr))}/l ${tag()}</small></div>
+      <div class="price"><b>od ${fmt(minPrice(pr))} <i>${tag()}</i></b><small>${bestL(pr)}</small></div>
       <span class="buy2">Wybierz pojemność</span>
     </div></a>`;
 }
@@ -810,6 +812,7 @@ function i18n(root){
     let t = DE[k];
     if (!t){ let m;
       if ((m=k.match(/^od (.+)$/))) t="ab "+m[1];
+      else if ((m=k.match(/^przy (.+?): (.+) za litr$/))) t="bei "+m[1]+": "+m[2]+" pro Liter";
       else if ((m=k.match(/^(.+) za litr$/))) t=m[1]+" pro Liter";
       else if ((m=k.match(/^(\d+) dni$/))) t=m[1]+" Tage";
       else if ((m=k.match(/^\/ (\S+) \/ (.+)$/))) t="/ "+(DE[m[1]]||m[1])+" / "+m[2];
