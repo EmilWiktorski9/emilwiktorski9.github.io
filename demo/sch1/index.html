@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SCH1, czystość profesjonalna</title>
+<meta name="description" content="Chemia profesjonalna dla myjni, obiektów i domu. Podgląd nowego sklepu SCH1.">
+<meta property="og:title" content="SCH1, czystość profesjonalna">
+<meta property="og:description" content="Podgląd nowego sklepu: linie produktów, ceny netto i brutto, wszystkie pojemności w jednym miejscu.">
+<meta property="og:url" content="https://emilwiktorski.pl/demo/sch1/">
+<meta property="og:site_name" content="SCH1">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://emilwiktorski.pl/demo/sch1/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo-sch1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#121212; --ink2:#5d5d5d; --line:#e6e6e3; --bg:#ffffff; --soft:#f4f4f2;
+  --green:#2f7a34; --green-soft:#e9f2e9; --dark:#0d0d0d; --dark2:#1b1b1b;
+  --r:10px; --wrap:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.muted{color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;transition:background .2s}
+.btn:hover{background:#333}
+.btn.light{background:#fff;color:var(--ink)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+
+/* Nagłówek */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque";font-weight:700;font-size:22px;white-space:nowrap}
+.logo img{height:40px;width:auto}
+.logo .mark{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:8px;background:var(--green);color:#fff;font-size:15px}
+.logo small{font-family:"Instrument Sans";font-weight:500;font-size:13px;color:var(--ink2)}
+.navbtn{font-weight:600;padding:8px 4px}
+.search{flex:1;max-width:460px;position:relative}
+.search input{width:100%;height:44px;border:1px solid var(--line);border-radius:999px;padding:0 18px 0 44px;font:inherit;background:var(--soft)}
+.search input:focus{outline:2px solid var(--ink);background:#fff}
+.search svg{position:absolute;left:16px;top:13px}
+.hright{margin-left:auto;display:flex;align-items:center;gap:14px}
+.vat{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;font-size:14px;font-weight:600}
+.vat button{padding:6px 12px;border-radius:999px;color:var(--ink2)}
+.vat button.on{background:var(--ink);color:#fff}
+.cart{position:relative;display:flex;align-items:center;gap:6px;font-weight:600}
+.cart b{position:absolute;top:-8px;right:-10px;min-width:20px;height:20px;border-radius:10px;background:var(--green);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 5px}
+.mega{display:none;position:absolute;left:0;right:0;top:68px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(0,0,0,.06)}
+.mega.open{display:block}
+.mega .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;padding-top:28px;padding-bottom:32px}
+.mega h3{font-size:17px;margin-bottom:10px}
+.mega a{display:block;padding:5px 0;color:var(--ink2)}
+.mega a:hover{color:var(--ink)}
+.mega a.live{color:var(--ink);font-weight:600}
+
+/* Strona główna */
+.hero{padding:56px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(34px,4.4vw,56px)}
+.hero p{margin:18px 0 28px;font-size:18px;color:var(--ink2);max-width:520px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .pic{aspect-ratio:4/3;border-radius:16px;background:radial-gradient(120% 90% at 50% 30%,#fbfbfa,#e4e4e0);position:relative;overflow:hidden;display:grid;place-items:center}
+.hero .pic .row{display:flex;align-items:flex-end;gap:18px;padding:30px}
+.hero .pic .ph{width:110px;height:250px;background:transparent}
+.hero .pic .ph.big{width:250px;height:300px}
+.hero .pic::after{content:"";position:absolute;left:14%;right:14%;bottom:12%;height:26px;background:radial-gradient(closest-side,rgba(0,0,0,.18),transparent);pointer-events:none}
+.hero .pic .ph img{padding:0;object-position:bottom}
+
+.uses{padding:24px 0 64px}
+.shead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:22px}
+.shead h2{font-size:clamp(26px,2.6vw,34px)}
+.shead h2 span{color:#a3a3a3}
+.shead a{font-weight:600;white-space:nowrap}
+.usegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.use{display:flex;gap:16px;align-items:center;padding:20px;border:1px solid var(--line);border-radius:var(--r);transition:border-color .2s,transform .2s}
+.use:hover{border-color:var(--ink);transform:translateY(-2px)}
+.use svg{flex:none}
+.use strong{display:block;font-size:17px}
+.use span{font-size:14px;color:var(--ink2)}
+
+.lines{padding:64px 0;background:var(--soft)}
+.linelist{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px}
+.linelist a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid #dcdcd8}
+.linelist strong{font-family:"Bricolage Grotesque";font-size:20px}
+.linelist span{color:var(--ink2);font-size:15px}
+.linelist a:hover strong{color:var(--green)}
+
+.blackband{background:var(--dark);color:#fff;padding:72px 0}
+.blackband .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center}
+.blackband h2{font-size:clamp(30px,3.4vw,44px)}
+.blackband p{color:#b9b9b9;margin:16px 0 26px;max-width:460px}
+.bbrow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.bbrow a{background:radial-gradient(120% 90% at 50% 25%,#fafaf9,#dddcd8);color:var(--ink);border-radius:var(--r);padding:16px;display:block}
+.bbrow .ph{height:180px;background:transparent}
+.bbrow strong{display:block;margin-top:10px;font-size:15px}
+.bbrow span{font-size:14px;color:var(--ink2)}
+
+.firms{padding:72px 0}
+.firmgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.firmgrid strong{display:block;font-family:"Bricolage Grotesque";font-size:19px;margin:12px 0 6px}
+.firmgrid p{color:var(--ink2);font-size:15px}
+
+/* Kategoria */
+.crumbs{font-size:14px;color:var(--ink2);padding:22px 0 8px}
+.crumbs a:hover{color:var(--ink)}
+.cathead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.cathead h1{font-size:clamp(32px,3.6vw,46px)}
+.cathead p{color:var(--ink2);max-width:520px;margin-top:8px}
+.catbody{display:grid;grid-template-columns:240px 1fr;gap:40px;padding:28px 0 80px}
+.filters h3{font-size:16px;margin:0 0 10px}
+.fgroup{padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.fgroup label{display:flex;align-items:center;gap:10px;padding:5px 0;cursor:pointer;font-size:15px}
+.fgroup input{width:18px;height:18px;accent-color:var(--ink)}
+.fgroup label em{margin-left:auto;font-style:normal;color:var(--ink2);font-size:13px}
+.tools{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:15px}
+.tools select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s}
+.card:hover{border-color:#bdbdbd}
+.card .ph{height:240px;background:var(--soft)}
+.card .info{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:18px}
+.card .sub{font-size:14px;color:var(--ink2)}
+.sizes{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
+.sizes span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.card .price{margin-top:auto;display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-top:8px}
+.card .price b{font-size:18px}
+.card .price small{color:var(--ink2);font-size:13px}
+.empty{padding:40px;border:1px dashed var(--line);border-radius:var(--r);color:var(--ink2)}
+
+/* Karta produktu */
+.pp{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;padding:20px 0 56px}
+.gal .main{aspect-ratio:1/1;border-radius:14px;background:var(--soft)}
+.gal .thumbs{display:flex;gap:10px;margin-top:12px}
+.gal .thumbs .tb{width:82px;height:82px;border-radius:8px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.gal .thumbs .ph{width:100%;height:100%}
+.buy h1{font-size:clamp(32px,3.4vw,44px)}
+.buy .lead{font-size:18px;color:var(--ink2);margin:6px 0 18px}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.facts span{font-size:14px;background:var(--soft);border-radius:999px;padding:5px 12px}
+.facts span.ok{background:var(--green-soft);color:var(--green);font-weight:600}
+.vlist{display:grid;gap:10px;margin-bottom:18px}
+.vopt{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;text-align:left;transition:border-color .2s}
+.vopt.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.vopt .size{font-weight:600;font-size:17px;min-width:54px}
+.vopt .unit{font-size:14px;color:var(--ink2)}
+.vopt .p{font-weight:600;font-size:17px;text-align:right}
+.vopt .p small{display:block;font-weight:400;font-size:13px;color:var(--ink2)}
+.qtyrow{display:flex;gap:12px;margin:6px 0 14px}
+.qty{display:flex;border:1px solid var(--line);border-radius:999px;height:52px}
+.qty button{width:46px;font-size:20px}
+.qty input{width:44px;border:0;text-align:center;font:inherit;font-weight:600}
+.qtyrow .btn{flex:1;height:52px}
+.ship{font-size:15px;color:var(--ink2);display:grid;gap:4px;padding:14px 0;border-top:1px solid var(--line)}
+.remind{margin-top:14px;border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.remind strong{display:block;margin-bottom:4px}
+.remind p{font-size:14px;color:var(--ink2);margin-bottom:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.remind .done{margin-top:10px;font-size:14px;color:var(--green);font-weight:600;min-height:20px}
+
+.details{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:48px 0 32px;border-top:1px solid var(--line)}
+.details h2{font-size:26px;margin-bottom:14px}
+.details p{color:#333}
+.spec{margin-top:18px;border-top:1px solid var(--line)}
+.spec div{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.spec dt{color:var(--ink2)}
+.spec dd{text-align:right;font-weight:500}
+.spec dd.todo{color:#9a9a9a;font-weight:400;font-style:italic}
+.steps{display:grid;gap:12px;margin-top:6px}
+.steps li{list-style:none;padding:14px 16px;background:var(--soft);border-radius:var(--r)}
+.docs{display:grid;gap:10px;margin-top:18px}
+.docs button{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-weight:600;text-align:left}
+.docs button span{font-weight:400;color:var(--ink2);font-size:14px}
+.warn{margin-top:18px;padding:14px 16px;border-radius:var(--r);background:#fff6e5;font-size:15px}
+.match{padding:40px 0 90px}
+.match .grid{grid-template-columns:repeat(4,1fr)}
+
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--ink2);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.ph{position:relative;display:grid;place-items:center;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8%}
+.ph .sil{width:34%;max-width:110px;aspect-ratio:1/1.7;border-radius:12px 12px 8px 8px;background:linear-gradient(#232323,#111);box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+.ph .sil.can{width:52%;max-width:150px;aspect-ratio:1/1.1;border-radius:10px}
+.toast{position:fixed;left:50%;bottom:24px;opacity:0;transform:translate(-50%,20px);transition:transform .3s,opacity .3s!important;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .3s;z-index:90;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.view{display:none}
+.view.on{display:block}
+
+@media (max-width:960px){
+  .hero .wrap,.blackband .wrap,.pp,.details{grid-template-columns:1fr;gap:28px}
+  .usegrid{grid-template-columns:1fr 1fr}
+  .linelist{grid-template-columns:1fr}
+  .firmgrid{grid-template-columns:1fr 1fr}
+  .catbody{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr 1fr}
+  .match .grid{grid-template-columns:1fr 1fr}
+  .mega .wrap{grid-template-columns:1fr 1fr}
+  .search{display:none}
+  .navbtn.hide-m{display:none}
+}
+@media (max-width:560px){
+  .usegrid,.firmgrid,.bbrow{grid-template-columns:1fr}
+  .grid,.match .grid{grid-template-columns:1fr}
+  .logo small{display:none}
+  .hbar{gap:12px}
+  .vat button{padding:6px 9px}
+  .cathead{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hbar">
+    <a class="logo" href="#/" aria-label="SCH1, strona główna">
+      <img src="img/logo-sch1.png" alt="SCH1, czystość profesjonalna" onerror="this.outerHTML='<span class=&quot;mark&quot;>SCH1</span><small>czystość profesjonalna</small>'">
+    </a>
+    <button class="navbtn" id="menuBtn" aria-expanded="false">Produkty</button>
+    <a class="navbtn hide-m" href="#/" data-scroll="firmy">Dla firm</a>
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Czego szukasz? np. piana do myjni, kokpit mat" aria-label="Szukaj w sklepie">
+    </label>
+    <div class="hright">
+      <div class="vat" role="group" aria-label="Ceny">
+        <button data-vat="brutto" class="on">Brutto</button>
+        <button data-vat="netto">Netto</button>
+      </div>
+      <a class="cart" href="#/" aria-label="Koszyk">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <b id="cartN">0</b>
+      </a>
+    </div>
+  </div>
+  <nav class="mega" id="mega" aria-label="Kategorie">
+    <div class="wrap">
+      <div><h3>Samochód</h3><a class="live" href="#/black">BLACK, kosmetyki samochodowe</a><a href="#/black">ECO CARS, chemia motoryzacyjna</a><a href="#/black">Zapachy samochodowe</a><a href="#/black">Zima</a></div>
+      <div><h3>Obiekty</h3><a href="#/black">EKO INDUSTRIAL, chemia obiektowa</a><a href="#/black">PURE MILD, innowacyjna chemia obiektowa</a><a href="#/black">BLUE TOIL, toalety mobilne</a></div>
+      <div><h3>Baseny</h3><a href="#/black">DEEP AQUA, baseny i aquaparki</a></div>
+      <div><h3>Higiena</h3><a href="#/black">HYGISEPT, dezynfekcja</a><a href="#/black">FOOD &amp; HORECA, chemia domowa</a><a href="#/black">SPECIAL CHEMIE, chemia przemysłowa</a></div>
+      <div><h3>Akcesoria</h3><a href="#/black">Akcesoria i urządzenia</a><a href="#/black">Pady z melaminy, maszynowe i ręczne</a><a href="#/black">Promocje</a></div>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- STRONA GŁÓWNA -->
+<section class="view" id="v-home">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Chemia profesjonalna dla myjni, obiektów i&nbsp;domu</h1>
+        <p>Linie produktów do aut, basenów, toalet mobilnych, dezynfekcji i&nbsp;obiektów. Wybierz, do czego potrzebujesz, a&nbsp;pokażemy właściwe środki.</p>
+        <div class="ctas">
+          <a class="btn" href="#/" data-scroll="uses">Dobierz środek</a>
+          <a class="btn ghost" href="#/black">Zobacz linię BLACK</a>
+        </div>
+      </div>
+      <div class="pic">
+        <div class="row">
+          <div class="ph" data-img="img/apc-go-700.webp"><span class="sil"></span></div>
+          <div class="ph big" data-img="img/detailer-foam-plus.webp"><span class="sil can"></span></div>
+          <div class="ph" data-img="img/felga-acid.webp"><span class="sil"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="uses" id="uses">
+    <div class="wrap">
+      <div class="shead"><h2>Do czego potrzebujesz? <span>Zacznij od miejsca.</span></h2></div>
+      <div class="usegrid">
+        <a class="use" href="#/black"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 15l2-6a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 9l2 6v3h-2.5M3 15v3h2.5M3 15h18"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><div><strong>Samochód i&nbsp;myjnia</strong><span>BLACK, ECO CARS, zapachy</span></div></a>
+        <a class="use" href="#/black"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 17c2 0 2-1.5 4.5-1.5S9.5 17 12 17s2.5-1.5 4.5-1.5S19 17 21 17M3 20.5c2 0 2-1.5 4.5-1.5s2 1.5 4.5 1.5 2.5-1.5 4.5-1.5 2.5 1.5 4.5 1.5M8 14V5a2 2 0 0 1 4 0M16 14V5"/></svg><div><strong>Basen i&nbsp;aquapark</strong><span>DEEP AQUA</span></div></a>
+        <a class="use" href="#/black"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M6 8h12M11 13v2"/></svg><div><strong>Toalety mobilne</strong><span>BLUE TOIL</span></div></a>
+        <a class="use" href="#/black"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6"/></svg><div><strong>Obiekt i&nbsp;biuro</strong><span>EKO INDUSTRIAL, PURE MILD</span></div></a>
+        <a class="use" href="#/black"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><strong>Dezynfekcja</strong><span>HYGISEPT</span></div></a>
+        <a class="use" href="#/black"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 11h16M6 11v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8M9 7c0-2 1-3 3-3s3 1 3 3"/></svg><div><strong>Kuchnia i&nbsp;HoReCa</strong><span>FOOD &amp; HORECA</span></div></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="blackband">
+    <div class="wrap">
+      <div>
+        <h2>BLACK Car Cosmetics</h2>
+        <p>Kosmetyki samochodowe do myjni, detailingu i&nbsp;garażu. Małe butelki do spróbowania i&nbsp;kanistry do codziennej pracy.</p>
+        <a class="btn light" href="#/black">Cała linia BLACK</a>
+      </div>
+      <div class="bbrow" id="bbrow"></div>
+    </div>
+  </div>
+
+  <div class="lines">
+    <div class="wrap">
+      <div class="shead"><h2>Nasze linie <span>Każda do innej pracy.</span></h2></div>
+      <div class="linelist">
+        <a href="#/black"><strong>BLACK</strong><span>kosmetyki samochodowe</span></a>
+        <a href="#/black"><strong>ECO CARS</strong><span>chemia motoryzacyjna</span></a>
+        <a href="#/black"><strong>DEEP AQUA</strong><span>baseny i aquaparki</span></a>
+        <a href="#/black"><strong>BLUE TOIL</strong><span>toalety mobilne</span></a>
+        <a href="#/black"><strong>HYGISEPT</strong><span>preparaty do dezynfekcji</span></a>
+        <a href="#/black"><strong>EKO INDUSTRIAL</strong><span>chemia obiektowa</span></a>
+        <a href="#/black"><strong>PURE MILD</strong><span>innowacyjna chemia obiektowa</span></a>
+        <a href="#/black"><strong>SPECIAL CHEMIE</strong><span>chemia przemysłowa</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="firms" id="firmy">
+    <div class="wrap">
+      <div class="shead"><h2>Kupujesz dla firmy? <span>Konto firmowe to ułatwia.</span></h2></div>
+      <div class="firmgrid">
+        <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg><strong>Ceny netto</strong><p>Jednym kliknięciem przełączasz ceny w&nbsp;całym sklepie. Faktura VAT na firmę.</p></div>
+        <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg><strong>Zamów ponownie</strong><p>Twoje poprzednie zamówienia w&nbsp;jednym miejscu. Ten sam koszyk w&nbsp;kilka sekund.</p></div>
+        <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg><strong>Przypomnienie o&nbsp;zapasie</strong><p>Ustaw, co ile dni zużywasz kanister. Napiszemy, zanim zabraknie.</p></div>
+        <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg><strong>Karty charakterystyki</strong><p>Dokumenty każdego produktu do pobrania przy karcie, bez pisania maili.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KATEGORIA -->
+<section class="view" id="v-cat">
+  <div class="wrap">
+    <div class="crumbs"><a href="#/">Strona główna</a> / <a href="#/">Samochód</a> / BLACK</div>
+    <div class="cathead">
+      <div>
+        <h1>BLACK, kosmetyki samochodowe</h1>
+        <p>Każdy produkt raz, ze wszystkimi pojemnościami w&nbsp;jednym miejscu. Filtruj po tym, co myjesz.</p>
+      </div>
+      <a class="btn ghost" href="#/" data-scroll="firmy">Ceny dla firm</a>
+    </div>
+    <div class="catbody">
+      <aside class="filters" id="filters">
+        <div class="fgroup"><h3>Co myjesz</h3>
+          <label><input type="checkbox" data-f="use" value="nadwozie"> Nadwozie <em></em></label>
+          <label><input type="checkbox" data-f="use" value="felgi"> Felgi i&nbsp;kołpaki <em></em></label>
+          <label><input type="checkbox" data-f="use" value="wnetrze"> Wnętrze i&nbsp;kokpit <em></em></label>
+          <label><input type="checkbox" data-f="use" value="szyby"> Szyby i&nbsp;spryskiwacze <em></em></label>
+        </div>
+        <div class="fgroup"><h3>Pojemność</h3>
+          <label><input type="checkbox" data-f="size" value="small"> Do 1 l <em></em></label>
+          <label><input type="checkbox" data-f="size" value="big"> 2 l i&nbsp;więcej <em></em></label>
+        </div>
+      </aside>
+      <div>
+        <div class="tools"><span id="count" class="muted"></span>
+          <select id="sort" aria-label="Sortuj">
+            <option value="name">Nazwa A do Z</option>
+            <option value="price">Cena za litr, od najniższej</option>
+          </select>
+        </div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KARTA PRODUKTU -->
+<section class="view" id="v-prod">
+  <div class="wrap" id="prodWrap"></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>SCH1, czystość profesjonalna</span>
+    <span>sklep@sch1.eu</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const VAT = 1.23;
+let mode = "brutto";
+let cart = 0;
+
+const P = [
+  { id:"detailer-foam-plus", name:"Detailer Foam Plus", sub:"Alkaliczna nano-piana", use:"nadwozie",
+    img:"img/detailer-foam-plus.webp",
+    v:[{s:"1 l",l:1,p:28.59,img:"img/detailer-foam-plus-1l.webp"},{s:"5 l",l:5,p:139.00,img:"img/detailer-foam-plus.webp"},{s:"20 l",l:20,p:null}],
+    desc:"Koncentrat perfumowanej alkalicznej piany z systemem nabłyszczania do mycia samochodów, autokarów i kempingów. Zapewnia skuteczne zwilżanie mytych powierzchni oraz intensywną pianę. Produkt łatwo biodegradowalny.",
+    avail:"Od ręki", ph:"13", how:["Do mycia ręcznego oraz mechanicznego.","Rozcieńczenie i czas działania dodamy z Waszej karty technicznej."] },
+  { id:"auto-szampon-bl", name:"Auto Szampon BL", sub:"Wysokopienny szampon z systemem ochronnym", use:"nadwozie",
+    img:"img/auto-szampon-bl.webp", v:[{s:"1 l",l:1,p:14.52},{s:"5 l",l:5,p:67.15,img:"img/auto-szampon-bl.webp"}] },
+  { id:"felga-alkaline", name:"Felga Alkaline", sub:"Zasadowy preparat do mycia felg i kołpaków", use:"felgi",
+    img:"img/felga-alkaline.webp", v:[{s:"700 ml",l:.7,p:19.29},{s:"5 l",l:5,p:97.95,img:"img/felga-alkaline.webp"}] },
+  { id:"felga-acid", name:"Felga Acid", sub:"Mycie felg i kołpaków", use:"felgi",
+    img:"img/felga-acid.webp", v:[{s:"700 ml",l:.7,p:18.97,img:"img/felga-acid.webp"},{s:"5 l",l:5,p:79.00}] },
+  { id:"apc-go", name:"APC GO", sub:"Środek czyszczący do twardych plastików i tapicerki", use:"wnetrze",
+    img:"img/apc-go-5l.webp", v:[{s:"700 ml",l:.7,p:20.26,img:"img/apc-go-700.webp"},{s:"5 l",l:5,p:98.81,img:"img/apc-go-5l.webp"}] },
+  { id:"cockpit-shine", name:"Cockpit Cleaner Shine", sub:"Pielęgnacja kokpitu, satynowy połysk", use:"wnetrze",
+    img:"img/cockpit-shine.webp", v:[{s:"500 ml",l:.5,p:29.31,img:"img/cockpit-shine.webp"},{s:"5 l",l:5,p:203.38}] },
+  { id:"letni-koncentrat", name:"Letni koncentrat", sub:"Koncentrat letniego płynu do spryskiwaczy", use:"szyby",
+    img:"img/letni-koncentrat.webp", v:[{s:"2 l",l:2,p:10.46,img:"img/letni-koncentrat.webp"}] }
+];
+
+const fmt = n => n.toFixed(2).replace(".", ",") + " zł";
+const price = p => mode === "netto" ? p / VAT : p;
+const perL = x => x.p == null ? null : price(x.p) / x.l;
+const minPerL = pr => Math.min(...pr.v.filter(x => x.p != null).map(perL));
+const minPrice = pr => Math.min(...pr.v.filter(x => x.p != null).map(x => price(x.p)));
+const tag = () => mode === "netto" ? "netto" : "brutto";
+
+function ph(src, can, cls){
+  return `<div class="ph ${cls||""}"><span class="sil ${can?"can":""}"></span><img src="${src}" alt="" loading="lazy" onload="this.previousElementSibling&&this.previousElementSibling.remove()" onerror="this.remove()"></div>`;
+}
+function card(pr){
+  return `<a class="card" href="#/p/${pr.id}">
+    ${ph(pr.img, pr.can)}
+    <div class="info">
+      <h3>${pr.name}</h3>
+      <div class="sub">${pr.sub}</div>
+      <div class="sizes">${pr.v.map(x=>`<span>${x.s}</span>`).join("")}</div>
+      <div class="price"><b>od ${fmt(minPrice(pr))}</b><small>${fmt(minPerL(pr))}/l ${tag()}</small></div>
+    </div></a>`;
+}
+
+/* filtry */
+function active(f){ return [...document.querySelectorAll(`[data-f="${f}"]:checked`)].map(i=>i.value); }
+function match(pr, skip){
+  const u = active("use"), s = active("size"), f = active("finish");
+  const q = (document.getElementById("q").value||"").trim().toLowerCase();
+  if (skip!=="use" && u.length && !u.includes(pr.use)) return false;
+  if (skip!=="finish" && f.length && !f.includes(pr.finish)) return false;
+  if (skip!=="size" && s.length){
+    const ok = pr.v.some(x => (s.includes("small") && x.l<=1) || (s.includes("big") && x.l>=2));
+    if (!ok) return false;
+  }
+  if (q){
+    const hay = (pr.name+" "+pr.sub+" "+pr.use+" "+(pr.finish||"")).toLowerCase()
+      .replace("wnetrze","wnętrze kokpit tapicerka plastik").replace("nadwozie","nadwozie myjnia piana szampon").replace("szyby","szyby spryskiwacze płyn").replace("felgi","felgi kołpaki opony");
+    if (!q.split(/\s+/).every(w => hay.includes(w))) return false;
+  }
+  return true;
+}
+function renderCat(){
+  let list = P.filter(pr => match(pr));
+  if (document.getElementById("sort").value === "price") list.sort((a,b)=>minPerL(a)-minPerL(b));
+  else list.sort((a,b)=>a.name.localeCompare(b.name,"pl"));
+  document.getElementById("grid").innerHTML = list.length ? list.map(card).join("") :
+    `<div class="empty">Nic nie pasuje do tych filtrów. Odznacz jeden z nich.</div>`;
+  document.getElementById("count").textContent = `${list.length} ${list.length===1?"produkt":(list.length>1&&list.length<5?"produkty":"produktów")}, ceny ${tag()}`;
+  document.querySelectorAll("#filters label").forEach(l=>{
+    const i = l.querySelector("input"), f = i.dataset.f;
+    const n = P.filter(pr => match(pr, f) && (f==="use"? pr.use===i.value : f==="finish"? pr.finish===i.value :
+      pr.v.some(x => i.value==="small" ? x.l<=1 : x.l>=2))).length;
+    l.querySelector("em").textContent = n;
+  });
+}
+
+/* strona główna */
+function renderHome(){
+  document.getElementById("bbrow").innerHTML = ["detailer-foam-plus","felga-acid","cockpit-shine"].map(id=>{
+    const pr = P.find(x=>x.id===id);
+    return `<a href="#/p/${pr.id}">${ph(pr.img, pr.can)}<strong>${pr.name}</strong><span>${pr.v.map(x=>x.s).join(", ")}</span></a>`;
+  }).join("");
+  document.querySelectorAll("#v-home .pic .ph").forEach(el=>{
+    if (!el.querySelector("img")) el.insertAdjacentHTML("beforeend", `<img src="${el.dataset.img}" alt="" onload="this.previousElementSibling&&this.previousElementSibling.remove()" onerror="this.remove()">`);
+  });
+}
+
+/* karta produktu */
+let sel = 1, remindSet = null, curId = null;
+function renderProd(id){
+  const pr = P.find(x=>x.id===id) || P[0];
+  if (curId !== pr.id){ curId = pr.id; remindSet = null; sel = pr.v.findIndex(x=>x.p!=null && x.l>=5); if (sel<0) sel = 0; }
+  const vs = pr.v.map((x,i)=>`
+    <button class="vopt ${i===sel?"on":""}" data-i="${i}">
+      <span class="size">${x.s}</span>
+      <span class="unit">${x.p==null ? "cena na zapytanie" : fmt(perL(x))+" za litr"}</span>
+      <span class="p">${x.p==null ? "Zapytaj" : fmt(price(x.p))}<small>${x.p==null ? "" : tag()}</small></span>
+    </button>`).join("");
+  const others = P.filter(x=>x.id!==pr.id).slice(0,4);
+  const spec = [
+    ["Pojemności", pr.v.map(x=>x.s).join(", ")],
+    ["Zastosowanie", {nadwozie:"samochody, autokary, kempingi",felgi:"felgi i kołpaki",wnetrze:"wnętrze pojazdu",szyby:"spryskiwacze"}[pr.use]],
+    ["Mycie", pr.how ? "ręczne i mechaniczne" : null],
+    ["pH", pr.ph || null],
+    ["Rozcieńczenie", null],
+    ["Biodegradowalność", pr.ph ? "łatwo biodegradowalny" : null]
+  ];
+  document.getElementById("prodWrap").innerHTML = `
+    <div class="crumbs"><a href="#/">Strona główna</a> / <a href="#/black">BLACK</a> / ${pr.name}</div>
+    <div class="pp">
+      <div class="gal">
+        ${ph(pr.v[sel].img || pr.img, pr.can, "main")}
+        <div class="thumbs">${[...new Set(pr.v.map(x=>x.img).filter(Boolean))].map(src=>`<button class="tb" data-src="${src}">${ph(src)}</button>`).join("")}</div>
+      </div>
+      <div class="buy">
+        <h1>${pr.name}</h1>
+        <div class="lead">${pr.sub}</div>
+        <div class="facts">${pr.avail?`<span class="ok">${pr.avail}</span>`:""}${pr.ph?`<span>pH ${pr.ph}</span>`:""}<span>${{nadwozie:"Nadwozie",felgi:"Felgi",wnetrze:"Wnętrze",szyby:"Szyby"}[pr.use]}</span></div>
+        <div class="vlist" id="vlist">${vs}</div>
+        <div class="qtyrow">
+          <div class="qty"><button data-q="-1" aria-label="Mniej">−</button><input id="qty" value="1" inputmode="numeric" aria-label="Ilość"><button data-q="1" aria-label="Więcej">+</button></div>
+          <button class="btn" id="add">Do koszyka</button>
+        </div>
+        <div class="ship"><span>Dostawa od 9,90 zł</span><span>Faktura VAT na firmę</span></div>
+        <div class="remind">
+          <strong>Przypomnij mi o uzupełnieniu</strong>
+          <p>Co ile dni zużywasz ten produkt? Wyślemy maila z gotowym koszykiem.</p>
+          <div class="chips">${[14,30,60,90].map(d=>`<button data-d="${d}" class="${remindSet===d?"on":""}">${d} dni</button>`).join("")}</div>
+          <div class="done" id="done">${remindSet?`Przypomnienie ustawione co ${remindSet} dni.`:""}</div>
+        </div>
+      </div>
+    </div>
+    <div class="details">
+      <div>
+        <h2>Opis</h2>
+        <p>${pr.desc || pr.sub+"."}</p>
+        <dl class="spec">${spec.filter(r=>r[1]!==null || r[0]==="Rozcieńczenie").map(r=>`<div><dt>${r[0]}</dt><dd class="${r[1]?"":"todo"}">${r[1]||"z karty technicznej"}</dd></div>`).join("")}</dl>
+      </div>
+      <div>
+        <h2>Jak stosować</h2>
+        <ul class="steps">${(pr.how||["Sposób użycia dodamy z Waszej karty technicznej."]).map(s=>`<li>${s}</li>`).join("")}</ul>
+        ${pr.ph?`<div class="warn">Produkt silnie alkaliczny (pH ${pr.ph}). Przed użyciem przeczytaj kartę charakterystyki.</div>`:""}
+        <div class="docs">
+          <button data-doc>Karta charakterystyki <span>PDF</span></button>
+          <button data-doc>Karta techniczna <span>PDF</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="match">
+      <div class="shead"><h2>Pasuje do tego <span>Z tej samej linii.</span></h2></div>
+      <div class="grid">${others.map(card).join("")}</div>
+    </div>`;
+
+  document.querySelectorAll("#vlist .vopt").forEach(b=>b.onclick=()=>{ sel=+b.dataset.i; renderProd(pr.id); });
+  document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{
+    const i=document.getElementById("qty"); i.value=Math.max(1,(parseInt(i.value)||1)+(+b.dataset.q)); });
+  document.getElementById("add").onclick=()=>{
+    const x = pr.v[sel];
+    if (x.p==null){ toast("Na tę pojemność wyślemy wycenę mailem"); return; }
+    cart += parseInt(document.getElementById("qty").value)||1;
+    document.getElementById("cartN").textContent = cart;
+    toast(`Dodano: ${pr.name} ${x.s}`);
+  };
+  document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{ remindSet=+b.dataset.d; renderProd(pr.id); });
+  document.querySelectorAll(".tb").forEach(b=>b.onclick=()=>{ const m=document.querySelector(".gal .main img"); if(m) m.src=b.dataset.src; });
+  document.querySelectorAll("[data-doc]").forEach(b=>b.onclick=()=>toast("Tu podepniemy Wasz plik PDF"));
+  fixOrphans(document.getElementById("prodWrap"));
+}
+
+/* nawigacja */
+function show(v){ document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on", s.id===v)); }
+function route(){
+  const h = location.hash.replace(/^#\/?/, "");
+  document.getElementById("mega").classList.remove("open");
+  if (h.startsWith("p/")){ show("v-prod"); renderProd(h.slice(2)); }
+  else if (h.startsWith("black")){ show("v-cat"); renderCat(); }
+  else { show("v-home"); renderHome(); }
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", route);
+
+document.getElementById("menuBtn").onclick = e => {
+  const m = document.getElementById("mega"); m.classList.toggle("open");
+  e.currentTarget.setAttribute("aria-expanded", m.classList.contains("open"));
+};
+document.querySelectorAll("[data-scroll]").forEach(a=>a.addEventListener("click", e=>{
+  e.preventDefault();
+  const go=()=>document.getElementById(a.dataset.scroll).scrollIntoView({behavior:"smooth"});
+  if (!document.getElementById("v-home").classList.contains("on")){ location.hash="#/"; setTimeout(go,60); } else go();
+}));
+document.querySelectorAll("[data-vat]").forEach(b=>b.onclick=()=>{
+  mode=b.dataset.vat;
+  document.querySelectorAll("[data-vat]").forEach(x=>x.classList.toggle("on", x===b));
+  const h = location.hash; if (h.includes("p/")) renderProd(h.split("p/")[1]); else if (h.includes("black")) renderCat();
+  toast(`Ceny ${tag()} w całym sklepie`);
+});
+document.getElementById("filters").addEventListener("change", renderCat);
+document.getElementById("sort").addEventListener("change", renderCat);
+document.getElementById("q").addEventListener("input", ()=>{ if (!location.hash.includes("black")) location.hash="#/black"; else renderCat(); });
+
+let tt;
+function toast(t){ const el=document.getElementById("toast"); el.textContent=t; el.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove("show"),2200); }
+
+/* twarde spacje po jednoliterowych słowach */
+function fixOrphans(root){
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let n; while ((n = w.nextNode())) n.nodeValue = n.nodeValue.replace(/(^|\s)([aiouwzAIOUWZ])\s/g, "$1$2 ");
+}
+fixOrphans(document.body);
+route();
+</script>
+</body>
+</html>
