@@ -79,7 +79,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdro
 .top h1{font-size:clamp(44px,6.2vw,88px);line-height:.9;text-transform:uppercase}
 .top p{margin:22px 0 28px;font-size:18px;color:var(--ink2);max-width:470px}
 .top .ctas{display:flex;gap:10px;flex-wrap:wrap}
-.shelf{position:relative;height:470px;display:flex;align-items:flex-end;justify-content:center;gap:5%;padding:0 4%;margin-bottom:0}
+.shelf{position:relative;height:470px;display:flex;align-items:flex-end;justify-content:center;gap:9%;padding:0 4%;margin-bottom:0}
 .shelf::after{content:"";position:absolute;left:0;right:-24px;bottom:0;height:16px;background:#d6d4cd;border-top:1px solid #c4c2ba;z-index:0}
 .item{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;padding-bottom:16px;flex:0 1 auto}
 .item img{max-width:100%}
@@ -486,7 +486,7 @@ function renderCat(){
 
 /* strona główna */
 function renderHome(){
-  const shelf=[["detailer-foam-plus",0,"74%"],["detailer-foam-plus",1,"100%"],["felga-acid",0,"62%"],["cockpit-shine",0,"58%"]];
+  const shelf=[["detailer-foam-plus",0,"74%"],["detailer-foam-plus",1,"100%"],["felga-acid",0,"60%"]];
   document.getElementById("shelf").innerHTML = shelf.map(([id,i,h])=>{
     const pr=P.find(x=>x.id===id), v=pr.v[i];
     return `<a class="item" href="#/p/${pr.id}" style="height:${h}"><img src="${v.img||pr.img}" alt="${pr.name} ${v.s}" style="height:100%"><span class="tagp">${pr.name} ${v.s}<b>${fmt(price(v.p))}</b></span></a>`;
