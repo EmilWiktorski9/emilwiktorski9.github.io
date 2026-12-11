@@ -312,7 +312,7 @@ footer .social a{display:inline-grid;place-items:center;width:40px;height:40px;b
 @media (max-width:560px){
   .usegrid,.firmgrid,.bbrow{grid-template-columns:1fr}
   .fcols{grid-template-columns:1fr}
-  .slider{padding:0 16px}
+  .slider{padding:0}
   .slide p{font-size:16px}
   .grid,.match .grid{grid-template-columns:1fr}
   .logo small{display:none}
@@ -341,8 +341,13 @@ header{background:#fff;backdrop-filter:none}
 .catnav .promo{color:#ffe08a}
 .catnav .b2b{margin-left:auto}
 .mega{top:100%}
-.slider{margin-top:20px}
-.slides{border-radius:4px}
+.slider{margin:0 0 8px;max-width:none;padding:0}
+.slides{border-radius:0;aspect-ratio:auto;height:clamp(340px,30vw,440px)}
+.slide .txt{left:max(24px,calc((100% - var(--wrap))/2 + 24px))}
+.xmas .txt{left:max(17%,calc((100% - var(--wrap))/2 + 24px))}
+header{top:-32px}
+.hbar{height:64px}
+.card .ph{height:200px}
 .slide .btn{border-radius:4px}
 .usp{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:24px 0 8px}
 .usp .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
