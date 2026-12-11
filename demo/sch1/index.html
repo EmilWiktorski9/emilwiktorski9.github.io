@@ -167,6 +167,19 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdro
 .card .price{margin-top:auto;display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-top:8px}
 .card .price b{font-size:18px}
 .card .price small{color:var(--ink2);font-size:13px}
+.catban{position:relative;border-radius:4px;overflow:hidden;min-height:240px;display:flex;align-items:center;margin:4px 0 8px;background:var(--green) center/cover no-repeat;color:#fff}
+.catban::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,32,18,.88) 0%,rgba(20,32,18,.65) 45%,rgba(20,32,18,.05) 80%)}
+.catban .t{position:relative;padding:32px 40px;max-width:600px}
+.catban h1{font-size:clamp(28px,3.2vw,40px)}
+.catban p{color:#e6eee3;margin:8px 0 18px;font-size:17px}
+.more{grid-column:1/-1;text-align:center;padding:18px 0 4px;color:var(--ink2);font-size:14px}
+.more .btn{margin-top:10px;background:#fff;color:var(--ink);border:1px solid var(--ink);min-width:260px}
+.more .btn:hover{background:var(--soft)}
+.more .bar{width:260px;height:3px;background:var(--line);margin:0 auto 8px;border-radius:2px;overflow:hidden}
+.more .bar i{display:block;height:100%;background:var(--green)}
+.lang{display:flex;gap:2px;margin-left:auto}
+.lang button{color:#dfe6dc;font-size:13px;padding:2px 8px;border-radius:3px}
+.lang button.on{background:#fff;color:#1f2a1d;font-weight:700}
 .empty{grid-column:1/-1;padding:40px;border:1px dashed var(--line);border-radius:var(--r);color:var(--ink2)}
 
 /* Karta produktu */
@@ -349,7 +362,7 @@ footer .social a{border-radius:4px}
 <body>
 
 <header>
-  <div class="topbar"><div class="wrap"><span>Wysyłka w 24 h od 9,90 zł</span><span class="hide-s">Faktura VAT na firmę</span><a href="mailto:sklep@sch1.eu" class="hide-s">sklep@sch1.eu</a><span class="vatlbl">Ceny:</span></div></div>
+  <div class="topbar"><div class="wrap"><span>Wysyłka w 24 h od 9,90 zł</span><span class="hide-s">Faktura VAT na firmę</span><a href="mailto:sklep@sch1.eu" class="hide-s">sklep@sch1.eu</a><span class="lang" role="group" aria-label="Język i waluta"><button data-lang="pl" class="on">PL / zł</button><button data-lang="de">DE / €</button></span><span class="vatlbl">Ceny:</span></div></div>
   <div class="wrap hbar">
     <a class="logo" href="#/" aria-label="SCH1, strona główna">
       <img src="img/logo-sch1.png" alt="SCH1, czystość profesjonalna" onerror="this.outerHTML='<span class=&quot;mark&quot;>SCH1</span><small>czystość profesjonalna</small>'">
@@ -455,12 +468,12 @@ footer .social a{border-radius:4px}
 <section class="view" id="v-cat">
   <div class="wrap">
     <div class="crumbs" id="catCrumbs"></div>
-    <div class="cathead">
-      <div>
+    <div class="catban" id="catBan">
+      <div class="t">
         <h1 id="catTitle"></h1>
         <p id="catDesc"></p>
+        <a class="btn light" href="#/" data-scroll="firmy">Ceny dla firm</a>
       </div>
-      <a class="btn ghost" href="#/" data-scroll="firmy">Ceny dla firm</a>
     </div>
     <div class="catbody">
       <aside class="filters" id="filters">
@@ -557,18 +570,20 @@ const P = [
 ];
 P.forEach(x=>{ if(!x.line) x.line="black"; });
 const LINES = {
-  black:{name:"BLACK, kosmetyki samochodowe", group:"Samochód", desc:"Każdy produkt raz, ze wszystkimi pojemnościami w jednym miejscu. Filtruj po tym, co myjesz."},
-  aqua:{name:"DEEP AQUA, baseny i aquaparki", group:"Baseny", desc:"Chemia do niecek, posadzek, natrysków i szkła. Butelka 1 l do próby, kanister 10 l do codziennej pracy."},
-  toil:{name:"BLUE TOIL, toalety mobilne", group:"Obiekty", desc:"Preparaty do mycia, odkamieniania i usuwania graffiti z kabin oraz kontenerów."},
+  black:{img:"kat-auto", name:"BLACK, kosmetyki samochodowe", group:"Samochód", desc:"Każdy produkt raz, ze wszystkimi pojemnościami w jednym miejscu. Filtruj po tym, co myjesz."},
+  aqua:{img:"kat-basen", name:"DEEP AQUA, baseny i aquaparki", group:"Baseny", desc:"Chemia do niecek, posadzek, natrysków i szkła. Butelka 1 l do próby, kanister 10 l do codziennej pracy."},
+  toil:{img:"kat-toalety", name:"BLUE TOIL, toalety mobilne", group:"Obiekty", desc:"Preparaty do mycia, odkamieniania i usuwania graffiti z kabin oraz kontenerów."},
   all:{name:"Wyniki wyszukiwania", group:"Sklep", desc:"Szukamy we wszystkich liniach."},
-  eco:{name:"ECO CARS, chemia motoryzacyjna", group:"Samochód"}, eko:{name:"EKO INDUSTRIAL, chemia obiektowa", group:"Obiekty"},
-  pure:{name:"PURE MILD, innowacyjna chemia obiektowa", group:"Obiekty"}, hyg:{name:"HYGISEPT, dezynfekcja", group:"Higiena"},
-  food:{name:"FOOD & HORECA, chemia domowa", group:"Higiena"}, special:{name:"SPECIAL CHEMIE, chemia przemysłowa", group:"Higiena"},
+  eco:{name:"ECO CARS, chemia motoryzacyjna", group:"Samochód"}, eko:{img:"kat-obiekt", name:"EKO INDUSTRIAL, chemia obiektowa", group:"Obiekty"},
+  pure:{name:"PURE MILD, innowacyjna chemia obiektowa", group:"Obiekty"}, hyg:{img:"kat-dezynfekcja", name:"HYGISEPT, dezynfekcja", group:"Higiena"},
+  food:{img:"kat-kuchnia", name:"FOOD & HORECA, chemia domowa", group:"Higiena"}, special:{name:"SPECIAL CHEMIE, chemia przemysłowa", group:"Higiena"},
   akc:{name:"Akcesoria i urządzenia", group:"Akcesoria"}
 };
-let curLine = "black";
+let curLine = "black", catShow = 6;
 
-const fmt = n => n.toFixed(2).replace(".", ",") + " zł";
+const EUR = 4.25; /* kurs przykładowy, w sklepie ceny w euro ustawia właściciel */
+let lang = "pl";
+const fmt = n => lang==="de" ? (n/EUR).toFixed(2).replace(".", ",") + " €" : n.toFixed(2).replace(".", ",") + " zł";
 const price = p => mode === "netto" ? p / VAT : p;
 const perL = x => x.p == null ? null : price(x.p) / x.l;
 const minPerL = pr => Math.min(...pr.v.filter(x => x.p != null).map(perL));
@@ -609,10 +624,11 @@ function match(pr, skip){
   }
   return true;
 }
-function renderCat(){
+function renderCat(){ setTimeout(()=>i18n(document.getElementById("v-cat")),0);
   const L = LINES[curLine] || LINES.black;
   document.getElementById("catTitle").textContent = L.name;
-  document.getElementById("catDesc").textContent = L.desc || "";
+  document.getElementById("catDesc").textContent = L.desc || "Chemia profesjonalna SCH1.";
+  document.getElementById("catBan").style.backgroundImage = L.img ? `url(img/${L.img}.jpg)` : "none";
   document.getElementById("catCrumbs").innerHTML = `<a href="#/">Strona główna</a> / ${L.group} / ${L.name.split(",")[0]}`;
   document.getElementById("fuse").style.display = curLine==="black" ? "" : "none";
   if (!L.desc){
@@ -623,9 +639,11 @@ function renderCat(){
   let list = P.filter(pr => match(pr));
   if (document.getElementById("sort").value === "price") list.sort((a,b)=>minPerL(a)-minPerL(b));
   else list.sort((a,b)=>a.name.localeCompare(b.name,"pl"));
-  document.getElementById("grid").innerHTML = list.length ? list.map(card).join("") :
+  const total = list.length, shown = Math.min(total, catShow);
+  document.getElementById("grid").innerHTML = total ? list.slice(0,shown).map(card).join("") + (total>6 ? `<div class="more"><div class="bar"><i style="width:${shown/total*100}%"></i></div>Wyświetlono ${shown} z ${total} produktów${shown<total?`<br><button class="btn" id="moreBtn">Pokaż więcej produktów</button>`:""}</div>` : "") :
     `<div class="empty">Nic nie pasuje do tych filtrów. Odznacz jeden z nich.</div>`;
   document.getElementById("count").textContent = `${list.length} ${list.length===1?"produkt":(list.length>1&&list.length<5?"produkty":"produktów")}, ceny ${tag()}`;
+  const mb=document.getElementById("moreBtn"); if(mb) mb.onclick=()=>{ catShow+=6; renderCat(); };
   document.querySelectorAll("#filters label").forEach(l=>{
     const i = l.querySelector("input"), f = i.dataset.f;
     const n = P.filter(pr => match(pr, f) && (f==="use"? pr.use===i.value : f==="finish"? pr.finish===i.value :
@@ -641,7 +659,7 @@ function renderHome(){
 
 /* karta produktu */
 let sel = 1, remindSet = null, curId = null;
-function renderProd(id){
+function renderProd(id){ setTimeout(()=>i18n(document.getElementById("v-prod")),0);
   const pr = P.find(x=>x.id===id) || P[0];
   if (curId !== pr.id){ curId = pr.id; remindSet = null; sel = pr.v.findIndex(x=>x.p!=null && x.l>=5); if (sel<0) sel = 0; }
   const vs = pr.v.map((x,i)=>`
@@ -727,7 +745,7 @@ function route(){
   const h = location.hash.replace(/^#\/?/, "");
   document.getElementById("mega").classList.remove("open");
   if (h.startsWith("p/")){ show("v-prod"); renderProd(h.slice(2)); }
-  else if (h.startsWith("c/") || h.startsWith("black")){ curLine = h.startsWith("c/") ? h.slice(2) : "black"; if(!LINES[curLine]) curLine="black"; show("v-cat"); renderCat(); }
+  else if (h.startsWith("c/") || h.startsWith("black")){ curLine = h.startsWith("c/") ? h.slice(2) : "black"; if(!LINES[curLine]) curLine="black"; catShow=6; show("v-cat"); renderCat(); }
   else { show("v-home"); renderHome(); }
   window.scrollTo(0,0);
 }
@@ -748,7 +766,7 @@ document.querySelectorAll("[data-vat]").forEach(b=>b.onclick=()=>{
   const h = location.hash; if (h.includes("p/")) renderProd(h.split("p/")[1]); else if (h.includes("c/")||h.includes("black")) renderCat(); else renderHome();
   toast(`Ceny ${tag()} w całym sklepie`);
 });
-document.getElementById("filters").addEventListener("change", renderCat);
+document.getElementById("filters").addEventListener("change", ()=>{ catShow=6; renderCat(); });
 document.getElementById("sort").addEventListener("change", renderCat);
 document.getElementById("q").addEventListener("input", ()=>{ if (location.hash!=="#/c/all") location.hash="#/c/all"; else renderCat(); });
 
@@ -778,6 +796,39 @@ fixOrphans(document.body);
   ds.forEach((d,k)=>d.onclick=()=>{ go(k); clearInterval(t); });
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) t=setInterval(()=>go(i+1),6000);
 })();
+/* jezyk: PL / zl albo DE / euro (tlumaczenie demo) */
+const DE = {"Wysyłka w 24 h od 9,90 zł": "Versand in 24 h ab 2,33 €", "Faktura VAT na firmę": "Rechnung mit MwSt. für Firmen", "Brutto": "Brutto", "Netto": "Netto", "Moje konto": "Mein Konto", "Wszystkie produkty": "Alle Produkte", "Samochód": "Auto", "Baseny": "Schwimmbäder", "Toalety mobilne": "Mobile Toiletten", "Obiekty": "Gebäude", "Higiena": "Hygiene", "Akcesoria": "Zubehör", "Promocje": "Angebote", "Dla firm": "Für Firmen", "Na święta 20% taniej": "Zu Weihnachten 20 % günstiger", "Z kodem": "Mit dem Code", "na całą linię BLACK, do 24 grudnia.": "auf die gesamte BLACK Linie, bis 24. Dezember.", "Wybierz prezent dla auta": "Geschenk fürs Auto wählen", "Piana, która trzyma się karoserii": "Schaum, der an der Karosserie haftet", "Detailer Foam Plus w butelce 1 l albo w kanistrze 5 l do myjni.": "Detailer Foam Plus in der 1-l-Flasche oder im 5-l-Kanister für die Waschanlage.", "Zobacz produkt": "Produkt ansehen", "Kanistry 5 l w cenach netto": "5-l-Kanister zu Nettopreisen", "Ceny netto jednym kliknięciem, faktura VAT i przypomnienie, zanim skończy się zapas.": "Nettopreise mit einem Klick, Rechnung mit MwSt. und Erinnerung, bevor der Vorrat ausgeht.", "Jak to działa": "So funktioniert es", "Wysyłka w 24 h": "Versand in 24 h", "zamówienia do 13:00": "Bestellungen bis 13:00 Uhr", "Ceny netto dla firm": "Nettopreise für Firmen", "przełącznik u góry strony": "Umschalter oben auf der Seite", "Butelka albo kanister": "Flasche oder Kanister", "od 500 ml do 20 l": "von 500 ml bis 20 l", "Karty charakterystyki": "Sicherheitsdatenblätter", "PDF przy każdym produkcie": "PDF bei jedem Produkt", "Kategorie": "Kategorien", "Samochód i myjnia": "Auto und Waschanlage", "Basen i aquapark": "Schwimmbad und Aquapark", "Obiekt i biuro": "Gebäude und Büro", "Dezynfekcja": "Desinfektion", "Kuchnia i HoReCa": "Küche und Gastronomie", "Bestsellery": "Bestseller", "Zobacz wszystkie": "Alle ansehen", "Wybierz pojemność": "Größe wählen", "Kupujesz dla firmy?": "Sie kaufen für eine Firma?", "Załóż konto firmowe": "Firmenkonto anlegen", "Załóż konto firmowe i zamawiaj taniej: ceny netto w całym sklepie, faktura VAT, historia zamówień i przypomnienie, zanim skończy się kanister.": "Legen Sie ein Firmenkonto an: Nettopreise im ganzen Shop, Rechnung mit MwSt., Bestellhistorie und Erinnerung, bevor der Kanister leer ist.", "Kontakt": "Kontakt", "Twoje konto": "Ihr Konto", "Profil klienta": "Kundenprofil", "Logowanie": "Anmelden", "Rejestracja": "Registrieren", "Przypomnienie hasła": "Passwort vergessen", "Polityka prywatności": "Datenschutz", "Regulamin": "AGB", "Zakupy": "Einkauf", "Wysyłka": "Versand", "Płatności": "Zahlung", "Prawo do odstąpienia od umowy": "Widerrufsrecht", "Reklamacje i zwroty": "Reklamation und Rückgabe", "Program lojalnościowy": "Treueprogramm", "Sklep": "Shop", "O firmie": "Über uns", "Blog": "Blog", "Wyszukiwanie zaawansowane": "Erweiterte Suche", "Strona główna": "Startseite", "Mapa strony": "Sitemap", "SKLEP Z CZYSTOŚCIĄ": "SHOP FÜR SAUBERKEIT", "Prezentowane ceny brutto, z VAT. Przełącznik u góry pokazuje ceny netto.": "Alle Preise brutto inkl. MwSt. Der Umschalter oben zeigt Nettopreise.", "© SCH1, czystość profesjonalna": "© SCH1, professionelle Sauberkeit", "Ceny dla firm": "Preise für Firmen", "Co myjesz": "Was reinigen Sie", "Nadwozie": "Karosserie", "Felgi i kołpaki": "Felgen und Radkappen", "Wnętrze i kokpit": "Innenraum und Cockpit", "Szyby i spryskiwacze": "Scheiben und Scheibenwaschanlage", "Pojemność": "Größe", "Do 1 l": "Bis 1 l", "2 l i więcej": "2 l und mehr", "Nazwa A do Z": "Name A bis Z", "Cena za litr, od najniższej": "Literpreis, aufsteigend", "Pokaż więcej produktów": "Mehr Produkte anzeigen", "BLACK, kosmetyki samochodowe": "BLACK, Autopflege", "DEEP AQUA, baseny i aquaparki": "DEEP AQUA, Schwimmbäder und Aquaparks", "BLUE TOIL, toalety mobilne": "BLUE TOIL, mobile Toiletten", "HYGISEPT, dezynfekcja": "HYGISEPT, Desinfektion", "FOOD & HORECA, chemia domowa": "FOOD & HORECA, Haushaltschemie", "EKO INDUSTRIAL, chemia obiektowa": "EKO INDUSTRIAL, Gebäudereinigung", "Każdy produkt raz, ze wszystkimi pojemnościami w jednym miejscu. Filtruj po tym, co myjesz.": "Jedes Produkt einmal, mit allen Größen an einem Ort. Filtern Sie nach dem, was Sie reinigen.", "Chemia do niecek, posadzek, natrysków i szkła. Butelka 1 l do próby, kanister 10 l do codziennej pracy.": "Chemie für Becken, Böden, Duschen und Glas. 1-l-Flasche zum Testen, 10-l-Kanister für die tägliche Arbeit.", "Preparaty do mycia, odkamieniania i usuwania graffiti z kabin oraz kontenerów.": "Mittel zum Reinigen, Entkalken und Entfernen von Graffiti an Kabinen und Containern.", "Chemia profesjonalna SCH1.": "Professionelle Chemie von SCH1.", "Alkaliczna nano-piana": "Alkalischer Nano-Schaum", "Neutralna nano-piana": "Neutraler Nano-Schaum", "Wysokopienny szampon z systemem ochronnym": "Hochschäumendes Shampoo mit Schutzsystem", "Zasadowy preparat do mycia felg i kołpaków": "Alkalischer Felgen- und Radkappenreiniger", "Mycie felg i kołpaków": "Felgen- und Radkappenreinigung", "Mycie felg i kołpaków z efektem czerwonych łez": "Felgenreiniger mit roter Farbreaktion", "Środek czyszczący do twardych plastików i tapicerki": "Reiniger für Hartplastik und Polster", "Pielęgnacja kokpitu, satynowy połysk": "Cockpitpflege, Seidenglanz", "Koncentrat letniego płynu do spryskiwaczy": "Sommer-Scheibenreiniger Konzentrat", "Mycie szyb, lusterek i reflektorów": "Reinigung von Scheiben, Spiegeln und Scheinwerfern", "Czyszczenie tapicerki skórzanej": "Reinigung von Lederpolstern", "Kwaśny preparat myjący": "Saurer Reiniger", "Preparat do mycia posadzek": "Bodenreiniger", "Silnie alkaliczny preparat myjący": "Stark alkalischer Reiniger", "Uniwersalny preparat do mycia powierzchni twardych": "Universalreiniger für harte Oberflächen", "Silnie alkaliczna piana aktywna": "Stark alkalischer Aktivschaum", "Lekko kwaśny preparat odkamieniający": "Leicht saurer Entkalker", "Preparat do usuwania graffiti": "Graffitientferner", "Do koszyka": "In den Warenkorb", "Dostawa od 9,90 zł": "Lieferung ab 2,33 €", "Przypomnij mi o uzupełnieniu": "An Nachbestellung erinnern", "Co ile dni zużywasz ten produkt? Wyślemy maila z gotowym koszykiem.": "Nach wie vielen Tagen ist das Produkt verbraucht? Wir senden eine E-Mail mit fertigem Warenkorb.", "Opis": "Beschreibung", "Jak stosować": "Anwendung", "Pojemności": "Größen", "Zastosowanie": "Einsatz", "Mycie": "Reinigung", "Rozcieńczenie": "Verdünnung", "Biodegradowalność": "Biologische Abbaubarkeit", "z karty technicznej": "laut technischem Datenblatt", "Karta charakterystyki": "Sicherheitsdatenblatt", "Karta techniczna": "Technisches Datenblatt", "Klienci kupili także": "Kunden kauften auch", "Od ręki": "Sofort lieferbar", "cena na zapytanie": "Preis auf Anfrage", "Zapytaj": "Anfragen", "Sposób użycia dodamy z Waszej karty technicznej.": "Die Anwendung ergänzen wir aus Ihrem technischen Datenblatt.", "Wyniki wyszukiwania": "Suchergebnisse"};
+const ORIG = new WeakMap();
+const norm = t => t.replace(/\u00a0/g," ").replace(/\s+/g," ").trim();
+function i18n(root){
+  const w = document.createTreeWalker(root||document.body, NodeFilter.SHOW_TEXT); let n;
+  while ((n = w.nextNode())){
+    if (!ORIG.has(n)) ORIG.set(n, n.nodeValue);
+    const o = ORIG.get(n), k = norm(o);
+    if (lang==="pl"){ if (n.nodeValue!==o) n.nodeValue=o; continue; }
+    if (!k) continue;
+    let t = DE[k];
+    if (!t){ let m;
+      if ((m=k.match(/^od (.+)$/))) t="ab "+m[1];
+      else if ((m=k.match(/^(.+) za litr$/))) t=m[1]+" pro Liter";
+      else if ((m=k.match(/^(\d+) dni$/))) t=m[1]+" Tage";
+      else if ((m=k.match(/^(\d+) produkt\w*, ceny (brutto|netto)$/))) t=m[1]+" Produkte, Preise "+m[2];
+      else if ((m=k.match(/^Wyświetlono (\d+) z (\d+) produktów$/))) t=m[1]+" von "+m[2]+" Produkten angezeigt";
+    }
+    if (t) n.nodeValue = o.replace(o.trim(), t);
+  }
+  const q=document.getElementById("q"); q.placeholder = lang==="de" ? "Wonach suchen Sie? z. B. Schaum für die Waschanlage" : "Czego szukasz? np. piana do myjni, kokpit mat";
+  document.documentElement.lang = lang;
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{
+  lang=b.dataset.lang; document.querySelectorAll("[data-lang]").forEach(x=>x.classList.toggle("on",x===b));
+  route(); i18n(document.body);
+});
+new MutationObserver(()=>{ if (lang==="de") i18n(document.querySelector("main")); }).observe(document.querySelector("main"),{childList:true,subtree:true});
+window.addEventListener("hashchange", ()=>i18n(document.body));
+const _route = route;
+route = function(){ _route(); i18n(document.body); };
+
 route();
 </script>
 </body>
