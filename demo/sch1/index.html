@@ -71,7 +71,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdro
 
 /* Strona główna */
 .slider{max-width:var(--wrap);margin:24px auto 8px;padding:0 24px;position:relative}
-.slides{position:relative;aspect-ratio:21/8;min-height:360px;border-radius:16px;overflow:hidden;background:var(--green)}
+.slides{position:relative;aspect-ratio:7/3;min-height:360px;border-radius:16px;overflow:hidden;background:var(--green)}
 .slide{position:absolute;inset:0;display:block;color:#fff;opacity:0;transition:opacity .7s;pointer-events:none;
   background:linear-gradient(90deg,rgba(25,60,22,.92) 0%,rgba(25,60,22,.7) 38%,rgba(25,60,22,0) 70%),var(--bg) center/cover,linear-gradient(120deg,#2f6b2a,#599449)}
 .slide.on{opacity:1;pointer-events:auto}
@@ -82,8 +82,16 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdro
 .slide .prods{position:absolute;right:5%;bottom:9%;height:74%;width:42%;display:flex;align-items:flex-end;justify-content:center;gap:4%}
 .slide .prods img{height:64%;width:auto;max-width:30%;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(0,0,0,.35))}
 .slide .prods img.big{height:100%;max-width:60%}
+.slide.light{background:var(--bg) center/cover,linear-gradient(160deg,#dfe9e4,#b9cdc4);color:var(--ink)}
+.slide.light h1,.slide.light h2{color:#1f4a1c}
+.slide.light p{color:#2c3a29}
+.slide.light .code{background:var(--green);color:#fff}
+.xmas .txt{left:17%;width:36%;top:36%}
+.xmas .prods{left:51%;right:auto;width:39%;bottom:19%;height:47%}
+.xmas .prods img{filter:drop-shadow(0 14px 12px rgba(30,50,40,.35))}
+.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .dots{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px}
-.dots button{width:10px;height:10px;border-radius:5px;background:rgba(255,255,255,.55);transition:width .3s}
+.dots button{width:10px;height:10px;border-radius:5px;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(31,74,28,.25);transition:width .3s}
 .dots button.on{width:28px;background:#fff}
 .hero{padding:56px 0 40px}
 .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
@@ -236,6 +244,9 @@ footer .social a{display:inline-grid;place-items:center;width:40px;height:40px;b
   .slides{aspect-ratio:auto;height:560px}
   .slide .txt{top:32px;transform:none;width:auto;right:6%}
   .slide .prods{height:42%;width:auto;left:6%;right:6%;bottom:48px}
+  .slide.light{background:var(--bg) 70% center/cover,#dfe9e4}
+  .xmas .txt{left:6%;right:6%;width:auto;top:28px}
+  .xmas .prods{left:8%;width:84%;bottom:56px;height:40%}
   .slide{background:linear-gradient(180deg,rgba(25,60,22,.92) 0%,rgba(25,60,22,.6) 50%,rgba(25,60,22,.1) 100%),var(--bg) center/cover,linear-gradient(160deg,#2f6b2a,#599449)}
   .linelist{grid-template-columns:1fr}
   .firmgrid{grid-template-columns:1fr 1fr}
@@ -300,11 +311,12 @@ footer .social a{display:inline-grid;place-items:center;width:40px;height:40px;b
 <section class="view" id="v-home">
   <div class="slider" id="slider">
     <div class="slides">
-      <a class="slide on" href="#/black" style="--bg:url(img/baner-swieta.jpg)">
+      <a class="slide on light xmas" href="#/black" style="--bg:url(img/baner-swieta.jpg)">
+        <canvas class="snow" aria-hidden="true"></canvas>
         <div class="txt">
           <h1>Na święta 20% taniej</h1>
           <p>Z&nbsp;kodem <b class="code">SWIETA20</b> na całą linię BLACK, do 24 grudnia.</p>
-          <span class="btn light">Wybierz prezent dla auta</span>
+          <span class="btn">Wybierz prezent dla auta</span>
         </div>
         <div class="prods"><img src="img/cockpit-shine.webp" alt=""><img class="big" src="img/detailer-foam-plus.webp" alt=""><img src="img/apc-go-700.webp" alt=""></div>
       </a>
@@ -650,6 +662,17 @@ function fixOrphans(root){
   let n; while ((n = w.nextNode())) n.nodeValue = n.nodeValue.replace(/(^|\s)([aiouwzAIOUWZ])\s/g, "$1$2 ");
 }
 fixOrphans(document.body);
+(function(){
+  const c=document.querySelector(".snow"); if(!c || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const x=c.getContext("2d"); let W,H,fl=[];
+  const size=()=>{ const r=c.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2); W=c.width=r.width*d; H=c.height=r.height*d;
+    fl=Array.from({length:Math.round(r.width/9)},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*2.2+.8)*d,v:(Math.random()*.6+.35)*d,w:Math.random()*6.28})); };
+  size(); addEventListener("resize",size);
+  (function f(){ x.clearRect(0,0,W,H); x.fillStyle="rgba(255,255,255,.9)";
+    for(const p of fl){ p.y+=p.v; p.w+=.01; p.x+=Math.sin(p.w)*.35; if(p.y>H){p.y=-5;p.x=Math.random()*W;}
+      x.beginPath(); x.arc(p.x,p.y,p.r,0,6.28); x.fill(); }
+    requestAnimationFrame(f); })();
+})();
 (function(){
   const sl=[...document.querySelectorAll(".slide")], ds=[...document.querySelectorAll(".dots button")];
   let i=0, t; const go=n=>{ i=(n+sl.length)%sl.length; sl.forEach((x,k)=>x.classList.toggle("on",k===i)); ds.forEach((x,k)=>x.classList.toggle("on",k===i)); };
