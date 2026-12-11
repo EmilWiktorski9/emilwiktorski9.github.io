@@ -168,11 +168,12 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdro
 .card .price i{font-style:normal;font-weight:400;font-size:13px;color:var(--ink2)}
 .card .price b{font-size:18px}
 .card .price small{color:var(--ink2);font-size:13px}
-.catban{position:relative;border-radius:4px;overflow:hidden;min-height:240px;display:flex;align-items:center;margin:4px 0 8px;background:var(--green) center/cover no-repeat;color:#fff}
-.catban::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,32,18,.88) 0%,rgba(20,32,18,.65) 45%,rgba(20,32,18,.05) 80%)}
-.catban .t{position:relative;padding:32px 40px;max-width:600px}
-.catban h1{font-size:clamp(28px,3.2vw,40px)}
-.catban p{color:#e6eee3;margin:8px 0 18px;font-size:17px}
+.catban{position:relative;overflow:hidden;min-height:300px;display:flex;align-items:center;margin:4px calc(50% - 50vw) 8px;background:var(--green) center/cover no-repeat;color:#fff}
+.catban::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,28,14,.92) 0%,rgba(16,28,14,.75) 38%,rgba(16,28,14,0) 72%)}
+.catban .t{position:relative;padding:40px 24px 40px max(24px,calc(50vw - 576px));max-width:calc(640px + max(24px,calc(50vw - 576px)))}
+.catban .kick{display:inline-block;background:#fff;color:var(--green);font-weight:700;font-size:14px;padding:4px 10px;border-radius:3px;margin-bottom:12px}
+.catban h1{font-size:clamp(34px,4.4vw,56px);line-height:1.05;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.catban p{color:#f0f4ee;margin:12px 0 22px;font-size:19px;max-width:520px}
 .more{grid-column:1/-1;text-align:center;padding:18px 0 4px;color:var(--ink2);font-size:14px}
 .more .btn{margin-top:10px;background:#fff;color:var(--ink);border:1px solid var(--ink);min-width:260px}
 .more .btn:hover{background:var(--soft)}
@@ -181,6 +182,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdro
 .lang{display:flex;gap:2px;margin-left:auto}
 .lang button{color:#dfe6dc;font-size:13px;padding:2px 8px;border-radius:3px}
 .lang button.on{background:#fff;color:#1f2a1d;font-weight:700}
+.demo-note{grid-column:1/-1;border:2px solid var(--green);background:var(--green-bg);border-radius:4px;padding:32px 36px}
+.demo-note b{font-size:26px;display:block}
+.demo-note p{font-size:19px;color:var(--ink2);margin:8px 0 20px}
+.demo-note div{display:flex;gap:10px;flex-wrap:wrap}
 .empty{grid-column:1/-1;padding:40px;border:1px dashed var(--line);border-radius:var(--r);color:var(--ink2)}
 
 /* Karta produktu */
@@ -244,6 +249,35 @@ footer .social a{display:inline-grid;place-items:center;width:40px;height:40px;b
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8%}
 .ph .sil{width:34%;max-width:110px;aspect-ratio:1/1.7;border-radius:12px 12px 8px 8px;background:linear-gradient(#232323,#111);box-shadow:0 0 0 1px rgba(255,255,255,.06)}
 .ph .sil.can{width:52%;max-width:150px;aspect-ratio:1/1.1;border-radius:10px}
+.cshade{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:95}
+.cshade.on{opacity:1;pointer-events:auto}
+.cdrawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);background:#fff;z-index:96;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.12)}
+.cdrawer.on{transform:none}
+.cdrawer .hd{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.cdrawer .hd h3{font-size:22px}
+.cdrawer .x{font-size:26px;line-height:1;padding:4px 8px}
+.cdrawer .free{padding:14px 20px;background:var(--green-bg);font-size:15px}
+.cdrawer .free .bar{height:6px;background:#d7e4d2;border-radius:3px;margin-top:8px;overflow:hidden}
+.cdrawer .free .bar i{display:block;height:100%;background:var(--green)}
+.cdrawer .items{flex:1;overflow:auto;padding:6px 20px}
+.citem{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.citem .im{width:64px;height:64px;position:relative}
+.citem .im img{width:100%;height:100%;object-fit:contain}
+.citem b{display:block;font-size:15px}
+.citem small{color:var(--ink2);font-size:13px}
+.citem .q{display:flex;align-items:center;gap:6px;margin-top:6px}
+.citem .q button{width:28px;height:28px;border:1px solid var(--line);border-radius:4px;font-weight:700}
+.citem .pr{text-align:right;font-weight:700;white-space:nowrap}
+.citem .rm{display:block;font-size:12px;color:var(--ink2);text-decoration:underline;margin-top:6px;font-weight:400}
+.cdrawer .ft{border-top:1px solid var(--line);padding:16px 20px}
+.cdrawer .sum{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin-bottom:4px}
+.cdrawer .ship2{font-size:14px;color:var(--ink2);margin-bottom:14px}
+.cdrawer .rem{border:1px solid var(--line);border-radius:4px;padding:12px;margin-bottom:14px;font-size:14px}
+.cdrawer .rem strong{display:block;font-size:15px}
+.cdrawer .rem .chips{margin-top:8px}
+.cdrawer .rem .ok{color:var(--green);font-weight:600;margin-top:8px}
+.cdrawer .btn{width:100%}
+.cdrawer .emptyc{padding:40px 0;text-align:center;color:var(--ink2)}
 .toast{position:fixed;left:50%;bottom:24px;opacity:0;transform:translate(-50%,20px);transition:transform .3s,opacity .3s!important;background:var(--green);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .3s;z-index:90;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .view{display:none}
@@ -363,7 +397,7 @@ footer .social a{border-radius:4px}
 <body>
 
 <header>
-  <div class="topbar"><div class="wrap"><span>Wysyłka w 24 h od 9,90 zł</span><span class="hide-s">Faktura VAT na firmę</span><a href="mailto:sklep@sch1.eu" class="hide-s">sklep@sch1.eu</a><span class="lang" role="group" aria-label="Język i waluta"><button data-lang="pl" class="on">PL / zł</button><button data-lang="de">DE / €</button></span><span class="vatlbl">Ceny:</span></div></div>
+  <div class="topbar"><div class="wrap"><span>Darmowa dostawa od 250 zł</span><span class="hide-s">Wysyłka w 24 h</span><span class="hide-s">Faktura VAT na firmę</span><a href="mailto:sklep@sch1.eu" class="hide-s">sklep@sch1.eu</a><span class="lang" role="group" aria-label="Język i waluta"><button data-lang="pl" class="on">PL / zł</button><button data-lang="de">DE / €</button></span><span class="vatlbl">Ceny:</span></div></div>
   <div class="wrap hbar">
     <a class="logo" href="#/" aria-label="SCH1, strona główna">
       <img src="img/logo-sch1.png" alt="SCH1, czystość profesjonalna" onerror="this.outerHTML='<span class=&quot;mark&quot;>SCH1</span><small>czystość profesjonalna</small>'">
@@ -378,7 +412,7 @@ footer .social a{border-radius:4px}
         <button data-vat="netto">Netto</button>
       </div>
       <a class="acc hide-m" href="#/">Moje konto</a>
-      <a class="cart" href="#/" aria-label="Koszyk">
+      <a class="cart" href="#/" aria-label="Koszyk" id="cartBtn">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
         <b id="cartN">0</b>
       </a>
@@ -471,6 +505,7 @@ footer .social a{border-radius:4px}
     <div class="crumbs" id="catCrumbs"></div>
     <div class="catban" id="catBan">
       <div class="t">
+        <span class="kick" id="catLine"></span>
         <h1 id="catTitle"></h1>
         <p id="catDesc"></p>
         <a class="btn light" href="#/" data-scroll="firmy">Ceny dla firm</a>
@@ -520,11 +555,14 @@ footer .social a{border-radius:4px}
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
+<div class="cshade" id="cshade"></div>
+<aside class="cdrawer" id="cdrawer" aria-label="Koszyk"></aside>
 
 <script>
 const VAT = 1.23;
 let mode = "brutto";
-let cart = 0;
+let cart = [], remindAll = null;
+const FREE = 250;
 
 const P = [
   { id:"detailer-foam-plus", name:"Detailer Foam Plus", sub:"Alkaliczna nano-piana", use:"nadwozie",
@@ -571,16 +609,16 @@ const P = [
 ];
 P.forEach(x=>{ if(!x.line) x.line="black"; });
 const LINES = {
-  black:{img:"kat-auto", name:"BLACK, kosmetyki samochodowe", group:"Samochód", desc:"Każdy produkt raz, ze wszystkimi pojemnościami w jednym miejscu. Filtruj po tym, co myjesz."},
-  aqua:{img:"kat-basen", name:"DEEP AQUA, baseny i aquaparki", group:"Baseny", desc:"Chemia do niecek, posadzek, natrysków i szkła. Butelka 1 l do próby, kanister 10 l do codziennej pracy."},
-  toil:{img:"kat-toalety", name:"BLUE TOIL, toalety mobilne", group:"Obiekty", desc:"Preparaty do mycia, odkamieniania i usuwania graffiti z kabin oraz kontenerów."},
+  black:{img:"kat-auto", title:"Samochód i myjnia", line:"Linia BLACK Car Cosmetics", name:"BLACK, kosmetyki samochodowe", group:"Samochód", desc:"Piany, szampony, felgi, wnętrze i szyby. Butelka do garażu albo kanister do myjni, każdy produkt ze wszystkimi pojemnościami w jednym miejscu."},
+  aqua:{img:"kat-basen", title:"Baseny i aquaparki", line:"Linia DEEP AQUA", name:"DEEP AQUA, baseny i aquaparki", group:"Baseny", desc:"Chemia do niecek, posadzek, natrysków i szkła. Butelka 1 l do próby, kanister 10 l do codziennej pracy."},
+  toil:{img:"kat-toalety", title:"Toalety mobilne i kontenery", line:"Linia BLUE TOIL", name:"BLUE TOIL, toalety mobilne", group:"Obiekty", desc:"Preparaty do mycia, odkamieniania i usuwania graffiti z kabin oraz kontenerów."},
   all:{name:"Wyniki wyszukiwania", group:"Sklep", desc:"Szukamy we wszystkich liniach."},
   eco:{name:"ECO CARS, chemia motoryzacyjna", group:"Samochód"}, eko:{img:"kat-obiekt", name:"EKO INDUSTRIAL, chemia obiektowa", group:"Obiekty"},
   pure:{name:"PURE MILD, innowacyjna chemia obiektowa", group:"Obiekty"}, hyg:{img:"kat-dezynfekcja", name:"HYGISEPT, dezynfekcja", group:"Higiena"},
   food:{img:"kat-kuchnia", name:"FOOD & HORECA, chemia domowa", group:"Higiena"}, special:{name:"SPECIAL CHEMIE, chemia przemysłowa", group:"Higiena"},
   akc:{name:"Akcesoria i urządzenia", group:"Akcesoria"}
 };
-let curLine = "black", catShow = 6;
+let curLine = "black", catShow = 9;
 
 const EUR = 4.25; /* kurs przykładowy, w sklepie ceny w euro ustawia właściciel */
 let lang = "pl";
@@ -628,13 +666,14 @@ function match(pr, skip){
 }
 function renderCat(){ setTimeout(()=>i18n(document.getElementById("v-cat")),0);
   const L = LINES[curLine] || LINES.black;
-  document.getElementById("catTitle").textContent = L.name;
+  document.getElementById("catTitle").textContent = L.title || L.name.split(", ")[1].replace(/^./,c=>c.toUpperCase());
+  document.getElementById("catLine").textContent = L.line || "Linia "+L.name.split(",")[0];
   document.getElementById("catDesc").textContent = L.desc || "Chemia profesjonalna SCH1.";
   document.getElementById("catBan").style.backgroundImage = L.img ? `url(img/${L.img}.jpg)` : "none";
   document.getElementById("catCrumbs").innerHTML = `<a href="#/">Strona główna</a> / ${L.group} / ${L.name.split(",")[0]}`;
   document.getElementById("fuse").style.display = curLine==="black" ? "" : "none";
   if (!L.desc){
-    document.getElementById("grid").innerHTML = `<div class="empty">W demo przeniosłem trzy linie: <a href="#/c/black"><b>BLACK</b></a>, <a href="#/c/aqua"><b>DEEP AQUA</b></a> i <a href="#/c/toil"><b>BLUE TOIL</b></a>. Produkty tej linii przeniesiemy z obecnego sklepu przy wdrożeniu.</div>`;
+    document.getElementById("grid").innerHTML = `<div class="demo-note"><b>To jest wersja demo.</b><p>Przeniosłem trzy linie produktów. Pozostałe dodamy z obecnego sklepu przy wdrożeniu.</p><div><a class="btn" href="#/c/black">BLACK, samochód</a><a class="btn" href="#/c/aqua">DEEP AQUA, baseny</a><a class="btn" href="#/c/toil">BLUE TOIL, toalety</a></div></div>`;
     document.getElementById("count").textContent = ""; document.getElementById("filters").style.display="none"; document.getElementById("sort").style.display="none"; return;
   }
   document.getElementById("filters").style.display=""; document.getElementById("sort").style.display="";
@@ -642,10 +681,10 @@ function renderCat(){ setTimeout(()=>i18n(document.getElementById("v-cat")),0);
   if (document.getElementById("sort").value === "price") list.sort((a,b)=>minPerL(a)-minPerL(b));
   else list.sort((a,b)=>a.name.localeCompare(b.name,"pl"));
   const total = list.length, shown = Math.min(total, catShow);
-  document.getElementById("grid").innerHTML = total ? list.slice(0,shown).map(card).join("") + (total>6 ? `<div class="more"><div class="bar"><i style="width:${shown/total*100}%"></i></div>Wyświetlono ${shown} z ${total} produktów${shown<total?`<br><button class="btn" id="moreBtn">Pokaż więcej produktów</button>`:""}</div>` : "") :
+  document.getElementById("grid").innerHTML = total ? list.slice(0,shown).map(card).join("") + (total>9 ? `<div class="more"><div class="bar"><i style="width:${shown/total*100}%"></i></div>Wyświetlono ${shown} z ${total} produktów${shown<total?`<br><button class="btn" id="moreBtn">Pokaż więcej produktów</button>`:""}</div>` : "") :
     `<div class="empty">Nic nie pasuje do tych filtrów. Odznacz jeden z nich.</div>`;
   document.getElementById("count").textContent = `${list.length} ${list.length===1?"produkt":(list.length>1&&list.length<5?"produkty":"produktów")}, ceny ${tag()}`;
-  const mb=document.getElementById("moreBtn"); if(mb) mb.onclick=()=>{ catShow+=6; renderCat(); };
+  const mb=document.getElementById("moreBtn"); if(mb) mb.onclick=()=>{ catShow+=9; renderCat(); };
   document.querySelectorAll("#filters label").forEach(l=>{
     const i = l.querySelector("input"), f = i.dataset.f;
     const n = P.filter(pr => match(pr, f) && (f==="use"? pr.use===i.value : f==="finish"? pr.finish===i.value :
@@ -696,12 +735,7 @@ function renderProd(id){ setTimeout(()=>i18n(document.getElementById("v-prod")),
           <button class="btn" id="add">Do koszyka</button>
         </div>
         <div class="ship"><span>Dostawa od 9,90 zł</span><span>Faktura VAT na firmę</span></div>
-        <div class="remind">
-          <strong>Przypomnij mi o uzupełnieniu</strong>
-          <p>Co ile dni zużywasz ten produkt? Wyślemy maila z gotowym koszykiem.</p>
-          <div class="chips">${[14,30,60,90].map(d=>`<button data-d="${d}" class="${remindSet===d?"on":""}">${d} dni</button>`).join("")}</div>
-          <div class="done" id="done">${remindSet?`Przypomnienie ustawione co ${remindSet} dni.`:""}</div>
-        </div>
+        <div class="remind"><strong>Zamawiasz regularnie?</strong><p>W koszyku ustawisz przypomnienie o całym zamówieniu. Jeden mail, jedno kliknięcie i ten sam koszyk wraca.</p></div>
       </div>
     </div>
     <div class="details">
@@ -731,12 +765,10 @@ function renderProd(id){ setTimeout(()=>i18n(document.getElementById("v-prod")),
   document.getElementById("add").onclick=()=>{
     const x = pr.v[sel];
     if (x.p==null){ toast("Na tę pojemność wyślemy wycenę mailem"); return; }
-    cart += parseInt(document.getElementById("qty").value)||1;
-    document.getElementById("cartN").textContent = cart;
-    toast(`Dodano: ${pr.name} ${x.s}`);
+    addCart(pr, x, parseInt(document.getElementById("qty").value)||1);
+    openCart();
   };
-  document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{ remindSet=+b.dataset.d; renderProd(pr.id); });
-  document.querySelectorAll(".tb").forEach(b=>b.onclick=()=>{ const m=document.querySelector(".gal .main img"); if(m) m.src=b.dataset.src; });
+    document.querySelectorAll(".tb").forEach(b=>b.onclick=()=>{ const m=document.querySelector(".gal .main img"); if(m) m.src=b.dataset.src; });
   document.querySelectorAll("[data-doc]").forEach(b=>b.onclick=()=>toast("Tu podepniemy Wasz plik PDF"));
   fixOrphans(document.getElementById("prodWrap"));
 }
@@ -747,12 +779,18 @@ function route(){
   const h = location.hash.replace(/^#\/?/, "");
   document.getElementById("mega").classList.remove("open");
   if (h.startsWith("p/")){ show("v-prod"); renderProd(h.slice(2)); }
-  else if (h.startsWith("c/") || h.startsWith("black")){ curLine = h.startsWith("c/") ? h.slice(2) : "black"; if(!LINES[curLine]) curLine="black"; catShow=6; show("v-cat"); renderCat(); }
+  else if (h.startsWith("c/") || h.startsWith("black")){ curLine = h.startsWith("c/") ? h.slice(2) : "black"; if(!LINES[curLine]) curLine="black"; catShow=9; show("v-cat"); renderCat(); }
   else { show("v-home"); renderHome(); }
   window.scrollTo(0,0);
 }
 window.addEventListener("hashchange", route);
 
+if (matchMedia("(hover:hover)").matches){
+  const mb=document.getElementById("menuBtn"), mg=document.getElementById("mega"); let ht;
+  const op=()=>{ clearTimeout(ht); mg.classList.add("open"); mb.setAttribute("aria-expanded","true"); };
+  const cl=()=>{ ht=setTimeout(()=>{ mg.classList.remove("open"); mb.setAttribute("aria-expanded","false"); },150); };
+  [mb,mg].forEach(el=>{ el.addEventListener("mouseenter",op); el.addEventListener("mouseleave",cl); });
+}
 document.getElementById("menuBtn").onclick = e => {
   const m = document.getElementById("mega"); m.classList.toggle("open");
   e.currentTarget.setAttribute("aria-expanded", m.classList.contains("open"));
@@ -768,7 +806,7 @@ document.querySelectorAll("[data-vat]").forEach(b=>b.onclick=()=>{
   const h = location.hash; if (h.includes("p/")) renderProd(h.split("p/")[1]); else if (h.includes("c/")||h.includes("black")) renderCat(); else renderHome();
   toast(`Ceny ${tag()} w całym sklepie`);
 });
-document.getElementById("filters").addEventListener("change", ()=>{ catShow=6; renderCat(); });
+document.getElementById("filters").addEventListener("change", ()=>{ catShow=9; renderCat(); });
 document.getElementById("sort").addEventListener("change", renderCat);
 document.getElementById("q").addEventListener("input", ()=>{ if (location.hash!=="#/c/all") location.hash="#/c/all"; else renderCat(); });
 
@@ -798,8 +836,46 @@ fixOrphans(document.body);
   ds.forEach((d,k)=>d.onclick=()=>{ go(k); clearInterval(t); });
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) t=setInterval(()=>go(i+1),6000);
 })();
+/* koszyk */
+function addCart(pr, x, n){
+  const k = pr.id+"|"+x.s, it = cart.find(c=>c.k===k);
+  if (it) it.n += n; else cart.push({k, id:pr.id, name:pr.name, s:x.s, p:x.p, img:x.img||pr.img, n});
+  renderCart();
+}
+function cartTotal(){ return cart.reduce((a,c)=>a+c.p*c.n,0); }
+function renderCart(){
+  document.getElementById("cartN").textContent = cart.reduce((a,c)=>a+c.n,0);
+  const t = cartTotal(), left = Math.max(0, FREE - t);
+  const el = document.getElementById("cdrawer");
+  el.innerHTML = `<div class="hd"><h3>Koszyk</h3><button class="x" id="cx" aria-label="Zamknij">×</button></div>
+    <div class="free">${left>0 ? `Brakuje <b>${fmt(left)}</b> do darmowej dostawy` : `<b>Masz darmową dostawę</b>`}<div class="bar"><i style="width:${Math.min(100,t/FREE*100)}%"></i></div></div>
+    <div class="items">${cart.length ? cart.map((c,i)=>`<div class="citem"><div class="im"><img src="${c.img}" alt=""></div><div><b>${c.name}</b><small>${c.s}, ${fmt(price(c.p))} za szt.</small><div class="q"><button data-ci="${i}" data-cd="-1">−</button>${c.n}<button data-ci="${i}" data-cd="1">+</button></div></div><div class="pr">${fmt(price(c.p)*c.n)}<button class="rm" data-cr="${i}">Usuń</button></div></div>`).join("") : `<div class="emptyc">Koszyk jest pusty.</div>`}</div>
+    ${cart.length ? `<div class="ft"><div class="sum"><span>Razem</span><span>${fmt(price(t))}</span></div><div class="ship2">${tag()==="netto"?"Ceny netto, VAT doliczymy na fakturze. ":""}Dostawa ${left>0?"od 9,90 zł":"gratis"}</div>
+      <div class="rem"><strong>Przypomnij mi o tym zamówieniu</strong>Jeden mail z całym koszykiem, zamawiasz jednym kliknięciem.<div class="chips">${[14,30,60,90].map(d=>`<button data-rd="${d}" class="${remindAll===d?"on":""}">za ${d} dni</button>`).join("")}</div>${remindAll?`<div class="ok">Przypomnimy za ${remindAll} dni.</div>`:""}</div>
+      <button class="btn" id="checkout">Przejdź do kasy</button></div>` : ""}`;
+  el.querySelector("#cx").onclick = closeCart;
+  el.querySelectorAll("[data-cd]").forEach(b=>b.onclick=()=>{ const c=cart[+b.dataset.ci]; c.n+=+b.dataset.cd; if(c.n<1) cart.splice(+b.dataset.ci,1); renderCart(); });
+  el.querySelectorAll("[data-cr]").forEach(b=>b.onclick=()=>{ cart.splice(+b.dataset.cr,1); renderCart(); });
+  el.querySelectorAll("[data-rd]").forEach(b=>b.onclick=()=>{ remindAll=+b.dataset.rd; renderCart(); });
+  const co=el.querySelector("#checkout"); if(co) co.onclick=()=>toast("W demo kasa jest wyłączona");
+  if (lang==="de") i18n(el);
+}
+function openCart(){ renderCart(); document.getElementById("cdrawer").classList.add("on"); document.getElementById("cshade").classList.add("on"); }
+function closeCart(){ document.getElementById("cdrawer").classList.remove("on"); document.getElementById("cshade").classList.remove("on"); }
+document.getElementById("cartBtn").onclick = e => { e.preventDefault(); openCart(); };
+document.getElementById("cshade").onclick = closeCart;
+renderCart();
+
 /* jezyk: PL / zl albo DE / euro (tlumaczenie demo) */
-const DE = {"Wysyłka w 24 h od 9,90 zł": "Versand in 24 h ab 2,33 €", "Faktura VAT na firmę": "Rechnung mit MwSt. für Firmen", "Brutto": "Brutto", "Netto": "Netto", "Moje konto": "Mein Konto", "Wszystkie produkty": "Alle Produkte", "Samochód": "Auto", "Baseny": "Schwimmbäder", "Toalety mobilne": "Mobile Toiletten", "Obiekty": "Gebäude", "Higiena": "Hygiene", "Akcesoria": "Zubehör", "Promocje": "Angebote", "Dla firm": "Für Firmen", "Na święta 20% taniej": "Zu Weihnachten 20 % günstiger", "Z kodem": "Mit dem Code", "na całą linię BLACK, do 24 grudnia.": "auf die gesamte BLACK Linie, bis 24. Dezember.", "Wybierz prezent dla auta": "Geschenk fürs Auto wählen", "Piana, która trzyma się karoserii": "Schaum, der an der Karosserie haftet", "Detailer Foam Plus w butelce 1 l albo w kanistrze 5 l do myjni.": "Detailer Foam Plus in der 1-l-Flasche oder im 5-l-Kanister für die Waschanlage.", "Zobacz produkt": "Produkt ansehen", "Kanistry 5 l w cenach netto": "5-l-Kanister zu Nettopreisen", "Ceny netto jednym kliknięciem, faktura VAT i przypomnienie, zanim skończy się zapas.": "Nettopreise mit einem Klick, Rechnung mit MwSt. und Erinnerung, bevor der Vorrat ausgeht.", "Jak to działa": "So funktioniert es", "Wysyłka w 24 h": "Versand in 24 h", "zamówienia do 13:00": "Bestellungen bis 13:00 Uhr", "Ceny netto dla firm": "Nettopreise für Firmen", "przełącznik u góry strony": "Umschalter oben auf der Seite", "Butelka albo kanister": "Flasche oder Kanister", "od 500 ml do 20 l": "von 500 ml bis 20 l", "Karty charakterystyki": "Sicherheitsdatenblätter", "PDF przy każdym produkcie": "PDF bei jedem Produkt", "Kategorie": "Kategorien", "Samochód i myjnia": "Auto und Waschanlage", "Basen i aquapark": "Schwimmbad und Aquapark", "Obiekt i biuro": "Gebäude und Büro", "Dezynfekcja": "Desinfektion", "Kuchnia i HoReCa": "Küche und Gastronomie", "Bestsellery": "Bestseller", "Zobacz wszystkie": "Alle ansehen", "Wybierz pojemność": "Größe wählen", "Kupujesz dla firmy?": "Sie kaufen für eine Firma?", "Załóż konto firmowe": "Firmenkonto anlegen", "Załóż konto firmowe i zamawiaj taniej: ceny netto w całym sklepie, faktura VAT, historia zamówień i przypomnienie, zanim skończy się kanister.": "Legen Sie ein Firmenkonto an: Nettopreise im ganzen Shop, Rechnung mit MwSt., Bestellhistorie und Erinnerung, bevor der Kanister leer ist.", "Kontakt": "Kontakt", "Twoje konto": "Ihr Konto", "Profil klienta": "Kundenprofil", "Logowanie": "Anmelden", "Rejestracja": "Registrieren", "Przypomnienie hasła": "Passwort vergessen", "Polityka prywatności": "Datenschutz", "Regulamin": "AGB", "Zakupy": "Einkauf", "Wysyłka": "Versand", "Płatności": "Zahlung", "Prawo do odstąpienia od umowy": "Widerrufsrecht", "Reklamacje i zwroty": "Reklamation und Rückgabe", "Program lojalnościowy": "Treueprogramm", "Sklep": "Shop", "O firmie": "Über uns", "Blog": "Blog", "Wyszukiwanie zaawansowane": "Erweiterte Suche", "Strona główna": "Startseite", "Mapa strony": "Sitemap", "SKLEP Z CZYSTOŚCIĄ": "SHOP FÜR SAUBERKEIT", "Prezentowane ceny brutto, z VAT. Przełącznik u góry pokazuje ceny netto.": "Alle Preise brutto inkl. MwSt. Der Umschalter oben zeigt Nettopreise.", "© SCH1, czystość profesjonalna": "© SCH1, professionelle Sauberkeit", "Ceny dla firm": "Preise für Firmen", "Co myjesz": "Was reinigen Sie", "Nadwozie": "Karosserie", "Felgi i kołpaki": "Felgen und Radkappen", "Wnętrze i kokpit": "Innenraum und Cockpit", "Szyby i spryskiwacze": "Scheiben und Scheibenwaschanlage", "Pojemność": "Größe", "Do 1 l": "Bis 1 l", "2 l i więcej": "2 l und mehr", "Nazwa A do Z": "Name A bis Z", "Cena za litr, od najniższej": "Literpreis, aufsteigend", "Pokaż więcej produktów": "Mehr Produkte anzeigen", "BLACK, kosmetyki samochodowe": "BLACK, Autopflege", "DEEP AQUA, baseny i aquaparki": "DEEP AQUA, Schwimmbäder und Aquaparks", "BLUE TOIL, toalety mobilne": "BLUE TOIL, mobile Toiletten", "HYGISEPT, dezynfekcja": "HYGISEPT, Desinfektion", "FOOD & HORECA, chemia domowa": "FOOD & HORECA, Haushaltschemie", "EKO INDUSTRIAL, chemia obiektowa": "EKO INDUSTRIAL, Gebäudereinigung", "Każdy produkt raz, ze wszystkimi pojemnościami w jednym miejscu. Filtruj po tym, co myjesz.": "Jedes Produkt einmal, mit allen Größen an einem Ort. Filtern Sie nach dem, was Sie reinigen.", "Chemia do niecek, posadzek, natrysków i szkła. Butelka 1 l do próby, kanister 10 l do codziennej pracy.": "Chemie für Becken, Böden, Duschen und Glas. 1-l-Flasche zum Testen, 10-l-Kanister für die tägliche Arbeit.", "Preparaty do mycia, odkamieniania i usuwania graffiti z kabin oraz kontenerów.": "Mittel zum Reinigen, Entkalken und Entfernen von Graffiti an Kabinen und Containern.", "Chemia profesjonalna SCH1.": "Professionelle Chemie von SCH1.", "Alkaliczna nano-piana": "Alkalischer Nano-Schaum", "Neutralna nano-piana": "Neutraler Nano-Schaum", "Wysokopienny szampon z systemem ochronnym": "Hochschäumendes Shampoo mit Schutzsystem", "Zasadowy preparat do mycia felg i kołpaków": "Alkalischer Felgen- und Radkappenreiniger", "Mycie felg i kołpaków": "Felgen- und Radkappenreinigung", "Mycie felg i kołpaków z efektem czerwonych łez": "Felgenreiniger mit roter Farbreaktion", "Środek czyszczący do twardych plastików i tapicerki": "Reiniger für Hartplastik und Polster", "Pielęgnacja kokpitu, satynowy połysk": "Cockpitpflege, Seidenglanz", "Koncentrat letniego płynu do spryskiwaczy": "Sommer-Scheibenreiniger Konzentrat", "Mycie szyb, lusterek i reflektorów": "Reinigung von Scheiben, Spiegeln und Scheinwerfern", "Czyszczenie tapicerki skórzanej": "Reinigung von Lederpolstern", "Kwaśny preparat myjący": "Saurer Reiniger", "Preparat do mycia posadzek": "Bodenreiniger", "Silnie alkaliczny preparat myjący": "Stark alkalischer Reiniger", "Uniwersalny preparat do mycia powierzchni twardych": "Universalreiniger für harte Oberflächen", "Silnie alkaliczna piana aktywna": "Stark alkalischer Aktivschaum", "Lekko kwaśny preparat odkamieniający": "Leicht saurer Entkalker", "Preparat do usuwania graffiti": "Graffitientferner", "Do koszyka": "In den Warenkorb", "Dostawa od 9,90 zł": "Lieferung ab 2,33 €", "Przypomnij mi o uzupełnieniu": "An Nachbestellung erinnern", "Co ile dni zużywasz ten produkt? Wyślemy maila z gotowym koszykiem.": "Nach wie vielen Tagen ist das Produkt verbraucht? Wir senden eine E-Mail mit fertigem Warenkorb.", "Opis": "Beschreibung", "Jak stosować": "Anwendung", "Pojemności": "Größen", "Zastosowanie": "Einsatz", "Mycie": "Reinigung", "Rozcieńczenie": "Verdünnung", "Biodegradowalność": "Biologische Abbaubarkeit", "z karty technicznej": "laut technischem Datenblatt", "Karta charakterystyki": "Sicherheitsdatenblatt", "Karta techniczna": "Technisches Datenblatt", "Klienci kupili także": "Kunden kauften auch", "Od ręki": "Sofort lieferbar", "cena na zapytanie": "Preis auf Anfrage", "Zapytaj": "Anfragen", "Sposób użycia dodamy z Waszej karty technicznej.": "Die Anwendung ergänzen wir aus Ihrem technischen Datenblatt.", "Wyniki wyszukiwania": "Suchergebnisse"};
+const DE = {"Wysyłka w 24 h od 9,90 zł": "Versand in 24 h ab 2,33 €", "Faktura VAT na firmę": "Rechnung mit MwSt. für Firmen", "Brutto": "Brutto", "Netto": "Netto", "Moje konto": "Mein Konto", "Wszystkie produkty": "Alle Produkte", "Samochód": "Auto", "Baseny": "Schwimmbäder", "Toalety mobilne": "Mobile Toiletten", "Obiekty": "Gebäude", "Higiena": "Hygiene", "Akcesoria": "Zubehör", "Promocje": "Angebote", "Dla firm": "Für Firmen", "Na święta 20% taniej": "Zu Weihnachten 20 % günstiger", "Z kodem": "Mit dem Code", "na całą linię BLACK, do 24 grudnia.": "auf die gesamte BLACK Linie, bis 24. Dezember.", "Wybierz prezent dla auta": "Geschenk fürs Auto wählen", "Piana, która trzyma się karoserii": "Schaum, der an der Karosserie haftet", "Detailer Foam Plus w butelce 1 l albo w kanistrze 5 l do myjni.": "Detailer Foam Plus in der 1-l-Flasche oder im 5-l-Kanister für die Waschanlage.", "Zobacz produkt": "Produkt ansehen", "Kanistry 5 l w cenach netto": "5-l-Kanister zu Nettopreisen", "Ceny netto jednym kliknięciem, faktura VAT i przypomnienie, zanim skończy się zapas.": "Nettopreise mit einem Klick, Rechnung mit MwSt. und Erinnerung, bevor der Vorrat ausgeht.", "Jak to działa": "So funktioniert es", "Wysyłka w 24 h": "Versand in 24 h", "zamówienia do 13:00": "Bestellungen bis 13:00 Uhr", "Ceny netto dla firm": "Nettopreise für Firmen", "przełącznik u góry strony": "Umschalter oben auf der Seite", "Butelka albo kanister": "Flasche oder Kanister", "od 500 ml do 20 l": "von 500 ml bis 20 l", "Karty charakterystyki": "Sicherheitsdatenblätter", "PDF przy każdym produkcie": "PDF bei jedem Produkt", "Kategorie": "Kategorien", "Samochód i myjnia": "Auto und Waschanlage", "Basen i aquapark": "Schwimmbad und Aquapark", "Obiekt i biuro": "Gebäude und Büro", "Dezynfekcja": "Desinfektion", "Kuchnia i HoReCa": "Küche und Gastronomie", "Bestsellery": "Bestseller", "Zobacz wszystkie": "Alle ansehen", "Wybierz pojemność": "Größe wählen", "Kupujesz dla firmy?": "Sie kaufen für eine Firma?", "Załóż konto firmowe": "Firmenkonto anlegen", "Załóż konto firmowe i zamawiaj taniej: ceny netto w całym sklepie, faktura VAT, historia zamówień i przypomnienie, zanim skończy się kanister.": "Legen Sie ein Firmenkonto an: Nettopreise im ganzen Shop, Rechnung mit MwSt., Bestellhistorie und Erinnerung, bevor der Kanister leer ist.", "Kontakt": "Kontakt", "Twoje konto": "Ihr Konto", "Profil klienta": "Kundenprofil", "Logowanie": "Anmelden", "Rejestracja": "Registrieren", "Przypomnienie hasła": "Passwort vergessen", "Polityka prywatności": "Datenschutz", "Regulamin": "AGB", "Zakupy": "Einkauf", "Wysyłka": "Versand", "Płatności": "Zahlung", "Prawo do odstąpienia od umowy": "Widerrufsrecht", "Reklamacje i zwroty": "Reklamation und Rückgabe", "Program lojalnościowy": "Treueprogramm", "Sklep": "Shop", "O firmie": "Über uns", "Blog": "Blog", "Wyszukiwanie zaawansowane": "Erweiterte Suche", "Strona główna": "Startseite", "Mapa strony": "Sitemap", "SKLEP Z CZYSTOŚCIĄ": "SHOP FÜR SAUBERKEIT", "Prezentowane ceny brutto, z VAT. Przełącznik u góry pokazuje ceny netto.": "Alle Preise brutto inkl. MwSt. Der Umschalter oben zeigt Nettopreise.", "© SCH1, czystość profesjonalna": "© SCH1, professionelle Sauberkeit", "Ceny dla firm": "Preise für Firmen", "Co myjesz": "Was reinigen Sie", "Nadwozie": "Karosserie", "Felgi i kołpaki": "Felgen und Radkappen", "Wnętrze i kokpit": "Innenraum und Cockpit", "Szyby i spryskiwacze": "Scheiben und Scheibenwaschanlage", "Pojemność": "Größe", "Do 1 l": "Bis 1 l", "2 l i więcej": "2 l und mehr", "Nazwa A do Z": "Name A bis Z", "Cena za litr, od najniższej": "Literpreis, aufsteigend", "Pokaż więcej produktów": "Mehr Produkte anzeigen", "BLACK, kosmetyki samochodowe": "BLACK, Autopflege", "DEEP AQUA, baseny i aquaparki": "DEEP AQUA, Schwimmbäder und Aquaparks", "BLUE TOIL, toalety mobilne": "BLUE TOIL, mobile Toiletten", "HYGISEPT, dezynfekcja": "HYGISEPT, Desinfektion", "FOOD & HORECA, chemia domowa": "FOOD & HORECA, Haushaltschemie", "EKO INDUSTRIAL, chemia obiektowa": "EKO INDUSTRIAL, Gebäudereinigung", "Każdy produkt raz, ze wszystkimi pojemnościami w jednym miejscu. Filtruj po tym, co myjesz.": "Jedes Produkt einmal, mit allen Größen an einem Ort. Filtern Sie nach dem, was Sie reinigen.", "Chemia do niecek, posadzek, natrysków i szkła. Butelka 1 l do próby, kanister 10 l do codziennej pracy.": "Chemie für Becken, Böden, Duschen und Glas. 1-l-Flasche zum Testen, 10-l-Kanister für die tägliche Arbeit.", "Preparaty do mycia, odkamieniania i usuwania graffiti z kabin oraz kontenerów.": "Mittel zum Reinigen, Entkalken und Entfernen von Graffiti an Kabinen und Containern.", "Chemia profesjonalna SCH1.": "Professionelle Chemie von SCH1.", "Alkaliczna nano-piana": "Alkalischer Nano-Schaum", "Neutralna nano-piana": "Neutraler Nano-Schaum", "Wysokopienny szampon z systemem ochronnym": "Hochschäumendes Shampoo mit Schutzsystem", "Zasadowy preparat do mycia felg i kołpaków": "Alkalischer Felgen- und Radkappenreiniger", "Mycie felg i kołpaków": "Felgen- und Radkappenreinigung", "Mycie felg i kołpaków z efektem czerwonych łez": "Felgenreiniger mit roter Farbreaktion", "Środek czyszczący do twardych plastików i tapicerki": "Reiniger für Hartplastik und Polster", "Pielęgnacja kokpitu, satynowy połysk": "Cockpitpflege, Seidenglanz", "Koncentrat letniego płynu do spryskiwaczy": "Sommer-Scheibenreiniger Konzentrat", "Mycie szyb, lusterek i reflektorów": "Reinigung von Scheiben, Spiegeln und Scheinwerfern", "Czyszczenie tapicerki skórzanej": "Reinigung von Lederpolstern", "Kwaśny preparat myjący": "Saurer Reiniger", "Preparat do mycia posadzek": "Bodenreiniger", "Silnie alkaliczny preparat myjący": "Stark alkalischer Reiniger", "Uniwersalny preparat do mycia powierzchni twardych": "Universalreiniger für harte Oberflächen", "Silnie alkaliczna piana aktywna": "Stark alkalischer Aktivschaum", "Lekko kwaśny preparat odkamieniający": "Leicht saurer Entkalker", "Preparat do usuwania graffiti": "Graffitientferner", "Do koszyka": "In den Warenkorb", "Dostawa od 9,90 zł": "Lieferung ab 2,33 €", "Przypomnij mi o uzupełnieniu": "An Nachbestellung erinnern", "Co ile dni zużywasz ten produkt? Wyślemy maila z gotowym koszykiem.": "Nach wie vielen Tagen ist das Produkt verbraucht? Wir senden eine E-Mail mit fertigem Warenkorb.", "Opis": "Beschreibung", "Jak stosować": "Anwendung", "Pojemności": "Größen", "Zastosowanie": "Einsatz", "Mycie": "Reinigung", "Rozcieńczenie": "Verdünnung", "Biodegradowalność": "Biologische Abbaubarkeit", "z karty technicznej": "laut technischem Datenblatt", "Karta charakterystyki": "Sicherheitsdatenblatt", "Karta techniczna": "Technisches Datenblatt", "Klienci kupili także": "Kunden kauften auch", "Od ręki": "Sofort lieferbar", "cena na zapytanie": "Preis auf Anfrage", "Zapytaj": "Anfragen", "Sposób użycia dodamy z Waszej karty technicznej.": "Die Anwendung ergänzen wir aus Ihrem technischen Datenblatt.", "Wyniki wyszukiwania": "Suchergebnisse","Darmowa dostawa od 250 zł":"Kostenlose Lieferung ab 59 €","Koszyk":"Warenkorb","Razem":"Summe","Usuń":"Entfernen",
+"Przejdź do kasy":"Zur Kasse","Koszyk jest pusty.":"Der Warenkorb ist leer.","Masz darmową dostawę":"Kostenlose Lieferung","Przypomnij mi o tym zamówieniu":"An diese Bestellung erinnern",
+"Jeden mail z całym koszykiem, zamawiasz jednym kliknięciem.":"Eine E-Mail mit dem ganzen Warenkorb, Bestellung mit einem Klick.","Zamawiasz regularnie?":"Sie bestellen regelmäßig?",
+"W koszyku ustawisz przypomnienie o całym zamówieniu. Jeden mail, jedno kliknięcie i ten sam koszyk wraca.":"Im Warenkorb stellen Sie eine Erinnerung für die ganze Bestellung ein. Eine E-Mail, ein Klick und derselbe Warenkorb ist zurück.",
+"Samochód i myjnia":"Auto und Waschanlage","Baseny i aquaparki":"Schwimmbäder und Aquaparks","Toalety mobilne i kontenery":"Mobile Toiletten und Container",
+"Linia BLACK Car Cosmetics":"Linie BLACK Car Cosmetics","Linia DEEP AQUA":"Linie DEEP AQUA","Linia BLUE TOIL":"Linie BLUE TOIL",
+"Piany, szampony, felgi, wnętrze i szyby. Butelka do garażu albo kanister do myjni, każdy produkt ze wszystkimi pojemnościami w jednym miejscu.":"Schäume, Shampoos, Felgen, Innenraum und Scheiben. Flasche für die Garage oder Kanister für die Waschanlage, jedes Produkt mit allen Größen an einem Ort.",
+"To jest wersja demo.":"Dies ist eine Demo.","Przeniosłem trzy linie produktów. Pozostałe dodamy z obecnego sklepu przy wdrożeniu.":"Drei Produktlinien sind übertragen. Die übrigen folgen bei der Umsetzung.",
+"Wysyłka w 24 h":"Versand in 24 h"};
 const ORIG = new WeakMap();
 const norm = t => t.replace(/\u00a0/g," ").replace(/\s+/g," ").trim();
 function i18n(root){
@@ -814,6 +890,11 @@ function i18n(root){
       if ((m=k.match(/^od (.+)$/))) t="ab "+m[1];
       else if ((m=k.match(/^przy (.+?): (.+) za litr$/))) t="bei "+m[1]+": "+m[2]+" pro Liter";
       else if ((m=k.match(/^(.+) za litr$/))) t=m[1]+" pro Liter";
+      else if ((m=k.match(/^za (\d+) dni$/))) t="in "+m[1]+" Tagen";
+      else if ((m=k.match(/^Przypomnimy za (\d+) dni\.$/))) t="Wir erinnern in "+m[1]+" Tagen.";
+      else if ((m=k.match(/^Brakuje$/))) t="Es fehlen";
+      else if ((m=k.match(/^do darmowej dostawy$/))) t="bis zur kostenlosen Lieferung";
+      else if ((m=k.match(/^(.+), (.+) za szt\.$/))) t=m[1]+", "+m[2]+" pro Stück";
       else if ((m=k.match(/^(\d+) dni$/))) t=m[1]+" Tage";
       else if ((m=k.match(/^\/ (\S+) \/ (.+)$/))) t="/ "+(DE[m[1]]||m[1])+" / "+m[2];
       else if ((m=k.match(/^(\d+) produkt[^,]*, ceny (brutto|netto)$/))) t=m[1]+" Produkte, Preise "+m[2];
