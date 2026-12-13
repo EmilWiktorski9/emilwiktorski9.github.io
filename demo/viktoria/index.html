@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ochrona rąk, Viktoria S.C. (makieta)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17191c;--soft:#4b5058;--line:#dfe2e6;--bg:#f4f5f7;--acc:#e8590c;--acc2:#c2470a;--ok:#2b8a3e}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip}
+body{font-family:Barlow,Arial,sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.45}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.demo{background:#fff4e6;color:#7a3a07;font-size:14px;text-align:center;padding:8px 16px;border-bottom:1px solid #f3d9bd}
+.top{background:var(--ink);color:#e7e9ec;font-size:14px}
+.top .wrap{display:flex;gap:24px;align-items:center;height:36px}
+.top .sp{flex:1}
+.hdr .wrap{display:flex;align-items:center;gap:28px;height:78px}
+.logo{font-weight:800;font-size:26px;letter-spacing:.02em}
+.logo b{color:var(--acc)}
+.search{flex:1;display:flex;align-items:center;gap:10px;border:2px solid var(--ink);border-radius:6px;height:46px;padding:0 14px}
+.search input{border:0;outline:0;font:inherit;flex:1;font-size:16px}
+.vat{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.vat button{border:0;background:#fff;padding:9px 14px;font-weight:600;color:var(--soft)}
+.vat button.on{background:var(--ink);color:#fff}
+.cart{font-weight:600;display:flex;gap:8px;align-items:center}
+.cart .n{background:var(--acc);color:#fff;border-radius:999px;font-size:13px;min-width:22px;height:22px;display:inline-grid;place-items:center;padding:0 6px}
+.nav{background:var(--acc)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav a{color:#fff;font-weight:600;padding:13px 14px;white-space:nowrap}
+.nav a.on{background:var(--acc2)}
+.crumbs{font-size:14px;color:var(--soft);padding:18px 0 6px}
+h1{font-size:40px;line-height:1.1;margin:0 0 6px;font-weight:800}
+.lead{color:var(--soft);margin:0 0 22px;max-width:760px}
+.body{display:grid;grid-template-columns:250px 1fr;gap:32px;padding-bottom:56px}
+.fbtn{display:none}
+aside .grp{border-bottom:1px solid var(--line);padding:16px 0}
+aside h3{font-size:16px;margin:0 0 10px}
+aside label{display:flex;align-items:center;gap:10px;padding:5px 0;cursor:pointer}
+aside label em{margin-left:auto;font-style:normal;color:var(--soft);font-size:14px}
+aside label.off{opacity:.4}
+aside input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
+.price{display:flex;gap:8px;align-items:center}
+.price input{width:90px;border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{border:1px solid var(--ink);border-radius:999px;padding:4px 12px;font-size:14px;background:#fff}
+.chip.clear{border-color:transparent;color:var(--acc2);text-decoration:underline}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.bar select{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;background:#fff}
+.card .ph{aspect-ratio:1;display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.card .ph img{width:82%;height:82%;object-fit:contain}
+.card .in{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .br{font-size:13px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.card h3{font-size:18px;line-height:1.25;margin:0}
+.sizes{display:flex;flex-wrap:wrap;gap:6px}
+.sizes button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 10px;font-size:14px}
+.sizes button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.stock{font-size:14px;font-weight:600}
+.stock.y{color:var(--ok)}.stock.n{color:#9a3412}
+.pr{font-size:22px;font-weight:800;margin-top:auto}
+.pr small{font-size:14px;font-weight:500;color:var(--soft)}
+.buy{border:0;border-radius:6px;background:var(--ink);color:#fff;font-weight:700;padding:11px}
+.buy:disabled{background:#c9cdd2;cursor:default}
+.cheaper{border:0;background:none;color:var(--acc2);font-weight:600;text-decoration:underline;padding:0;text-align:left;font-size:14px}
+.empty{grid-column:1/-1;padding:40px;text-align:center;border:1px dashed var(--line);border-radius:8px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+.news{background:var(--bg);padding:36px 0}
+.news .wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.news h2{margin:0 0 6px;font-size:26px}
+.news form{display:flex;flex-direction:column;gap:10px}
+.news .row{display:flex;gap:8px}
+.news input[type=email]{flex:1;border:1px solid var(--line);border-radius:6px;padding:11px;font:inherit}
+.news .row button{border:0;background:var(--acc);color:#fff;font-weight:700;border-radius:6px;padding:0 18px}
+.news label{display:flex;gap:10px;font-size:14px;color:var(--soft)}
+.ex{display:inline-block;font-size:12px;background:#fff4e6;color:#7a3a07;border-radius:4px;padding:1px 6px;margin-left:4px}
+footer{background:var(--ink);color:#c9cdd2;font-size:14px;padding:28px 0}
+footer .wrap{display:flex;gap:28px;flex-wrap:wrap}
+footer a{color:#fff}
+.modal{position:fixed;inset:0;background:rgba(15,17,20,.55);display:none;place-items:center;padding:16px;z-index:20}
+.modal.on{display:grid}
+.modal .box{background:#fff;border-radius:10px;max-width:460px;width:100%;padding:24px}
+.modal h2{margin:0 0 6px;font-size:24px}
+.modal p{margin:0 0 14px;color:var(--soft)}
+.modal input{width:100%;border:1px solid var(--line);border-radius:6px;padding:11px;font:inherit;margin-bottom:10px}
+.modal .act{display:flex;gap:10px;justify-content:flex-end}
+.modal .act button{border-radius:6px;padding:10px 16px;font-weight:700;border:1px solid var(--ink);background:#fff}
+.modal .act .go{background:var(--acc);border-color:var(--acc);color:#fff}
+@media (max-width:960px){
+  .body{grid-template-columns:1fr}
+  .fbtn{display:block;width:100%;height:46px;border:2px solid var(--ink);border-radius:6px;background:#fff;font-weight:700;font-size:16px}
+  .fbtn[aria-expanded=true]{background:var(--ink);color:#fff}
+  aside:not(.open){display:none}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .news .wrap{grid-template-columns:1fr}
+  .top .hide{display:none}
+}
+@media (max-width:640px){
+  .hdr .wrap{flex-wrap:wrap;height:auto;padding-top:12px;padding-bottom:12px;gap:12px}
+  .search{order:3;flex-basis:100%}
+  .vat{margin-left:auto}
+  .cart .k{display:none}
+  .hdr .wrap{gap:10px}
+  h1{font-size:30px}
+  .card .in{padding:10px}
+  .card h3{font-size:15px}
+  .pr{font-size:18px}
+}
+</style>
+</head>
+<body>
+<div class="demo">Makieta jednej strony przygotowana dla Viktoria S.C. Produkty, ceny i zdjęcia pochodzą z viktoria.info.pl (13.12.2026). Pokazane jest 7 z 67 produktów kategorii.</div>
+<div class="top"><div class="wrap"><a href="tel:+48607100901">(+48) 607 100 901</a><a class="hide" href="mailto:biuro@viktoria.info.pl">biuro@viktoria.info.pl</a><span class="sp"></span><span class="hide">Autoryzowany serwis</span></div></div>
+<header class="hdr"><div class="wrap">
+  <a class="logo" href="#">VIKTORIA<b>.</b></a>
+  <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Szukaj: rękawice TIG, Kemppi, rozmiar 10"></label>
+  <div class="vat" role="group" aria-label="Ceny"><button class="on" data-v="b">Brutto</button><button data-v="n">Netto</button></div>
+  <a class="cart" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span class="k">Koszyk</span> <span class="n" id="cn">0</span></a>
+</div></header>
+<nav class="nav"><div class="wrap"><a href="#">Urządzenia</a><a href="#">Części eksploatacyjne</a><a href="#">Stanowiska spawalnicze</a><a href="#">Materiały spawalnicze</a><a class="on" href="#">BHP</a><a href="#">Gazówka</a><a href="#">Lasery</a><a href="#">Serwis</a></div></nav>
+
+<main class="wrap">
+  <div class="crumbs">Strona główna / BHP / Ochrona rąk</div>
+  <h1>Ochrona rąk</h1>
+  <p class="lead">Rękawice spawalnicze i robocze oraz rękawy ochronne. Wybierz markę, rozmiar i dostępność.</p>
+  <div class="body">
+    <button class="fbtn" id="fbtn" aria-expanded="false">Filtry</button>
+    <aside id="filters">
+      <div class="grp"><h3>Dostępność</h3><div data-g="stock"></div></div>
+      <div class="grp"><h3>Marka</h3><div data-g="brand"></div></div>
+      <div class="grp"><h3>Rozmiar</h3><div data-g="size"></div></div>
+      <div class="grp"><h3>Cena (zł)</h3><div class="price"><input id="pmin" type="number" placeholder="od" min="0"><span>do</span><input id="pmax" type="number" placeholder="do" min="0"></div></div>
+    </aside>
+    <section>
+      <div class="chips" id="chips"></div>
+      <div class="bar"><span id="cnt"></span>
+        <select id="sort" aria-label="Sortuj"><option value="pop">Polecane</option><option value="asc">Cena: od najniższej</option><option value="desc">Cena: od najwyższej</option><option value="name">Nazwa A do Z</option></select>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="note">Sortowanie po cenie bierze pod uwagę wybrany rozmiar i ustawienie brutto lub netto.</p>
+    </section>
+  </div>
+</main>
+
+<section class="news"><div class="wrap">
+  <div><h2>Nowości i promocje</h2><p class="lead" style="margin:0">Raz na jakiś czas wiadomość o nowych urządzeniach i promocjach.</p></div>
+  <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Zapisano';">
+    <div class="row"><input type="email" required placeholder="Twój adres e-mail" aria-label="Adres e-mail"><button>Zapisz się</button></div>
+    <label><input type="checkbox" required> <span>Zgadzam się na otrzymywanie od Viktoria S.C. informacji handlowych na podany adres e-mail. Zgodę mogę wycofać w każdej chwili. <span class="ex">przykład, treść do akceptacji przez Państwa</span></span></label>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span>Viktoria S.C., ul. Felsztyńskiego 50, 93-582 Łódź</span><a href="tel:+48607100901">(+48) 607 100 901</a><a href="tel:+48426874255">42 687 42 55</a><a href="mailto:biuro@viktoria.info.pl">biuro@viktoria.info.pl</a></div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box">
+  <h2 id="mt">Znalazłeś taniej?</h2>
+  <p id="mp">Wklej link do oferty, a odezwiemy się z naszą ceną.</p>
+  <input id="ml" type="url" placeholder="Link do oferty innego sklepu">
+  <input id="mc" type="text" placeholder="Telefon albo e-mail">
+  <div class="act"><button id="mx">Anuluj</button><button class="go" id="mg">Wyślij</button></div>
+</div></div>
+
+<script>
+const P=[
+ {id:"mag",brand:"Kemppi",name:"Rękawice Kemppi Pro MAG Tack Model 1",img:"kemppi-mag-tack",v:[{s:"10",p:195.72}],stock:true,pop:1},
+ {id:"comfo",brand:"Weldas",name:"Weldas COMFOflex 10-2385 rękawice metalizowane",img:"weldas-comfoflex",v:[{s:"9,5",p:163.73}],stock:false,pop:6},
+ {id:"mig",brand:"Kemppi",name:"Rękawice Kemppi Pro MIG Model 2",img:"kemppi-mig",v:[{s:"10",p:160.87}],stock:true,pop:2},
+ {id:"tig",brand:"Kemppi",name:"Rękawice Kemppi Pro TIG Model 3",img:"kemppi-tig",v:[{s:"10",p:138.63}],stock:true,pop:3},
+ {id:"fab",brand:"Kemppi",name:"Rękawice Kemppi Pro Fabricator Model 4",img:"kemppi-fabricator",v:[{s:"10",p:133.20}],stock:true,pop:4},
+ {id:"soft",brand:"Weldas",name:"Weldas SoFTouch 10-1003 rękawice, brązowe",img:"weldas-softouch",v:[{s:"9",p:70.77},{s:"9,5",p:75.14}],stock:true,pop:5},
+ {id:"ansell",brand:"Ansell",name:"Ansell ActivArmr 43-216 rękawice, żółte",img:"ansell-activarmr",v:[{s:"9",p:78.11}],stock:true,pop:7}
+];
+let vat="b", sel={}, cartN=0;
+P.forEach(p=>sel[p.id]=0);
+const $=s=>document.querySelector(s);
+const fmt=n=>n.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g," ")+" zł";
+const price=p=>{const g=p.v[sel[p.id]].p;return vat==="b"?g:g/1.23};
+const active=g=>[...document.querySelectorAll(`[data-g="${g}"] input:checked`)].map(i=>i.value);
+function keep(p,skip){
+  const st=active("stock"),br=active("brand"),sz=active("size");
+  const q=$("#q").value.trim().toLowerCase();
+  if(skip!=="stock"&&st.length&&!p.stock)return false;
+  if(skip!=="brand"&&br.length&&!br.includes(p.brand))return false;
+  if(skip!=="size"&&sz.length&&!p.v.some(x=>sz.includes(x.s)))return false;
+  const mn=parseFloat($("#pmin").value),mx=parseFloat($("#pmax").value),pr=price(p);
+  if(!isNaN(mn)&&pr<mn)return false; if(!isNaN(mx)&&pr>mx)return false;
+  if(q&&!(p.name+" "+p.brand+" "+p.v.map(x=>"rozmiar "+x.s).join(" ")).toLowerCase().includes(q))return false;
+  return true;
+}
+function buildFilters(){
+  const opts={stock:[["tak","Dostępne od ręki",p=>p.stock]],brand:[...new Set(P.map(p=>p.brand))].sort().map(b=>[b,b,p=>p.brand===b]),size:[...new Set(P.flatMap(p=>p.v.map(x=>x.s)))].sort((a,b)=>parseFloat(a.replace(",","."))-parseFloat(b.replace(",","."))).map(s=>[s,s,p=>p.v.some(x=>x.s===s)])};
+  for(const g in opts){
+    const box=document.querySelector(`[data-g="${g}"]`), was=active(g);
+    box.innerHTML=opts[g].map(([v,l,f])=>{const n=P.filter(p=>keep(p,g)&&f(p)).length;return `<label class="${n?"":"off"}"><input type="checkbox" value="${v}" ${was.includes(v)?"checked":""}>${l}<em>${n}</em></label>`}).join("");
+  }
+}
+function render(){
+  buildFilters();
+  let list=P.filter(p=>keep(p));
+  const s=$("#sort").value;
+  list.sort((a,b)=>s==="asc"?price(a)-price(b):s==="desc"?price(b)-price(a):s==="name"?a.name.localeCompare(b.name,"pl"):a.pop-b.pop);
+  $("#cnt").textContent=`${list.length} z ${P.length} produktów, ceny ${vat==="b"?"brutto":"netto"}`;
+  $("#grid").innerHTML=list.length?list.map(p=>`<article class="card">
+    <div class="ph"><img src="img/${p.img}.webp" alt="${p.name}" loading="lazy"></div>
+    <div class="in"><span class="br">${p.brand}</span><h3>${p.name}</h3>
+    <div class="sizes">${p.v.map((x,i)=>`<button data-p="${p.id}" data-i="${i}" class="${i===sel[p.id]?"on":""}" aria-label="Rozmiar ${x.s}">${x.s}</button>`).join("")}</div>
+    <span class="stock ${p.stock?"y":"n"}">${p.stock?"Dostępne od ręki":"Chwilowo niedostępne"}</span>
+    <div class="pr">${fmt(price(p))} <small>${vat==="b"?"brutto":"netto"}</small></div>
+    <button class="buy" data-buy="${p.id}" ${p.stock?"":"disabled"}>${p.stock?"Do koszyka":"Powiadom o dostawie"}</button>
+    <button class="cheaper" data-ch="${p.id}">Znalazłeś taniej?</button></div></article>`).join(""):`<div class="empty">Nic nie pasuje do wybranych filtrów. Odznacz jeden z nich.</div>`;
+  const chips=[...active("stock").map(()=>["stock","tak","Dostępne od ręki"]),...active("brand").map(b=>["brand",b,b]),...active("size").map(s=>["size",s,"Rozmiar "+s])];
+  $("#chips").innerHTML=chips.map(([g,v,l])=>`<button class="chip" data-cg="${g}" data-cv="${v}">${l} ×</button>`).join("")+(chips.length?`<button class="chip clear" data-clear>Wyczyść wszystko</button>`:"");
+}
+document.addEventListener("change",e=>{if(e.target.closest("aside"))render()});
+["#pmin","#pmax","#q"].forEach(s=>$(s).addEventListener("input",render));
+$("#sort").addEventListener("change",render);
+document.querySelectorAll(".vat button").forEach(b=>b.addEventListener("click",()=>{vat=b.dataset.v;document.querySelectorAll(".vat button").forEach(x=>x.classList.toggle("on",x===b));render()}));
+document.addEventListener("click",e=>{
+  const sz=e.target.closest("[data-i]"); if(sz){sel[sz.dataset.p]=+sz.dataset.i;render();return}
+  const ch=e.target.closest("[data-cg]"); if(ch){const i=document.querySelector(`[data-g="${ch.dataset.cg}"] input[value="${ch.dataset.cv}"]`); if(i)i.checked=false; render();return}
+  if(e.target.closest("[data-clear]")){document.querySelectorAll("aside input[type=checkbox]").forEach(i=>i.checked=false);render();return}
+  const by=e.target.closest("[data-buy]"); if(by&&!by.disabled){cartN++;$("#cn").textContent=cartN;by.textContent="Dodano";setTimeout(render,900);return}
+  const c=e.target.closest("[data-ch]"); if(c){const p=P.find(x=>x.id===c.dataset.ch);$("#mp").textContent=`${p.name}, rozmiar ${p.v[sel[p.id]].s}. Wklej link do oferty, a odezwiemy się z naszą ceną.`;$("#modal").classList.add("on");$("#ml").focus();return}
+});
+$("#mx").addEventListener("click",()=>$("#modal").classList.remove("on"));
+$("#mg").addEventListener("click",()=>{$("#mp").textContent="Dziękujemy. Odezwiemy się na podany kontakt.";setTimeout(()=>$("#modal").classList.remove("on"),1400)});
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")$("#modal").classList.remove("on")});
+$("#fbtn").addEventListener("click",e=>{const o=$("#filters").classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",o)});
+render();
+</script>
+</body>
+</html>
