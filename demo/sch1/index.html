@@ -365,6 +365,13 @@ header{top:-32px}
 .catban .crumbs{color:#dfe8dc;padding:0 0 10px}
 .catban .crumbs a{color:#fff}
 .catban .kick,.catban p,.catban .btn{display:none}
+.catban.srch{min-height:0;background:#fff!important;color:var(--ink);margin-bottom:0;border-bottom:1px solid var(--line)}
+.catban.srch::before{display:none}
+.catban.srch .t{padding-top:22px;padding-bottom:18px}
+.catban.srch h1{font-size:clamp(26px,3vw,36px);text-shadow:none;color:var(--ink)}
+.catban.srch .crumbs{color:var(--ink2)}
+.catban.srch .crumbs a{color:var(--ink2)}
+
 @media (min-width:961px){.catbody{grid-template-columns:200px 1fr;gap:28px}}
 .fbtn{display:none}
 @media (max-width:960px){
@@ -711,7 +718,7 @@ function renderCat(){ setTimeout(()=>i18n(document.getElementById("v-cat")),0);
   document.getElementById("catTitle").textContent = curLine==="all" ? (qq ? (lang==="de"?"Ergebnisse für „":"Wyniki dla „")+qq+"”" : (lang==="de"?"Alle Produkte":"Wszystkie produkty")) : (L.title || (L.name.split(", ")[1]||L.name).replace(/^./,c=>c.toUpperCase()));
   document.getElementById("catLine").textContent = L.line || "Linia "+L.name.split(",")[0];
   document.getElementById("catDesc").textContent = L.desc || "Chemia profesjonalna SCH1.";
-  const cb=document.getElementById("catBan"); cb.style.backgroundImage = (L.ban||L.img) ? `url(img/${L.ban||L.img}.jpg)` : "none"; cb.style.backgroundPosition = L.pos || "";
+  const cb=document.getElementById("catBan"); cb.classList.toggle("srch", curLine==="all"); cb.style.backgroundImage = (L.ban||L.img) ? `url(img/${L.ban||L.img}.jpg)` : "none"; cb.style.backgroundPosition = L.pos || "";
   document.getElementById("catCrumbs").innerHTML = `<a href="#/">Strona główna</a> / ${L.group} / ${L.name.split(",")[0]}`;
   document.getElementById("fuse").style.display = curLine==="black" ? "" : "none";
   if (!L.desc){
