@@ -653,7 +653,7 @@ const LINES = {
   black:{img:"kat-auto", ban:"ban-auto", pos:"center 78%", title:"Samochód i myjnia", line:"Linia BLACK Car Cosmetics", name:"BLACK, kosmetyki samochodowe", group:"Samochód", desc:"Piany, szampony, felgi, wnętrze i szyby. Butelka do garażu albo kanister do myjni, każdy produkt ze wszystkimi pojemnościami w jednym miejscu."},
   aqua:{img:"kat-basen", title:"Baseny i aquaparki", line:"Linia DEEP AQUA", name:"DEEP AQUA, baseny i aquaparki", group:"Baseny", desc:"Chemia do niecek, posadzek, natrysków i szkła. Butelka 1 l do próby, kanister 10 l do codziennej pracy."},
   toil:{img:"kat-toalety", title:"Toalety mobilne i kontenery", line:"Linia BLUE TOIL", name:"BLUE TOIL, toalety mobilne", group:"Toalety mobilne", desc:"Preparaty do mycia, odkamieniania i usuwania graffiti z kabin oraz kontenerów."},
-  all:{name:"Wyniki wyszukiwania", group:"Sklep", desc:"Szukamy we wszystkich liniach."},
+  all:{name:"Wyniki wyszukiwania", group:"Szukaj", desc:"Szukamy we wszystkich liniach."},
   eco:{name:"ECO CARS, chemia motoryzacyjna", group:"Samochód"}, eko:{img:"kat-obiekt", title:"Obiekty i przemysł", name:"EKO INDUSTRIAL, chemia obiektowa", group:"Obiekty"},
   pure:{name:"PURE MILD, innowacyjna chemia obiektowa", group:"Obiekty"}, hyg:{img:"kat-dezynfekcja", ban:"ban-dezynfekcja", pos:"center 18%", name:"HYGISEPT, dezynfekcja", group:"Dezynfekcja"},
   food:{img:"kat-kuchnia", title:"Kuchnia i HoReCa", name:"FOOD & HORECA, chemia domowa", group:"Gastronomia"}, special:{name:"SPECIAL CHEMIE, chemia przemysłowa", group:"Obiekty"},
@@ -707,7 +707,8 @@ function match(pr, skip){
 }
 function renderCat(){ setTimeout(()=>i18n(document.getElementById("v-cat")),0);
   const L = LINES[curLine] || LINES.black;
-  document.getElementById("catTitle").textContent = L.title || L.name.split(", ")[1].replace(/^./,c=>c.toUpperCase());
+  const qq=(document.getElementById("q").value||"").trim();
+  document.getElementById("catTitle").textContent = curLine==="all" ? (qq ? (lang==="de"?"Ergebnisse für „":"Wyniki dla „")+qq+"”" : (lang==="de"?"Alle Produkte":"Wszystkie produkty")) : (L.title || (L.name.split(", ")[1]||L.name).replace(/^./,c=>c.toUpperCase()));
   document.getElementById("catLine").textContent = L.line || "Linia "+L.name.split(",")[0];
   document.getElementById("catDesc").textContent = L.desc || "Chemia profesjonalna SCH1.";
   const cb=document.getElementById("catBan"); cb.style.backgroundImage = (L.ban||L.img) ? `url(img/${L.ban||L.img}.jpg)` : "none"; cb.style.backgroundPosition = L.pos || "";
@@ -723,7 +724,7 @@ function renderCat(){ setTimeout(()=>i18n(document.getElementById("v-cat")),0);
   else list.sort((a,b)=>a.name.localeCompare(b.name,"pl"));
   const total = list.length, shown = Math.min(total, catShow);
   document.getElementById("grid").innerHTML = total ? list.slice(0,shown).map(card).join("") + (total>12 ? `<div class="more"><div class="bar"><i style="width:${shown/total*100}%"></i></div>Wyświetlono ${shown} z ${total} produktów${shown<total?`<br><button class="btn" id="moreBtn">Pokaż więcej produktów</button>`:""}</div>` : "") :
-    `<div class="empty">Nic nie pasuje do tych filtrów. Odznacz jeden z nich.</div>`;
+    (curLine==="all"&&qq ? `<div class="empty">Nic nie znaleźliśmy dla „${qq}”. Spróbuj innego słowa, np. piana, felgi, basen, posadzka.</div>` : `<div class="empty">Nic nie pasuje do tych filtrów. Odznacz jeden z nich.</div>`);
   document.getElementById("count").textContent = `${list.length} ${list.length===1?"produkt":(list.length>1&&list.length<5?"produkty":"produktów")}, ceny ${tag()}`;
   const mb=document.getElementById("moreBtn"); if(mb) mb.onclick=()=>{ catShow+=12; renderCat(); };
   document.querySelectorAll("#filters label").forEach(l=>{
