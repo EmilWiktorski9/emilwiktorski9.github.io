@@ -23,18 +23,27 @@ img{display:block;max-width:100%}
 .top a:hover{color:var(--or)}
 .top .sp{flex:1}
 .top b{color:var(--te);font-weight:700}
-.hdr .wrap{display:flex;align-items:center;gap:26px;height:92px}
-.logo img{height:48px;width:auto}
-.search{flex:1;display:flex;align-items:center;border:2px solid var(--te);border-radius:6px;height:48px;overflow:hidden}
+.hdr .wrap{display:flex;align-items:center;gap:22px;height:70px}
+.logo img{height:38px;width:auto}
+.search{flex:1;display:flex;align-items:center;border:2px solid var(--te);border-radius:6px;height:40px;overflow:hidden}
 .search input{border:0;outline:0;font:inherit;flex:1;font-size:16px;padding:0 14px;min-width:0}
 .search span{background:var(--te);color:#fff;height:100%;width:52px;display:grid;place-items:center}
 .vat{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.vat button{border:0;background:#fff;padding:9px 13px;font-weight:600;color:var(--soft)}
+.vat button{border:0;background:#fff;padding:7px 11px;font-weight:600;color:var(--soft);font-size:14px}
 .vat button.on{background:var(--te);color:#fff}
-.cart{font-weight:700;display:flex;gap:8px;align-items:center;color:var(--te)}
+.ib{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;width:58px;color:var(--te);font-size:12px;font-weight:700}
+.ib:hover{color:var(--or)}
+.ib .n{position:absolute;top:-6px;right:8px}
 .cart .n{background:var(--or);color:#fff;border-radius:999px;font-size:13px;min-width:22px;height:22px;display:inline-grid;place-items:center;padding:0 6px}
 .nav{background:var(--te)}
-.nav .wrap{display:flex;overflow-x:auto;scrollbar-width:none}
+.nav .wrap{display:flex}
+.ni{position:relative;display:flex}
+.dd{display:none;position:absolute;left:0;top:100%;min-width:250px;background:#fff;border-radius:0 0 8px 8px;box-shadow:0 14px 30px rgba(0,0,0,.18);padding:8px 0;z-index:40}
+.ni:hover .dd,.ni:focus-within .dd{display:block}
+.ni.x .dd{display:none}
+.nav .dd a{display:block;color:var(--ink);font-weight:500;padding:8px 18px}
+.nav .dd a:hover{background:var(--bg);color:var(--or2)}
+.nav .dd .all{font-weight:700;color:var(--te);border-bottom:1px solid var(--line);margin-bottom:4px}
 .nav a{color:#fff;font-weight:600;padding:14px 16px;white-space:nowrap;letter-spacing:.01em}
 .nav a:hover{background:var(--te2)}
 .nav a.on{background:var(--or)}
@@ -48,12 +57,12 @@ h2{font-size:32px;margin:0 0 6px}
 .more{color:var(--te);font-weight:700;white-space:nowrap}
 .more:hover{color:var(--or)}
 /* hero */
-.hero{padding-top:22px}
-.slider{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:2.35/1;background:#111}
-@media (max-width:640px){.slider{aspect-ratio:961/519}}
+.heroful{position:relative}
+.slider{position:relative;overflow:hidden;height:clamp(260px,32vw,560px);background:#111}
+@media (max-width:640px){.slider{height:auto;aspect-ratio:961/519}}
 .slider a{position:absolute;inset:0;opacity:0;transition:opacity .6s}
 .slider a.on{opacity:1}
-.slider img{width:100%;height:100%;object-fit:cover;object-position:center 6%}
+.slider img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
 .dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px;z-index:2}
 .dots button{width:34px;height:5px;border:0;border-radius:3px;background:rgba(255,255,255,.5);padding:0}
 .dots button.on{background:var(--or)}
@@ -141,6 +150,10 @@ h2{font-size:32px;margin:0 0 6px}
 .brands span{border:1px solid var(--line);border-radius:6px;padding:8px 14px;font-weight:700;letter-spacing:.03em;background:#fff}
 /* category view */
 .crumbs{font-size:14px;color:var(--soft);padding:18px 0 6px}
+.subs a{display:flex;justify-content:space-between;padding:6px 0;color:var(--ink)}
+.subs a em{font-style:normal;color:var(--soft);font-size:14px}
+.subs a.on{color:var(--or2);font-weight:700}
+.subs a:hover{color:var(--or2)}
 .crumbs a{color:var(--te)}
 .cv h1{font-size:40px;margin:0 0 6px}
 .lead{color:var(--soft);margin:0 0 22px;max-width:760px}
@@ -206,17 +219,18 @@ footer .cp{border-top:1px solid #363c40;margin-top:28px;padding-top:16px;font-si
   aside:not(.open){display:none}
   .news .wrap{grid-template-columns:1fr}
   footer .cols{grid-template-columns:1fr 1fr}
-  .top .hide{display:none}
+  .nav .wrap{overflow-x:auto;scrollbar-width:none}
+  .dd{display:none!important}
+  .ib{width:44px;font-size:11px}
 }
 @media (max-width:640px){
   .wrap{padding:0 16px}
   .hdr .wrap{flex-wrap:wrap;height:auto;padding-top:12px;padding-bottom:12px;gap:10px}
-  .logo img{height:30px}
-  .hdr .wrap{gap:8px}
-  .search{order:3;flex-basis:100%;height:44px}
+  .logo img{height:26px}
+  .hdr .wrap{gap:4px}
+  .search{order:3;flex-basis:100%;height:42px}
   .vat{margin-left:auto}
-  .vat button{padding:7px 9px;font-size:14px}
-  .cart .k{display:none}
+  .vat button{padding:6px 7px;font-size:13px}
   .nav .srv{margin-left:0}
   h2{font-size:26px}
   .sec{padding:38px 0}
@@ -238,27 +252,25 @@ footer .cp{border-top:1px solid #363c40;margin-top:28px;padding-top:16px;font-si
 </style>
 </head>
 <body>
-<div class="top"><div class="wrap"><a href="tel:+48607100901">(+48) 607 100 901</a><a class="hide" href="mailto:biuro@viktoria.info.pl">biuro@viktoria.info.pl</a><span class="sp"></span><span class="hide">Serwis: <b><a href="tel:+48661960254">661 960 254</a></b></span><a href="#" data-soon>Moje konto</a></div></div>
 <header class="hdr"><div class="wrap">
   <a class="logo" href="#"><img src="img/logo.webp" alt="Viktoria, dla spawalnictwa" width="821" height="172"></a>
   <label class="search"><input id="q" type="search" placeholder="Szukaj: spawarka MIG, Kemppi, rękawice TIG"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span></label>
   <div class="vat" role="group" aria-label="Ceny"><button class="on" data-v="b">Brutto</button><button data-v="n">Netto</button></div>
-  <a class="cart" href="#" data-soon><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span class="k">Koszyk</span> <span class="n" id="cn">0</span></a>
+  <a class="ib" href="#" data-soon><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Konto</a>
+  <a class="ib cart" href="#" data-soon><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>Koszyk<span class="n" id="cn">0</span></a>
 </div></header>
-<nav class="nav"><div class="wrap"><a href="#" data-soon>Urządzenia</a><a href="#" data-soon>Części eksploatacyjne</a><a href="#" data-soon>Stanowiska spawalnicze</a><a href="#" data-soon>Materiały spawalnicze</a><a href="#ochrona-rak" id="navbhp">BHP</a><a href="#" data-soon>Gazówka</a><a href="#" data-soon>Lasery</a><a class="srv" href="#serwis">Serwis</a></div></nav>
+<nav class="nav"><div class="wrap"><div class="ni"><a href="#" data-soon>Urządzenia</a><div class="dd"><a class="all" href="#" data-soon>Wszystkie: urządzenia</a><a href="#" data-soon>TIG</a><a href="#" data-soon>MIG/MAG</a><a href="#" data-soon>MMA</a><a href="#" data-soon>Zgrzewarki</a><a href="#" data-soon>Przecinarki plazmowe</a><a href="#" data-soon>Prostowniki samochodowe</a><a href="#" data-soon>Napawarki</a><a href="#" data-soon>Spawarki laserowe</a><a href="#" data-soon>Urządzenia inne</a></div></div><div class="ni"><a href="#" data-soon>Części eksploatacyjne</a><div class="dd"><a class="all" href="#" data-soon>Wszystkie: części eksploatacyjne</a><a href="#" data-soon>Uchwyty MIG</a><a href="#" data-soon>Uchwyty TIG</a><a href="#" data-soon>Uchwyty MMA</a><a href="#" data-soon>Uchwyty plazmowe</a><a href="#" data-soon>Zaciski</a><a href="#" data-soon>Kable, przewody zespolone, masowe</a><a href="#" data-soon>Rolki</a></div></div><div class="ni"><a href="#" data-soon>Stanowiska spawalnicze</a><div class="dd"><a class="all" href="#" data-soon>Wszystkie: stanowiska spawalnicze</a><a href="#" data-soon>Wentylacja</a><a href="#" data-soon>Stoły</a><a href="#" data-soon>Kurtyny</a></div></div><div class="ni"><a href="#" data-soon>Materiały spawalnicze</a><div class="dd"><a class="all" href="#" data-soon>Wszystkie: materiały spawalnicze</a><a href="#" data-soon>MIG/MAG</a><a href="#" data-soon>MMA</a><a href="#" data-soon>TIG</a><a href="#" data-soon>Luty</a><a href="#" data-soon>Ścierne</a><a href="#" data-soon>Gaz</a></div></div><div class="ni"><a href="#bhp" id="navbhp">BHP</a><div class="dd"><a class="all" href="#bhp">Wszystkie: bhp</a><a href="#bhp/rak">Ochrona rąk</a><a href="#bhp/oczu">Ochrona oczu</a><a href="#bhp/glowy">Ochrona głowy</a><a href="#bhp/drog">Ochrona dróg oddechowych</a><a href="#bhp/ciala">Ochrona ciała</a><a href="#bhp/nog">Ochrona nóg</a><a href="#bhp/sluchu">Ochrona słuchu</a></div></div><a href="#" data-soon>Gazówka</a><a href="#" data-soon>Lasery</a><a class="srv" href="#serwis">Serwis</a></div></nav>
 
 <!-- STRONA GŁÓWNA -->
 <div id="home">
-<div class="wrap">
-  <div class="hero">
-    <div class="slider" id="slider">
+<div class="heroful"><div class="slider" id="slider">
       <a class="on" href="#" data-soon><img src="img/hero-bodor.webp" alt="Spawarki laserowe Bodor"></a>
       <a href="#" data-soon><img src="img/hero-urzadzenia.webp" alt="Urządzenia spawalnicze" loading="lazy"></a>
       <a href="#" data-soon><img src="img/hero-stoly.webp" alt="Stoły spawalnicze" loading="lazy"></a>
       <button class="arr l" aria-label="Poprzedni">&#8249;</button><button class="arr r" aria-label="Następny">&#8250;</button>
       <div class="dots"></div>
-    </div>
-  </div>
+    </div></div>
+<div class="wrap">
   <div class="trust">
     <div><b>Od 20 lat</b><span>na rynku spawalniczym</span></div>
     <div><b>Autoryzowany serwis</b><span>Kemppi, Esab-Ozas, Hypertherm, Tiger, Aspa</span></div>
@@ -274,7 +286,7 @@ footer .cp{border-top:1px solid #363c40;margin-top:28px;padding-top:16px;font-si
     <a class="cat" href="#" data-soon><img src="img/kat-uchwyty.webp" alt="" loading="lazy"><span>Uchwyty i części<small>części eksploatacyjne</small></span></a>
     <a class="cat" href="#" data-soon><img src="img/kat-materialy.webp" alt="" loading="lazy"><span>Materiały spawalnicze</span></a>
     <a class="cat" href="#" data-soon><img src="img/kat-stoly.webp" alt="" loading="lazy"><span>Stoły spawalnicze<small>stanowiska i oprzyrządowanie</small></span></a>
-    <a class="cat" href="#ochrona-rak"><img src="img/kat-bhp.webp" alt="" loading="lazy"><span>BHP spawacza<small>rękawice, przyłbice, ochrona dróg oddechowych</small></span></a>
+    <a class="cat" href="#bhp"><img src="img/kat-bhp.webp" alt="" loading="lazy"><span>BHP spawacza<small>rękawice, przyłbice, ochrona dróg oddechowych</small></span></a>
     <a class="cat" href="#" data-soon><img src="img/kat-wentylacja.webp" alt="" loading="lazy"><span>Wentylacja<small>systemy filtrowentylacyjne</small></span></a>
     <a class="cat" href="#" data-soon><img src="img/kat-lasery.webp" alt="" loading="lazy"><span>Spawarki laserowe<small>Bodor, Kemppi, Esab</small></span></a>
     <a class="cat" href="#" data-soon><img src="img/kat-wytaczarki.webp" alt="" loading="lazy"><span>Wytaczarko napawarki<small>Elsa</small></span></a>
@@ -330,12 +342,13 @@ footer .cp{border-top:1px solid #363c40;margin-top:28px;padding-top:16px;font-si
 
 <!-- KATEGORIA -->
 <main class="wrap cv" id="cat" hidden>
-  <div class="crumbs"><a href="#">Strona główna</a> / BHP / Ochrona rąk</div>
-  <h1>Ochrona rąk</h1>
-  <p class="lead">Rękawice spawalnicze i robocze oraz rękawy ochronne. Wybierz markę, rozmiar i dostępność.</p>
+  <div class="crumbs" id="crumbs"></div>
+  <h1 id="ctitle"></h1>
+  <p class="lead" id="clead"></p>
   <div class="body">
     <button class="fbtn" id="fbtn" aria-expanded="false">Filtry</button>
     <aside id="filters">
+      <div class="grp"><h3>Kategorie BHP</h3><div class="subs" id="subs"></div></div>
       <div class="grp"><h3>Dostępność</h3><div data-g="stock"></div></div>
       <div class="grp"><h3>Marka</h3><div data-g="brand"></div></div>
       <div class="grp"><h3>Rozmiar</h3><div data-g="size"></div></div>
@@ -347,7 +360,7 @@ footer .cp{border-top:1px solid #363c40;margin-top:28px;padding-top:16px;font-si
         <select id="sort" aria-label="Sortuj"><option value="pop">Polecane</option><option value="asc">Cena: od najniższej</option><option value="desc">Cena: od najwyższej</option><option value="name">Nazwa A do Z</option></select>
       </div>
       <div class="grid" id="grid"></div>
-      <p class="note">W makiecie pokazane jest 7 z 67 produktów kategorii. Sortowanie po cenie bierze pod uwagę wybrany rozmiar i ustawienie brutto lub netto.</p>
+      <p class="note"><span id="cnote"></span> Sortowanie po cenie bierze pod uwagę wybrany rozmiar i ustawienie brutto lub netto.</p>
     </section>
   </div>
 </main>
@@ -389,12 +402,17 @@ const P=[
  {id:"soft",brand:"Weldas",name:"Weldas SoFTouch 10-1003 rękawice, brązowe",img:"weldas-softouch",v:[{s:"9",p:70.77},{s:"9,5",p:75.14}],stock:true,pop:5},
  {id:"ansell",brand:"Ansell",name:"Ansell ActivArmr 43-216 rękawice, żółte",img:"ansell-activarmr",v:[{s:"9",p:78.11}],stock:true,pop:7}
 ];
+P.forEach(p=>p.sub="rak");
 const PROMO=[
  {id:"k2",brand:"Kemppi",name:"Spawarka laserowa Kemppi K2 Lazer 3000",img:"p-k2",v:[{s:"",p:135000}],old:137500,stock:true},
  {id:"tecno",brand:"Tecno",name:"Zgrzewarka Tecno Spotter 9900 X-Clamp",img:"p-tecno",v:[{s:"",p:8999}],old:9999,stock:true},
  {id:"swiss",brand:"Optrel",name:"Optrel Swiss Air system filtrująco-nawiewny Adflo PAPR",img:"p-swissair",v:[{s:"",p:5822.93}],old:7278.02,stock:true},
  {id:"e684",brand:"Optrel",name:"Optrel e684 Silver przyłbica samościemniająca DIN 5-13",img:"p-e684",v:[{s:"",p:1999}],old:3188.16,stock:true}
 ];
+P.push({...PROMO[3],sub:"glowy",pop:8},{...PROMO[2],sub:"drog",pop:9});
+const SUBS=[["rak","Ochrona rąk"],["oczu","Ochrona oczu"],["glowy","Ochrona głowy"],["drog","Ochrona dróg oddechowych"],["ciala","Ochrona ciała"],["nog","Ochrona nóg"],["sluchu","Ochrona słuchu"]];
+let SUB="";
+const BASE=()=>P.filter(p=>!SUB||p.sub===SUB);
 const NOWE=[
  {id:"x3p",brand:"Kemppi",name:"Spawarka MIG/MAG Kemppi FastMig X3P 450 Puls",img:"p-x3",v:[{s:"",p:36887.70}],stock:true,nw:1},
  {id:"x3",brand:"Kemppi",name:"Spawarka MIG/MAG Kemppi FastMig X3 420 Synergia",img:"p-x3",v:[{s:"",p:24587.70}],stock:true,nw:1},
@@ -433,37 +451,46 @@ function keep(p,skip){
   return true;
 }
 function buildFilters(){
-  const opts={stock:[["tak","Dostępne od ręki",p=>p.stock]],brand:[...new Set(P.map(p=>p.brand))].sort().map(b=>[b,b,p=>p.brand===b]),size:[...new Set(P.flatMap(p=>p.v.map(x=>x.s)))].sort((a,b)=>parseFloat(a.replace(",","."))-parseFloat(b.replace(",","."))).map(s=>[s,s,p=>p.v.some(x=>x.s===s)])};
+  const opts={stock:[["tak","Dostępne od ręki",p=>p.stock]],brand:[...new Set(BASE().map(p=>p.brand))].sort().map(b=>[b,b,p=>p.brand===b]),size:[...new Set(BASE().flatMap(p=>p.v.map(x=>x.s)).filter(Boolean))].sort((a,b)=>parseFloat(a.replace(",","."))-parseFloat(b.replace(",","."))).map(s=>[s,s,p=>p.v.some(x=>x.s===s)])};
   for(const g in opts){
     const box=document.querySelector(`[data-g="${g}"]`), was=active(g);
-    box.innerHTML=opts[g].map(([v,l,f])=>{const n=P.filter(p=>keep(p,g)&&f(p)).length;return `<label class="${n?"":"off"}"><input type="checkbox" value="${v}" ${was.includes(v)?"checked":""}>${l}<em>${n}</em></label>`}).join("");
+    box.innerHTML=opts[g].map(([v,l,f])=>{const n=BASE().filter(p=>keep(p,g)&&f(p)).length;return `<label class="${n?"":"off"}"><input type="checkbox" value="${v}" ${was.includes(v)?"checked":""}>${l}<em>${n}</em></label>`}).join("");
   }
 }
 function render(){
   $("#promo").innerHTML=PROMO.map(card).join("");
   $("#nowe").innerHTML=NOWE.map(card).join("")+`<a class="allcard" href="#" data-soon>Zobacz wszystkie nowości</a>`;
   buildFilters();
-  let list=P.filter(p=>keep(p));
+  const nm=SUB?SUBS.find(x=>x[0]===SUB)[1]:"BHP";
+  $("#crumbs").innerHTML=`<a href="#">Strona główna</a> / ${SUB?`<a href="#bhp">BHP</a> / ${nm}`:"BHP"}`;
+  $("#ctitle").textContent=nm;
+  $("#clead").textContent=SUB==="rak"?"Rękawice spawalnicze i robocze oraz rękawy ochronne. Wybierz markę, rozmiar i dostępność.":SUB?"Produkty z kategorii "+nm.toLowerCase()+".":"Ochrona rąk, oczu, głowy, dróg oddechowych, ciała, nóg i słuchu. Wybierz kategorię po lewej albo użyj filtrów.";
+  $("#cnote").textContent=SUB==="rak"?"W makiecie pokazane jest 7 z 67 produktów kategorii.":"W makiecie pokazane są wybrane produkty BHP (w sklepie jest ich 320).";
+  $("#subs").innerHTML=`<a href="#bhp" class="${SUB?"":"on"}">Wszystkie<em>${P.length}</em></a>`+SUBS.map(([k,n])=>`<a href="#bhp/${k}" class="${SUB===k?"on":""}">${n}<em>${P.filter(p=>p.sub===k).length}</em></a>`).join("");
+  let list=BASE().filter(p=>keep(p));
   const s=$("#sort").value;
   list.sort((a,b)=>s==="asc"?price(a)-price(b):s==="desc"?price(b)-price(a):s==="name"?a.name.localeCompare(b.name,"pl"):a.pop-b.pop);
-  $("#cnt").textContent=`${list.length} z ${P.length} produktów, ceny ${vat==="b"?"brutto":"netto"}`;
-  $("#grid").innerHTML=list.length?list.map(card).join(""):`<div class="empty">Nic nie pasuje do wybranych filtrów. Odznacz jeden z nich.</div>`;
+  $("#cnt").textContent=`${list.length} z ${BASE().length} produktów, ceny ${vat==="b"?"brutto":"netto"}`;
+  $("#grid").innerHTML=list.length?list.map(card).join(""):(BASE().length?`<div class="empty">Nic nie pasuje do wybranych filtrów. Odznacz jeden z nich.</div>`:`<div class="empty">W makiecie nie ma jeszcze produktów z tej kategorii. Są w kategoriach: ochrona rąk, głowy i dróg oddechowych.</div>`);
   const chips=[...active("stock").map(()=>["stock","tak","Dostępne od ręki"]),...active("brand").map(b=>["brand",b,b]),...active("size").map(s=>["size",s,"Rozmiar "+s])];
   $("#chips").innerHTML=chips.map(([g,v,l])=>`<button class="chip" data-cg="${g}" data-cv="${v}">${l} ×</button>`).join("")+(chips.length?`<button class="chip clear" data-clear>Wyczyść wszystko</button>`:"");
 }
 function route(){
-  const c=location.hash==="#ochrona-rak";
+  if(location.hash==="#ochrona-rak"){location.replace("#bhp/rak");return}
+  const c=location.hash.startsWith("#bhp");
+  if(c){SUB=location.hash.split("/")[1]||"";document.querySelectorAll("aside input[type=checkbox]").forEach(i=>i.checked=false);render()}
   $("#home").hidden=c; $("#cat").hidden=!c; $("#navbhp").classList.toggle("on",c);
   if(c)window.scrollTo(0,0); else if(location.hash.length>1){const t=document.querySelector(location.hash);if(t)t.scrollIntoView()}
 }
 window.addEventListener("hashchange",route);
+document.querySelectorAll(".ni").forEach(n=>{n.addEventListener("click",e=>{if(e.target.closest(".dd a")){n.classList.add("x");document.activeElement.blur()}});n.addEventListener("mouseleave",()=>n.classList.remove("x"))});
 document.addEventListener("change",e=>{if(e.target.closest("aside"))render()});
 ["#pmin","#pmax"].forEach(s=>$(s).addEventListener("input",render));
-$("#q").addEventListener("input",()=>{if(location.hash!=="#ochrona-rak"&&$("#q").value.trim())location.hash="ochrona-rak";render()});
+$("#q").addEventListener("input",()=>{if(!location.hash.startsWith("#bhp")&&$("#q").value.trim())location.hash="bhp";render()});
 $("#sort").addEventListener("change",render);
 document.querySelectorAll(".vat button").forEach(b=>b.addEventListener("click",()=>{vat=b.dataset.v;document.querySelectorAll(".vat button").forEach(x=>x.classList.toggle("on",x===b));render()}));
 document.addEventListener("click",e=>{
-  const soon=e.target.closest("[data-soon]"); if(soon){e.preventDefault();toast("W makiecie gotowe są strona główna i kategoria BHP, Ochrona rąk.");return}
+  const soon=e.target.closest("[data-soon]"); if(soon){e.preventDefault();toast("W makiecie gotowe są strona główna i kategoria BHP.");return}
   const sz=e.target.closest("[data-i]"); if(sz){sel[sz.dataset.p]=+sz.dataset.i;render();return}
   const ch=e.target.closest("[data-cg]"); if(ch){const i=document.querySelector(`[data-g="${ch.dataset.cg}"] input[value="${ch.dataset.cv}"]`); if(i)i.checked=false; render();return}
   if(e.target.closest("[data-clear]")){document.querySelectorAll("aside input[type=checkbox]").forEach(i=>i.checked=false);render();return}
