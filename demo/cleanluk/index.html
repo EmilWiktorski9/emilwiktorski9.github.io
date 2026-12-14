@@ -242,15 +242,15 @@ footer img{width:54px;height:54px;border-radius:50%}
 .vou ul{list-style:none;margin:24px 0 30px;display:grid;gap:10px}
 .vou li{display:flex;gap:12px;color:var(--si)}
 .vou li b{font:400 15px/1.5 Mi;color:var(--tx);min-width:22px}
-.vcard{position:relative;aspect-ratio:1.414/1;border-radius:18px;padding:7%;background:linear-gradient(135deg,#0d0e10,#1d2024);border:1px solid #6b2622;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 40px 80px -40px rgba(0,0,0,.9);transform:rotate(-2deg)}
-.vcard:before{content:"";position:absolute;inset:12px;border:1px solid rgba(163,48,42,.6);border-radius:10px;pointer-events:none}
+.vcard{position:relative;aspect-ratio:1.414/1;border-radius:18px;padding:7%;background:#fff;color:#17191d;border:1px solid #d9c9c7;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 40px 80px -40px rgba(0,0,0,.9);transform:rotate(-2deg)}
+.vcard:before{content:"";position:absolute;inset:12px;border:1.5px solid #a3302a;border-radius:10px;pointer-events:none}
 .vcard .top{display:flex;justify-content:space-between;align-items:flex-start}
 .vcard img{width:clamp(70px,9vw,104px);height:clamp(70px,9vw,104px);border-radius:50%}
 .vcard .amt{font:400 clamp(26px,4vw,40px)/1 Mi}
-.vcard .ttl{font:800 12px/1 Mr;letter-spacing:.24em;color:#e07a72}
+.vcard .ttl{font:800 12px/1 Mr;letter-spacing:.24em;color:#a3302a}
 .vcard .nm{font:400 clamp(20px,3vw,30px)/1.1 Mi;text-transform:uppercase;margin-top:8px}
-.vcard .bt{display:flex;justify-content:space-between;align-items:flex-end;font-size:13px;color:var(--tx2)}
-.vcard .code{font:700 clamp(16px,2.4vw,22px)/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--tx);margin-top:6px}
+.vcard .bt{display:flex;justify-content:space-between;align-items:flex-end;font-size:13px;color:#6b7078}
+.vcard .code{font:700 clamp(16px,2.4vw,22px)/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#17191d;margin-top:6px}
 @media(max-width:860px){.vou{grid-template-columns:1fr;gap:36px}.vcard{transform:none}}
 </style>
 </head>
@@ -409,7 +409,7 @@ footer img{width:54px;height:54px;border-radius:50%}
   </div>
   <div class="rv">
    <div class="vcard" aria-hidden="true">
-    <div class="top"><img src="img/logo.png" alt="" width="104" height="104" loading="lazy"><span class="amt met">500 zł</span></div>
+    <div class="top"><img src="img/logo.png" alt="" width="104" height="104" loading="lazy"><span class="amt" style="color:#a3302a">500 zł</span></div>
     <div><div class="ttl">VOUCHER PREZENTOWY</div><div class="nm">Kosmetyka auta<br>w Clean-Luk</div></div>
     <div class="bt"><div>Kod vouchera<div class="code">CL-K4MX</div></div><div style="text-align:right">ul. Długa 98a, Zgierz<br>791 930 102</div></div>
    </div>

@@ -28,11 +28,11 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;h
 .logo span{display:block}
 .vc .vl{display:flex;align-items:center;gap:12px}
 .vc .vlg{width:clamp(48px,9vw,84px);height:clamp(48px,9vw,84px);border-radius:50%;flex:none}
-.own{margin:4px 0 8px}
-.own label{display:block;font-size:14px;color:var(--tx2);margin-bottom:6px}
-.ownr{display:flex;align-items:center;gap:8px}
-.ownr input{max-width:180px}
-.ownr span{color:var(--tx2)}
+.opt.own{cursor:text}
+.ownr{display:flex;align-items:center;gap:6px;margin-top:2px}
+.ownr input{width:100%;max-width:140px;border:0;border-bottom:1px solid var(--ln);border-radius:0;background:transparent;padding:2px 0;font-weight:650}
+.ownr input:focus{outline:0;border-bottom-color:var(--ac)}
+.ownr span{color:var(--tx2);font-size:14px}
 .logo small{display:block;font-size:10px;letter-spacing:.2em;color:var(--tx2);font-weight:500}
 .top nav{font-size:14px;color:var(--tx2)}
 h1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.03em;font-weight:750}
@@ -71,17 +71,17 @@ ul.why li b{color:var(--tx);font-weight:600}
 .err{color:var(--bad);font-size:13px;margin-top:8px;min-height:18px}
 
 /* bon */
-.vc{position:relative;aspect-ratio:1.414/1;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#0d0e10,#1b1d21);border:1px solid #6b2622;color:#f3f4f5;padding:7% 7%;display:flex;flex-direction:column;justify-content:space-between}
-.vc:before{content:"";position:absolute;inset:10px;border:1px solid rgba(163,48,42,.6);border-radius:8px;pointer-events:none}
+.vc{position:relative;aspect-ratio:1.414/1;border-radius:14px;overflow:hidden;background:#fff;border:1px solid #d9c9c7;color:#17191d;padding:7% 7%;display:flex;flex-direction:column;justify-content:space-between}
+.vc:before{content:"";position:absolute;inset:10px;border:1.5px solid #a3302a;border-radius:8px;pointer-events:none}
 .vc .vl{font-weight:800;letter-spacing:.22em;font-size:clamp(14px,2.4vw,20px)}
-.vc .vl small{display:block;font-size:.45em;letter-spacing:.25em;color:#a9aeb6;font-weight:500}
-.vc .vt{font-size:clamp(11px,1.6vw,13px);letter-spacing:.2em;color:#e07a72;text-transform:uppercase;font-weight:700}
+.vc .vl small{display:block;font-size:.45em;letter-spacing:.25em;color:#6b7078;font-weight:500}
+.vc .vt{font-size:clamp(11px,1.6vw,13px);letter-spacing:.2em;color:#a3302a;text-transform:uppercase;font-weight:700}
 .vc .vs{font-size:clamp(18px,3.4vw,30px);font-weight:750;letter-spacing:-.02em;line-height:1.1;margin-top:4px}
-.vc .vfor{font-size:clamp(12px,1.8vw,15px);color:#cdd1d7;margin-top:6px}
-.vc .vded{font-style:italic;font-size:clamp(11px,1.6vw,14px);color:#a9aeb6;margin-top:6px;max-width:80%}
-.vc .vb{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;font-size:clamp(10px,1.4vw,12px);color:#a9aeb6}
-.vc .vcode{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(16px,2.8vw,24px);color:#fff;letter-spacing:.12em;font-weight:700}
-.vc .vamt{position:absolute;right:7%;top:7%;text-align:right;font-weight:750;font-size:clamp(16px,3vw,26px);color:#e6e8eb}
+.vc .vfor{font-size:clamp(12px,1.8vw,15px);color:#3b3f45;margin-top:6px}
+.vc .vded{font-style:italic;font-size:clamp(11px,1.6vw,14px);color:#6b7078;margin-top:6px;max-width:80%}
+.vc .vb{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;font-size:clamp(10px,1.4vw,12px);color:#6b7078}
+.vc .vcode{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(16px,2.8vw,24px);color:#17191d;letter-spacing:.12em;font-weight:700}
+.vc .vamt{position:absolute;right:7%;top:7%;text-align:right;font-weight:750;font-size:clamp(16px,3vw,26px);color:#a3302a}
 
 /* panel */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
@@ -264,7 +264,7 @@ function viewKlient(){
   if(!STUDIO.uslugi.length)F.typ="kwota";
   const opts=F.typ==="usluga"
     ?STUDIO.uslugi.map(u=>`<button type="button" class="opt ${F.uid===u.id?"on":""}" data-u="${esc(u.id)}"><b>${esc(u.n)}</b><span>${esc(u.o)} · ${zl(u.c)}</span></button>`).join("")
-    :STUDIO.kwoty.map(k=>`<button type="button" class="opt ${F.kw===k?"on":""}" data-k="${k}"><b>${zl(k)}</b><span>na dowolne usługi</span></button>`).join("");
+    :STUDIO.kwoty.map(k=>`<button type="button" class="opt ${F.kw===k?"on":""}" data-k="${k}"><b>${zl(k)}</b><span>na dowolne usługi</span></button>`).join("")+`<label class="opt own ${STUDIO.kwoty.includes(F.kw)?"":"on"}" for="kwi"><b>Własna kwota</b><span class="ownr"><input id="kwi" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="np. 350" value="${STUDIO.kwoty.includes(F.kw)?"":F.kw}"><span>zł</span></span></label>`;
   const tabs=STUDIO.uslugi.length&&STUDIO.kwoty.length?`<div class="tabs"><button type="button" data-t="usluga" class="${F.typ==="usluga"?"on":""}">Usługa</button><button type="button" data-t="kwota" class="${F.typ==="kwota"?"on":""}">Kwota</button></div>`:"";
   return `<section class="wrap hero">
     <h1>Bon podarunkowy<br>${esc(STUDIO.nazwa)}</h1>
@@ -274,7 +274,7 @@ function viewKlient(){
     <form class="box" id="f" novalidate>
       <div class="step">Krok 1</div><h2>Co ma być na bonie</h2>
       ${tabs}
-      <div class="opts" id="opts">${opts}</div>${F.typ==="kwota"?`<div class="own"><label for="kwi">Albo wpisz własną kwotę</label><div class="ownr"><input id="kwi" type="number" inputmode="numeric" min="50" max="5000" step="10" placeholder="np. 350" value="${STUDIO.kwoty.includes(F.kw)?"":F.kw}"><span>zł</span></div></div>`:""}
+      <div class="opts" id="opts">${opts}</div>
       <label for="dla">Imię osoby, która dostanie bon</label>
       <input id="dla" maxlength="40" value="${esc(F.dla)}" placeholder="np. Tomek">
       <label for="ded">Dedykacja (opcjonalnie, do 90 znaków)</label>
@@ -310,10 +310,11 @@ function bindKlient(){
     const t=e.target.closest("[data-t]"),u=e.target.closest("[data-u]"),k=e.target.closest("[data-k]");
     if(t){keep();F.typ=t.dataset.t;render();return}
     if(u){F.uid=u.dataset.u;document.querySelectorAll("[data-u]").forEach(b=>b.classList.toggle("on",b===u));upd()}
-    if(k){F.kw=+k.dataset.k;document.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("on",b===k));const i=$("#kwi");if(i)i.value="";upd()}
+    if(k){F.kw=+k.dataset.k;document.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("on",b===k));const i=$("#kwi");if(i){i.value="";i.closest(".own").classList.remove("on")}upd()}
   });
   $("#dla").oninput=$("#ded").oninput=()=>{keep();upd()};
-  const kwi=$("#kwi"); if(kwi) kwi.oninput=()=>{const v=Math.round(+kwi.value||0); if(v>0){F.kw=v;document.querySelectorAll("[data-k]").forEach(b=>b.classList.remove("on"));upd()}};
+  const kwi=$("#kwi"); if(kwi){ kwi.oninput=()=>{kwi.value=kwi.value.replace(/[^0-9]/g,""); const v=+kwi.value||0; if(v>0){F.kw=v;document.querySelectorAll("[data-k]").forEach(b=>b.classList.remove("on"));kwi.closest(".own").classList.add("on");upd()}};
+    kwi.onfocus=()=>{ if(kwi.value) return; document.querySelectorAll("[data-k]").forEach(b=>b.classList.remove("on"));kwi.closest(".own").classList.add("on"); }; }
   $("#f").onsubmit=async e=>{
     e.preventDefault();keep();
     const kup=$("#kup").value.trim(),mail=$("#mail").value.trim();
