@@ -48,11 +48,12 @@ h2{font-size:32px;margin:0 0 6px}
 .more{color:var(--te);font-weight:700;white-space:nowrap}
 .more:hover{color:var(--or)}
 /* hero */
-.hero{display:grid;grid-template-columns:2.6fr 1fr;gap:18px;padding-top:22px}
-.slider{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:961/519;background:#111}
+.hero{padding-top:22px}
+.slider{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:2.35/1;background:#111}
+@media (max-width:640px){.slider{aspect-ratio:961/519}}
 .slider a{position:absolute;inset:0;opacity:0;transition:opacity .6s}
 .slider a.on{opacity:1}
-.slider img{width:100%;height:100%;object-fit:cover}
+.slider img{width:100%;height:100%;object-fit:cover;object-position:center 6%}
 .dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px;z-index:2}
 .dots button{width:34px;height:5px;border:0;border-radius:3px;background:rgba(255,255,255,.5);padding:0}
 .dots button.on{background:var(--or)}
@@ -116,6 +117,11 @@ h2{font-size:32px;margin:0 0 6px}
 .srvbox .pl b{display:block;font-size:24px;color:#fff}
 .srvbox ul{margin:0 0 20px;padding-left:20px}
 .srvbox li{margin:4px 0}
+.srvbox .cols2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:10px}
+.srvbox .cols2 b{display:block;margin-bottom:4px}
+.srvbox .cols2 ul{margin:0}
+.srvbox .auth{opacity:.9;font-size:15px;margin:0 0 18px}
+@media (max-width:640px){.srvbox .cols2{grid-template-columns:1fr}}
 .srvbox .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .srvbox .tel{font-weight:700;font-size:20px}
 /* cheaper band */
@@ -232,7 +238,6 @@ footer .cp{border-top:1px solid #363c40;margin-top:28px;padding-top:16px;font-si
 </style>
 </head>
 <body>
-<div class="demo">Makieta strony głównej i kategorii przygotowana dla Viktoria S.C. Zdjęcia, produkty, ceny i informacje pochodzą z viktoria.info.pl (13.12.2026). Formularze niczego nie wysyłają.</div>
 <div class="top"><div class="wrap"><a href="tel:+48607100901">(+48) 607 100 901</a><a class="hide" href="mailto:biuro@viktoria.info.pl">biuro@viktoria.info.pl</a><span class="sp"></span><span class="hide">Serwis: <b><a href="tel:+48661960254">661 960 254</a></b></span><a href="#" data-soon>Moje konto</a></div></div>
 <header class="hdr"><div class="wrap">
   <a class="logo" href="#"><img src="img/logo.webp" alt="Viktoria, dla spawalnictwa" width="821" height="172"></a>
@@ -252,10 +257,6 @@ footer .cp{border-top:1px solid #363c40;margin-top:28px;padding-top:16px;font-si
       <a href="#" data-soon><img src="img/hero-stoly.webp" alt="Stoły spawalnicze" loading="lazy"></a>
       <button class="arr l" aria-label="Poprzedni">&#8249;</button><button class="arr r" aria-label="Następny">&#8250;</button>
       <div class="dots"></div>
-    </div>
-    <div class="side">
-      <div class="tile t"><h3>Przegląd spawarki</h3><p>Pomiary od 200 zł netto, walidacja od 350 zł netto. Na czas serwisu sprzęt zastępczy.</p><a class="btn w" href="#serwis">Umów przegląd</a></div>
-      <div class="tile o"><h3>Znalazłeś taniej?</h3><p>Wyślij link do oferty innego sklepu. Odpowiemy z naszą ceną.</p><a class="btn w" href="#taniej">Wyślij link</a></div>
     </div>
   </div>
   <div class="trust">
@@ -297,7 +298,9 @@ footer .cp{border-top:1px solid #363c40;margin-top:28px;padding-top:16px;font-si
       <h2>Serwis i walidacja spawarek</h2>
       <p>Przegląd okresowy wg PN-EN 60974-4 trzeba robić nie rzadziej niż co 12 miesięcy. Walidacja wg EN 50504 z protokołem i naklejką na urządzeniu.</p>
       <div class="pl"><div>Pomiary<b>od 200 zł</b>netto</div><div>Walidacja<b>od 350 zł</b>netto</div></div>
-      <ul><li>Sprzęt zastępczy na czas serwisu</li><li>Naprawy gwarancyjne i pogwarancyjne</li><li>Uruchomienie nowego urządzenia ze szkoleniem</li><li>Dzierżawa urządzeń</li></ul>
+      <div class="cols2"><div><b>Co zyskujesz</b><ul><li>Pamiętamy o terminach przeglądów</li><li>Paszport urządzenia z wpisami po każdym przeglądzie</li><li>Sprzęt zastępczy na czas serwisu</li><li>Naprawy gwarancyjne i pogwarancyjne</li><li>Uruchomienie nowego urządzenia ze szkoleniem</li><li>Dzierżawa urządzeń</li></ul></div>
+      <div><b>Serwisujemy</b><ul><li>Urządzenia spawalnicze</li><li>Przecinarki plazmowe</li><li>Uchwyty i osprzęt spawalniczy</li><li>Osprzęt gazowy</li><li>Narzędzia elektryczne i pneumatyczne</li><li>Prostowniki samochodowe i trakcyjne</li></ul></div></div>
+      <p class="auth">Autoryzacja producentów: Kemppi, Esab-Ozas, Hypertherm, Tiger, Aspa.</p>
       <div class="row"><a class="btn or" href="#" id="srvbtn">Umów przegląd</a><a class="tel" href="tel:+48661960254">661 960 254</a></div>
     </div>
   </div>
