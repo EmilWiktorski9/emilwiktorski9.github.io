@@ -575,7 +575,7 @@ function renderPV(){
   <div class="act"><button class="buy" data-buy="${p.id}" ${p.stock?"":"disabled"}>${p.stock?"Do koszyka":"Powiadom o dostawie"}</button><button class="cheaper" data-ch="${p.id}">Znalazłeś taniej?</button></div>
   <ul class="fact"><li>Dostawa kurierem na terenie całej Polski</li><li>Autoryzowany serwis: <a href="tel:+48661960254">661 960 254</a></li><li>Pytania o produkt: <a href="tel:+48607100901">607 100 901</a></li></ul></div></div>
   ${tabs.length?`<div class="tabs">${tabs.map(([k,l])=>`<button data-tab="${k}" class="${k===PT?"on":""}">${l}</button>`).join("")}</div>`:""}
-  <div class="tp">${none}${body}${known?`<p class="note" style="margin-top:24px">Opis i zdjęcia pochodzą z obecnej karty produktu na viktoria.info.pl.</p>`:""}</div>`;
+  <div class="tp">${none}${body}${known?`<p class="note" style="margin-top:24px">${none?"Dane i zdjęcia":"Opis i zdjęcia"} pochodzą z obecnej karty produktu na viktoria.info.pl.</p>`:""}</div>`;
 }
 function route(){
   if(location.hash.startsWith("#p/")){PI=0;PT="d";$("#home").hidden=true;$("#cat").hidden=true;$("#pvw").hidden=false;$("#navbhp").classList.remove("on");renderPV();window.scrollTo(0,0);return}
