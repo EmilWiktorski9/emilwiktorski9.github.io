@@ -482,6 +482,35 @@ header:before{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));he
 .sh{margin-bottom:22px}
 .sh h2{margin-bottom:0}
 @media (max-width:980px){.gg,.gsum-in{grid-template-columns:1fr}}
+
+/* karty biletow */
+.tc-wrap{position:relative}
+.tcards{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:none}
+.tcards::-webkit-scrollbar{display:none}
+.tcard{flex:0 0 calc((100% - 48px)/4);scroll-snap-align:start;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 2px 14px rgba(40,20,10,.08);display:flex;flex-direction:column}
+.ti{position:relative;aspect-ratio:16/10;overflow:hidden;background:#e8dfd2}
+.ti img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tcard:hover .ti img{transform:scale(1.05)}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:28px;fill:#fff}
+.tb{padding:4px 18px 18px;text-align:center;display:flex;flex-direction:column;flex:1}
+.tp{color:var(--red);line-height:1;margin:2px 0 6px}
+.tp b{font-family:Fd,sans-serif;font-weight:700;font-size:52px;letter-spacing:-.02em}
+.tp small{font-weight:700;font-size:15px;margin-left:2px}
+.tp i{font-style:normal;font-weight:700;font-size:16px}
+.tb h3{font-size:21px;color:var(--ink);margin-bottom:4px}
+.td{font-size:14px;color:var(--mut);line-height:1.4;min-height:40px;margin-bottom:14px}
+.tb .btn{margin-top:auto;width:100%;height:48px}
+.tfree{pointer-events:none;opacity:.7}
+.tc-nav{position:absolute;top:34%;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.15);display:grid;place-items:center;cursor:pointer}
+.tc-nav svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tc-nav.prev{left:-14px}.tc-nav.next{right:-14px}
+.tc-nav:disabled{opacity:0;pointer-events:none}
+.brow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+#buy .gift{margin-top:12px}
+#buy .tot{margin:14px 0}
+@media (max-width:1100px){.tcard{flex-basis:calc((100% - 32px)/3)}}
+@media (max-width:760px){.tcard{flex-basis:calc((100% - 16px)/2)}}
+@media (max-width:520px){.tcard{flex-basis:78%}.tc-nav{display:none}.tp b{font-size:44px}}
 </style>
 </head>
 <body>
@@ -537,20 +566,10 @@ header:before{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));he
 <section class="sec tks" id="bilety">
   <div class="wrap">
     <div class="sh"><div><h2>Kup bilet online</h2></div><div class="pay" aria-label="Metody płatności"><span>BLIK</span><span>Przelewy24</span><span>Karta</span></div></div>
-    <div class="book">
-      <div class="book-l">
-        <div id="tickets" class="tgrid"></div>
-        <div class="hint" id="hint" role="status"><span id="hintTx"></span><button type="button" id="hintBtn">Zamień</button></div>
-      </div>
-      <aside class="book-r sum" aria-live="polite">
-        <p class="lbl">Twoje zamówienie</p>
-        <ul id="sumList"><li class="empty">Dodaj bilety.</li></ul>
-        <label class="gift"><input type="checkbox" id="gift"><span><b>Na prezent</b><small>Bilet jako zaproszenie w PDF, z imieniem i życzeniami</small></span></label>
-        <div class="giftf" id="giftF"><input class="inp" id="giftName" placeholder="Dla kogo, np. Babcia Ania" autocomplete="off"><input class="inp" id="giftMsg" placeholder="Życzenia (opcjonalnie)" autocomplete="off"></div>
-        <div class="tot"><span>Razem</span><b id="sumTot">0 zł</b></div>
-        <button class="btn" id="payBtn" disabled>Przejdź do płatności</button>
-        <p class="note">Ważność biletu ustala park, np. 12 miesięcy od zakupu (w demo przykład).</p>
-      </aside>
+    <div class="tc-wrap">
+      <button type="button" class="tc-nav prev" id="tcPrev" aria-label="Poprzednie bilety"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="tcards" id="tcards"></div>
+      <button type="button" class="tc-nav next" id="tcNext" aria-label="Następne bilety"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
 
     <div class="news" aria-label="Wydarzenia">
@@ -755,6 +774,19 @@ header:before{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));he
 
 <div class="mbar"><a class="btn" href="#bilety">Kup bilet</a><a class="btn ghost" href="#grupy">Grupa</a></div>
 
+<div class="modal" id="buy" role="dialog" aria-modal="true" aria-labelledby="bT">
+  <div class="box">
+    <h3 id="bT"></h3>
+    <p class="muted" id="bD"></p>
+    <div class="brow"><span>Liczba biletów</span><div class="qty"><button type="button" id="bMinus" aria-label="Mniej">−</button><output id="bQ">1</output><button type="button" id="bPlus" aria-label="Więcej">+</button></div></div>
+    <div class="brow"><span>Parking, samochód, 5 zł</span><div class="qty"><button type="button" id="pMinus" aria-label="Mniej parkingu">−</button><output id="pQ">0</output><button type="button" id="pPlus" aria-label="Więcej parkingu">+</button></div></div>
+    <label class="gift"><input type="checkbox" id="gift"><span><b>Na prezent</b><small>Bilet jako zaproszenie w PDF, z imieniem i życzeniami</small></span></label>
+    <div class="giftf" id="giftF"><input class="inp" id="giftName" placeholder="Dla kogo, np. Babcia Ania" autocomplete="off"><input class="inp" id="giftMsg" placeholder="Życzenia (opcjonalnie)" autocomplete="off"></div>
+    <div class="tot"><span>Razem</span><b id="bTot">0 zł</b></div>
+    <button class="btn" style="width:100%" id="bPay">Przejdź do płatności</button>
+    <button type="button" class="btn ghost" style="width:100%;margin-top:8px" id="bClose">Anuluj</button>
+  </div>
+</div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT">
   <div class="box">
     <h3 id="mT">Tak będzie wyglądać płatność</h3>
@@ -851,65 +883,60 @@ function showQ(){
 }
 showQ();
 
-/* bilety */
+/* bilety: karty jak w duzych parkach, zakup w oknie */
+var IMG='https://minieuroland.pl/wp-content/uploads/';
 var T=[
- {id:'n',name:'Normalny',desc:'Dorośli',price:69,g:'Bilety'},
- {id:'u',name:'Ulgowy',desc:'Dzieci do 14 lat, seniorzy, renciści, osoby z orzeczeniem',price:64,g:'Bilety'},
- {id:'d',name:'Dziecko do 3 lat',desc:'Wstęp bezpłatny',price:0,g:'Bilety'},
- {id:'r2',name:'Rodzinny 2+2',desc:'2 dorosłych i 2 dzieci do 14 lat',price:250,g:'Rodzinne'},
- {id:'r3',name:'Rodzinny 2+3',desc:'2 dorosłych i 3 dzieci do 14 lat',price:300,g:'Rodzinne'},
- {id:'r4',name:'Rodzinny 2+4',desc:'2 dorosłych i 4 dzieci do 14 lat',price:350,g:'Rodzinne'},
- {id:'p',name:'Parking',desc:'Samochód osobowy, cały dzień',price:5,g:'Dodatki'}
+ {id:'n',name:'Bilet normalny',desc:'Dorośli',price:69,img:IMG+'2020/10/%C5%82uk-triumflany-aktualno%C5%9Bci-k%C5%82odzko-1024x768.jpeg'},
+ {id:'u',name:'Bilet ulgowy',desc:'Dzieci do 14 lat, seniorzy, renciści, osoby z orzeczeniem',price:64,img:IMG+'2024/02/20230623_132841-1024x768.jpg'},
+ {id:'r2',name:'Rodzinny 2+2',desc:'2 dorosłych i 2 dzieci do 14 lat',price:250,img:IMG+'2020/06/serce-Minieuroland-Festiwal-Kwiat%C3%B3w-2020-1024x768.jpg'},
+ {id:'r3',name:'Rodzinny 2+3',desc:'2 dorosłych i 3 dzieci do 14 lat',price:300,img:IMG+'2024/02/20230430_180603-1024x768.jpg'},
+ {id:'r4',name:'Rodzinny 2+4',desc:'2 dorosłych i 4 dzieci do 14 lat',price:350,img:IMG+'2020/10/statua-wolno%C5%9Bci-minieuroland-k%C5%82odzko-1024x768.jpeg'},
+ {id:'g',name:'Bilet na prezent',desc:'Zaproszenie w PDF z imieniem i życzeniami',price:69,from:true,gift:true,img:IMG+'2020/10/pergola-japo%C5%84ska-minieuroland-1024x768.jpeg'},
+ {id:'d',name:'Dzieci do 3 lat',desc:'Wstęp bezpłatny, bez biletu',price:0,free:true,img:IMG+'2024/02/20231003-_DSC6061-Enhanced-NR-1024x683.jpg'}
 ];
-var q={};T.forEach(function(t){q[t.id]=0});
-var box=$('#tickets'),lastG='';
+var wave='<svg class="wave" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C90 0 170 40 260 24S360 6 400 14V40H0z"/></svg>';
+var tc=$('#tcards');
 T.forEach(function(t){
-  if(t.g!==lastG&&t.g!=='Bilety'){var h=document.createElement('p');h.className='group-h';h.textContent=t.g;box.appendChild(h)}
-  lastG=t.g;
-  var r=document.createElement('div');r.className='ticket';
-  r.innerHTML='<div class="t"><b>'+t.name+'</b><span>'+t.desc+'</span></div><div class="p">'+(t.price?zl(t.price):'0 zł')+'</div><div class="qty"><button type="button" aria-label="Mniej: '+t.name+'">−</button><output id="q_'+t.id+'">0</output><button type="button" aria-label="Więcej: '+t.name+'">+</button></div>';
-  var bs=r.querySelectorAll('button');
-  bs[0].addEventListener('click',function(){if(q[t.id]>0){q[t.id]--;upd()}});
-  bs[1].addEventListener('click',function(){if(q[t.id]<20){q[t.id]++;upd()}});
-  box.appendChild(r);
+  var c=document.createElement('article');c.className='tcard';
+  c.innerHTML='<div class="ti"><img loading="lazy" src="'+t.img+'" alt="">'+wave+'</div><div class="tb"><p class="tp">'+(t.free?'<b>0</b><small>zł</small>':(t.from?'<i>od</i> ':'')+'<b>'+t.price+'</b><small>zł</small>')+'</p><h3>'+t.name+'</h3><p class="td">'+t.desc+'</p>'+(t.free?'<span class="btn ghost tfree">Wstęp wolny</span>':'<button type="button" class="btn">Kup teraz</button>')+'</div>';
+  if(!t.free)c.querySelector('button').addEventListener('click',function(){openBuy(t)});
+  tc.appendChild(c);
 });
+function step(d){tc.scrollBy({left:d*(tc.querySelector('.tcard').offsetWidth+16),behavior:'smooth'})}
+$('#tcPrev').addEventListener('click',function(){step(-1)});$('#tcNext').addEventListener('click',function(){step(1)});
+function navs(){$('#tcPrev').disabled=tc.scrollLeft<5;$('#tcNext').disabled=tc.scrollLeft+tc.clientWidth>tc.scrollWidth-5}
+tc.addEventListener('scroll',navs,{passive:true});window.addEventListener('resize',navs);navs();
 
-var now=new Date();now.setHours(0,0,0,0);
-function fdate(d){return DN[d.getDay()].replace('.','')+', '+d.getDate()+' '+MN[d.getMonth()]}
-
-var fam=null;
-function upd(){
-  T.forEach(function(t){$('#q_'+t.id).textContent=q[t.id]});
-  var list=$('#sumList'),tot=0,items=0;list.innerHTML='';
-  T.forEach(function(t){if(q[t.id]){tot+=q[t.id]*t.price;items+=q[t.id];var li=document.createElement('li');li.innerHTML='<span>'+q[t.id]+' × '+t.name+'</span><span>'+zl(q[t.id]*t.price)+'</span>';list.appendChild(li)}});
-  if(!items){list.innerHTML='<li class="empty">Dodaj bilety.</li>'}
-  $('#sumTot').textContent=zl(tot);
-  var tickets=items-q.p;
-  $('#payBtn').disabled=!(tickets>0);
-  /* podpowiedz: bilet rodzinny */
-  fam=null;var h=$('#hint');
-  var k=q.u;
-  if(q.n===2&&k>=2&&k<=4){
-    var id='r'+k,price=T.filter(function(t){return t.id===id})[0].price,old=2*69+k*64;
-    if(old>price){fam={id:id,k:k};$('#hintTx').textContent='Jeśli ulgowe to dzieci do 14 lat, bilet rodzinny 2+'+k+' wyjdzie taniej o '+zl(old-price)+'.';h.classList.add('on');return}
-  }
-  h.classList.remove('on');
+var cur=null,bq=1,pq=0;
+function bUpd(){
+  $('#bQ').textContent=bq;$('#pQ').textContent=pq;
+  $('#bTot').textContent=zl(bq*cur.price+pq*5);
 }
-$('#hintBtn').addEventListener('click',function(){if(!fam)return;q.n=0;q.u=0;q[fam.id]=1;upd();toast('Zamieniono na bilet rodzinny.')});
-
-$('#payBtn').addEventListener('click',function(){
-  var s='',tot=0;T.forEach(function(t){if(q[t.id]){tot+=q[t.id]*t.price;s+=q[t.id]+' × '+t.name+', '}});
-  var g=$('#gift').checked,gn=$('#giftName').value.trim();
-  $('#mSum').innerHTML='<p style="font-size:16px">'+s.slice(0,-2)+'<br>Razem <b>'+zl(tot)+'</b>'+(g?'<br>Na prezent'+(gn?' dla: <b>'+gn.replace(/[<>&"]/g,'')+'</b>':'')+', zaproszenie w PDF':'')+'</p>';
+function openBuy(t){
+  cur=t;bq=1;pq=0;$('#bT').textContent=t.name;$('#bD').textContent=t.gift?'Wybierz liczbę zaproszeń. Cena jak bilet normalny (w demo przykład).':t.desc;
+  $('#gift').checked=!!t.gift;$('#giftF').classList.toggle('on',!!t.gift);
+  bUpd();$('#buy').classList.add('on');$('#bPay').focus();
+}
+$('#bMinus').addEventListener('click',function(){if(bq>1){bq--;bUpd()}});
+$('#bPlus').addEventListener('click',function(){if(bq<20){bq++;bUpd()}});
+$('#pMinus').addEventListener('click',function(){if(pq>0){pq--;bUpd()}});
+$('#pPlus').addEventListener('click',function(){if(pq<5){pq++;bUpd()}});
+$('#gift').addEventListener('change',function(){$('#giftF').classList.toggle('on',this.checked)});
+function closeB(){$('#buy').classList.remove('on')}
+$('#bClose').addEventListener('click',closeB);
+$('#buy').addEventListener('click',function(e){if(e.target.id==='buy')closeB()});
+$('#bPay').addEventListener('click',function(){
+  var g=$('#gift').checked,gn=$('#giftName').value.trim().replace(/[<>&"]/g,'');
+  $('#mSum').innerHTML='<p style="font-size:16px">'+bq+' × '+cur.name+(pq?', '+pq+' × parking':'')+'<br>Razem <b>'+zl(bq*cur.price+pq*5)+'</b>'+(g?'<br>Na prezent'+(gn?' dla: <b>'+gn+'</b>':'')+', zaproszenie w PDF':'')+'</p>';
   $('#qrDay').textContent=g?'Zaproszenie do Minieurolandu':'Bilet otwarty';
-  $('#modal').classList.add('on');$('#mClose').focus();
+  closeB();$('#modal').classList.add('on');$('#mClose').focus();
 });
 function closeM(){$('#modal').classList.remove('on')}
 $('#mClose').addEventListener('click',closeM);
 $('#modal').addEventListener('click',function(e){if(e.target.id==='modal')closeM()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM()});
-$('#gift').addEventListener('change',function(){$('#giftF').classList.toggle('on',this.checked)});
-upd();
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeM();closeB()}});
+var now=new Date();now.setHours(0,0,0,0);
+function fdate(d){return DN[d.getDay()].replace('.','')+', '+d.getDate()+' '+MN[d.getMonth()]}
 
 /* kalendarz grup: dostepnosc przykladowa, stala dla danego dnia */
 function avail(d){
