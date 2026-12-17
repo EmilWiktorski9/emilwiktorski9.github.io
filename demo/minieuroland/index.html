@@ -526,6 +526,33 @@ header:before{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));he
 .gcard span{display:block;font-size:14px;opacity:.9;margin-top:4px}
 @media (max-width:900px){.gd{grid-template-columns:1fr 1fr;grid-template-rows:auto;height:auto}.gcard{height:200px}.gcard.big{grid-column:1/3;grid-row:auto;height:260px}.gcard:nth-child(4){grid-column:auto}}
 @media (max-width:520px){.gd{grid-template-columns:1fr}.gcard.big{grid-column:auto}}
+
+/* koszyk */
+.cart-bg{position:fixed;inset:0;background:rgba(20,12,10,.45);z-index:85;opacity:0;pointer-events:none;transition:opacity .25s}
+.cart-bg.on{opacity:1;pointer-events:auto}
+.cart{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);background:#fff;z-index:86;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s ease;box-shadow:-10px 0 40px rgba(0,0,0,.15)}
+.cart.on{transform:none}
+.cart-h{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.cart-h h3{font-size:24px}
+.cart-x{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;line-height:1;cursor:pointer}
+.cart-b{flex:1;overflow:auto;padding:8px 20px 12px}
+.cl{list-style:none}
+.cl li{display:grid;grid-template-columns:1fr auto 70px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.cl li.empty{display:block;color:var(--mut);border:0}
+.cl li b{display:block;font-size:15px}
+.cl li span{font-size:12.5px;color:var(--mut)}
+.cl .ls{text-align:right;font-size:15px}
+.cl .qty button{width:30px;height:30px;font-size:16px}
+.cadd-h{font-size:13px;font-weight:700;margin:14px 0 6px}
+.cadd{list-style:none;display:flex;flex-direction:column;gap:6px}
+.cadd li{display:grid;grid-template-columns:1fr auto 32px;gap:10px;align-items:center;padding:6px 6px 6px 12px;border:1px solid var(--line);border-radius:12px;font-size:14px}
+.cadd li b{font-size:14px;color:var(--red)}
+.cadd button{width:32px;height:32px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.cart .gift{margin-top:12px}
+.cart-f{padding:12px 20px 16px;border-top:1px solid var(--line);background:#fbf8f3}
+.cart-f .tot{margin:0 0 10px}
+.btn.hb{position:relative}
+.btn.hb.has:after{content:attr(data-n);position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#ffd98a;color:#1d1714;font-size:12px;font-weight:800;display:grid;place-items:center;padding:0 5px}
 </style>
 </head>
 <body>
@@ -803,19 +830,21 @@ header:before{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));he
 
 <div class="mbar"><a class="btn" href="#bilety">Kup bilet</a><a class="btn ghost" href="#grupy">Grupa</a></div>
 
-<div class="modal" id="buy" role="dialog" aria-modal="true" aria-labelledby="bT">
-  <div class="box">
-    <h3 id="bT"></h3>
-    <p class="muted" id="bD"></p>
-    <div class="brow"><span>Liczba biletów</span><div class="qty"><button type="button" id="bMinus" aria-label="Mniej">−</button><output id="bQ">1</output><button type="button" id="bPlus" aria-label="Więcej">+</button></div></div>
-    <div class="brow"><span>Parking, samochód, 5 zł</span><div class="qty"><button type="button" id="pMinus" aria-label="Mniej parkingu">−</button><output id="pQ">0</output><button type="button" id="pPlus" aria-label="Więcej parkingu">+</button></div></div>
-    <label class="gift"><input type="checkbox" id="gift"><span><b>Na prezent</b><small>Bilet jako zaproszenie w PDF, z imieniem i życzeniami</small></span></label>
+<div class="cart-bg" id="cartBg"></div>
+<aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cT">
+  <div class="cart-h"><h3 id="cT">Koszyk</h3><button type="button" class="cart-x" id="cClose" aria-label="Zamknij koszyk">×</button></div>
+  <div class="cart-b">
+    <ul class="cl" id="cList"></ul>
+    <p class="cadd-h">Dodaj do zamówienia</p>
+    <ul class="cadd" id="cAdd"></ul>
+    <label class="gift"><input type="checkbox" id="gift"><span><b>Na prezent</b><small>Zaproszenie w PDF z imieniem i życzeniami</small></span></label>
     <div class="giftf" id="giftF"><input class="inp" id="giftName" placeholder="Dla kogo, np. Babcia Ania" autocomplete="off"><input class="inp" id="giftMsg" placeholder="Życzenia (opcjonalnie)" autocomplete="off"></div>
-    <div class="tot"><span>Razem</span><b id="bTot">0 zł</b></div>
-    <button class="btn" style="width:100%" id="bPay">Przejdź do płatności</button>
-    <button type="button" class="btn ghost" style="width:100%;margin-top:8px" id="bClose">Anuluj</button>
   </div>
-</div>
+  <div class="cart-f">
+    <div class="tot"><span>Razem</span><b id="cTot">0 zł</b></div>
+    <button class="btn" style="width:100%" id="cPay" disabled>Przejdź do płatności</button>
+  </div>
+</aside>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT">
   <div class="box">
     <h3 id="mT">Tak będzie wyglądać płatność</h3>
@@ -936,30 +965,45 @@ $('#tcPrev').addEventListener('click',function(){step(-1)});$('#tcNext').addEven
 function navs(){$('#tcPrev').disabled=tc.scrollLeft<5;$('#tcNext').disabled=tc.scrollLeft+tc.clientWidth>tc.scrollWidth-5}
 tc.addEventListener('scroll',navs,{passive:true});window.addEventListener('resize',navs);navs();
 
-var cur=null,bq=1,pq=0;
-function bUpd(){
-  $('#bQ').textContent=bq;$('#pQ').textContent=pq;
-  $('#bTot').textContent=zl(bq*cur.price+pq*5);
+/* koszyk boczny */
+var P={id:'p',name:'Parking, samochód',price:5};
+var ALL=T.filter(function(t){return !t.free}).concat([P]);
+var cart={};
+function byId(id){return ALL.filter(function(t){return t.id===id})[0]}
+function cRender(){
+  var l=$('#cList'),a=$('#cAdd'),tot=0,n=0;l.innerHTML='';a.innerHTML='';
+  ALL.forEach(function(t){
+    var q=cart[t.id]||0;
+    if(q){tot+=q*t.price;n+=q;
+      var li=document.createElement('li');
+      li.innerHTML='<div><b>'+t.name+'</b><span>'+zl(t.price)+' / szt.</span></div><div class="qty"><button type="button" aria-label="Mniej">−</button><output>'+q+'</output><button type="button" aria-label="Więcej">+</button></div><b class="ls">'+zl(q*t.price)+'</b>';
+      var b=li.querySelectorAll('button');b[0].onclick=function(){cart[t.id]--;cRender()};b[1].onclick=function(){if(cart[t.id]<20)cart[t.id]++;cRender()};
+      l.appendChild(li);
+    }else{
+      var ai=document.createElement('li');
+      ai.innerHTML='<span>'+t.name+'</span><b>'+zl(t.price)+'</b><button type="button" aria-label="Dodaj: '+t.name+'">+</button>';
+      ai.querySelector('button').onclick=function(){cart[t.id]=1;cRender()};
+      a.appendChild(ai);
+    }
+  });
+  if(!n)l.innerHTML='<li class="empty">Koszyk jest pusty.</li>';
+  $('#cTot').textContent=zl(tot);$('#cPay').disabled=!(n-(cart.p||0)>0);
+  var hb=document.querySelector('.btn.hb');hb.setAttribute('data-n',n||'');hb.classList.toggle('has',n>0);
 }
-function openBuy(t){
-  cur=t;bq=1;pq=0;$('#bT').textContent=t.name;$('#bD').textContent=t.gift?'Wybierz liczbę zaproszeń. Cena jak bilet normalny (w demo przykład).':t.desc;
-  $('#gift').checked=!!t.gift;$('#giftF').classList.toggle('on',!!t.gift);
-  bUpd();$('#buy').classList.add('on');$('#bPay').focus();
-}
-$('#bMinus').addEventListener('click',function(){if(bq>1){bq--;bUpd()}});
-$('#bPlus').addEventListener('click',function(){if(bq<20){bq++;bUpd()}});
-$('#pMinus').addEventListener('click',function(){if(pq>0){pq--;bUpd()}});
-$('#pPlus').addEventListener('click',function(){if(pq<5){pq++;bUpd()}});
+function openCart(){$('#cart').classList.add('on');$('#cartBg').classList.add('on');document.body.style.overflow='hidden'}
+function closeB(){$('#cart').classList.remove('on');$('#cartBg').classList.remove('on');document.body.style.overflow=''}
+function openBuy(t){cart[t.id]=(cart[t.id]||0)+1;if(t.gift){$('#gift').checked=true;$('#giftF').classList.add('on')}cRender();openCart()}
+$('#cClose').addEventListener('click',closeB);$('#cartBg').addEventListener('click',closeB);
 $('#gift').addEventListener('change',function(){$('#giftF').classList.toggle('on',this.checked)});
-function closeB(){$('#buy').classList.remove('on')}
-$('#bClose').addEventListener('click',closeB);
-$('#buy').addEventListener('click',function(e){if(e.target.id==='buy')closeB()});
-$('#bPay').addEventListener('click',function(){
-  var g=$('#gift').checked,gn=$('#giftName').value.trim().replace(/[<>&"]/g,'');
-  $('#mSum').innerHTML='<p style="font-size:16px">'+bq+' × '+cur.name+(pq?', '+pq+' × parking':'')+'<br>Razem <b>'+zl(bq*cur.price+pq*5)+'</b>'+(g?'<br>Na prezent'+(gn?' dla: <b>'+gn+'</b>':'')+', zaproszenie w PDF':'')+'</p>';
+$('#cPay').addEventListener('click',function(){
+  var g=$('#gift').checked,gn=$('#giftName').value.trim().replace(/[<>&"]/g,''),txt=[],tot=0;
+  ALL.forEach(function(t){var q=cart[t.id]||0;if(q){txt.push(q+' × '+t.name);tot+=q*t.price}});
+  $('#mSum').innerHTML='<p style="font-size:16px">'+txt.join(', ')+'<br>Razem <b>'+zl(tot)+'</b>'+(g?'<br>Na prezent'+(gn?' dla: <b>'+gn+'</b>':'')+', zaproszenie w PDF':'')+'</p>';
   $('#qrDay').textContent=g?'Zaproszenie do Minieurolandu':'Bilet otwarty';
   closeB();$('#modal').classList.add('on');$('#mClose').focus();
 });
+cRender();
+document.querySelector('.btn.hb').addEventListener('click',function(e){if(Object.keys(cart).some(function(k){return cart[k]})){e.preventDefault();openCart()}});
 function closeM(){$('#modal').classList.remove('on')}
 $('#mClose').addEventListener('click',closeM);
 $('#modal').addEventListener('click',function(e){if(e.target.id==='modal')closeM()});
