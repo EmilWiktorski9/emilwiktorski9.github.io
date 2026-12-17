@@ -596,6 +596,28 @@ header:before{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));he
 .news-dots button.on:after{animation:fillbar 6s linear forwards}
 @keyframes fillbar{from{width:0}to{width:100%}}
 .news-track .nb,.news-track .nb2{border-radius:20px;overflow:hidden}
+
+/* galeria */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:180px;gap:10px}
+.gi{border:0;padding:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:#e8dfd2}
+.gi:first-child{grid-column:span 2;grid-row:span 2}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gi:hover img{transform:scale(1.06)}
+#galeria .sh{align-items:center}
+#galeria .sh .btn{height:44px}
+.lb{position:fixed;inset:0;z-index:95;background:rgba(10,8,6,.92);display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+.lb.on{display:flex}
+.lb img{max-width:min(1100px,92vw);max-height:80vh;border-radius:10px;object-fit:contain}
+.lb p{color:#fff;margin-top:12px;font-weight:600}
+.lb-x{position:absolute;top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:26px;cursor:pointer}
+.lb-n{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:30px;cursor:pointer}
+.lb-n.p{left:16px}.lb-n.n{right:16px}
+@media (max-width:760px){.gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:140px}}
+.news-track{height:clamp(260px,30vw,380px);align-items:stretch}
+.news-track>a{height:100%!important;min-height:0!important}
+.nb2.photo:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(25,12,8,.78) 0%,rgba(25,12,8,.45) 45%,rgba(25,12,8,0) 75%)}
+.news-dots{margin-top:12px;height:5px}
+@media (max-width:640px){.news-track{height:320px}.nb2.photo:before{background:linear-gradient(0deg,rgba(25,12,8,.85) 35%,rgba(25,12,8,0) 80%)}.nb2.photo div{background:none}}
 </style>
 </head>
 <body>
@@ -607,6 +629,7 @@ header:before{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));he
     <a class="logo" href="#top" aria-label="Minieuroland, początek strony"><span>Minieuroland<small>park miniatur · Kłodzko</small></span></a>
     <nav class="main" aria-label="Menu">
       <a href="#atrakcje">Atrakcje</a>
+      <a href="#galeria">Galeria</a>
       <a href="#gra">Dla dzieci</a>
       <a href="#grupy">Grupy i szkoły</a>
       <a href="#przewodnik">Okolica</a>
@@ -662,7 +685,7 @@ header:before{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));he
       <div class="news-track" id="news">
         <a class="nb2" href="#bilety" data-gift="1"><img src="img/baner-prezent.jpg" alt="" loading="lazy"><div><b>Bilet na prezent</b><span>Zaproszenie w PDF z imieniem i życzeniami</span><i class="btn light">Kup na prezent</i></div></a>
         <a class="nb2 dark" href="#bilety"><img src="img/baner-zima.jpg" alt="" loading="lazy"><div><b>Zima w Minieurolandzie</b><span>Park jest otwarty cały rok, także w święta</span><i class="btn light">Kup bilet</i></div></a>
-        <a class="nb" href="#grupy"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2024/02/20230623_132841-1024x768.jpg" alt=""><div><small>Dla szkół i przedszkoli</small><b>Wycieczka z warsztatami</b><span>Mały Modelarz, Eko-stworki i fotografia smartfonem.</span></div></a>
+        <a class="nb2 dark photo" href="#grupy"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2024/02/20230623_132841-scaled.jpg" alt=""><div><b>Wycieczka z warsztatami</b><span>Mały Modelarz, Eko-stworki i fotografia smartfonem</span><i class="btn light">Zarezerwuj termin</i></div></a>
       </div>
       <div class="news-dots" id="newsDots"></div>
     </div>
@@ -700,6 +723,15 @@ header:before{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));he
     </div>
   </div>
 </section>
+
+<!-- GALERIA -->
+<section class="sec" id="galeria">
+  <div class="wrap">
+    <div class="sh"><div><h2>Galeria</h2></div><a class="btn ghost" href="https://minieuroland.pl/galeria-zdjecia-klodzko/" target="_blank" rel="noopener">Cała galeria</a></div>
+    <div class="gal"><button type="button" class="gi" data-full="https://minieuroland.pl/wp-content/uploads/2024/02/20231003-_DSC6061-Enhanced-NR-scaled.jpg" aria-label="Korońce"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2024/02/20231003-_DSC6061-Enhanced-NR-1024x683.jpg" alt="Korońce"></button><button type="button" class="gi" data-full="https://minieuroland.pl/wp-content/uploads/2024/02/20230430_180603-scaled.jpg" aria-label="Flamingi karaibskie"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2024/02/20230430_180603-1024x768.jpg" alt="Flamingi karaibskie"></button><button type="button" class="gi" data-full="https://minieuroland.pl/wp-content/uploads/2024/02/20230622_174536-scaled.jpg" aria-label="Małpki"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2024/02/20230622_174536-768x576.jpg" alt="Małpki"></button><button type="button" class="gi" data-full="https://minieuroland.pl/wp-content/uploads/2024/02/20230623_132841-scaled.jpg" aria-label="Surykatki"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2024/02/20230623_132841-1024x768.jpg" alt="Surykatki"></button><button type="button" class="gi" data-full="https://minieuroland.pl/wp-content/uploads/2024/02/20231003-_DSC6010-scaled.jpg" aria-label="Woliera Wolnych Lotów"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2024/02/20231003-_DSC6010-768x512.jpg" alt="Woliera Wolnych Lotów"></button><button type="button" class="gi" data-full="https://minieuroland.pl/wp-content/uploads/2024/02/20231021_124813-scaled.jpg" aria-label="Tukany"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2024/02/20231021_124813-768x576.jpg" alt="Tukany"></button><button type="button" class="gi" data-full="https://minieuroland.pl/wp-content/uploads/2024/02/20231006_095733-scaled.jpg" aria-label="Lorysy tęczowe"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2024/02/20231006_095733-scaled.jpg" alt="Lorysy tęczowe"></button><button type="button" class="gi" data-full="https://minieuroland.pl/wp-content/uploads/2024/02/20231010_092012-scaled.jpg" aria-label="Wiewiórkarnia"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2024/02/20231010_092012-scaled.jpg" alt="Wiewiórkarnia"></button><button type="button" class="gi" data-full="https://minieuroland.pl/wp-content/uploads/2024/02/20231018_131725-scaled.jpg" aria-label="Papugarnia"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2024/02/20231018_131725-scaled.jpg" alt="Papugarnia"></button></div>
+  </div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Zdjęcie"><button type="button" class="lb-x" id="lbX" aria-label="Zamknij">×</button><button type="button" class="lb-n p" id="lbP" aria-label="Poprzednie">‹</button><img id="lbI" alt=""><button type="button" class="lb-n n" id="lbN" aria-label="Następne">›</button><p id="lbC"></p></div>
 
 <!-- GRA -->
 <section class="sec game" id="gra">
@@ -950,6 +982,15 @@ nds.addEventListener('click',function(){clearInterval(nTimer);nTimer=setInterval
 var fb=$('#fbuy');
 if('IntersectionObserver' in window){new IntersectionObserver(function(es){fb.classList.toggle('away',es[0].isIntersecting)},{threshold:0}).observe(document.querySelector('footer'))}window.addEventListener('scroll',function(){fb.classList.toggle('on',window.scrollY>window.innerHeight*.8)},{passive:true});
 fb.addEventListener('click',function(e){if(Object.keys(cart).some(function(k){return cart[k]})){e.preventDefault();openCart()}});
+
+/* galeria */
+var gis=[].slice.call(document.querySelectorAll('.gi')),gi=0;
+function lbShow(k){gi=(k+gis.length)%gis.length;$('#lbI').src=gis[gi].dataset.full;$('#lbC').textContent=gis[gi].getAttribute('aria-label');$('#lb').classList.add('on')}
+gis.forEach(function(b,k){b.addEventListener('click',function(){lbShow(k)})});
+$('#lbX').addEventListener('click',function(){$('#lb').classList.remove('on')});
+$('#lbP').addEventListener('click',function(){lbShow(gi-1)});$('#lbN').addEventListener('click',function(){lbShow(gi+1)});
+$('#lb').addEventListener('click',function(e){if(e.target.id==='lb')$('#lb').classList.remove('on')});
+document.addEventListener('keydown',function(e){if(!$('#lb').classList.contains('on'))return;if(e.key==='Escape')$('#lb').classList.remove('on');if(e.key==='ArrowLeft')lbShow(gi-1);if(e.key==='ArrowRight')lbShow(gi+1)});
 
 /* film na starcie: bez ruchu, gdy ktos tak ustawil */
 var hv=$('.hv');if(hv&&matchMedia('(prefers-reduced-motion: reduce)').matches){hv.removeAttribute('autoplay');hv.pause()}
