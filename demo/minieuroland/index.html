@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Minieuroland Kłodzko · park miniatur · bilety online (demo)</title>
+<meta name="description" content="Demo nowej strony Minieurolandu: bilety online z wyborem dnia i rezerwacja terminu dla grup i szkół.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#7d1620">
+<link rel="preconnect" href="https://minieuroland.pl">
+<link rel="preload" href="fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://minieuroland.pl/wp-content/uploads/2020/10/%C5%82uk-triumflany-aktualno%C5%9Bci-k%C5%82odzko-1536x1152.jpeg" as="image">
+<style>
+@font-face{font-family:Fr;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/fraunces-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Fr;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/fraunces-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Fr;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/fraunces-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Fr;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/fraunces-latin-ext-400-italic.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Is;font-weight:400 700;font-display:swap;src:url(fonts/instrument-sans-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Is;font-weight:400 700;font-display:swap;src:url(fonts/instrument-sans-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--bg:#fbf7f0;--card:#fff;--ink:#1d1714;--mut:#5f554e;--line:#e7ddd0;--red:#7d1620;--red2:#9c1f2b;--gold:#c99a3e;--green:#2e5e35;--green-bg:#e9f1e6;--w:1200px;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Is,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:Fr,Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.08}
+h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:14px}
+h3{font-size:24px}
+.lead{font-size:19px;color:var(--mut);max-width:620px}
+.sec{padding:96px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:600;text-decoration:none;cursor:pointer;transition:background .2s,transform .1s}
+.btn:hover{background:var(--red2)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.light{background:#fff;color:var(--red)}
+.btn:disabled{background:#cfc6bc;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* pasek demo */
+.demo{background:#fff2b8;color:#3a2f00;font-size:14px;line-height:1.45;padding:9px 24px;text-align:center}
+.demo b{font-weight:600}
+
+/* naglowek */
+header{position:sticky;top:0;z-index:40;background:rgba(251,247,240,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Fr,Georgia,serif;font-size:25px;color:var(--red);white-space:nowrap}
+.logo small{font-family:Is,sans-serif;font-size:13px;color:var(--mut);display:block;line-height:1;margin-top:3px}
+.logo span{line-height:1}
+nav.main{display:flex;gap:24px;margin-left:auto}
+nav.main a{text-decoration:none;font-weight:500;font-size:16px}
+nav.main a:hover{color:var(--red)}
+.lang{display:flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;padding:5px 9px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;color:var(--mut)}
+.lang button.on{background:var(--ink);color:#fff}
+.hd .btn{height:44px;padding:0 20px}
+
+/* start */
+.hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#3b5d78}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(20,10,8,.72) 100%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:56px;width:100%}
+.hero h1{font-size:clamp(44px,7vw,92px);max-width:900px;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hero h1 em{font-style:italic;color:#ffd98a}
+.hero p{font-size:20px;max-width:560px;margin:18px 0 28px;opacity:.95}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.8)}
+.hero .btn.ghost:hover{background:#fff;color:var(--ink)}
+
+/* szybkie fakty */
+.facts{background:var(--red);color:#fff}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.facts .wrap>div{padding:22px 18px;border-left:1px solid rgba(255,255,255,.16)}
+.facts .wrap>div:first-child{border-left:0;padding-left:0}
+.facts b{display:block;font-family:Fr,Georgia,serif;font-weight:400;font-size:30px;line-height:1.1}
+.facts span{font-size:15px;opacity:.85}
+
+/* bilety */
+.tk{display:grid;grid-template-columns:1.25fr .9fr;gap:28px;margin-top:40px;align-items:start}
+.tk>*,.gg>*{min-width:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.panel h3{margin-bottom:6px}
+.step{font-size:15px;color:var(--mut);margin-bottom:18px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin;margin-bottom:22px}
+.day{flex:0 0 auto;width:72px;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 0;text-align:center;cursor:pointer;line-height:1.2}
+.day small{display:block;font-size:12px;color:var(--mut);text-transform:lowercase}
+.day b{display:block;font-size:22px;font-weight:600;margin:3px 0 1px}
+.day.on{border-color:var(--red);background:var(--red);color:#fff}
+.day.on small{color:rgba(255,255,255,.85)}
+.ticket{display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.ticket:first-of-type{border-top:0}
+.ticket .t{flex:1;min-width:0}
+.ticket .t b{font-weight:600;display:block}
+.ticket .t span{font-size:14px;color:var(--mut);display:block}
+.ticket .p{font-weight:600;white-space:nowrap;width:76px;text-align:right}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.qty button{width:40px;height:40px;border:0;background:#fff;font-size:20px;cursor:pointer;line-height:1}
+.qty button:hover{background:var(--bg)}
+.qty output{width:28px;text-align:center;font-weight:600}
+.group-h{font-size:13px;color:var(--mut);font-weight:600;margin:20px 0 2px;text-transform:none}
+.hint{display:none;margin-top:16px;background:var(--green-bg);color:var(--green);border-radius:14px;padding:14px 16px;font-size:15px;gap:12px;align-items:center;justify-content:space-between}
+.hint.on{display:flex}
+.hint button{border:0;background:var(--green);color:#fff;border-radius:999px;padding:8px 14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.sum{position:sticky;top:96px}
+.sum ul{list-style:none;margin:14px 0 18px}
+.sum li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:16px}
+.sum li.empty{color:var(--mut);border:0}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 20px}
+.tot b{font-family:Fr,Georgia,serif;font-weight:400;font-size:40px}
+.sum .btn{width:100%}
+.sum .note{font-size:14px;color:var(--mut);margin-top:14px}
+.pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pay span{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:8px;padding:4px 9px;color:var(--mut)}
+
+/* grupy */
+.grp{background:#f3ece1}
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px;align-items:start}
+.cal{user-select:none}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-h b{font-weight:600;font-size:18px;text-transform:capitalize}
+.cal-h button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:18px}
+.cal-h button:disabled{opacity:.35;cursor:default}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.grid7 .dn{font-size:12px;color:var(--mut);text-align:center;padding-bottom:4px}
+.cd{aspect-ratio:1;border-radius:12px;border:1.5px solid transparent;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:600;font-size:15px;cursor:pointer;position:relative}
+.cd i{width:6px;height:6px;border-radius:50%;margin-top:4px;background:var(--green)}
+.cd.few i{background:var(--gold)}
+.cd.full{background:transparent;color:#b9afa5;cursor:not-allowed;text-decoration:line-through}
+.cd.full i{background:#d4c9be}
+.cd.past{background:transparent;color:#cbc2b8;cursor:default}
+.cd.past i{display:none}
+.cd.on{border-color:var(--red);background:var(--red);color:#fff}
+.cd.on i{background:#fff}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:12px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.legend .y{background:var(--gold)}
+.legend .n{background:#d4c9be}
+.slots{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.slot{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer}
+.slot.on{border-color:var(--red);background:var(--red);color:#fff}
+.slot:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+label.f{display:block;font-size:14px;font-weight:600;margin:16px 0 6px}
+.inp,select.inp{width:100%;height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;background:#fff}
+.inp:focus{border-color:var(--ink);outline:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;margin-top:8px;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:3px;accent-color:var(--red);flex:0 0 auto}
+.chk b{font-weight:600;display:block}
+.chk span{font-size:14px;color:var(--mut)}
+.chk em{font-style:normal;margin-left:auto;font-weight:600;white-space:nowrap}
+.calc{background:var(--ink);color:#fff;border-radius:var(--r);padding:22px;margin-top:18px}
+.calc li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:15px;list-style:none;color:rgba(255,255,255,.85)}
+.calc .tot{margin:10px 0 0;color:#fff}
+.calc .tot b{font-size:34px}
+.calc small{display:block;font-size:13px;color:rgba(255,255,255,.65);margin-top:8px}
+.ok{display:none;text-align:center;padding:30px 10px}
+.ok.on{display:block}
+.ok h3{margin:10px 0}
+.ok p{color:var(--mut)}
+.ok .ic{width:64px;height:64px;border-radius:50%;background:var(--green-bg);color:var(--green);display:grid;place-items:center;margin:0 auto;font-size:30px}
+
+/* atrakcje */
+.at{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.card .im{aspect-ratio:4/3;background:#e8dfd2;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover img{transform:scale(1.04)}
+.card .tx{padding:20px 22px 24px}
+.card h3{font-size:24px;margin-bottom:6px}
+.card p{font-size:16px;color:var(--mut)}
+.card.wide{grid-column:span 2;display:grid;grid-template-columns:1.1fr 1fr}
+.card.wide .im{aspect-ratio:auto;min-height:100%}
+
+/* plan wizyty */
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.plan .panel h3{font-size:22px;margin-bottom:12px}
+table.h{width:100%;border-collapse:collapse;font-size:16px}
+table.h td{padding:9px 0;border-bottom:1px solid var(--line)}
+table.h td:last-child{text-align:right;font-weight:600}
+.plan ul{list-style:none}
+.plan li{padding:8px 0;border-bottom:1px solid var(--line);font-size:16px;display:flex;justify-content:space-between;gap:10px}
+.plan li:last-child{border:0}
+.plan p{font-size:16px;color:var(--mut)}
+.plan .panel>p+p{margin-top:10px}
+.tel{font-family:Fr,Georgia,serif;font-size:30px;text-decoration:none;color:var(--red);display:inline-block;margin:6px 0}
+
+/* koniec */
+.cta{background:var(--red);color:#fff;text-align:center}
+.cta h2{color:#fff}
+.cta p{opacity:.9;margin:0 auto 26px;max-width:560px;font-size:19px}
+footer{background:#1d1714;color:rgba(255,255,255,.7);font-size:14px;padding:36px 0 110px}
+footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
+footer a{color:#fff}
+footer p{max-width:720px}
+
+/* okno */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(20,12,10,.55);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:22px;max-width:480px;width:100%;padding:30px;max-height:90vh;overflow:auto}
+.modal h3{font-size:28px;margin-bottom:8px}
+.modal ol{margin:16px 0 22px 20px;font-size:16px}
+.modal ol li{margin:6px 0}
+.modal .muted{font-size:14px;color:var(--mut);background:var(--bg);border-radius:12px;padding:12px 14px;margin-bottom:18px}
+.qr{display:flex;gap:16px;align-items:center;border:1.5px dashed var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.qr svg{flex:0 0 auto}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* pasek na telefonie */
+.mbar{display:none}
+
+@media (max-width:980px){
+  nav.main{display:none}
+  .hd{gap:14px}
+  .lang{margin-left:auto}
+  .tk,.gg{grid-template-columns:1fr}
+  .sum{position:static}
+  .at,.plan{grid-template-columns:1fr 1fr}
+  .card.wide{grid-column:span 2}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .sec{padding:64px 0}
+  .hd{height:62px}
+  .hd .btn{display:none}
+  .logo{font-size:22px}
+  .lang button{padding:5px 7px}
+  .hero{min-height:78vh}
+  .hero p{font-size:18px}
+  .hero .btn{flex:1}
+  .facts .wrap{grid-template-columns:1fr 1fr}
+  .facts .wrap>div{padding:16px 0;border-left:0;border-top:1px solid rgba(255,255,255,.16)}
+  .facts .wrap>div:nth-child(-n+2){border-top:0}
+  .facts .wrap>div:nth-child(even){padding-left:16px;border-left:1px solid rgba(255,255,255,.16)}
+  .facts b{font-size:25px}
+  .panel{padding:20px 18px}
+  .ticket{gap:10px}
+  .ticket .p{width:auto;font-size:15px}
+  .qty button{width:36px;height:36px}
+  .at,.plan{grid-template-columns:1fr}
+  .card.wide{grid-column:auto;display:block}
+  .card.wide .im{aspect-ratio:4/3;min-height:0}
+  .two{grid-template-columns:1fr}
+  .mbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(251,247,240,.97);border-top:1px solid var(--line)}
+  .mbar .btn{flex:1;height:48px;padding:0 12px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card img{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="demo"><b>Demo nowej strony</b>, przygotowane przez Emila Wiktorskiego. Ceny i zdjęcia z minieuroland.pl (stan na 17.12.2026), wolne terminy dla grup są przykładowe. Nic nie jest sprzedawane.</div>
+
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="#top" aria-label="Minieuroland, początek strony"><span>Minieuroland<small>park miniatur · Kłodzko</small></span></a>
+    <nav class="main" aria-label="Menu">
+      <a href="#bilety">Bilety</a>
+      <a href="#grupy">Grupy i szkoły</a>
+      <a href="#atrakcje">Atrakcje</a>
+      <a href="#plan">Godziny i dojazd</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Język">
+      <button class="on" aria-pressed="true">PL</button>
+      <button data-l="CZ">CZ</button>
+      <button data-l="DE">DE</button>
+      <button data-l="EN">EN</button>
+    </div>
+    <a class="btn" href="#bilety">Kup bilet</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <img src="https://minieuroland.pl/wp-content/uploads/2020/10/%C5%82uk-triumflany-aktualno%C5%9Bci-k%C5%82odzko-1536x1152.jpeg" alt="Makieta Łuku Triumfalnego wśród kwiatów w Minieurolandzie" fetchpriority="high">
+  <div class="wrap">
+    <h1>Europa w ogrodzie, <em>na jeden spacer</em></h1>
+    <p>Ponad 40 ręcznie wykonanych makiet na dwóch hektarach ogrodu w Kłodzku. Otwarte cały rok, siedem dni w tygodniu.</p>
+    <div class="row">
+      <a class="btn light" href="#bilety">Kup bilet online</a>
+      <a class="btn ghost" href="#grupy">Dla grup i szkół</a>
+    </div>
+  </div>
+</section>
+
+<div class="facts">
+  <div class="wrap">
+    <div><b>40+</b><span>makiet budowli</span></div>
+    <div><b>1:25</b><span>skala większości makiet</span></div>
+    <div><b>2 ha</b><span>ogrodu i arboretum</span></div>
+    <div><b>365 dni</b><span>w roku otwarte, także w święta</span></div>
+  </div>
+</div>
+
+<!-- BILETY -->
+<section class="sec" id="bilety">
+  <div class="wrap">
+    <h2>Bilety online</h2>
+    <p class="lead">Wybierasz dzień, liczbę osób i płacisz BLIKIEM albo kartą. Bilet z kodem QR przychodzi na maila, przy wejściu wystarczy telefon.</p>
+
+    <div class="tk">
+      <div class="panel">
+        <h3>Kiedy przyjeżdżacie?</h3>
+        <p class="step">Park jest otwarty codziennie.</p>
+        <div class="days" id="days" role="listbox" aria-label="Dzień wizyty"></div>
+
+        <h3>Ile osób?</h3>
+        <p class="step">Dzieci do 3 lat wchodzą bezpłatnie.</p>
+        <div id="tickets"></div>
+        <div class="hint" id="hint" role="status"><span id="hintTx"></span><button type="button" id="hintBtn">Zamień</button></div>
+      </div>
+
+      <aside class="panel sum" aria-live="polite">
+        <h3>Twoje zamówienie</h3>
+        <p class="step" id="sumDay">Wybierz dzień</p>
+        <ul id="sumList"><li class="empty">Dodaj bilety po lewej.</li></ul>
+        <div class="tot"><span>Razem</span><b id="sumTot">0 zł</b></div>
+        <button class="btn" id="payBtn" disabled>Przejdź do płatności</button>
+        <div class="pay" aria-label="Metody płatności"><span>BLIK</span><span>Przelewy24</span><span>Karta</span></div>
+        <p class="note">Bilet ulgowy: dzieci do 14 lat, emeryci, renciści i osoby z orzeczeniem, z dokumentem przy wejściu.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- GRUPY -->
+<section class="sec grp" id="grupy">
+  <div class="wrap">
+    <h2>Wycieczka dla szkoły lub grupy</h2>
+    <p class="lead">Wolne terminy widać od razu. Wybierasz dzień i godzinę, dodajesz warsztaty, a cenę liczy się na bieżąco. Rezerwacja wstępna trafia do działu rezerwacji, potwierdzenie przychodzi mailem.</p>
+
+    <form class="gg" id="gForm" novalidate>
+      <div class="panel">
+        <h3>Termin</h3>
+        <p class="step">Kropki pokazują, ile miejsc zostało. W demo terminy są przykładowe.</p>
+        <div class="cal">
+          <div class="cal-h"><button type="button" id="prev" aria-label="Poprzedni miesiąc">‹</button><b id="mName"></b><button type="button" id="next" aria-label="Następny miesiąc">›</button></div>
+          <div class="grid7" id="grid"></div>
+          <div class="legend"><span><i></i>wolne</span><span><i class="y"></i>mało miejsc</span><span><i class="n"></i>brak miejsc</span></div>
+        </div>
+        <label class="f">Godzina wejścia</label>
+        <div class="slots" id="slots"><span class="step" style="margin:0">Najpierw wybierz dzień.</span></div>
+      </div>
+
+      <div class="panel" id="gPanel">
+        <div id="gFields">
+          <h3>Grupa</h3>
+          <label class="f" for="gType">Rodzaj grupy</label>
+          <select class="inp" id="gType">
+            <option>Szkoła lub przedszkole</option>
+            <option>Grupa zorganizowana</option>
+            <option>Kolonie lub obóz</option>
+          </select>
+          <div class="two">
+            <div><label class="f" for="gN">Uczestnicy</label><input class="inp" id="gN" type="number" min="16" max="300" value="25" inputmode="numeric"></div>
+            <div><label class="f" for="gO">Opiekunowie</label><input class="inp" id="gO" type="number" min="1" max="40" value="2" inputmode="numeric"></div>
+          </div>
+
+          <label class="f">Warsztaty (1 godzina, 20 zł od osoby)</label>
+          <label class="chk"><input type="checkbox" name="w" value="Mały Modelarz"><div><b>Mały Modelarz, kamieniczki</b><span>Uczestnicy malują i składają fasadę kamienicy. Pracę zabierają ze sobą.</span></div></label>
+          <label class="chk"><input type="checkbox" name="w" value="Eko-stworki"><div><b>Eko-stworki, warsztaty botaniczne</b><span>Trochę teorii o roślinach i własny stworek z nasionami trawy do pielęgnowania.</span></div></label>
+          <label class="chk"><input type="checkbox" name="w" value="Apka zwana wyobraźnią"><div><b>Apka zwana wyobraźnią</b><span>Kreatywna fotografia smartfonem dla starszych dzieci i nastolatków.</span></div></label>
+          <label class="chk"><input type="checkbox" id="gLunch"><div><b>Obiad dwudaniowy</b><span>Cena po potwierdzeniu przez dział rezerwacji.</span></div></label>
+
+          <div class="calc" aria-live="polite">
+            <ul id="gList"></ul>
+            <div class="tot"><span>Orientacyjnie</span><b id="gTot">0 zł</b></div>
+            <small id="gNote"></small>
+          </div>
+
+          <div class="two">
+            <div><label class="f" for="gName">Imię i nazwisko</label><input class="inp" id="gName" autocomplete="off"></div>
+            <div><label class="f" for="gSchool">Szkoła lub organizator</label><input class="inp" id="gSchool" autocomplete="off"></div>
+          </div>
+          <div class="two">
+            <div><label class="f" for="gMail">E-mail</label><input class="inp" id="gMail" type="email" autocomplete="off"></div>
+            <div><label class="f" for="gTel">Telefon</label><input class="inp" id="gTel" type="tel" autocomplete="off"></div>
+          </div>
+          <button class="btn" type="submit" style="width:100%;margin-top:18px" id="gSend">Zarezerwuj wstępnie</button>
+          <p class="step" style="margin:10px 0 0;font-size:13px">W demo nic nie zostanie wysłane.</p>
+        </div>
+        <div class="ok" id="gOk">
+          <div class="ic">✓</div>
+          <h3>Termin zablokowany wstępnie</h3>
+          <p id="gOkTx"></p>
+          <p style="margin-top:12px;font-size:15px">W wersji docelowej: mail z potwierdzeniem i danymi do przelewu, termin znika z kalendarza, a dział rezerwacji widzi grupę na liście dnia.</p>
+          <button type="button" class="btn ghost" style="margin-top:20px" id="gAgain">Wróć do formularza</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ATRAKCJE -->
+<section class="sec" id="atrakcje">
+  <div class="wrap">
+    <h2>Co zobaczycie</h2>
+    <p class="lead">Makiety, ogród i zwierzęta w jednym miejscu. Ścieżki są wyłożone kostką, a park jest przystosowany dla osób na wózkach.</p>
+    <div class="at">
+      <article class="card wide">
+        <div class="im"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2020/10/wie%C5%BCa-eiffla-k%C5%82odzko-aktualno%C5%9Bci-819x1024.jpeg" alt="Makieta Wieży Eiffla i kwiatowe serca"></div>
+        <div class="tx">
+          <h3>Makiety robione ręcznie</h3>
+          <p>Ponad 40 budowli z Dolnego Śląska, Europy i świata, w skali 1:25. Twierdza Kłodzko ma skalę 1:50, więc widać ją z lotu ptaka, a Fontanna di Trevi 1:8, żeby było widać każdy detal. Bez druku 3D: makiety powstają w pracowni modelarskiej na terenie parku, którą można zobaczyć.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="im"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2020/06/serce-Minieuroland-Festiwal-Kwiat%C3%B3w-2020-1024x768.jpg" alt="Kwiatowe serce nad alejką w Minieurolandzie"></div>
+        <div class="tx"><h3>Festiwal Kwiatów</h3><p>Latem i jesienią ogród zmienia się w kompozycje z kwiatów jednorocznych, co roku inne.</p></div>
+      </article>
+      <article class="card">
+        <div class="im"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2024/02/20231003-_DSC6061-Enhanced-NR-1024x683.jpg" alt="Korońce w Minieurolandzie"></div>
+        <div class="tx"><h3>Woliera Wolnych Lotów</h3><p>Ptaki z różnych kontynentów i szum wodospadu. Obok świątynia z lorysami i tukanami.</p></div>
+      </article>
+      <article class="card">
+        <div class="im"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2024/02/20230623_132841-1024x768.jpg" alt="Surykatki w Minieurolandzie"></div>
+        <div class="tx"><h3>Kraina Surykatek</h3><p>Do tego Wiewiórkarnia „Orzechowa Chata”, gdzie oswojone wiewiórki czekają na orzeszki.</p></div>
+      </article>
+      <article class="card">
+        <div class="im"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2024/02/20230430_180603-1024x768.jpg" alt="Flamingi karaibskie w Minieurolandzie"></div>
+        <div class="tx"><h3>Flamingi karaibskie</h3><p>Różowe ptaki, których nie da się minąć. W parku są też papugi i marmozetki.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PLAN WIZYTY -->
+<section class="sec grp" id="plan">
+  <div class="wrap">
+    <h2>Godziny i dojazd</h2>
+    <p class="lead">Wszystko, czego szukacie przed wyjazdem, w jednym miejscu.</p>
+    <div class="plan">
+      <div class="panel">
+        <h3>Godziny otwarcia</h3>
+        <table class="h">
+          <tr><td>Lato</td><td>9:00 do 19:00</td></tr>
+          <tr><td>Wiosna i jesień</td><td>9:00 do 17:00</td></tr>
+          <tr><td>Zima</td><td>9:00 do 16:00</td></tr>
+        </table>
+        <p style="margin-top:12px">Codziennie, także 24, 25 i 26 grudnia, 1 stycznia i w Wielkanoc.</p>
+      </div>
+      <div class="panel">
+        <h3>Ceny biletów</h3>
+        <ul>
+          <li><span>Normalny</span><b>69 zł</b></li>
+          <li><span>Ulgowy</span><b>64 zł</b></li>
+          <li><span>Rodzinny 2+2</span><b>250 zł</b></li>
+          <li><span>Grupa powyżej 15 osób</span><b>55 zł / os.</b></li>
+          <li><span>Mieszkańcy Kłodzka</span><b>45 zł</b></li>
+          <li><span>Dzieci do 3 lat</span><b>bezpłatnie</b></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Dojazd i parking</h3>
+        <p>ul. Noworudzka 11, 57-300 Kłodzko, naprzeciw Galerii Twierdza Kłodzko.</p>
+        <ul style="margin-top:8px">
+          <li><span>Samochód, cały dzień</span><b>5 zł</b></li>
+          <li><span>Bus</span><b>10 zł</b></li>
+          <li><span>Autokar</span><b>30 zł</b></li>
+        </ul>
+        <p style="margin-top:10px">Pies wchodzi bez biletu, poza placem zabaw i strefami z ptakami i wiewiórkami.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec cta">
+  <div class="wrap">
+    <h2>Rezerwacje grup</h2>
+    <p>Wolisz zadzwonić? Dział rezerwacji pomoże dobrać warsztaty i termin.</p>
+    <a class="btn light" href="tel:+48792444333">792 444 333</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:#fff">To jest demo.</b> Strona poglądowa przygotowana przez Emila Wiktorskiego (emilwiktorski.pl) jako propozycja nowej strony Minieurolandu. Ceny, godziny, warsztaty i zdjęcia pochodzą z minieuroland.pl i sklep.minieuroland.pl (stan na 17.12.2026). Wolne terminy w kalendarzu grup są przykładowe. Formularze niczego nie wysyłają i nic nie jest sprzedawane.</p>
+    <p><a href="https://facebook.com/minieuroland" rel="noopener">Facebook</a> · <a href="https://instagram.com/minieuroland.parkminiatur" rel="noopener">Instagram</a></p>
+  </div>
+</footer>
+
+<div class="mbar"><a class="btn" href="#bilety">Kup bilet</a><a class="btn ghost" href="#grupy">Grupa</a></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT">
+  <div class="box">
+    <h3 id="mT">Tak będzie wyglądać płatność</h3>
+    <p class="muted">To demo, nic nie zostanie pobrane ani zapisane.</p>
+    <div id="mSum"></div>
+    <ol>
+      <li>Klient podaje e-mail i płaci BLIKIEM, kartą albo przelewem.</li>
+      <li>Po kilku sekundach dostaje bilet z kodem QR.</li>
+      <li>Przy wejściu kasa skanuje kod z telefonu.</li>
+    </ol>
+    <div class="qr">
+      <svg width="74" height="74" viewBox="0 0 21 21" aria-hidden="true"><path fill="#1d1714" d="M0 0h7v7H0zM2 2v3h3V2zM14 0h7v7h-7zm2 2v3h3V2zM0 14h7v7H0zm2 2v3h3v-3zM9 0h2v2H9zm2 2h2v2h-2zM9 4h2v3H9zm0 5h3v2H9zm4 0h2v2h-2zm3 0h5v2h-5zM8 12h2v2H8zm4 0h3v2h-3zm5 0h2v3h-2zM9 15h2v2H9zm4 0h3v2h-3zm-2 3h2v3h-2zm4 0h2v3h-2zm3 1h3v2h-3zM0 9h2v3H0zm3 0h3v2H3z"/></svg>
+      <div><b id="qrDay"></b><br><span style="font-size:14px;color:var(--mut)">Przykładowy bilet. Kod nic nie zawiera.</span></div>
+    </div>
+    <button class="btn" style="width:100%" id="mClose">Zamknij</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+function zl(n){return n.toLocaleString('pl-PL')+' zł'}
+var DN=['niedz.','pon.','wt.','śr.','czw.','pt.','sob.'];
+var MN=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+var MN1=['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'];
+function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},2600)}
+
+/* jezyki */
+document.querySelectorAll('.lang button[data-l]').forEach(function(b){b.addEventListener('click',function(){toast('Wersja '+b.dataset.l+' będzie w gotowej stronie. W demo jest tylko polski.')})});
+
+/* bilety */
+var T=[
+ {id:'n',name:'Normalny',desc:'Dorośli',price:69,g:'Bilety'},
+ {id:'u',name:'Ulgowy',desc:'Dzieci do 14 lat, seniorzy, renciści, osoby z orzeczeniem',price:64,g:'Bilety'},
+ {id:'d',name:'Dziecko do 3 lat',desc:'Wstęp bezpłatny',price:0,g:'Bilety'},
+ {id:'r2',name:'Rodzinny 2+2',desc:'2 dorosłych i 2 dzieci do 14 lat',price:250,g:'Rodzinne'},
+ {id:'r3',name:'Rodzinny 2+3',desc:'2 dorosłych i 3 dzieci do 14 lat',price:300,g:'Rodzinne'},
+ {id:'r4',name:'Rodzinny 2+4',desc:'2 dorosłych i 4 dzieci do 14 lat',price:350,g:'Rodzinne'},
+ {id:'p',name:'Parking',desc:'Samochód osobowy, cały dzień',price:5,g:'Dodatki'}
+];
+var q={};T.forEach(function(t){q[t.id]=0});
+var day=null;
+var box=$('#tickets'),lastG='';
+T.forEach(function(t){
+  if(t.g!==lastG&&t.g!=='Bilety'){var h=document.createElement('p');h.className='group-h';h.textContent=t.g;box.appendChild(h)}
+  lastG=t.g;
+  var r=document.createElement('div');r.className='ticket';
+  r.innerHTML='<div class="t"><b>'+t.name+'</b><span>'+t.desc+'</span></div><div class="p">'+(t.price?zl(t.price):'0 zł')+'</div><div class="qty"><button type="button" aria-label="Mniej: '+t.name+'">−</button><output id="q_'+t.id+'">0</output><button type="button" aria-label="Więcej: '+t.name+'">+</button></div>';
+  var bs=r.querySelectorAll('button');
+  bs[0].addEventListener('click',function(){if(q[t.id]>0){q[t.id]--;upd()}});
+  bs[1].addEventListener('click',function(){if(q[t.id]<20){q[t.id]++;upd()}});
+  box.appendChild(r);
+});
+
+/* dni */
+var days=$('#days'),now=new Date();now.setHours(0,0,0,0);
+for(var i=0;i<21;i++){
+  (function(i){
+    var d=new Date(now);d.setDate(now.getDate()+i);
+    var b=document.createElement('button');b.type='button';b.className='day';b.setAttribute('role','option');
+    b.innerHTML='<small>'+(i===0?'dziś':i===1?'jutro':DN[d.getDay()])+'</small><b>'+d.getDate()+'</b><small>'+MN[d.getMonth()].slice(0,3)+'</small>';
+    b.addEventListener('click',function(){day=d;days.querySelectorAll('.day').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-selected','false')});b.classList.add('on');b.setAttribute('aria-selected','true');upd()});
+    days.appendChild(b);
+  })(i);
+}
+function fdate(d){return DN[d.getDay()].replace('.','')+', '+d.getDate()+' '+MN[d.getMonth()]}
+
+var fam=null;
+function upd(){
+  T.forEach(function(t){$('#q_'+t.id).textContent=q[t.id]});
+  var list=$('#sumList'),tot=0,items=0;list.innerHTML='';
+  T.forEach(function(t){if(q[t.id]){tot+=q[t.id]*t.price;items+=q[t.id];var li=document.createElement('li');li.innerHTML='<span>'+q[t.id]+' × '+t.name+'</span><span>'+zl(q[t.id]*t.price)+'</span>';list.appendChild(li)}});
+  if(!items){list.innerHTML='<li class="empty">Dodaj bilety po lewej.</li>'}
+  $('#sumTot').textContent=zl(tot);
+  $('#sumDay').textContent=day?fdate(day):'Wybierz dzień';
+  var tickets=items-q.p;
+  $('#payBtn').disabled=!(day&&tickets>0);
+  $('#payBtn').textContent=!day&&tickets>0?'Wybierz dzień wizyty':'Przejdź do płatności';
+  /* podpowiedz: bilet rodzinny */
+  fam=null;var h=$('#hint');
+  var k=q.u;
+  if(q.n===2&&k>=2&&k<=4){
+    var id='r'+k,price=T.filter(function(t){return t.id===id})[0].price,old=2*69+k*64;
+    if(old>price){fam={id:id,k:k};$('#hintTx').textContent='Jeśli ulgowe to dzieci do 14 lat, bilet rodzinny 2+'+k+' wyjdzie taniej o '+zl(old-price)+'.';h.classList.add('on');return}
+  }
+  h.classList.remove('on');
+}
+$('#hintBtn').addEventListener('click',function(){if(!fam)return;q.n=0;q.u=0;q[fam.id]=1;upd();toast('Zamieniono na bilet rodzinny.')});
+
+$('#payBtn').addEventListener('click',function(){
+  var s='',tot=0;T.forEach(function(t){if(q[t.id]){tot+=q[t.id]*t.price;s+=q[t.id]+' × '+t.name+', '}});
+  $('#mSum').innerHTML='<p style="font-size:16px"><b>'+fdate(day)+'</b><br>'+s.slice(0,-2)+'<br>Razem <b>'+zl(tot)+'</b></p>';
+  $('#qrDay').textContent='Wstęp: '+fdate(day);
+  $('#modal').classList.add('on');$('#mClose').focus();
+});
+function closeM(){$('#modal').classList.remove('on')}
+$('#mClose').addEventListener('click',closeM);
+$('#modal').addEventListener('click',function(e){if(e.target.id==='modal')closeM()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM()});
+upd();
+
+/* kalendarz grup: dostepnosc przykladowa, stala dla danego dnia */
+function avail(d){
+  var s=(d.getFullYear()*372+d.getMonth()*31+d.getDate())*9301+49297;s=s%233280;var r=s/233280;
+  var wd=d.getDay();
+  if(wd===0||wd===6)return r<.5?'few':'ok';
+  if(r<.16)return 'full';
+  if(r<.42)return 'few';
+  return 'ok';
+}
+var view=new Date(now.getFullYear(),now.getMonth(),1),gDay=null,gSlot=null;
+var minView=new Date(view),maxView=new Date(now.getFullYear(),now.getMonth()+5,1);
+function drawCal(){
+  var g=$('#grid');g.innerHTML='';
+  $('#mName').textContent=MN1[view.getMonth()]+' '+view.getFullYear();
+  ['pn','wt','śr','czw','pt','sob','nd'].forEach(function(n){var e=document.createElement('div');e.className='dn';e.textContent=n;g.appendChild(e)});
+  var off=(view.getDay()+6)%7;for(var i=0;i<off;i++)g.appendChild(document.createElement('div'));
+  var last=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+  for(var d=1;d<=last;d++){(function(d){
+    var dt=new Date(view.getFullYear(),view.getMonth(),d),b=document.createElement('button');b.type='button';b.className='cd';
+    var st=dt<=now?'past':avail(dt);
+    b.innerHTML=d+'<i></i>';
+    if(st==='past'){b.classList.add('past');b.disabled=true}
+    else if(st==='full'){b.classList.add('full');b.disabled=true;b.setAttribute('aria-label',d+', brak miejsc')}
+    else{if(st==='few')b.classList.add('few');b.setAttribute('aria-label',d+' '+MN[dt.getMonth()]+(st==='few'?', mało miejsc':', wolne'));
+      b.addEventListener('click',function(){gDay=dt;gSlot=null;drawCal();drawSlots();gCalc()})}
+    if(gDay&&+gDay===+dt)b.classList.add('on');
+    g.appendChild(b);
+  })(d)}
+  $('#prev').disabled=+view<=+minView;$('#next').disabled=+view>=+maxView;
+}
+$('#prev').addEventListener('click',function(){view.setMonth(view.getMonth()-1);drawCal()});
+$('#next').addEventListener('click',function(){view.setMonth(view.getMonth()+1);drawCal()});
+function drawSlots(){
+  var s=$('#slots');s.innerHTML='';
+  ['9:00','10:00','11:00','12:00','13:00'].forEach(function(h,i){
+    var b=document.createElement('button');b.type='button';b.className='slot';b.textContent=h;
+    var st=avail(new Date(gDay.getTime()+(i+1)*86400000*3));
+    if(avail(gDay)==='few'&&st!=='ok')b.disabled=true;
+    b.addEventListener('click',function(){gSlot=h;s.querySelectorAll('.slot').forEach(function(x){x.classList.remove('on')});b.classList.add('on');gCalc()});
+    s.appendChild(b);
+  });
+}
+drawCal();
+
+function num(id,min,max){var v=parseInt($(id).value,10);if(isNaN(v))v=min;return Math.max(min,Math.min(max,v))}
+function gCalc(){
+  var n=num('#gN',0,300),o=num('#gO',0,40),ws=[].slice.call(document.querySelectorAll('input[name=w]:checked'));
+  var free=Math.floor(n/15),l=$('#gList'),tot=0,note=[];
+  l.innerHTML='';
+  function add(a,b){var li=document.createElement('li');li.innerHTML='<span>'+a+'</span><span>'+b+'</span>';l.appendChild(li)}
+  if(n<16){add('Bilet grupowy','od 16 osób');note.push('Cena grupowa 55 zł obowiązuje dla grup powyżej 15 osób.')}
+  else{tot+=n*55;add(n+' × bilet grupowy 55 zł',zl(n*55))}
+  ws.forEach(function(w){tot+=n*20;add(w.value+', '+n+' × 20 zł',zl(n*20))});
+  if($('#gLunch').checked)add('Obiad dwudaniowy','po potwierdzeniu');
+  add(o+' '+(o===1?'opiekun':'opiekunów'),free>=o?'bezpłatnie':free+' bezpłatnie');
+  if(o>free)note.push('Na każde 15 osób jeden opiekun wchodzi bezpłatnie. Pozostałych opiekunów dział rezerwacji policzy przy potwierdzeniu.');
+  if(gDay)note.unshift('Termin: '+fdate(gDay)+(gSlot?', wejście '+gSlot:', wybierz godzinę'));
+  else note.unshift('Wybierz termin w kalendarzu.');
+  $('#gTot').textContent=zl(tot);
+  $('#gNote').textContent=note.join(' ');
+}
+['#gN','#gO'].forEach(function(id){$(id).addEventListener('input',gCalc)});
+document.querySelectorAll('#gForm input[type=checkbox]').forEach(function(c){c.addEventListener('change',gCalc)});
+gCalc();
+
+$('#gForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!gDay||!gSlot){toast('Wybierz dzień i godzinę w kalendarzu.');$('#grupy').scrollIntoView();return}
+  if(num('#gN',0,300)<16){toast('Bilet grupowy jest dla grup powyżej 15 osób.');return}
+  $('#gOkTx').textContent=fdate(gDay)+', wejście '+gSlot+', '+num('#gN',0,300)+' uczestników. Orientacyjnie '+$('#gTot').textContent+'.';
+  $('#gFields').style.display='none';$('#gOk').classList.add('on');
+  $('#gPanel').scrollIntoView({block:'center'});
+});
+$('#gAgain').addEventListener('click',function(){$('#gOk').classList.remove('on');$('#gFields').style.display=''});
+})();
+</script>
+</body>
+</html>
