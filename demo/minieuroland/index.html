@@ -8,9 +8,13 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#7d1620">
 <link rel="preconnect" href="https://minieuroland.pl">
-<link rel="preload" href="fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/poster.jpg" as="image">
 <style>
+@font-face{font-family:Fd;font-weight:300 700;font-display:swap;src:url(fonts/fredoka-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Fd;font-weight:300 700;font-display:swap;src:url(fonts/fredoka-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Nu;font-weight:300 900;font-display:swap;src:url(fonts/nunito-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Nu;font-weight:300 900;font-display:swap;src:url(fonts/nunito-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Fr;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/fraunces-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Fr;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/fraunces-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Fr;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/fraunces-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -397,6 +401,76 @@ label.f{margin:12px 0 5px;font-size:13px}
 }
 
 
+
+/* runda 4 */
+body{font-family:Nu,system-ui,sans-serif}
+h1,h2,h3,.tot b,.facts b,.gbig,.q h4,.tel,.logo,.bar b,.ok h3,.modal h3{font-family:Fd,system-ui,sans-serif!important;font-weight:600!important;letter-spacing:-.005em}
+.logo{font-weight:600}
+.hero h1{font-size:clamp(34px,4.6vw,60px);max-width:760px;line-height:1.05}
+.hero h1 em{font-style:normal}
+.hero p{font-size:18px;margin:14px 0 24px}
+.hero{min-height:100vh;min-height:100svh}
+h2{font-size:clamp(28px,3.4vw,42px)}
+.facts.pre .fact{opacity:0;transform:translateY(16px)}
+.facts.in .fact{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
+.facts.in .fact:nth-child(2){transition-delay:.12s}
+.facts.in .fact:nth-child(3){transition-delay:.24s}
+.facts.in .fact:nth-child(4){transition-delay:.36s}
+/* bilety */
+.book{grid-template-columns:1fr 320px;align-items:start}
+.book-l{padding:18px}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tgrid .group-h{display:none}
+.tgrid .ticket{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:4px 10px;align-items:center}
+.tgrid .ticket .t{grid-column:1/2;grid-row:1/2}
+.tgrid .ticket .p{grid-column:1/2;grid-row:2/3;text-align:left;width:auto;color:var(--red);font-size:16px}
+.tgrid .ticket .qty{grid-column:2/3;grid-row:1/3}
+.tgrid .ticket .t span{font-size:12.5px;line-height:1.35}
+.book-r{padding:18px 20px;align-self:stretch}
+.book-r .tot{margin-top:6px}
+.gift{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px dashed #d8c7b2;border-radius:12px;cursor:pointer;margin:4px 0 8px;background:#fff}
+.gift input{width:18px;height:18px;accent-color:var(--red);margin-top:2px}
+.gift b{display:block;font-size:14px}
+.gift small{display:block;font-size:12.5px;color:var(--mut);line-height:1.35}
+.giftf{display:none;gap:6px;flex-direction:column;margin-bottom:8px}
+.giftf.on{display:flex}
+.giftf .inp{height:40px;font-size:14px}
+/* banery */
+.news{margin-top:22px;position:relative;overflow:hidden;border-radius:20px}
+.news-track{display:flex;transition:transform .6s ease}
+.nb{flex:0 0 100%;display:grid;grid-template-columns:1.2fr 1fr;min-height:220px;text-decoration:none;background:var(--red);color:#fff}
+.nb img{width:100%;height:100%;object-fit:cover}
+.nb div{padding:26px 28px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.nb small{font-size:13px;opacity:.85;font-weight:600}
+.nb b{font-family:Fd,sans-serif;font-weight:600;font-size:30px;line-height:1.1}
+.nb span{opacity:.9}
+.news-dots{position:absolute;right:16px;bottom:14px;display:flex;gap:6px}
+.news-dots button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(255,255,255,.45);cursor:pointer;padding:0}
+.news-dots button.on{background:#fff}
+/* stopka */
+footer{padding:26px 0 90px;font-size:14px}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.ft-l{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
+.ft-n{font-family:Fd,sans-serif;font-weight:600;font-size:20px;color:#fff}
+.ft-l a{color:#fff;text-decoration:none}
+.soc{display:flex;gap:10px}
+.soc a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);transition:background .2s,transform .2s}
+.soc svg{width:20px;height:20px;fill:#fff}
+.soc a:hover{transform:translateY(-2px)}
+.soc .fb:hover{background:#1877f2}
+.soc .ig:hover{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)}
+.soc .yt:hover{background:#ff0000}
+.ft-d{font-size:12.5px;color:rgba(255,255,255,.5);margin-top:16px}
+@media (max-width:980px){.tgrid{grid-template-columns:1fr}.nb{grid-template-columns:1fr;min-height:0}.nb img{height:160px}}
+@media (max-width:640px){.ft{flex-direction:column;align-items:flex-start}.nb b{font-size:24px}.nb div{padding:18px}}
+.soc{align-items:center}
+.soc a{flex:0 0 42px;margin:0}
+footer{padding-bottom:26px}
+@media (max-width:640px){footer{padding-bottom:96px}}
+header:before{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));height:120px;bottom:auto}
+.tgrid .ticket .t b{font-weight:700}
+@media (max-width:980px){.book{grid-template-columns:1fr}.book-r{border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:640px){.book-l{padding:12px}.tgrid{gap:8px}.tgrid .ticket{padding:10px 12px}}
 </style>
 </head>
 <body>
@@ -451,23 +525,30 @@ label.f{margin:12px 0 5px;font-size:13px}
 <!-- BILETY -->
 <section class="sec tks" id="bilety">
   <div class="wrap">
-    <div class="sh"><div><h2>Kup bilet online</h2><p class="lead">Bilet z kodem QR przychodzi na maila. Przy wejściu wystarczy telefon.</p></div><div class="pay" aria-label="Metody płatności"><span>BLIK</span><span>Przelewy24</span><span>Karta</span></div></div>
+    <div class="sh"><div><h2>Kup bilet online</h2><p class="lead">Bilet otwarty, bez wybierania dnia. Kod QR przychodzi na maila.</p></div><div class="pay" aria-label="Metody płatności"><span>BLIK</span><span>Przelewy24</span><span>Karta</span></div></div>
     <div class="book">
       <div class="book-l">
-        <p class="lbl">Dzień wizyty</p>
-        <div class="days" id="days" role="listbox" aria-label="Dzień wizyty"></div>
-        <p class="lbl">Bilety <span>dzieci do 3 lat bezpłatnie</span></p>
-        <div id="tickets"></div>
+        <div id="tickets" class="tgrid"></div>
         <div class="hint" id="hint" role="status"><span id="hintTx"></span><button type="button" id="hintBtn">Zamień</button></div>
       </div>
       <aside class="book-r sum" aria-live="polite">
         <p class="lbl">Twoje zamówienie</p>
-        <p class="sd" id="sumDay">Wybierz dzień</p>
         <ul id="sumList"><li class="empty">Dodaj bilety.</li></ul>
+        <label class="gift"><input type="checkbox" id="gift"><span><b>Na prezent</b><small>Bilet jako zaproszenie w PDF, z imieniem i życzeniami</small></span></label>
+        <div class="giftf" id="giftF"><input class="inp" id="giftName" placeholder="Dla kogo, np. Babcia Ania" autocomplete="off"><input class="inp" id="giftMsg" placeholder="Życzenia (opcjonalnie)" autocomplete="off"></div>
         <div class="tot"><span>Razem</span><b id="sumTot">0 zł</b></div>
         <button class="btn" id="payBtn" disabled>Przejdź do płatności</button>
-        <p class="note">Ulgowy: dzieci do 14 lat, emeryci, renciści, osoby z orzeczeniem.</p>
+        <p class="note">Ważność biletu ustala park, np. 12 miesięcy od zakupu (w demo przykład).</p>
       </aside>
+    </div>
+
+    <div class="news" aria-label="Wydarzenia">
+      <div class="news-track" id="news">
+        <a class="nb" href="#atrakcje"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2020/06/serce-Minieuroland-Festiwal-Kwiat%C3%B3w-2020-1024x768.jpg" alt=""><div><small>Od końca czerwca do końca października</small><b>Festiwal Kwiatów</b><span>Co roku nowe kompozycje w całym ogrodzie.</span></div></a>
+        <a class="nb" href="#grupy"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2024/02/20230623_132841-1024x768.jpg" alt=""><div><small>Dla szkół i przedszkoli</small><b>Wycieczka z warsztatami</b><span>Mały Modelarz, Eko-stworki i fotografia smartfonem.</span></div></a>
+        <a class="nb" href="#gra"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2020/10/statua-wolno%C5%9Bci-minieuroland-k%C5%82odzko-1024x768.jpeg" alt=""><div><small>Nowość w demo</small><b>Paszport Podróżnika</b><span>Pięć zagadek przy makietach, gra na telefon.</span></div></a>
+      </div>
+      <div class="news-dots" id="newsDots"></div>
     </div>
   </div>
 </section>
@@ -645,21 +726,22 @@ label.f{margin:12px 0 5px;font-size:13px}
   </div>
 </section>
 
-<section class="sec cta">
-  <div class="wrap">
-    <h2>Rezerwacje grup</h2>
-    <p>Wolisz zadzwonić? Dział rezerwacji pomoże dobrać warsztaty i termin.</p>
-    <a class="btn light" href="tel:+48792444333">792 444 333</a>
-  </div>
-</section>
-
 </main>
 
 <footer>
-  <div class="wrap">
-    <p><b style="color:#fff">To jest demo.</b> Strona poglądowa przygotowana przez Emila Wiktorskiego (emilwiktorski.pl) jako propozycja nowej strony Minieurolandu. Ceny, godziny, warsztaty i zdjęcia pochodzą z minieuroland.pl i sklep.minieuroland.pl (stan na 17.12.2026). Wolne terminy w kalendarzu grup są przykładowe. Formularze niczego nie wysyłają i nic nie jest sprzedawane.</p>
-    <p><a href="https://facebook.com/minieuroland" rel="noopener">Facebook</a> · <a href="https://instagram.com/minieuroland.parkminiatur" rel="noopener">Instagram</a></p>
+  <div class="wrap ft">
+    <div class="ft-l">
+      <b class="ft-n">Minieuroland</b>
+      <span>ul. Noworudzka 11, 57-300 Kłodzko</span>
+      <a href="tel:+48792444333">Rezerwacje grup: 792 444 333</a>
+    </div>
+    <div class="soc">
+      <a href="https://facebook.com/minieuroland" rel="noopener" aria-label="Facebook" class="fb"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21z"/></svg></a>
+      <a href="https://instagram.com/minieuroland.parkminiatur" rel="noopener" aria-label="Instagram" class="ig"><svg viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 4.6c2.4 0 2.7 0 3.6.1 2.4.1 3.6 1.2 3.7 3.7.1.9.1 1.2.1 3.6s0 2.7-.1 3.6c-.1 2.4-1.2 3.6-3.7 3.7-.9.1-1.2.1-3.6.1s-2.7 0-3.6-.1c-2.5-.1-3.6-1.3-3.7-3.7-.1-.9-.1-1.2-.1-3.6s0-2.7.1-3.6C4.8 6 5.9 4.8 8.4 4.7c.9-.1 1.2-.1 3.6-.1zM12 3c-2.4 0-2.8 0-3.7.1C5 3.2 3.2 5 3.1 8.3 3 9.2 3 9.6 3 12s0 2.8.1 3.7c.1 3.3 1.9 5.1 5.2 5.2.9.1 1.3.1 3.7.1s2.8 0 3.7-.1c3.3-.1 5.1-1.9 5.2-5.2.1-.9.1-1.3.1-3.7s0-2.8-.1-3.7c-.1-3.3-1.9-5.1-5.2-5.2C14.8 3 14.4 3 12 3z"/></svg></a>
+      <a href="https://www.youtube.com/channel/UC7CQ1npunb2jke063Eg6S3w" rel="noopener" aria-label="YouTube" class="yt"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
+    </div>
   </div>
+  <p class="wrap ft-d">Demo przygotowane przez Emila Wiktorskiego. Ceny i zdjęcia z minieuroland.pl (17.12.2026), terminy grup i ważność biletu są przykładowe. Nic nie jest sprzedawane.</p>
 </footer>
 
 <div class="mbar"><a class="btn" href="#bilety">Kup bilet</a><a class="btn ghost" href="#grupy">Grupa</a></div>
@@ -710,8 +792,15 @@ function runCnt(){cnts.forEach(function(c){var to=+c.dataset.to,t0=null;c.textCo
   function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);c.textContent=Math.round(to*e);if(k<1)requestAnimationFrame(f)}
   requestAnimationFrame(f)})}
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){runCnt();io.disconnect()}},{threshold:.5});io.observe(document.getElementById('facts'));
+  var fx=document.getElementById('facts');fx.classList.add('pre');var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){fx.classList.remove('pre');fx.classList.add('in');runCnt();io.disconnect()}},{threshold:.6});io.observe(fx);
 }
+
+/* banery */
+var nt=$('#news'),nds=$('#newsDots'),nbs=nt.children,ni=0;
+for(var k=0;k<nbs.length;k++){(function(k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Baner '+(k+1));b.addEventListener('click',function(){go(k)});nds.appendChild(b)})(k)}
+function go(k){ni=k;nt.style.transform='translateX(-'+(k*100)+'%)';[].forEach.call(nds.children,function(d,i){d.classList.toggle('on',i===k)})}
+go(0);var nTimer=setInterval(function(){go((ni+1)%nbs.length)},5000);
+nt.addEventListener('pointerenter',function(){clearInterval(nTimer)});
 
 /* film na starcie: bez ruchu, gdy ktos tak ustawil */
 var hv=$('.hv');if(hv&&matchMedia('(prefers-reduced-motion: reduce)').matches){hv.removeAttribute('autoplay');hv.pause()}
@@ -764,7 +853,6 @@ var T=[
  {id:'p',name:'Parking',desc:'Samochód osobowy, cały dzień',price:5,g:'Dodatki'}
 ];
 var q={};T.forEach(function(t){q[t.id]=0});
-var day=null;
 var box=$('#tickets'),lastG='';
 T.forEach(function(t){
   if(t.g!==lastG&&t.g!=='Bilety'){var h=document.createElement('p');h.className='group-h';h.textContent=t.g;box.appendChild(h)}
@@ -777,17 +865,7 @@ T.forEach(function(t){
   box.appendChild(r);
 });
 
-/* dni */
-var days=$('#days'),now=new Date();now.setHours(0,0,0,0);
-for(var i=0;i<21;i++){
-  (function(i){
-    var d=new Date(now);d.setDate(now.getDate()+i);
-    var b=document.createElement('button');b.type='button';b.className='day';b.setAttribute('role','option');
-    b.innerHTML='<small>'+(i===0?'dziś':i===1?'jutro':DN[d.getDay()])+'</small><b>'+d.getDate()+'</b><small>'+MN[d.getMonth()].slice(0,3)+'</small>';
-    b.addEventListener('click',function(){day=d;days.querySelectorAll('.day').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-selected','false')});b.classList.add('on');b.setAttribute('aria-selected','true');upd()});
-    days.appendChild(b);
-  })(i);
-}
+var now=new Date();now.setHours(0,0,0,0);
 function fdate(d){return DN[d.getDay()].replace('.','')+', '+d.getDate()+' '+MN[d.getMonth()]}
 
 var fam=null;
@@ -797,10 +875,8 @@ function upd(){
   T.forEach(function(t){if(q[t.id]){tot+=q[t.id]*t.price;items+=q[t.id];var li=document.createElement('li');li.innerHTML='<span>'+q[t.id]+' × '+t.name+'</span><span>'+zl(q[t.id]*t.price)+'</span>';list.appendChild(li)}});
   if(!items){list.innerHTML='<li class="empty">Dodaj bilety.</li>'}
   $('#sumTot').textContent=zl(tot);
-  $('#sumDay').textContent=day?fdate(day):'Wybierz dzień';
   var tickets=items-q.p;
-  $('#payBtn').disabled=!(day&&tickets>0);
-  $('#payBtn').textContent=!day&&tickets>0?'Wybierz dzień wizyty':'Przejdź do płatności';
+  $('#payBtn').disabled=!(tickets>0);
   /* podpowiedz: bilet rodzinny */
   fam=null;var h=$('#hint');
   var k=q.u;
@@ -814,14 +890,16 @@ $('#hintBtn').addEventListener('click',function(){if(!fam)return;q.n=0;q.u=0;q[f
 
 $('#payBtn').addEventListener('click',function(){
   var s='',tot=0;T.forEach(function(t){if(q[t.id]){tot+=q[t.id]*t.price;s+=q[t.id]+' × '+t.name+', '}});
-  $('#mSum').innerHTML='<p style="font-size:16px"><b>'+fdate(day)+'</b><br>'+s.slice(0,-2)+'<br>Razem <b>'+zl(tot)+'</b></p>';
-  $('#qrDay').textContent='Wstęp: '+fdate(day);
+  var g=$('#gift').checked,gn=$('#giftName').value.trim();
+  $('#mSum').innerHTML='<p style="font-size:16px">'+s.slice(0,-2)+'<br>Razem <b>'+zl(tot)+'</b>'+(g?'<br>Na prezent'+(gn?' dla: <b>'+gn.replace(/[<>&"]/g,'')+'</b>':'')+', zaproszenie w PDF':'')+'</p>';
+  $('#qrDay').textContent=g?'Zaproszenie do Minieurolandu':'Bilet otwarty';
   $('#modal').classList.add('on');$('#mClose').focus();
 });
 function closeM(){$('#modal').classList.remove('on')}
 $('#mClose').addEventListener('click',closeM);
 $('#modal').addEventListener('click',function(e){if(e.target.id==='modal')closeM()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM()});
+$('#gift').addEventListener('change',function(){$('#giftF').classList.toggle('on',this.checked)});
 upd();
 
 /* kalendarz grup: dostepnosc przykladowa, stala dla danego dnia */
