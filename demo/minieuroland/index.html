@@ -578,6 +578,10 @@ header:before{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));he
 @media (max-width:640px){.fbuy{right:6px;bottom:calc(14px + env(safe-area-inset-bottom))}.fb-m{width:74px;height:74px;margin-bottom:-9px}.fb-t{font-size:15px;padding:12px 18px;border-radius:12px}.mbar{display:none!important}footer{padding-bottom:26px!important}}
 .nb2 i.btn{background:#7d1620;color:#fff}
 .nb2.dark i.btn{background:#fff;color:#7d1620}
+.fl{width:24px;height:16px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.15);flex:0 0 auto;display:block}
+.lang-b{gap:8px}
+.lang-m button{display:flex;align-items:center;gap:10px}
+@media (max-width:640px){header .btn.hb{display:none!important}}
 </style>
 </head>
 <body>
@@ -595,12 +599,12 @@ header:before{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));he
       <a href="#plan">Godziny i dojazd</a>
     </nav>
     <div class="lang">
-      <button type="button" class="lang-b" aria-haspopup="true" aria-expanded="false" aria-label="Język: polski">PL<svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <button type="button" class="lang-b" aria-haspopup="true" aria-expanded="false" aria-label="Język: polski"><svg class="fl" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#dc143c"/></svg><svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
       <ul class="lang-m" role="menu">
-        <li><button type="button" role="menuitem" class="on">Polski</button></li>
-        <li><button type="button" role="menuitem" data-l="CZ">Čeština</button></li>
-        <li><button type="button" role="menuitem" data-l="DE">Deutsch</button></li>
-        <li><button type="button" role="menuitem" data-l="EN">English</button></li>
+        <li><button type="button" role="menuitem" class="on"><svg class="fl" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#dc143c"/></svg>Polski</button></li>
+        <li><button type="button" role="menuitem" data-l="CZ"><svg class="fl" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#d7141a"/><path d="M0 0l15 10L0 20z" fill="#11457e"/></svg>Čeština</button></li>
+        <li><button type="button" role="menuitem" data-l="DE"><svg class="fl" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="7" fill="#000"/><rect y="6.6" width="30" height="6.8" fill="#dd0000"/><rect y="13.3" width="30" height="6.7" fill="#ffce00"/></svg>Deutsch</button></li>
+        <li><button type="button" role="menuitem" data-l="EN"><svg class="fl" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="7"/></svg>English</button></li>
       </ul>
     </div>
     <a class="btn hb" href="#bilety">Kup bilet</a>
@@ -903,7 +907,7 @@ function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearT
 var lg=$('.lang'),lb=$('.lang-b');
 lb.addEventListener('click',function(e){e.stopPropagation();var o=lg.classList.toggle('open');lb.setAttribute('aria-expanded',o)});
 document.addEventListener('click',function(){lg.classList.remove('open');lb.setAttribute('aria-expanded','false')});
-document.querySelectorAll('.lang-m button').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.l)toast('Wersja '+b.textContent+' będzie w gotowej stronie. W demo jest tylko polski.')})});
+document.querySelectorAll('.lang-m button').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.l)toast('Wersja '+b.textContent.trim()+' będzie w gotowej stronie. W demo jest tylko polski.')})});
 
 
 
