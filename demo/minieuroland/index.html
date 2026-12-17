@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#7d1620">
 <link rel="preconnect" href="https://minieuroland.pl">
 <link rel="preload" href="fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="https://minieuroland.pl/wp-content/uploads/2020/10/%C5%82uk-triumflany-aktualno%C5%9Bci-k%C5%82odzko-1536x1152.jpeg" as="image">
+<link rel="preload" href="img/poster.jpg" as="image">
 <style>
 @font-face{font-family:Fr;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/fraunces-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Fr;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/fraunces-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -253,6 +253,7 @@ footer p{max-width:720px}
 .lang-m button:hover{background:var(--bg)}
 .lang-m button.on{font-weight:600}
 /* pokaz zdjec */
+.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .slides{position:absolute;inset:0}
 .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease;transform:scale(1.02)}
 .slides img.on{opacity:1;animation:kb 9s ease-out forwards}
@@ -335,11 +336,7 @@ footer p{max-width:720px}
 <main id="top">
 
 <section class="hero">
-  <div class="slides" aria-hidden="true">
-    <img class="on" src="https://minieuroland.pl/wp-content/uploads/2020/10/%C5%82uk-triumflany-aktualno%C5%9Bci-k%C5%82odzko-1536x1152.jpeg" alt="" fetchpriority="high">
-    <img data-src="https://minieuroland.pl/wp-content/uploads/2020/06/serce-Minieuroland-Festiwal-Kwiat%C3%B3w-2020-scaled.jpg" alt="">
-    <img data-src="https://minieuroland.pl/wp-content/uploads/2020/10/statua-wolno%C5%9Bci-minieuroland-k%C5%82odzko-scaled.jpeg" alt="">
-  </div>
+  <video class="hv" autoplay muted loop playsinline preload="auto" poster="img/poster.jpg" aria-hidden="true"><source src="vid/hero.mp4" type="video/mp4"></video>
   <div class="wrap">
     <h1>Cała Europa <em>na jeden spacer</em></h1>
     <p>Ponad 40 ręcznie wykonanych makiet na dwóch hektarach ogrodu w Kłodzku. Otwarte cały rok, siedem dni w tygodniu.</p>
@@ -616,12 +613,8 @@ lb.addEventListener('click',function(e){e.stopPropagation();var o=lg.classList.t
 document.addEventListener('click',function(){lg.classList.remove('open');lb.setAttribute('aria-expanded','false')});
 document.querySelectorAll('.lang-m button').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.l)toast('Wersja '+b.textContent+' będzie w gotowej stronie. W demo jest tylko polski.')})});
 
-/* pokaz zdjec na starcie */
-var sl=[].slice.call(document.querySelectorAll('.slides img')),si=0;
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  setTimeout(function(){sl.forEach(function(im){if(im.dataset.src)im.src=im.dataset.src})},1500);
-  setInterval(function(){if(!sl[(si+1)%sl.length].complete)return;sl[si].classList.remove('on');si=(si+1)%sl.length;void sl[si].offsetWidth;sl[si].classList.add('on')},6500);
-}
+/* film na starcie: bez ruchu, gdy ktos tak ustawil */
+var hv=$('.hv');if(hv&&matchMedia('(prefers-reduced-motion: reduce)').matches){hv.removeAttribute('autoplay');hv.pause()}
 
 /* Guliwer */
 var hg=$('#hgt');
