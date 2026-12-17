@@ -553,6 +553,30 @@ header:before{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));he
 .cart-f .tot{margin:0 0 10px}
 .btn.hb{position:relative}
 .btn.hb.has:after{content:attr(data-n);position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#ffd98a;color:#1d1714;font-size:12px;font-weight:800;display:grid;place-items:center;padding:0 5px}
+
+/* banery z ilustracja */
+.nb2{flex:0 0 100%;position:relative;display:block;height:clamp(240px,30vw,380px);text-decoration:none;color:#1d1714;overflow:hidden}
+.nb2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+.nb2 div{position:relative;z-index:2;max-width:46%;padding:clamp(22px,4vw,48px);display:flex;flex-direction:column;gap:8px;height:100%;justify-content:center}
+.nb2 b{font-family:Fd,sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,44px);line-height:1.05;color:#7d1620}
+.nb2 span{font-size:16px}
+.nb2 i{font-style:normal;align-self:flex-start;margin-top:8px;height:46px;background:#7d1620;color:#fff}
+.nb2.dark{color:#fff}
+.nb2.dark b{color:#fff}
+.nb2.dark i{background:#fff;color:#7d1620}
+.nb2 em{position:absolute;right:12px;top:10px;z-index:2;font-style:normal;font-size:11px;background:rgba(0,0,0,.35);color:#fff;padding:2px 8px;border-radius:6px}
+@media (max-width:640px){.nb2{height:300px}.nb2 img{object-position:72% center}.nb2 div{max-width:100%;justify-content:flex-end;background:linear-gradient(0deg,rgba(255,250,240,.92) 30%,rgba(255,250,240,0))}.nb2.dark div{background:linear-gradient(0deg,rgba(10,20,50,.85) 30%,rgba(10,20,50,0))}}
+/* plywajacy przycisk */
+.fbuy{position:fixed;right:22px;bottom:26px;z-index:70;display:flex;flex-direction:column;align-items:center;text-decoration:none;transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.fbuy.on{transform:none}
+.fb-m{width:96px;height:96px;background:url(img/maskotka.png) center/contain no-repeat;display:none;animation:bob 2.6s ease-in-out infinite;margin-bottom:-14px}
+.fbuy.has-m .fb-m{display:block}
+.fb-t{background:var(--red);color:#fff;font-weight:800;font-size:16px;padding:14px 22px;border-radius:14px;box-shadow:0 8px 24px rgba(125,22,32,.35)}
+.fbuy:hover .fb-t{background:var(--red2)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+@media (max-width:640px){.fbuy{display:none}}
+.nb2 i.btn{background:#7d1620;color:#fff}
+.nb2.dark i.btn{background:#fff;color:#7d1620}
 </style>
 </head>
 <body>
@@ -617,9 +641,9 @@ header:before{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));he
 
     <div class="news" aria-label="Wydarzenia">
       <div class="news-track" id="news">
-        <a class="nb" href="#atrakcje"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2020/06/serce-Minieuroland-Festiwal-Kwiat%C3%B3w-2020-1024x768.jpg" alt=""><div><small>Od końca czerwca do końca października</small><b>Festiwal Kwiatów</b><span>Co roku nowe kompozycje w całym ogrodzie.</span></div></a>
+        <a class="nb2" href="#bilety" data-gift="1"><img src="img/baner-prezent.jpg" alt="" loading="lazy"><div><b>Bilet na prezent</b><span>Zaproszenie w PDF z imieniem i życzeniami</span><i class="btn light">Kup na prezent</i></div><em>ilustracja</em></a>
+        <a class="nb2 dark" href="#bilety"><img src="img/baner-zima.jpg" alt="" loading="lazy"><div><b>Zima w Minieurolandzie</b><span>Park jest otwarty cały rok, także w święta</span><i class="btn light">Kup bilet</i></div><em>ilustracja</em></a>
         <a class="nb" href="#grupy"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2024/02/20230623_132841-1024x768.jpg" alt=""><div><small>Dla szkół i przedszkoli</small><b>Wycieczka z warsztatami</b><span>Mały Modelarz, Eko-stworki i fotografia smartfonem.</span></div></a>
-        <a class="nb" href="#gra"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2020/10/statua-wolno%C5%9Bci-minieuroland-k%C5%82odzko-1024x768.jpeg" alt=""><div><small>Nowość w demo</small><b>Paszport Podróżnika</b><span>Pięć zagadek przy makietach, gra na telefon.</span></div></a>
       </div>
       <div class="news-dots" id="newsDots"></div>
     </div>
@@ -828,6 +852,7 @@ header:before{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));he
   <p class="wrap ft-d">Demo przygotowane przez Emila Wiktorskiego. Ceny i zdjęcia z minieuroland.pl (17.12.2026), terminy grup i ważność biletu są przykładowe. Nic nie jest sprzedawane.</p>
 </footer>
 
+<a class="fbuy" id="fbuy" href="#bilety"><span class="fb-m" id="fbM"></span><span class="fb-t">Kup bilet</span></a>
 <div class="mbar"><a class="btn" href="#bilety">Kup bilet</a><a class="btn ghost" href="#grupy">Grupa</a></div>
 
 <div class="cart-bg" id="cartBg"></div>
@@ -898,8 +923,13 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
 var nt=$('#news'),nds=$('#newsDots'),nbs=nt.children,ni=0;
 for(var k=0;k<nbs.length;k++){(function(k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Baner '+(k+1));b.addEventListener('click',function(){go(k)});nds.appendChild(b)})(k)}
 function go(k){ni=k;nt.style.transform='translateX(-'+(k*100)+'%)';[].forEach.call(nds.children,function(d,i){d.classList.toggle('on',i===k)})}
+document.querySelector('.nb2[data-gift]').addEventListener('click',function(e){e.preventDefault();openBuy(T.filter(function(t){return t.gift})[0])});
 go(0);var nTimer=setInterval(function(){go((ni+1)%nbs.length)},5000);
 nt.addEventListener('pointerenter',function(){clearInterval(nTimer)});
+
+/* plywajacy przycisk */
+var fb=$('#fbuy');window.addEventListener('scroll',function(){fb.classList.toggle('on',window.scrollY>window.innerHeight*.8)},{passive:true});
+fb.addEventListener('click',function(e){if(Object.keys(cart).some(function(k){return cart[k]})){e.preventDefault();openCart()}});
 
 /* film na starcie: bez ruchu, gdy ktos tak ustawil */
 var hv=$('.hv');if(hv&&matchMedia('(prefers-reduced-motion: reduce)').matches){hv.removeAttribute('autoplay');hv.pause()}
