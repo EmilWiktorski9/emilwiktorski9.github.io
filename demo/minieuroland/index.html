@@ -569,7 +569,7 @@ header:before{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));he
 /* plywajacy przycisk */
 .fbuy{position:fixed;right:22px;bottom:26px;z-index:70;display:flex;flex-direction:column;align-items:center;text-decoration:none;transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .fbuy.on{transform:none}
-.fb-m{width:96px;height:96px;background:url(img/maskotka.png) center/contain no-repeat;display:none;animation:bob 2.6s ease-in-out infinite;margin-bottom:-14px}
+.fb-m{width:112px;height:112px;background:url(img/maskotka.webp) center/contain no-repeat;display:none;animation:bob 2.6s ease-in-out infinite;margin-bottom:-14px}
 .fbuy.has-m .fb-m{display:block}
 .fb-t{background:var(--red);color:#fff;font-weight:800;font-size:16px;padding:14px 22px;border-radius:14px;box-shadow:0 8px 24px rgba(125,22,32,.35)}
 .fbuy:hover .fb-t{background:var(--red2)}
@@ -852,7 +852,7 @@ header:before{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));he
   <p class="wrap ft-d">Demo przygotowane przez Emila Wiktorskiego. Ceny i zdjęcia z minieuroland.pl (17.12.2026), terminy grup i ważność biletu są przykładowe. Nic nie jest sprzedawane.</p>
 </footer>
 
-<a class="fbuy" id="fbuy" href="#bilety"><span class="fb-m" id="fbM"></span><span class="fb-t">Kup bilet</span></a>
+<a class="fbuy has-m" id="fbuy" href="#bilety"><span class="fb-m" id="fbM"></span><span class="fb-t">Kup bilet</span></a>
 <div class="mbar"><a class="btn" href="#bilety">Kup bilet</a><a class="btn ghost" href="#grupy">Grupa</a></div>
 
 <div class="cart-bg" id="cartBg"></div>
