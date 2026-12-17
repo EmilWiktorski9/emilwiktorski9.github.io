@@ -582,6 +582,20 @@ header:before{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));he
 .lang-b{gap:8px}
 .lang-m button{display:flex;align-items:center;gap:10px}
 @media (max-width:640px){header .btn.hb{display:none!important}}
+/* odstepy i wskaznik banerow */
+.tks{padding-bottom:28px}
+#atrakcje{padding-top:48px}
+.news{margin-top:18px;overflow:visible;border-radius:0}
+.news-track{border-radius:20px}
+.news>.news-track{overflow:visible}
+.news{overflow:hidden}
+.news-dots{position:static;display:flex;justify-content:center;gap:8px;margin-top:12px}
+.news-dots button{width:48px;height:5px;border-radius:3px;background:#e3d8ca;position:relative;overflow:hidden}
+.news-dots button:after{content:"";position:absolute;inset:0;width:0;background:var(--red);border-radius:3px}
+.news-dots button.done:after{width:100%}
+.news-dots button.on:after{animation:fillbar 6s linear forwards}
+@keyframes fillbar{from{width:0}to{width:100%}}
+.news-track .nb,.news-track .nb2{border-radius:20px;overflow:hidden}
 </style>
 </head>
 <body>
@@ -646,8 +660,8 @@ header:before{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));he
 
     <div class="news" aria-label="Wydarzenia">
       <div class="news-track" id="news">
-        <a class="nb2" href="#bilety" data-gift="1"><img src="img/baner-prezent.jpg" alt="" loading="lazy"><div><b>Bilet na prezent</b><span>Zaproszenie w PDF z imieniem i życzeniami</span><i class="btn light">Kup na prezent</i></div><em>ilustracja</em></a>
-        <a class="nb2 dark" href="#bilety"><img src="img/baner-zima.jpg" alt="" loading="lazy"><div><b>Zima w Minieurolandzie</b><span>Park jest otwarty cały rok, także w święta</span><i class="btn light">Kup bilet</i></div><em>ilustracja</em></a>
+        <a class="nb2" href="#bilety" data-gift="1"><img src="img/baner-prezent.jpg" alt="" loading="lazy"><div><b>Bilet na prezent</b><span>Zaproszenie w PDF z imieniem i życzeniami</span><i class="btn light">Kup na prezent</i></div></a>
+        <a class="nb2 dark" href="#bilety"><img src="img/baner-zima.jpg" alt="" loading="lazy"><div><b>Zima w Minieurolandzie</b><span>Park jest otwarty cały rok, także w święta</span><i class="btn light">Kup bilet</i></div></a>
         <a class="nb" href="#grupy"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2024/02/20230623_132841-1024x768.jpg" alt=""><div><small>Dla szkół i przedszkoli</small><b>Wycieczka z warsztatami</b><span>Mały Modelarz, Eko-stworki i fotografia smartfonem.</span></div></a>
       </div>
       <div class="news-dots" id="newsDots"></div>
@@ -854,7 +868,7 @@ header:before{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));he
       <a href="https://www.youtube.com/channel/UC7CQ1npunb2jke063Eg6S3w" rel="noopener" aria-label="YouTube" class="yt"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
     </div>
   </div>
-  <p class="wrap ft-d">Demo przygotowane przez Emila Wiktorskiego. Ceny i zdjęcia z minieuroland.pl (17.12.2026), terminy grup i ważność biletu są przykładowe. Nic nie jest sprzedawane.</p>
+  <p class="wrap ft-d">Demo przygotowane przez Emila Wiktorskiego. Ceny i zdjęcia z minieuroland.pl (17.12.2026), terminy grup i ważność biletu są przykładowe, grafiki banerów to ilustracje. Nic nie jest sprzedawane.</p>
 </footer>
 
 <a class="fbuy has-m" id="fbuy" href="#bilety"><span class="fb-m" id="fbM"></span><span class="fb-t">Kup bilet</span></a>
@@ -927,10 +941,10 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
 /* banery */
 var nt=$('#news'),nds=$('#newsDots'),nbs=nt.children,ni=0;
 for(var k=0;k<nbs.length;k++){(function(k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Baner '+(k+1));b.addEventListener('click',function(){go(k)});nds.appendChild(b)})(k)}
-function go(k){ni=k;nt.style.transform='translateX(-'+(k*100)+'%)';[].forEach.call(nds.children,function(d,i){d.classList.toggle('on',i===k)})}
+function go(k){ni=k;nt.style.transform='translateX(-'+(k*100)+'%)';[].forEach.call(nds.children,function(d,i){d.classList.remove('on','done');void d.offsetWidth;if(i<k)d.classList.add('done');if(i===k)d.classList.add('on')})}
 document.querySelector('.nb2[data-gift]').addEventListener('click',function(e){e.preventDefault();openBuy(T.filter(function(t){return t.gift})[0])});
-go(0);var nTimer=setInterval(function(){go((ni+1)%nbs.length)},5000);
-nt.addEventListener('pointerenter',function(){clearInterval(nTimer)});
+go(0);var nTimer=setInterval(function(){go((ni+1)%nbs.length)},6000);
+nds.addEventListener('click',function(){clearInterval(nTimer);nTimer=setInterval(function(){go((ni+1)%nbs.length)},6000)});
 
 /* plywajacy przycisk */
 var fb=$('#fbuy');
