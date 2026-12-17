@@ -52,14 +52,10 @@ header{position:sticky;top:0;z-index:40;background:rgba(251,247,240,.94);backdro
 nav.main{display:flex;gap:24px;margin-left:auto}
 nav.main a{text-decoration:none;font-weight:500;font-size:16px}
 nav.main a:hover{color:var(--red)}
-.lang{display:flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px}
-.lang button{border:0;background:none;padding:5px 9px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;color:var(--mut)}
-.lang button.on{background:var(--ink);color:#fff}
 .hd .btn{height:44px;padding:0 20px}
 
 /* start */
 .hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#3b5d78}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(20,10,8,.72) 100%)}
 .hero .wrap{position:relative;z-index:2;padding-bottom:56px;width:100%}
 .hero h1{font-size:clamp(44px,7vw,92px);max-width:900px;text-shadow:0 2px 24px rgba(0,0,0,.25)}
@@ -228,7 +224,6 @@ footer p{max-width:720px}
   .hd{height:62px}
   .hd .btn{display:none}
   .logo{font-size:22px}
-  .lang button{padding:5px 7px}
   .hero{min-height:78vh}
   .hero p{font-size:18px}
   .hero .btn{flex:1}
@@ -249,6 +244,66 @@ footer p{max-width:720px}
   .mbar .btn{flex:1;height:48px;padding:0 12px;font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card img{transition:none}}
+/* jezyk lista */
+.lang{position:relative}
+.lang-b{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-weight:600;font-size:14px;cursor:pointer}
+.lang-m{position:absolute;right:0;top:46px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px;min-width:150px;box-shadow:0 12px 30px rgba(0,0,0,.12);display:none;z-index:60}
+.lang.open .lang-m{display:block}
+.lang-m button{width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:9px;font-size:15px;cursor:pointer}
+.lang-m button:hover{background:var(--bg)}
+.lang-m button.on{font-weight:600}
+/* pokaz zdjec */
+.slides{position:absolute;inset:0}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease;transform:scale(1.02)}
+.slides img.on{opacity:1;animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+/* gra */
+.game{background:#1d1714;color:#fff}
+.game .lead{color:rgba(255,255,255,.75)}
+.game .panel{background:#2a2320;border-color:#3a312c;color:#fff}
+.game .step{color:rgba(255,255,255,.7)}
+.gul{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:36px}
+.hrow{display:flex;align-items:center;gap:16px}
+.hrow input{flex:1;accent-color:var(--gold);height:30px}
+.hrow output{font-weight:600;font-size:20px;min-width:80px;text-align:right}
+.gbig{font-family:Fr,Georgia,serif;font-size:clamp(28px,3.4vw,40px);line-height:1.15;margin:22px 0 8px}
+.gbig b{font-weight:400;color:#ffd98a}
+.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:end;height:300px}
+.bar{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.bar i{display:block;background:#4a3f38;border-radius:10px 10px 4px 4px;transition:height .35s ease;min-height:8px}
+.bar:first-child i{background:#ffd98a}
+.bar b{font-family:Fr,Georgia,serif;font-weight:400;font-size:24px;margin-top:8px}
+.bar span{font-size:13px;color:rgba(255,255,255,.7);margin-bottom:8px;min-height:34px;display:flex;align-items:flex-end;justify-content:center}
+.pass{margin-top:44px;background:#fbf7f0;color:var(--ink);border-radius:22px;padding:28px}
+.pass .step{color:var(--mut)}
+.pass-h{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.stamps{display:flex;gap:8px}
+.st{width:46px;height:46px;border-radius:50%;border:2px dashed #cbbfb1;display:grid;place-items:center;font-size:11px;font-weight:700;color:#cbbfb1;text-align:center;line-height:1}
+.st.on{border:2px solid var(--red);color:var(--red);background:#fff;transform:rotate(-8deg);animation:pop .4s}
+@keyframes pop{0%{transform:scale(1.6) rotate(-20deg);opacity:0}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+.q{margin-top:20px;display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center}
+.q img{width:200px;height:200px;object-fit:cover;border-radius:16px}
+.q .ph{width:200px;height:200px;border-radius:16px;background:#e8dfd2;display:grid;place-items:center;font-family:Fr,Georgia,serif;font-size:22px;color:var(--mut);text-align:center;padding:16px}
+.q h4{font-family:Fr,Georgia,serif;font-weight:400;font-size:26px;line-height:1.15;margin-bottom:14px}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ans button{min-height:50px;border:1.5px solid var(--line);background:#fff;border-radius:12px;font-weight:600;cursor:pointer;padding:8px 12px}
+.ans button:hover{border-color:var(--ink)}
+.ans button.ok{background:var(--green);border-color:var(--green);color:#fff}
+.ans button.no{background:#f6e1df;border-color:#e2b3ae;color:#7d1620}
+.fb{margin-top:12px;font-size:15px;min-height:22px}
+.done{text-align:center;padding:10px}
+.done h4{font-size:30px}
+@media (max-width:980px){.gul{grid-template-columns:1fr}.bars{height:240px}}
+@media (max-width:640px){
+  .hd .btn.hb{display:inline-flex;height:40px;padding:0 16px;font-size:14px}
+  .lang-b{height:40px;padding:0 12px}
+  .q{grid-template-columns:1fr}
+  .q img,.q .ph{width:100%;height:180px}
+  .ans{grid-template-columns:1fr}
+  .pass{padding:20px 18px}
+}
+@media (prefers-reduced-motion:reduce){.slides img.on{animation:none}}
+
 </style>
 </head>
 <body>
@@ -259,27 +314,34 @@ footer p{max-width:720px}
   <div class="wrap hd">
     <a class="logo" href="#top" aria-label="Minieuroland, początek strony"><span>Minieuroland<small>park miniatur · Kłodzko</small></span></a>
     <nav class="main" aria-label="Menu">
-      <a href="#bilety">Bilety</a>
-      <a href="#grupy">Grupy i szkoły</a>
       <a href="#atrakcje">Atrakcje</a>
+      <a href="#gra">Dla dzieci</a>
+      <a href="#grupy">Grupy i szkoły</a>
       <a href="#plan">Godziny i dojazd</a>
     </nav>
-    <div class="lang" role="group" aria-label="Język">
-      <button class="on" aria-pressed="true">PL</button>
-      <button data-l="CZ">CZ</button>
-      <button data-l="DE">DE</button>
-      <button data-l="EN">EN</button>
+    <div class="lang">
+      <button type="button" class="lang-b" aria-haspopup="true" aria-expanded="false" aria-label="Język: polski">PL<svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <ul class="lang-m" role="menu">
+        <li><button type="button" role="menuitem" class="on">Polski</button></li>
+        <li><button type="button" role="menuitem" data-l="CZ">Čeština</button></li>
+        <li><button type="button" role="menuitem" data-l="DE">Deutsch</button></li>
+        <li><button type="button" role="menuitem" data-l="EN">English</button></li>
+      </ul>
     </div>
-    <a class="btn" href="#bilety">Kup bilet</a>
+    <a class="btn hb" href="#bilety">Kup bilet</a>
   </div>
 </header>
 
 <main id="top">
 
 <section class="hero">
-  <img src="https://minieuroland.pl/wp-content/uploads/2020/10/%C5%82uk-triumflany-aktualno%C5%9Bci-k%C5%82odzko-1536x1152.jpeg" alt="Makieta Łuku Triumfalnego wśród kwiatów w Minieurolandzie" fetchpriority="high">
+  <div class="slides" aria-hidden="true">
+    <img class="on" src="https://minieuroland.pl/wp-content/uploads/2020/10/%C5%82uk-triumflany-aktualno%C5%9Bci-k%C5%82odzko-1536x1152.jpeg" alt="" fetchpriority="high">
+    <img data-src="https://minieuroland.pl/wp-content/uploads/2020/06/serce-Minieuroland-Festiwal-Kwiat%C3%B3w-2020-scaled.jpg" alt="">
+    <img data-src="https://minieuroland.pl/wp-content/uploads/2020/10/statua-wolno%C5%9Bci-minieuroland-k%C5%82odzko-scaled.jpeg" alt="">
+  </div>
   <div class="wrap">
-    <h1>Europa w ogrodzie, <em>na jeden spacer</em></h1>
+    <h1>Cała Europa <em>na jeden spacer</em></h1>
     <p>Ponad 40 ręcznie wykonanych makiet na dwóch hektarach ogrodu w Kłodzku. Otwarte cały rok, siedem dni w tygodniu.</p>
     <div class="row">
       <a class="btn light" href="#bilety">Kup bilet online</a>
@@ -296,6 +358,71 @@ footer p{max-width:720px}
     <div><b>365 dni</b><span>w roku otwarte, także w święta</span></div>
   </div>
 </div>
+
+<!-- ATRAKCJE -->
+<section class="sec" id="atrakcje">
+  <div class="wrap">
+    <h2>Co zobaczycie</h2>
+    <p class="lead">Makiety, ogród i zwierzęta w jednym miejscu. Ścieżki są wyłożone kostką, a park jest przystosowany dla osób na wózkach.</p>
+    <div class="at">
+      <article class="card wide">
+        <div class="im"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2020/10/wie%C5%BCa-eiffla-k%C5%82odzko-aktualno%C5%9Bci-819x1024.jpeg" alt="Makieta Wieży Eiffla i kwiatowe serca"></div>
+        <div class="tx">
+          <h3>Makiety robione ręcznie</h3>
+          <p>Ponad 40 budowli z Dolnego Śląska, Europy i świata, w skali 1:25. Twierdza Kłodzko ma skalę 1:50, więc widać ją z lotu ptaka, a Fontanna di Trevi 1:8, żeby było widać każdy detal. Bez druku 3D: makiety powstają w pracowni modelarskiej na terenie parku, którą można zobaczyć.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="im"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2020/06/serce-Minieuroland-Festiwal-Kwiat%C3%B3w-2020-1024x768.jpg" alt="Kwiatowe serce nad alejką w Minieurolandzie"></div>
+        <div class="tx"><h3>Festiwal Kwiatów</h3><p>Latem i jesienią ogród zmienia się w kompozycje z kwiatów jednorocznych, co roku inne.</p></div>
+      </article>
+      <article class="card">
+        <div class="im"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2024/02/20231003-_DSC6061-Enhanced-NR-1024x683.jpg" alt="Korońce w Minieurolandzie"></div>
+        <div class="tx"><h3>Woliera Wolnych Lotów</h3><p>Ptaki z różnych kontynentów i szum wodospadu. Obok świątynia z lorysami i tukanami.</p></div>
+      </article>
+      <article class="card">
+        <div class="im"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2024/02/20230623_132841-1024x768.jpg" alt="Surykatki w Minieurolandzie"></div>
+        <div class="tx"><h3>Kraina Surykatek</h3><p>Do tego Wiewiórkarnia „Orzechowa Chata”, gdzie oswojone wiewiórki czekają na orzeszki.</p></div>
+      </article>
+      <article class="card">
+        <div class="im"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2024/02/20230430_180603-1024x768.jpg" alt="Flamingi karaibskie w Minieurolandzie"></div>
+        <div class="tx"><h3>Flamingi karaibskie</h3><p>Różowe ptaki, których nie da się minąć. W parku są też papugi i marmozetki.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GRA -->
+<section class="sec game" id="gra">
+  <div class="wrap">
+    <h2>Zostań Guliwerem</h2>
+    <p class="lead">Większość makiet ma skalę 1:25. Ustaw swój wzrost i zobacz, jak wysoki jesteś przy makietach w porównaniu z prawdziwymi budowlami.</p>
+    <div class="gul">
+      <div class="panel gul-in">
+        <label class="f" for="hgt">Twój wzrost</label>
+        <div class="hrow"><input type="range" id="hgt" min="80" max="200" value="120" step="1"><output id="hgtV">120 cm</output></div>
+        <p class="gbig">W skali parku masz <b id="gulM">30 m</b> wzrostu.</p>
+        <p class="step" id="gulTx">Tyle co blok na dziesięć pięter. Witaj w krainie Guliwera.</p>
+      </div>
+      <div class="bars" aria-hidden="true">
+        <div class="bar"><span>Ty w skali parku</span><i id="barYou" style="height:60%"></i><b id="barYouV">30 m</b></div>
+        <div class="bar"><span>Łuk Triumfalny</span><i style="height:53.8%"></i><b>50 m</b></div>
+        <div class="bar"><span>Statua Wolności z cokołem</span><i style="height:100%"></i><b>93 m</b></div>
+      </div>
+    </div>
+
+    <div class="pass">
+      <div class="pass-h">
+        <div>
+          <h3>Paszport Podróżnika</h3>
+          <p class="step">Gra dla dzieci na telefon. Przy każdej makiecie jedna zagadka. Pięć pieczątek i paszport jest pełny.</p>
+        </div>
+        <div class="stamps" id="stamps" aria-label="Zebrane pieczątki"></div>
+      </div>
+      <div class="q" id="quiz"></div>
+    </div>
+  </div>
+</section>
 
 <!-- BILETY -->
 <section class="sec" id="bilety">
@@ -396,39 +523,6 @@ footer p{max-width:720px}
   </div>
 </section>
 
-<!-- ATRAKCJE -->
-<section class="sec" id="atrakcje">
-  <div class="wrap">
-    <h2>Co zobaczycie</h2>
-    <p class="lead">Makiety, ogród i zwierzęta w jednym miejscu. Ścieżki są wyłożone kostką, a park jest przystosowany dla osób na wózkach.</p>
-    <div class="at">
-      <article class="card wide">
-        <div class="im"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2020/10/wie%C5%BCa-eiffla-k%C5%82odzko-aktualno%C5%9Bci-819x1024.jpeg" alt="Makieta Wieży Eiffla i kwiatowe serca"></div>
-        <div class="tx">
-          <h3>Makiety robione ręcznie</h3>
-          <p>Ponad 40 budowli z Dolnego Śląska, Europy i świata, w skali 1:25. Twierdza Kłodzko ma skalę 1:50, więc widać ją z lotu ptaka, a Fontanna di Trevi 1:8, żeby było widać każdy detal. Bez druku 3D: makiety powstają w pracowni modelarskiej na terenie parku, którą można zobaczyć.</p>
-        </div>
-      </article>
-      <article class="card">
-        <div class="im"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2020/06/serce-Minieuroland-Festiwal-Kwiat%C3%B3w-2020-1024x768.jpg" alt="Kwiatowe serce nad alejką w Minieurolandzie"></div>
-        <div class="tx"><h3>Festiwal Kwiatów</h3><p>Latem i jesienią ogród zmienia się w kompozycje z kwiatów jednorocznych, co roku inne.</p></div>
-      </article>
-      <article class="card">
-        <div class="im"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2024/02/20231003-_DSC6061-Enhanced-NR-1024x683.jpg" alt="Korońce w Minieurolandzie"></div>
-        <div class="tx"><h3>Woliera Wolnych Lotów</h3><p>Ptaki z różnych kontynentów i szum wodospadu. Obok świątynia z lorysami i tukanami.</p></div>
-      </article>
-      <article class="card">
-        <div class="im"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2024/02/20230623_132841-1024x768.jpg" alt="Surykatki w Minieurolandzie"></div>
-        <div class="tx"><h3>Kraina Surykatek</h3><p>Do tego Wiewiórkarnia „Orzechowa Chata”, gdzie oswojone wiewiórki czekają na orzeszki.</p></div>
-      </article>
-      <article class="card">
-        <div class="im"><img loading="lazy" src="https://minieuroland.pl/wp-content/uploads/2024/02/20230430_180603-1024x768.jpg" alt="Flamingi karaibskie w Minieurolandzie"></div>
-        <div class="tx"><h3>Flamingi karaibskie</h3><p>Różowe ptaki, których nie da się minąć. W parku są też papugi i marmozetki.</p></div>
-      </article>
-    </div>
-  </div>
-</section>
-
 <!-- PLAN WIZYTY -->
 <section class="sec grp" id="plan">
   <div class="wrap">
@@ -517,7 +611,54 @@ var MN1=['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierp
 function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},2600)}
 
 /* jezyki */
-document.querySelectorAll('.lang button[data-l]').forEach(function(b){b.addEventListener('click',function(){toast('Wersja '+b.dataset.l+' będzie w gotowej stronie. W demo jest tylko polski.')})});
+var lg=$('.lang'),lb=$('.lang-b');
+lb.addEventListener('click',function(e){e.stopPropagation();var o=lg.classList.toggle('open');lb.setAttribute('aria-expanded',o)});
+document.addEventListener('click',function(){lg.classList.remove('open');lb.setAttribute('aria-expanded','false')});
+document.querySelectorAll('.lang-m button').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.l)toast('Wersja '+b.textContent+' będzie w gotowej stronie. W demo jest tylko polski.')})});
+
+/* pokaz zdjec na starcie */
+var sl=[].slice.call(document.querySelectorAll('.slides img')),si=0;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  setTimeout(function(){sl.forEach(function(im){if(im.dataset.src)im.src=im.dataset.src})},1500);
+  setInterval(function(){if(!sl[(si+1)%sl.length].complete)return;sl[si].classList.remove('on');si=(si+1)%sl.length;void sl[si].offsetWidth;sl[si].classList.add('on')},6500);
+}
+
+/* Guliwer */
+var hg=$('#hgt');
+function gul(){
+  var cm=+hg.value,m=cm*25/100,fl=Math.round(m/3);
+  $('#hgtV').textContent=cm+' cm';
+  $('#gulM').textContent=(Math.round(m*10)/10).toLocaleString('pl-PL')+' m';
+  $('#gulTx').textContent='Tyle co blok na '+fl+' '+(fl%10>=2&&fl%10<=4&&(fl%100<10||fl%100>=20)?'piętra':'pięter')+' (licząc 3 m na piętro). Witaj w krainie Guliwera.';
+  $('#barYou').style.height=(m/93*100)+'%';$('#barYouV').textContent=(Math.round(m*10)/10).toLocaleString('pl-PL')+' m';
+}
+hg.addEventListener('input',gul);gul();
+
+/* Paszport Podróżnika */
+var Q=[
+ {k:'PARYŻ',img:'https://minieuroland.pl/wp-content/uploads/2020/10/%C5%82uk-triumflany-aktualno%C5%9Bci-k%C5%82odzko-1024x768.jpeg',q:'Łuk Triumfalny stoi w tym samym mieście co Wieża Eiffla. W jakim?',a:['Paryż','Rzym','Londyn','Berlin'],c:0,why:'Oba stoją w Paryżu, a w Minieurolandzie kilka minut spacerem od siebie.'},
+ {k:'1889',img:'https://minieuroland.pl/wp-content/uploads/2020/10/wie%C5%BCa-eiffla-k%C5%82odzko-aktualno%C5%9Bci-819x1024.jpeg',q:'Wieżę Eiffla zbudowano na wielką wystawę światową. W którym roku?',a:['1789','1889','1939','1989'],c:1,why:'Wieżę otwarto w 1889 roku, na Wystawę Światową w Paryżu.'},
+ {k:'USA',img:'https://minieuroland.pl/wp-content/uploads/2020/10/statua-wolno%C5%9Bci-minieuroland-k%C5%82odzko-1024x768.jpeg',q:'Statua Wolności to prezent. Który kraj podarował ją Ameryce?',a:['Anglia','Hiszpania','Francja','Polska'],c:2,why:'Francja podarowała statuę Stanom Zjednoczonym. Stoi w Nowym Jorku.'},
+ {k:'RZYM',img:'',ph:'Fontanna di Trevi, skala 1:8',q:'Kto wrzuci monetę do Fontanny di Trevi, ten podobno wróci do...',a:['Rzymu','Wenecji','Kłodzka','Madrytu'],c:0,why:'Fontanna stoi w Rzymie. Makieta ma skalę 1:8, więc widać każdy detal.'},
+ {k:'★',img:'',ph:'Twierdza Kłodzko, skala 1:50',q:'Popatrz na makietę Twierdzy Kłodzko z góry. Jaki ma kształt?',a:['Koła','Gwiazdy','Serca','Kwadratu'],c:1,why:'Z lotu ptaka twierdza przypomina gwiazdę. Prawdziwą zobaczysz na Górze Fortecznej w Kłodzku.'}
+];
+var qi=0,got=[];
+var stw=$('#stamps');Q.forEach(function(x,i){var d=document.createElement('div');d.className='st';d.id='st'+i;d.textContent=i+1;stw.appendChild(d)});
+function showQ(){
+  var w=$('#quiz');
+  if(qi>=Q.length){w.innerHTML='<div class="done" style="grid-column:1/-1"><h4>Paszport pełny!</h4><p class="step" style="margin-top:8px">Pokaż ten ekran w kasie przy wyjściu. W demo to pomysł: nagroda może być naklejką, magnesem albo zniżką na kolejną wizytę.</p><button type="button" class="btn" style="margin-top:16px" id="again">Zagraj jeszcze raz</button></div>';$('#again').addEventListener('click',function(){qi=0;got=[];Q.forEach(function(x,i){var e=$('#st'+i);e.classList.remove('on');e.textContent=i+1});showQ()});return}
+  var x=Q[qi];
+  w.innerHTML=(x.img?'<img src="'+x.img+'" alt="" loading="lazy">':'<div class="ph">'+x.ph+'</div>')+'<div><p class="step" style="margin-bottom:6px">Makieta '+(qi+1)+' z '+Q.length+'</p><h4>'+x.q+'</h4><div class="ans">'+x.a.map(function(a,i){return '<button type="button" data-i="'+i+'">'+a+'</button>'}).join('')+'</div><p class="fb" id="fb" aria-live="polite"></p></div>';
+  w.querySelectorAll('.ans button').forEach(function(b){b.addEventListener('click',function(){
+    var i=+b.dataset.i;
+    if(i===x.c){
+      b.classList.add('ok');w.querySelectorAll('.ans button').forEach(function(z){z.disabled=true});
+      $('#fb').textContent=x.why;var st=$('#st'+qi);st.textContent=x.k;st.classList.add('on');
+      setTimeout(function(){qi++;showQ()},2200);
+    }else{b.classList.add('no');b.disabled=true;$('#fb').textContent='Prawie. Spróbuj jeszcze raz.'}
+  })});
+}
+showQ();
 
 /* bilety */
 var T=[
