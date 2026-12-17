@@ -68,8 +68,6 @@ nav.main a:hover{color:var(--red)}
 /* szybkie fakty */
 .facts{background:var(--red);color:#fff}
 .facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
-.facts .wrap>div{padding:22px 18px;border-left:1px solid rgba(255,255,255,.16)}
-.facts .wrap>div:first-child{border-left:0;padding-left:0}
 .facts b{display:block;font-family:Fr,Georgia,serif;font-weight:400;font-size:30px;line-height:1.1}
 .facts span{font-size:15px;opacity:.85}
 
@@ -228,9 +226,6 @@ footer p{max-width:720px}
   .hero p{font-size:18px}
   .hero .btn{flex:1}
   .facts .wrap{grid-template-columns:1fr 1fr}
-  .facts .wrap>div{padding:16px 0;border-left:0;border-top:1px solid rgba(255,255,255,.16)}
-  .facts .wrap>div:nth-child(-n+2){border-top:0}
-  .facts .wrap>div:nth-child(even){padding-left:16px;border-left:1px solid rgba(255,255,255,.16)}
   .facts b{font-size:25px}
   .panel{padding:20px 18px}
   .ticket{gap:10px}
@@ -304,12 +299,109 @@ footer p{max-width:720px}
   .pass{padding:20px 18px}
 }
 @media (prefers-reduced-motion:reduce){.slides img.on{animation:none}}
+/* runda 3 */
+header{position:fixed;left:0;right:0;top:0;background:transparent;border-bottom:1px solid transparent;backdrop-filter:none;-webkit-backdrop-filter:none;transition:background .3s,border-color .3s,box-shadow .3s}
+.hd{height:62px}
+header .logo{color:#fff;font-size:23px}
+header .logo small{color:rgba(255,255,255,.8)}
+header nav.main a{color:#fff;font-size:15px}
+header .lang-b{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4);color:#fff;height:36px}
+header .btn.hb{height:40px;padding:0 18px;font-size:15px}
+header.solid{background:rgba(251,247,240,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:var(--line);box-shadow:0 4px 20px rgba(0,0,0,.05)}
+header.solid .logo{color:var(--red)}
+header.solid .logo small{color:var(--mut)}
+header.solid nav.main a{color:var(--ink)}
+header.solid .lang-b{background:#fff;border-color:var(--line);color:var(--ink)}
+header:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0));pointer-events:none;transition:opacity .3s;z-index:-1}
+header.solid:before{opacity:0}
+section[id]{scroll-margin-top:66px}
+.hero{min-height:min(92vh,820px)}
+.hero h1 em{color:inherit}
+.gbig b{color:inherit}
+.sec{padding:72px 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.sh h2{margin-bottom:6px}
+.sh .lead{font-size:17px}
+.lbl{font-size:13px;font-weight:600;color:var(--ink);margin:0 0 10px;letter-spacing:.01em}
+.lbl span{font-weight:400;color:var(--mut);margin-left:6px}
+/* fakty */
+.facts .wrap{grid-template-columns:repeat(4,1fr)}
+.facts .fact{display:flex;align-items:center;gap:14px;padding:16px 18px !important;border-left:1px solid rgba(255,255,255,.16)}
+.facts .fact:first-child{border-left:0;padding-left:0 !important}
+.facts svg{width:34px;height:34px;flex:0 0 auto;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.facts b{font-size:26px}
+.fact div>span{font-size:14px;opacity:.85;display:block;line-height:1.3}
+.fact b,.fact>span{display:block}
+.facts b span.cnt{font-size:inherit;opacity:1;font-variant-numeric:tabular-nums}
+.sum ul{flex:none}
+.book-r .tot{margin-top:auto}
+.fact div{display:block}
+/* bilety: jedna karta */
+.book{display:grid;grid-template-columns:1fr 340px;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.book-l{padding:22px 24px;min-width:0}
+.book-r{padding:22px 24px;background:#fbf8f3;border-left:1px solid var(--line);display:flex;flex-direction:column;position:static}
+.days{margin-bottom:16px;padding-bottom:6px}
+.day{width:60px;border-radius:12px;padding:7px 0}
+.day b{font-size:18px;margin:1px 0}
+.ticket{padding:9px 0;gap:12px}
+.ticket .t b{font-size:15px}
+.ticket .t span{font-size:13px}
+.ticket .p{font-size:15px;width:64px}
+.qty button{width:34px;height:34px;font-size:18px}
+.qty output{width:24px}
+.group-h{margin:12px 0 0;font-size:12px}
+.hint{margin-top:10px;padding:10px 14px;font-size:14px}
+.sd{font-size:15px;color:var(--mut);margin-bottom:8px}
+.sum ul{margin:4px 0 12px;flex:1}
+.sum li{font-size:15px;padding:6px 0}
+.tot{margin:4px 0 14px}
+.tot b{font-size:32px}
+.sum .note{font-size:13px;margin-top:10px}
+.pay{margin:0}
+/* grupy */
+.gg{margin-top:0;gap:20px}
+.gg .panel{padding:22px 24px}
+.cal-h{margin-bottom:8px}
+.cal-h button{width:34px;height:34px}
+.grid7{gap:4px}
+.cd{aspect-ratio:auto;height:42px;border-radius:10px;font-size:14px}
+.cd i{width:5px;height:5px;margin-top:3px}
+.legend{margin-top:8px;font-size:12px}
+.slots{margin-top:0;gap:6px}
+.slot{padding:6px 14px;font-size:14px}
+label.f{margin:12px 0 5px;font-size:13px}
+.inp,select.inp{height:44px;border-radius:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;height:38px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:14px;font-weight:600;transition:.15s}
+.chip input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.calc{padding:16px 18px;margin-top:14px;border-radius:14px}
+.calc li{font-size:14px;padding:3px 0}
+.calc .tot b{font-size:28px}
+@media (max-width:980px){.book{grid-template-columns:1fr}.book-r{border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:640px){
+  .hd{height:58px}
+  header .logo{font-size:20px}
+  header .logo small{font-size:11px}
+  .facts .wrap{grid-template-columns:1fr 1fr}
+  .facts .fact{padding:12px 0 !important;border-left:0;gap:10px}
+  .facts .fact:nth-child(even){padding-left:14px !important;border-left:1px solid rgba(255,255,255,.16)}
+  .facts .fact:nth-child(n+3){border-top:1px solid rgba(255,255,255,.16)}
+  .facts svg{width:28px;height:28px}
+  .facts b{font-size:22px}
+  .fact div>span{font-size:12.5px}
+  .book-l,.book-r,.gg .panel{padding:18px 16px}
+  .sec{padding:56px 0}
+}
+
 
 </style>
 </head>
 <body>
 
-<div class="demo"><b>Demo nowej strony</b>, przygotowane przez Emila Wiktorskiego. Ceny i zdjęcia z minieuroland.pl (stan na 17.12.2026), wolne terminy dla grup są przykładowe. Nic nie jest sprzedawane.</div>
+
 
 <header>
   <div class="wrap hd">
@@ -347,14 +439,38 @@ footer p{max-width:720px}
   </div>
 </section>
 
-<div class="facts">
+<div class="facts" id="facts">
   <div class="wrap">
-    <div><b>40+</b><span>makiet budowli</span></div>
-    <div><b>1:25</b><span>skala większości makiet</span></div>
-    <div><b>2 ha</b><span>ogrodu i arboretum</span></div>
-    <div><b>365 dni</b><span>w roku otwarte, także w święta</span></div>
+    <div class="fact"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3v4M12 29l3-16h2l3 16M13.2 21h5.6M10 29h12M14.5 13h3M15 7h2l.6 6h-3.2z"/></svg><div><b><span class="cnt" data-to="40">40</span>+</b><span>makiet budowli</span></div></div>
+    <div class="fact"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 21l17-17 7 7-17 17zM9 16l2 2M12 13l3 3M15 10l2 2M18 7l3 3"/></svg><div><b>1:<span class="cnt" data-to="25">25</span></b><span>skala większości makiet</span></div></div>
+    <div class="fact"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29V17M16 17c-6 0-9-4-9-8 0-4 4-6 9-6s9 2 9 6c0 4-3 8-9 8zM11 29h10"/></svg><div><b><span class="cnt" data-to="2">2</span> ha</b><span>ogrodu i arboretum</span></div></div>
+    <div class="fact"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8h22v19H5zM5 13h22M11 4v6M21 4v6M10 18h3M15 18h3M20 18h2M10 22h3M15 22h3"/></svg><div><b><span class="cnt" data-to="365">365</span> dni</b><span>w roku otwarte</span></div></div>
   </div>
 </div>
+
+<!-- BILETY -->
+<section class="sec tks" id="bilety">
+  <div class="wrap">
+    <div class="sh"><div><h2>Kup bilet online</h2><p class="lead">Bilet z kodem QR przychodzi na maila. Przy wejściu wystarczy telefon.</p></div><div class="pay" aria-label="Metody płatności"><span>BLIK</span><span>Przelewy24</span><span>Karta</span></div></div>
+    <div class="book">
+      <div class="book-l">
+        <p class="lbl">Dzień wizyty</p>
+        <div class="days" id="days" role="listbox" aria-label="Dzień wizyty"></div>
+        <p class="lbl">Bilety <span>dzieci do 3 lat bezpłatnie</span></p>
+        <div id="tickets"></div>
+        <div class="hint" id="hint" role="status"><span id="hintTx"></span><button type="button" id="hintBtn">Zamień</button></div>
+      </div>
+      <aside class="book-r sum" aria-live="polite">
+        <p class="lbl">Twoje zamówienie</p>
+        <p class="sd" id="sumDay">Wybierz dzień</p>
+        <ul id="sumList"><li class="empty">Dodaj bilety.</li></ul>
+        <div class="tot"><span>Razem</span><b id="sumTot">0 zł</b></div>
+        <button class="btn" id="payBtn" disabled>Przejdź do płatności</button>
+        <p class="note">Ulgowy: dzieci do 14 lat, emeryci, renciści, osoby z orzeczeniem.</p>
+      </aside>
+    </div>
+  </div>
+</section>
 
 <!-- ATRAKCJE -->
 <section class="sec" id="atrakcje">
@@ -421,59 +537,26 @@ footer p{max-width:720px}
   </div>
 </section>
 
-<!-- BILETY -->
-<section class="sec" id="bilety">
-  <div class="wrap">
-    <h2>Bilety online</h2>
-    <p class="lead">Wybierasz dzień, liczbę osób i płacisz BLIKIEM albo kartą. Bilet z kodem QR przychodzi na maila, przy wejściu wystarczy telefon.</p>
-
-    <div class="tk">
-      <div class="panel">
-        <h3>Kiedy przyjeżdżacie?</h3>
-        <p class="step">Park jest otwarty codziennie.</p>
-        <div class="days" id="days" role="listbox" aria-label="Dzień wizyty"></div>
-
-        <h3>Ile osób?</h3>
-        <p class="step">Dzieci do 3 lat wchodzą bezpłatnie.</p>
-        <div id="tickets"></div>
-        <div class="hint" id="hint" role="status"><span id="hintTx"></span><button type="button" id="hintBtn">Zamień</button></div>
-      </div>
-
-      <aside class="panel sum" aria-live="polite">
-        <h3>Twoje zamówienie</h3>
-        <p class="step" id="sumDay">Wybierz dzień</p>
-        <ul id="sumList"><li class="empty">Dodaj bilety po lewej.</li></ul>
-        <div class="tot"><span>Razem</span><b id="sumTot">0 zł</b></div>
-        <button class="btn" id="payBtn" disabled>Przejdź do płatności</button>
-        <div class="pay" aria-label="Metody płatności"><span>BLIK</span><span>Przelewy24</span><span>Karta</span></div>
-        <p class="note">Bilet ulgowy: dzieci do 14 lat, emeryci, renciści i osoby z orzeczeniem, z dokumentem przy wejściu.</p>
-      </aside>
-    </div>
-  </div>
-</section>
-
 <!-- GRUPY -->
 <section class="sec grp" id="grupy">
   <div class="wrap">
-    <h2>Wycieczka dla szkoły lub grupy</h2>
-    <p class="lead">Wolne terminy widać od razu. Wybierasz dzień i godzinę, dodajesz warsztaty, a cenę liczy się na bieżąco. Rezerwacja wstępna trafia do działu rezerwacji, potwierdzenie przychodzi mailem.</p>
+    <div class="sh"><div><h2>Wycieczka dla szkoły lub grupy</h2><p class="lead">Wolne terminy od razu, cena liczona na bieżąco, potwierdzenie mailem.</p></div></div>
 
     <form class="gg" id="gForm" novalidate>
       <div class="panel">
-        <h3>Termin</h3>
-        <p class="step">Kropki pokazują, ile miejsc zostało. W demo terminy są przykładowe.</p>
+        <p class="lbl">Termin <span>w demo przykładowy</span></p>
         <div class="cal">
           <div class="cal-h"><button type="button" id="prev" aria-label="Poprzedni miesiąc">‹</button><b id="mName"></b><button type="button" id="next" aria-label="Następny miesiąc">›</button></div>
           <div class="grid7" id="grid"></div>
           <div class="legend"><span><i></i>wolne</span><span><i class="y"></i>mało miejsc</span><span><i class="n"></i>brak miejsc</span></div>
         </div>
-        <label class="f">Godzina wejścia</label>
+        <p class="lbl" style="margin-top:16px">Godzina wejścia</p>
         <div class="slots" id="slots"><span class="step" style="margin:0">Najpierw wybierz dzień.</span></div>
       </div>
 
       <div class="panel" id="gPanel">
         <div id="gFields">
-          <h3>Grupa</h3>
+          <p class="lbl">Grupa</p>
           <label class="f" for="gType">Rodzaj grupy</label>
           <select class="inp" id="gType">
             <option>Szkoła lub przedszkole</option>
@@ -485,11 +568,13 @@ footer p{max-width:720px}
             <div><label class="f" for="gO">Opiekunowie</label><input class="inp" id="gO" type="number" min="1" max="40" value="2" inputmode="numeric"></div>
           </div>
 
-          <label class="f">Warsztaty (1 godzina, 20 zł od osoby)</label>
-          <label class="chk"><input type="checkbox" name="w" value="Mały Modelarz"><div><b>Mały Modelarz, kamieniczki</b><span>Uczestnicy malują i składają fasadę kamienicy. Pracę zabierają ze sobą.</span></div></label>
-          <label class="chk"><input type="checkbox" name="w" value="Eko-stworki"><div><b>Eko-stworki, warsztaty botaniczne</b><span>Trochę teorii o roślinach i własny stworek z nasionami trawy do pielęgnowania.</span></div></label>
-          <label class="chk"><input type="checkbox" name="w" value="Apka zwana wyobraźnią"><div><b>Apka zwana wyobraźnią</b><span>Kreatywna fotografia smartfonem dla starszych dzieci i nastolatków.</span></div></label>
-          <label class="chk"><input type="checkbox" id="gLunch"><div><b>Obiad dwudaniowy</b><span>Cena po potwierdzeniu przez dział rezerwacji.</span></div></label>
+          <label class="f">Warsztaty, 1 godzina, 20 zł od osoby</label>
+          <div class="chips">
+          <label class="chip" title="Uczestnicy malują i składają fasadę kamienicy. Pracę zabierają ze sobą."><input type="checkbox" name="w" value="Mały Modelarz"><span>Mały Modelarz</span></label>
+          <label class="chip" title="Trochę teorii o roślinach i własny stworek z nasionami trawy."><input type="checkbox" name="w" value="Eko-stworki"><span>Eko-stworki</span></label>
+          <label class="chip" title="Kreatywna fotografia smartfonem dla starszych dzieci i nastolatków."><input type="checkbox" name="w" value="Apka zwana wyobraźnią"><span>Apka zwana wyobraźnią</span></label>
+          <label class="chip" title="Cena po potwierdzeniu przez dział rezerwacji."><input type="checkbox" id="gLunch"><span>Obiad dwudaniowy</span></label>
+          </div>
 
           <div class="calc" aria-live="polite">
             <ul id="gList"></ul>
@@ -613,6 +698,21 @@ lb.addEventListener('click',function(e){e.stopPropagation();var o=lg.classList.t
 document.addEventListener('click',function(){lg.classList.remove('open');lb.setAttribute('aria-expanded','false')});
 document.querySelectorAll('.lang-m button').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.l)toast('Wersja '+b.textContent+' będzie w gotowej stronie. W demo jest tylko polski.')})});
 
+
+
+/* naglowek: przezroczysty na starcie */
+var hdr=document.querySelector('header');
+function hd(){hdr.classList.toggle('solid',window.scrollY>40)}
+window.addEventListener('scroll',hd,{passive:true});hd();
+/* liczniki */
+var cnts=[].slice.call(document.querySelectorAll('.cnt'));
+function runCnt(){cnts.forEach(function(c){var to=+c.dataset.to,t0=null;c.textContent='0';
+  function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);c.textContent=Math.round(to*e);if(k<1)requestAnimationFrame(f)}
+  requestAnimationFrame(f)})}
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){runCnt();io.disconnect()}},{threshold:.5});io.observe(document.getElementById('facts'));
+}
+
 /* film na starcie: bez ruchu, gdy ktos tak ustawil */
 var hv=$('.hv');if(hv&&matchMedia('(prefers-reduced-motion: reduce)').matches){hv.removeAttribute('autoplay');hv.pause()}
 
@@ -695,7 +795,7 @@ function upd(){
   T.forEach(function(t){$('#q_'+t.id).textContent=q[t.id]});
   var list=$('#sumList'),tot=0,items=0;list.innerHTML='';
   T.forEach(function(t){if(q[t.id]){tot+=q[t.id]*t.price;items+=q[t.id];var li=document.createElement('li');li.innerHTML='<span>'+q[t.id]+' × '+t.name+'</span><span>'+zl(q[t.id]*t.price)+'</span>';list.appendChild(li)}});
-  if(!items){list.innerHTML='<li class="empty">Dodaj bilety po lewej.</li>'}
+  if(!items){list.innerHTML='<li class="empty">Dodaj bilety.</li>'}
   $('#sumTot').textContent=zl(tot);
   $('#sumDay').textContent=day?fdate(day):'Wybierz dzień';
   var tickets=items-q.p;
