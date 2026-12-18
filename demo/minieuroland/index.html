@@ -792,7 +792,7 @@ header:before{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));he
         <label class="f" for="hgt">Twój wzrost</label>
         <div class="hrow"><input type="range" id="hgt" min="80" max="200" value="120" step="1"><output id="hgtV">120 cm</output></div>
         <p class="gbig">W skali parku masz <b id="gulM">30 m</b> wzrostu.</p>
-        <p class="step" id="gulTx">Tyle co blok na dziesięć pięter. Witaj w krainie Guliwera.</p>
+        <p class="step" id="gulTx">Tyle co blok na dziesięć pięter.</p>
       </div>
       <div class="bars" aria-hidden="true">
         <div class="bar"><span>Ty w skali parku</span><i id="barYou" style="height:60%"></i><b id="barYouV">30 m</b></div>
@@ -919,7 +919,9 @@ header:before{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));he
           <li><span>Grupa powyżej 15 osób</span><b>55 zł / os.</b></li>
           <li><span>Mieszkańcy Kłodzka</span><b>45 zł</b></li>
           <li><span>Dzieci do 3 lat</span><b>bezpłatnie</b></li>
+          <li><span>Pies</span><b>bez biletu</b></li>
         </ul>
+        <p style="margin-top:10px">Pies nie wchodzi na plac zabaw ani do stref z ptakami i wiewiórkami.</p>
       </div>
       <div class="panel">
         <h3>Dojazd i parking</h3>
@@ -929,8 +931,6 @@ header:before{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));he
           <li><span>Bus</span><b>10 zł</b></li>
           <li><span>Autokar</span><b>30 zł</b></li>
         </ul>
-        <p style="margin-top:10px">Pies wchodzi bez biletu, poza placem zabaw i strefami z ptakami i wiewiórkami.</p>
-        <p style="margin-top:10px">Alejki wyłożone kostką, dużo ławek. Park jest w pełni przystosowany do zwiedzania przez osoby z niepełnosprawnością.</p>
         <a class="btn ghost route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Minieuroland%2C%20Noworudzka%2011%2C%2057-300%20K%C5%82odzko" target="_blank" rel="noopener">Wyznacz trasę</a>
       </div>
     </div>
@@ -952,7 +952,7 @@ header:before{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));he
       <a href="https://www.youtube.com/channel/UC7CQ1npunb2jke063Eg6S3w" target="_blank" rel="noopener" aria-label="YouTube" class="yt"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
     </div>
   </div>
-  <p class="wrap ft-d">Demo przygotowane przez Emila Wiktorskiego. Ceny i zdjęcia z minieuroland.pl (17.12.2026), terminy grup i ważność biletu są przykładowe, grafiki banerów to ilustracje. Nic nie jest sprzedawane.</p>
+  <p class="wrap ft-d">Demo przygotowane przez Emila Wiktorskiego. Ceny i zdjęcia z minieuroland.pl (18.12.2026), terminy grup i ważność biletu są przykładowe, grafiki banerów to ilustracje. Nic nie jest sprzedawane.</p>
 </footer>
 
 <a class="fbuy has-m" id="fbuy" href="#bilety"><span class="fb-m" id="fbM"></span><span class="fb-t">Kup bilet</span></a>
@@ -1098,7 +1098,7 @@ function gul(){
   var cm=+hg.value,m=cm*25/100,fl=Math.round(m/3);
   $('#hgtV').textContent=cm+' cm';
   $('#gulM').textContent=(Math.round(m*10)/10).toLocaleString('pl-PL')+' m';
-  $('#gulTx').textContent='Tyle co blok na '+fl+' '+(fl%10>=2&&fl%10<=4&&(fl%100<10||fl%100>=20)?'piętra':'pięter')+' (licząc 3 m na piętro). Witaj w krainie Guliwera.';
+  $('#gulTx').textContent='Tyle co blok na '+fl+' '+(fl%10>=2&&fl%10<=4&&(fl%100<10||fl%100>=20)?'piętra':'pięter')+' (licząc 3 m na piętro).';
   $('#barYou').style.height=(m/93*100)+'%';$('#barYouV').textContent=(Math.round(m*10)/10).toLocaleString('pl-PL')+' m';
 }
 hg.addEventListener('input',gul);gul();
