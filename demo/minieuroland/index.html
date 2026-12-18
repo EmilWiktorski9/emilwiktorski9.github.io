@@ -567,9 +567,9 @@ header:before{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));he
 .nb2 em{position:absolute;right:12px;top:10px;z-index:2;font-style:normal;font-size:11px;background:rgba(0,0,0,.35);color:#fff;padding:2px 8px;border-radius:6px}
 @media (max-width:640px){.nb2{height:300px}.nb2 img{object-position:72% center}.nb2 div{max-width:100%;justify-content:flex-end;background:linear-gradient(0deg,rgba(255,250,240,.92) 30%,rgba(255,250,240,0))}.nb2.dark div{background:linear-gradient(0deg,rgba(10,20,50,.85) 30%,rgba(10,20,50,0))}}
 /* plywajacy przycisk */
-.fbuy{position:fixed;right:22px;bottom:26px;z-index:70;display:flex;flex-direction:column;align-items:center;text-decoration:none;transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.fbuy.on{transform:none}
-.fbuy.on.away{transform:translateY(140%)}
+.fbuy{position:fixed;right:22px;bottom:26px;z-index:70;display:flex;flex-direction:column;align-items:center;text-decoration:none;transform:translateY(calc(100% + 80px));opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility 0s linear .45s}
+.fbuy.on{transform:none;opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility 0s}
+.fbuy.on.away{transform:translateY(calc(100% + 80px));opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility 0s linear .45s}
 .fb-m{width:112px;height:112px;background:url(img/maskotka.webp) center/contain no-repeat;display:none;animation:bob 2.6s ease-in-out infinite;margin-bottom:-14px}
 .fbuy.has-m .fb-m{display:block}
 .fb-t{background:var(--red);color:#fff;font-weight:800;font-size:16px;padding:14px 22px;border-radius:14px;box-shadow:0 8px 24px rgba(125,22,32,.35)}
@@ -581,7 +581,7 @@ header:before{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));he
 .fl{width:24px;height:16px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.15);flex:0 0 auto;display:block}
 .lang-b{gap:8px}
 .lang-m button{display:flex;align-items:center;gap:10px}
-@media (max-width:640px){header .btn.hb{display:none!important}}
+@media (max-width:640px){header .btn.hb{display:inline-flex}.lang-b .lang-n{display:none}}
 /* odstepy i wskaznik banerow */
 .tks{padding-bottom:28px}
 #atrakcje{padding-top:48px}
@@ -1029,7 +1029,7 @@ nds.addEventListener('click',function(){clearInterval(nTimer);nTimer=setInterval
 
 /* plywajacy przycisk */
 var fb=$('#fbuy');
-if('IntersectionObserver' in window){new IntersectionObserver(function(es){fb.classList.toggle('away',es[0].isIntersecting)},{threshold:0}).observe(document.querySelector('footer'))}window.addEventListener('scroll',function(){fb.classList.toggle('on',window.scrollY>window.innerHeight*.8)},{passive:true});
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){fb.classList.toggle('away',es[0].isIntersecting)},{threshold:0}).observe(document.querySelector('footer'))}var fct=$('#facts');function fbOn(){fb.classList.toggle('on',fct.getBoundingClientRect().bottom<70)}window.addEventListener('scroll',fbOn,{passive:true});fbOn();
 fb.addEventListener('click',function(e){if(Object.keys(cart).some(function(k){return cart[k]})){e.preventDefault();openCart()}});
 
 
