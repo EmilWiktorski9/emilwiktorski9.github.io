@@ -9,35 +9,40 @@
 <style>
 @font-face{font-family:Sg;font-weight:400 900;font-display:swap;src:url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2")}
 @font-face{font-family:Sg;font-weight:400 900;font-display:swap;src:url(fonts/schibsted-grotesk-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF}
-:root{--navy:#211d63;--navy2:#151240;--ink:#111318;--mut:#262935;--line:#e3e5ee;--soft:#f4f5fa;--gold:#c79a2a;--ok:#1f7a4d;--r:16px}
+:root{--navy:#211d63;--navy2:#151240;--ink:#111318;--mut:#262935;--line:#e3e5ee;--soft:#f4f5fa;--gold:#c79a2a;--teal:#1f9bb0;--ok:#1f7a4d;--r:16px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{font:400 16px/1.55 Sg,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+body{font:400 16px/1.55 Sg,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0}
 a{color:inherit}
 h1,h2,h3{font-weight:800;letter-spacing:-.015em;line-height:1.12;text-wrap:balance;color:var(--ink)}
-h2{font-size:clamp(26px,3vw,36px);margin-bottom:22px}
+h2{font-size:clamp(26px,3vw,38px);margin-bottom:24px}
 p{text-wrap:pretty}
 .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-.sec{padding:64px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:background .2s}
+.sec{padding:68px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:background .2s,transform .2s;white-space:nowrap}
 .btn:hover{background:var(--navy2)}
+.btn:active{transform:scale(.97)}
 .btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
 .btn.ghost:hover{background:var(--soft)}
-.btn.sm{height:40px;padding:0 16px;font-size:14px}
+.btn.gold{background:var(--gold);color:#111}
+.btn.gold:hover{background:#b78b1f}
+.btn.sm{height:38px;padding:0 14px;font-size:14px}
+.btn.line{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn.line:hover{border-color:var(--navy)}
 
 /* naglowek */
-header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hd{display:flex;align-items:center;gap:22px;height:72px}
 .logo img{height:40px;width:auto}
 nav.mn{display:flex;gap:20px;font-weight:600;font-size:15px}
-nav.mn a{text-decoration:none}
+nav.mn a{text-decoration:none;white-space:nowrap}
 nav.mn a:hover{color:var(--navy)}
 .hd-r{margin-left:auto;display:flex;align-items:center;gap:12px}
 .mode{display:flex;background:var(--soft);border-radius:999px;padding:4px}
-.mode button{height:34px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:700;color:var(--mut);white-space:nowrap}
+.mode button{height:34px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:700;color:var(--mut);white-space:nowrap;transition:background .2s,color .2s}
 .mode button.on{background:var(--navy);color:#fff}
 .lang{position:relative}
 .lang-b{height:40px;padding:0 10px;border:1px solid var(--line);border-radius:999px;display:flex;align-items:center;gap:6px}
@@ -49,63 +54,209 @@ nav.mn a:hover{color:var(--navy)}
 .cartb{position:relative;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center}
 .cartb svg{width:20px;height:20px}
 .cartb i{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--gold);color:#111;font:800 12px/20px Sg,sans-serif;font-style:normal;text-align:center;display:none}
-.cartb i.on{display:block}
+.cartb i.on{display:block;animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.35)}}
 
 /* start */
-.hero{background:var(--soft)}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;min-height:520px}
-.hero h1{font-size:clamp(32px,4.2vw,52px);margin-bottom:18px}
-.hero p{font-size:18px;color:var(--mut);max-width:520px;margin-bottom:28px}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-.hero-img{align-self:end;justify-self:center}
-.hero-img img{max-height:500px;width:auto}
+.hero{position:relative;overflow:hidden;background:var(--hbg,#eef3f6);transition:background .6s}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;min-height:560px}
+.hero h1{font-size:clamp(34px,4.4vw,56px);margin-bottom:18px}
+.hero p.lead{font-size:18px;color:var(--mut);max-width:540px;margin-bottom:24px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.flv{display:flex;gap:8px;flex-wrap:wrap}
+.flv button{height:40px;padding:0 14px 0 8px;border-radius:999px;background:#fff;border:1.5px solid transparent;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;box-shadow:0 2px 8px rgba(17,19,24,.06);transition:border-color .2s}
+.flv button i{width:24px;height:24px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.flv button.on{border-color:var(--ink)}
+.flv-l{font-size:14px;font-weight:700;margin-bottom:10px}
+.stage{position:relative;height:540px;display:flex;align-items:flex-end;justify-content:center}
+.stage .blob{position:absolute;width:430px;height:430px;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-46%);background:var(--hc,#fff);opacity:.9;transition:background .6s}
+.stage .ring{position:absolute;width:500px;height:500px;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-46%);border:2px dashed rgba(17,19,24,.12);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-46%) rotate(360deg)}}
+.cone{position:relative;height:520px;width:auto;z-index:2;filter:drop-shadow(0 24px 30px rgba(17,19,24,.18));transform-origin:50% 100%}
+.cone.in{animation:coneIn .7s cubic-bezier(.2,.9,.25,1.2)}
+@keyframes coneIn{from{transform:translateY(60px) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
+.badge{position:absolute;z-index:3;background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 10px 30px rgba(17,19,24,.12);font-size:14px;line-height:1.3;max-width:190px;animation:float 5s ease-in-out infinite}
+.badge b{display:block;font-size:20px;font-weight:800}
+.badge.b1{left:2%;top:20%}
+.badge.b2{right:0;top:44%;animation-delay:-2.5s}
+.badge.b3{left:6%;bottom:10%;animation-delay:-1.2s}
+@keyframes float{50%{transform:translateY(-10px)}}
+.drop{position:absolute;border-radius:50%;background:#fff;opacity:.7;animation:rise linear infinite;z-index:1}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-620px)}}
 
+/* liczby */
 .facts{background:var(--navy);color:#fff}
-.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:26px 24px}
-.facts div{display:flex;align-items:center;gap:14px}
-.facts svg{width:34px;height:34px;flex:none;stroke:#fff;fill:none;stroke-width:1.7}
-.facts b{display:block;font-size:22px;font-weight:800;line-height:1.1}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:28px 24px}
+.facts div{display:flex;flex-direction:column}
+.facts b{font-size:34px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
 .facts span{font-size:14px;color:#dcdbf0}
 
 /* kategorie */
-.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.cat{background:var(--soft);border-radius:var(--r);padding:24px;display:flex;align-items:center;gap:18px;text-align:left;min-height:150px;transition:transform .2s}
-.cat:hover{transform:translateY(-3px)}
-.cat img{width:96px;height:120px;object-fit:contain;flex:none}
-.cat h3{font-size:21px;margin-bottom:4px}
-.cat span{font-size:14px;color:var(--mut)}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cat{background:var(--soft);border-radius:var(--r);padding:14px 16px;display:flex;align-items:center;gap:14px;text-align:left;min-height:96px;transition:transform .2s,box-shadow .2s;border:1.5px solid transparent}
+.cat:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(17,19,24,.08)}
+.cat.on{border-color:var(--navy);background:#fff}
+.cat .ci{width:68px;height:68px;flex:none;border-radius:12px;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.cat img{width:100%;height:100%;object-fit:contain;padding:4px}
+.cat img.top{object-fit:cover;object-position:50% 4%;padding:0}
+.cat img.cov{object-fit:cover;padding:0}
+.cat h3{font-size:17px;margin-bottom:2px}
+.cat span{font-size:13px;color:var(--mut)}
+
+/* slider */
+.sl{position:relative;border-radius:24px;overflow:hidden;height:340px}
+.sl .s{position:absolute;inset:0;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:0 56px;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.sl .s.on{opacity:1;visibility:visible}
+.sl .s h3{font-size:clamp(24px,2.8vw,36px);margin-bottom:12px}
+.sl .s p{font-size:17px;margin-bottom:20px;max-width:460px}
+.s1{background:#f6ead6}
+.s2{background:#e9eef8}
+.s3{background:#111}
+.s3 .bg{position:absolute;inset:0;background:url(https://kaskat.com/wp-content/uploads/2023/12/DJI_0174-HDR-Edit-Edytuj.jpg) center 40%/cover}
+.s3 .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,9,35,.88) 0%,rgba(10,9,35,.55) 55%,rgba(10,9,35,.1) 100%)}
+.s3>div{position:relative}
+.s3 h3,.s3 p{color:#fff}
+.s .pics{display:flex;justify-content:center;align-items:flex-end;gap:2%;height:300px;overflow:hidden}
+.s .pics img{width:30%;height:auto;max-height:240px;object-fit:contain;transition:transform .4s;filter:drop-shadow(0 10px 14px rgba(17,19,24,.15))}
+.s .pics img:nth-child(2){width:36%;max-height:290px}
+.s.on .pics img{animation:up .7s both}
+.s.on .pics img:nth-child(2){animation-delay:.12s}.s.on .pics img:nth-child(3){animation-delay:.24s}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sl-n{position:absolute;bottom:16px;left:56px;display:flex;gap:8px;z-index:3}
+.sl-n button{width:28px;height:6px;border-radius:9px;background:rgba(17,19,24,.25)}
+.sl-n button.on{background:var(--ink)}
+.sl.dk .sl-n button{background:rgba(255,255,255,.35)}.sl.dk .sl-n button.on{background:#fff}
+.sl-a{position:absolute;bottom:10px;right:16px;display:flex;gap:8px;z-index:3}
+.sl-a button{width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.12);font-size:18px;font-weight:800}
 
 /* produkty */
-.filt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
-.filt button{height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:14px}
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.srch{flex:1;min-width:220px;max-width:360px;position:relative}
+.srch input{width:100%;height:44px;border:1.5px solid var(--line);border-radius:999px;padding:0 16px 0 42px;font-size:15px}
+.srch svg{position:absolute;left:14px;top:12px;width:20px;height:20px;stroke:var(--mut);fill:none;stroke-width:2}
+.filt{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px;scrollbar-width:none}
+.filt::-webkit-scrollbar{display:none}
+.filt button{height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:14px;white-space:nowrap;flex:none}
 .filt button.on{border-color:var(--navy);background:var(--navy);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.card{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;background:#fff}
-.card .im{background:var(--soft);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:18px;cursor:pointer}
-.card .im img{max-height:100%;width:auto;object-fit:contain;transition:transform .3s}
-.card:hover .im img{transform:scale(1.04)}
-.card .bd{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
-.card h3{font-size:17px;line-height:1.25;margin-bottom:8px;cursor:pointer}
-.card .pk{font-size:14px;color:var(--mut);margin-bottom:14px}
-.card .ft{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.price b{font-size:20px;font-weight:800}
+.homeinfo{display:none;background:#fff7e2;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:15px;align-items:center;gap:12px;flex-wrap:wrap}
+.homeinfo.on{display:flex}
+.homeinfo button{font-weight:700;text-decoration:underline;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;background:#fff;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 12px 28px rgba(17,19,24,.08);transform:translateY(-2px)}
+.card .im{background:var(--soft);height:190px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;position:relative}
+.card .im img{width:100%;height:100%;object-fit:contain;padding:14px;transition:transform .35s}
+.card .im img.top{padding:8px;transform:rotate(-14deg)}
+.card .im img.cov{object-fit:cover;padding:0}
+.card:hover .im img{transform:scale(1.05)}
+.card:hover .im img.top{transform:rotate(-8deg) scale(1.06)}
+.tag{position:absolute;left:10px;top:10px;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:#fff;color:var(--navy)}
+.card .bd{padding:14px 14px 16px;display:flex;flex-direction:column;flex:1}
+.card .br{font-size:12px;font-weight:700;color:var(--mut);text-transform:none;margin-bottom:3px}
+.card h3{font-size:16px;line-height:1.25;margin-bottom:6px;cursor:pointer}
+.card .pk{font-size:13px;color:var(--mut);margin-bottom:12px}
+.card .ft{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.price b{font-size:19px;font-weight:800}
 .price small{display:block;font-size:12px;color:var(--mut);line-height:1.2}
-.only{font-size:12px;font-weight:700;color:var(--navy);background:#eceafc;border-radius:999px;padding:3px 10px;align-self:flex-start;margin-bottom:10px}
+.price .q{font-size:14px;font-weight:700;color:var(--navy)}
+.more{text-align:center;margin-top:22px}
 .empty{color:var(--mut);padding:24px 0}
+
+/* kalkulator lodziarni */
+.calc{background:var(--navy2);color:#fff}
+.calc h2,.calc h3{color:#fff}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.cbox{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:24px}
+.cin{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cin label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#e7e6f5}
+.cin label{min-width:0}
+.cgrid>*,.pgrid>*,.kgrid>*,.bulk>*{min-width:0}
+.cin input{width:100%;min-width:0;height:46px;border-radius:10px;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;padding:0 12px;font-size:17px;font-weight:700}
+.cin input:focus{outline:none;border-color:var(--gold)}
+.cout{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.cout div{background:#fff;color:var(--ink);border-radius:14px;padding:14px 16px}
+.cout b{display:block;font-size:28px;font-weight:800;line-height:1.1}
+.cout span{font-size:13px;color:var(--mut)}
+.cout .big{grid-column:1/-1;background:var(--gold)}
+.cout .big b{font-size:38px}
+.cones{display:flex;flex-wrap:wrap;gap:4px;min-height:60px;margin:6px 0 16px}
+.cones svg{width:16px;height:26px;animation:pc .35s both}
+@keyframes pc{from{transform:translateY(10px) scale(.4);opacity:0}}
+.cnote{font-size:13px;color:#c9c7e4;margin-top:12px}
+
+/* puree */
+.pgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center}
+.pimg{display:flex;align-items:flex-end;justify-content:center;gap:0;height:330px;position:relative}
+.pimg img{height:300px;width:auto;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(17,19,24,.15))}
+.pimg img+img{height:250px;margin-left:-40px}
+.steam{position:absolute;top:0;left:50%;width:120px;height:90px;transform:translateX(-50%)}
+.steam i{position:absolute;bottom:0;width:10px;height:60px;border-radius:9px;background:linear-gradient(transparent,rgba(31,155,176,.25));animation:st 2.6s ease-in-out infinite}
+.steam i:nth-child(1){left:20px}.steam i:nth-child(2){left:55px;animation-delay:-.9s}.steam i:nth-child(3){left:90px;animation-delay:-1.7s}
+@keyframes st{0%{transform:translateY(20px) scaleY(.6);opacity:0}50%{opacity:1}100%{transform:translateY(-30px) scaleY(1.2);opacity:0}}
+.rng{width:100%;accent-color:var(--navy);height:28px}
+.pnum{display:flex;align-items:baseline;gap:10px;margin:6px 0 18px}
+.pnum b{font-size:44px;font-weight:800;font-variant-numeric:tabular-nums}
+.pres{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.pres div{background:var(--soft);border-radius:14px;padding:14px}
+.pres b{display:block;font-size:26px;font-weight:800}
+.pres span{font-size:13px;color:var(--mut)}
+.tmr{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.tmr svg{width:58px;height:58px;flex:none}
+.tmr circle.p{transition:stroke-dashoffset .1s linear}
+
+/* konfekcjonowanie */
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.kvis{background:var(--soft);border-radius:24px;height:420px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:40px;position:relative}
+.sach{transition:height .25s,width .25s;filter:drop-shadow(0 14px 18px rgba(17,19,24,.15))}
+.kvis .lbl{position:absolute;top:20px;left:24px;font-weight:800;font-size:30px}
+.kvis .lbl small{display:block;font-size:14px;font-weight:600;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;background:#fff}
+.chips button.on{border-color:var(--navy);background:#eceafc}
+.klist{list-style:none;display:grid;gap:10px;margin:18px 0 22px}
+.klist li{padding-left:26px;position:relative}
+.klist li:before{content:"";position:absolute;left:2px;top:7px;width:12px;height:7px;border-left:2.5px solid var(--ok);border-bottom:2.5px solid var(--ok);transform:rotate(-45deg)}
+
+/* film */
+.film{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/9;background:#000 url(https://kaskat.com/wp-content/uploads/2023/12/DJI_0174-HDR-Edit-Edytuj.jpg) center/cover}
+.film:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,9,35,.75),rgba(10,9,35,.05) 60%)}
+.film button.play{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;font-weight:700;font-size:17px}
+.film .pb{width:92px;height:92px;border-radius:50%;background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 0 rgba(255,255,255,.5);animation:pulse 2.2s infinite}
+.film .pb svg{width:34px;height:34px;margin-left:6px;fill:var(--navy)}
+@keyframes pulse{70%{box-shadow:0 0 0 22px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.film .cap{position:absolute;left:28px;bottom:22px;z-index:2;color:#fff;max-width:560px}
+.film .cap b{display:block;font-size:22px}
+.film .cap span{font-size:14px;color:#dcdbf0}
+.film iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:4}
+.fnote{font-size:13px;color:var(--mut);margin-top:10px}
+
+/* nagrody */
+.marq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mtrack{display:flex;gap:18px;width:max-content;animation:mq 50s linear infinite}
+.marq:hover .mtrack{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.aw{height:170px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;flex:none;display:flex;align-items:center}
+.aw img{height:100%;width:auto}
+.certs{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.certs .aw{height:96px;padding:12px 18px}
 
 /* hurt */
 .bulk{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .bulk .card{padding:26px}
 .bulk h3{font-size:22px;margin-bottom:12px}
-.bulk ul{list-style:none;display:grid;gap:8px;margin-bottom:20px}
-.bulk li{padding-left:24px;position:relative}
-.bulk li:before{content:"";position:absolute;left:0;top:7px;width:12px;height:7px;border-left:2.5px solid var(--ok);border-bottom:2.5px solid var(--ok);transform:rotate(-45deg)}
 .fm{display:grid;gap:12px}
 .fm .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 label.f{display:grid;gap:5px;font-size:14px;font-weight:600}
 .f input,.f select,.f textarea{border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15px;background:#fff}
-.f textarea{min-height:80px;resize:vertical}
+.f textarea{min-height:90px;resize:vertical}
 .ok{display:none;color:var(--ok);font-weight:700}
+.rfql{list-style:none;display:grid;gap:8px;margin-bottom:16px}
+.rfql li{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:10px;padding:8px 10px;font-size:14px}
+.rfql img{width:40px;height:40px;object-fit:contain;background:#fff;border-radius:8px}
+.rfql li span{flex:1}
+.rfql li button{font-size:18px;width:28px;height:28px}
+.contact{display:grid;gap:8px;font-size:15px}
+.contact a{font-weight:700;text-decoration:none;color:var(--navy)}
 
 /* stopka */
 footer{background:var(--navy2);color:#e7e6f5;padding:34px 0 26px;font-size:14px}
@@ -119,40 +270,43 @@ footer{background:var(--navy2);color:#e7e6f5;padding:34px 0 26px;font-size:14px}
 .demo{margin-top:20px;font-size:13px;color:#c9c7e4}
 
 /* okno produktu */
-.ov{position:fixed;inset:0;background:rgba(17,19,24,.5);z-index:80;display:none;align-items:center;justify-content:center;padding:20px}
+.ov{position:fixed;inset:0;background:rgba(17,19,24,.55);z-index:80;display:none;align-items:center;justify-content:center;padding:20px}
 .ov.on{display:flex}
-.md{background:#fff;border-radius:20px;max-width:900px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;position:relative}
+.md{background:#fff;border-radius:20px;max-width:920px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;position:relative;animation:mdIn .3s}
+@keyframes mdIn{from{transform:translateY(16px);opacity:0}}
 .md .x{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;background:var(--soft);font-size:22px;line-height:38px;z-index:2}
-.md .pim{background:var(--soft);display:flex;align-items:center;justify-content:center;padding:30px;min-height:380px}
-.md .pim img{max-height:420px;width:auto}
+.md .pim{background:var(--soft);display:flex;align-items:center;justify-content:center;padding:26px;min-height:380px}
+.md .pim img{max-height:440px;width:auto}
 .md .pin{padding:30px 28px}
 .md h3{font-size:26px;margin:4px 0 14px}
 .opt{margin-bottom:14px}
 .opt>span{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600}
-.chips button.on{border-color:var(--navy);background:#eceafc}
 .qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;height:48px}
 .qty button{width:44px;height:100%;font-size:20px}
 .qty input{width:44px;border:0;text-align:center;font-weight:700}
-.buy{display:flex;gap:12px;align-items:center;margin:18px 0}
+.buy{display:flex;gap:12px;align-items:center;margin:18px 0;flex-wrap:wrap}
 .facts2{list-style:none;display:grid;gap:7px;font-size:15px;border-top:1px solid var(--line);padding-top:16px}
 .facts2 li{padding-left:22px;position:relative}
 .facts2 li:before{content:"";position:absolute;left:2px;top:7px;width:10px;height:6px;border-left:2.5px solid var(--ok);border-bottom:2.5px solid var(--ok);transform:rotate(-45deg)}
+.lb{background:#fff;border-radius:16px;padding:14px;max-width:min(720px,94vw);max-height:90vh;position:relative}
+.lb img{max-height:82vh;width:auto;margin:0 auto}
 
 /* koszyk */
-.dr{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:90;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(17,19,24,.15)}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);background:#fff;z-index:90;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(17,19,24,.15)}
 .dr.on{transform:none}
-.dr-h{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
+.dr-h{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}
 .dr-h h3{font-size:22px}
-.dr-b{flex:1;overflow:auto;padding:12px 22px}
-.it{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.it img{width:60px;height:60px;object-fit:contain;background:var(--soft);border-radius:10px;padding:4px}
+.dr-t{display:flex;gap:6px;padding:12px 22px 0}
+.dr-t button{flex:1;height:40px;border-radius:10px;font-weight:700;font-size:14px;background:var(--soft)}
+.dr-t button.on{background:var(--navy);color:#fff}
+.dr-b{flex:1;overflow:auto;padding:8px 22px}
+.it{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it img{width:56px;height:56px;object-fit:contain;background:var(--soft);border-radius:10px;padding:4px}
 .it b{font-size:14px;display:block;line-height:1.3}
 .it small{color:var(--mut);font-size:13px}
 .it .q{display:flex;align-items:center;gap:6px;margin-top:4px}
 .it .q button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line)}
-.dr-f{padding:18px 22px;border-top:1px solid var(--line);display:grid;gap:10px}
+.dr-f{padding:16px 22px;border-top:1px solid var(--line);display:grid;gap:10px}
 .sum{display:flex;justify-content:space-between;font-size:15px}
 .sum.tot{font-size:20px;font-weight:800}
 .ship{font-size:13px;color:var(--mut)}
@@ -160,8 +314,6 @@ footer{background:var(--navy2);color:#e7e6f5;padding:34px 0 26px;font-size:14px}
 .bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
 .scrim{position:fixed;inset:0;background:rgba(17,19,24,.4);z-index:85;display:none}
 .scrim.on{display:block}
-
-/* kasa */
 .co{max-width:560px;display:block;padding:30px 28px}
 .who{display:flex;gap:8px;margin:12px 0 16px}
 .who button{flex:1;height:44px;border:1.5px solid var(--line);border-radius:10px;font-weight:700}
@@ -171,25 +323,66 @@ footer{background:var(--navy2);color:#e7e6f5;padding:34px 0 26px;font-size:14px}
 .toast{position:fixed;left:50%;top:86px;transform:translate(-50%,-10px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;z-index:100;transition:all .3s;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
-@media (max-width:1020px){nav.mn{display:none}.grid{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:760px){
-  .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:34px}
-  .hero-img img{max-height:300px}
-  .facts .wrap{grid-template-columns:1fr;gap:14px}
-  .cats{grid-template-columns:1fr}
-  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
-  .bulk{grid-template-columns:1fr}
+/* maskotka */
+.masc{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:flex-end;gap:8px;opacity:0;visibility:hidden;transform:translateY(30px);transition:all .45s cubic-bezier(.2,.9,.25,1.2)}
+.masc.on{opacity:1;visibility:visible;transform:none}
+.masc .bub{background:#fff;border-radius:16px 16px 4px 16px;padding:11px 14px;font-size:14px;font-weight:700;box-shadow:0 10px 30px rgba(17,19,24,.18);max-width:220px;margin-bottom:46px;cursor:pointer;transition:opacity .25s}
+.masc .bub.fade{opacity:0}
+.masc .bx{position:absolute;right:-6px;top:-8px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;line-height:24px}
+.masc .mc{width:76px;cursor:pointer;animation:wob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes wob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-6px)}}
+.masc .eye{animation:blink 4s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1060px){nav.mn{display:none}.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:30px;gap:0}
+  .stage{height:330px}.cone{height:320px}.stage .blob{width:270px;height:270px}.stage .ring{width:320px;height:320px}
+  .badge{font-size:12px;padding:8px 10px;max-width:140px}.badge b{font-size:16px}
+  .drop{display:none}
+  .badge.b1{left:0;top:12%}.badge.b2{right:0;top:38%}.badge.b3{display:none}
+  .facts .wrap{grid-template-columns:1fr 1fr;gap:18px}
+  .facts b{font-size:28px}
+  .cats{grid-template-columns:repeat(9,74%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .cat{scroll-snap-align:start}
+  .sl{height:auto;min-height:470px}
+  .sl .s{grid-template-columns:1fr;padding:28px 22px 70px;align-content:start}
+  .s .pics{height:190px}.s .pics img{max-height:150px}.s .pics img:nth-child(2){max-height:180px}
+  .sl-n{left:22px}
+  .cgrid,.pgrid,.kgrid,.bulk{grid-template-columns:1fr}
   .md{grid-template-columns:1fr}
-  .md .pim{min-height:260px}.md .pim img{max-height:240px}
+  .md .pim{min-height:240px}.md .pim img{max-height:240px}
   .fm .row{grid-template-columns:1fr}
+  .pimg{height:240px}.pimg img{height:220px}.pimg img+img{height:180px}
+  .kvis{height:320px}
+  .film{aspect-ratio:4/3}.film .pb{width:64px;height:64px}.film .pb svg{width:26px;height:26px}
+  .film .cap{left:16px;right:16px;bottom:14px}.film .cap b{font-size:15px}.film .cap span{font-size:12px}
+  .film button.play{justify-content:flex-start;padding-top:22%}
+}
+@media (max-width:760px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .card .im{height:140px}
+  .card .bd{padding:12px}
+  .card h3{font-size:15px}
+  .card .ft{flex-direction:column;align-items:stretch}
+  .card .ft .btn{width:100%}
   .hd{gap:10px}
   .mode button{padding:0 9px;font-size:12.5px;height:32px}
   .logo img{height:26px}
   .lang-b{padding:0 8px}.lang-b .ch{display:none}
   .cartb{width:40px;height:40px}
   .hd-r{gap:8px}
+  .cin{grid-template-columns:1fr 1fr}
+  .cout b{font-size:24px}.cout .big b{font-size:30px}
+  .pres b{font-size:22px}
+  .masc{right:12px;bottom:12px}.masc .mc{width:60px}.masc .bub{font-size:13px;max-width:180px;margin-bottom:36px}
+  .sec{padding:52px 0}
 }
-@media (max-width:420px){.lang-b .ch{display:none}.card h3{font-size:15px}.price b{font-size:17px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -199,9 +392,10 @@ footer{background:var(--navy2);color:#e7e6f5;padding:34px 0 26px;font-size:14px}
     <a class="logo" href="#top" aria-label="Kaskat Dairy"><img src="https://kaskat.com/wp-content/uploads/2023/12/Kaskat-Dairy-logo-768x355.png" alt="Kaskat Dairy" width="87" height="40"></a>
     <nav class="mn" aria-label="Menu">
       <a href="#produkty" data-go="lody" data-t="nLody">Lody</a>
-      <a href="#produkty" data-go="puree" data-t="nPuree">Dania błyskawiczne</a>
-      <a href="#produkty" data-go="kawa" data-t="nKawa">Kawa i vending</a>
-      <a href="#hurt" data-t="nHurt">Hurt i eksport</a>
+      <a href="#produkty" data-go="puree" data-t="nPuree">Puree</a>
+      <a href="#produkty" data-go="proszki" data-t="nProszki">Proszki mleczne</a>
+      <a href="#kalkulator" data-t="nCalc">Kalkulator lodziarni</a>
+      <a href="#hurt" data-t="nHurt">Hurt</a>
     </nav>
     <div class="hd-r">
       <div class="mode" role="group" aria-label="Ceny">
@@ -222,65 +416,196 @@ footer{background:var(--navy2);color:#e7e6f5;padding:34px 0 26px;font-size:14px}
 </header>
 
 <main id="top">
-<section class="hero">
+<section class="hero" id="hero">
   <div class="wrap">
     <div>
-      <h1 data-t="hH">Mieszanki do lodów, puree i dodatki do kawy prosto od producenta</h1>
-      <p data-t="hP">Kupujesz dla domu albo dla lodziarni, restauracji i automatów vendingowych. Dla firm ceny netto, faktura VAT i większe opakowania.</p>
+      <h1 data-t="hH">Lody, puree i proszki mleczne prosto od producenta</h1>
+      <p class="lead" data-t="hP">Kupujesz dla domu albo dla lodziarni, restauracji i zakładu produkcyjnego. Firmy widzą ceny netto, dostają fakturę VAT i większe opakowania.</p>
+      <div class="flv-l" data-t="hFl">Mieszanki Grand Gelato. Wybierz:</div>
+      <div class="flv" id="flv"></div>
       <div class="cta">
         <a class="btn" href="#produkty" data-t="hB1">Zobacz produkty</a>
-        <button type="button" class="btn ghost" data-mode="firm" data-scroll="1" data-t="hB2">Kupuję dla firmy</button>
+        <a class="btn ghost" href="#kalkulator" data-t="hB2">Policz zysk z saszetki</a>
       </div>
     </div>
-    <div class="hero-img"><img src="https://kaskat.com/wp-content/uploads/2024/03/Obok-opisu-Ice-Cream-Powders-Duzy-649x1024.jpeg" alt="Lody z mieszanek Grand Gelato" width="317" height="500"></div>
+    <div class="stage" id="stage">
+      <div class="ring"></div><div class="blob"></div>
+      <img class="cone in" id="cone" src="https://kaskat.com/wp-content/uploads/2024/02/mix_new.png" alt="Lody z mieszanki Grand Gelato" width="135" height="520">
+      <div class="badge b1"><b>1 : 2</b><span data-t="bd1">proszek do zimnej wody</span></div>
+      <div class="badge b2"><b>XOS, GOS, FOS</b><span data-t="bd2">kompleks prebiotyczny</span></div>
+      <div class="badge b3"><b id="bdK">408 kcal</b><span id="bdKs">w 100 g proszku</span></div>
+    </div>
   </div>
 </section>
 
 <div class="facts">
   <div class="wrap">
-    <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><p><b data-t="f1b">Od 1997 roku</b><span data-t="f1">produkty mleczne i spożywcze</span></p></div>
-    <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><p><b data-t="f2b">Ponad 90 krajów</b><span data-t="f2">eksportu na całym świecie</span></p></div>
-    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><p><b data-t="f3b">Standard GFSI</b><span data-t="f3">kontrola jakości każdej partii</span></p></div>
+    <div><b data-n="1997" data-s="">1997</b><span data-t="f1">rok, od którego działamy</span></div>
+    <div><b data-n="90" data-s="+">90+</b><span data-t="f2">krajów eksportu</span></div>
+    <div><b data-n="2500" data-s=" g">2500 g</b><span data-t="f3">największa saszetka, najmniejsza ma 50 g</span></div>
+    <div><b>FSSC 22000</b><span data-t="f4">certyfikat bezpieczeństwa żywności</span></div>
   </div>
 </div>
 
-<section class="sec">
+<section class="sec" style="padding-bottom:36px">
   <div class="wrap">
     <h2 data-t="cH">Kategorie</h2>
-    <div class="cats">
-      <button type="button" class="cat" data-go="lody"><img src="https://kaskat.com/wp-content/uploads/2024/02/mix_new.png" alt="" loading="lazy"><div><h3 data-t="c1">Lody Grand Gelato</h3><span data-t="c1s">Mieszanki do lodów włoskich i świderków</span></div></button>
-      <button type="button" class="cat" data-go="puree"><img src="https://kaskat.com/wp-content/uploads/2025/04/Puree-ziemniaczane-klasyczne.png" alt="" loading="lazy"><div><h3 data-t="c2">Puree Forte Meal</h3><span data-t="c2s">Gotowe w 20 sekund, tylko wrząca woda</span></div></button>
-      <button type="button" class="cat" data-go="kawa"><img src="https://kaskat.com/wp-content/uploads/2024/04/Coffee-Creamer.png" alt="" loading="lazy"><div><h3 data-t="c3">Kawa i vending</h3><span data-t="c3s">Zabielacz do kawy i Milk Topping</span></div></button>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<section style="padding-bottom:20px">
+  <div class="wrap">
+    <div class="sl" id="sl">
+      <div class="s s1 on">
+        <div><h3 data-t="s1h">Puree Forte Meal w sześciu wersjach</h3><p data-t="s1p">Klasyczne, VEGE, High Protein, maślane, serowe i Zbilansowany posiłek. Gotowe w 20 sekund, wystarczy wrząca woda.</p><button type="button" class="btn" data-go="puree" data-t="s1b">Zobacz puree</button></div>
+        <div class="pics"><img src="https://kaskat.com/wp-content/uploads/2026/04/Puree-ziemniaczane-maslane.png" alt="" loading="lazy"><img src="https://kaskat.com/wp-content/uploads/2025/04/Puree-ziemniaczane-klasyczne.png" alt="" loading="lazy"><img src="https://kaskat.com/wp-content/uploads/2026/04/Puree-ziemniaczane-serowe.png" alt="" loading="lazy"></div>
+      </div>
+      <div class="s s2">
+        <div><h3 data-t="s2h">Proszki mleczne i serwatka w workach</h3><p data-t="s2p">WPC, mleko w proszku, maślanka i permeat dla przemysłu spożywczego, dystrybutorów i gastronomii.</p><button type="button" class="btn" data-go="proszki" data-t="s2b">Zobacz proszki</button></div>
+        <div class="pics"><img src="https://kaskat.com/wp-content/uploads/2024/04/WPC-15-kg-scaled.png" alt="" loading="lazy"><img src="https://kaskat.com/wp-content/uploads/2024/02/kaskat_worek-design-MOCKUP-3d-BBB-scaled-1.jpg" alt="" loading="lazy" style="mix-blend-mode:multiply"><img src="https://kaskat.com/wp-content/uploads/2024/02/MPC-20-kg-scaled.png" alt="" loading="lazy"></div>
+      </div>
+      <div class="s s3">
+        <div class="bg"></div>
+        <div><h3 data-t="s3h">Zobacz, jak powstał nasz zakład</h3><p data-t="s3p">Zautomatyzowane linie, kontrola temperatury i wilgotności w każdym pomieszczeniu.</p><a class="btn gold" href="#film" data-t="s3b">Obejrzyj film</a></div>
+      </div>
+      <div class="sl-n" id="slN"></div>
+      <div class="sl-a"><button type="button" data-sl="-1" aria-label="Poprzedni">‹</button><button type="button" data-sl="1" aria-label="Następny">›</button></div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="produkty" style="padding-top:8px">
+<section class="sec" id="produkty">
   <div class="wrap">
     <h2 data-t="pH">Produkty</h2>
-    <div class="filt" role="group" aria-label="Filtr">
-      <button type="button" class="on" data-f="all" data-t="fAll">Wszystkie</button>
-      <button type="button" data-f="lody" data-t="nLody">Lody</button>
-      <button type="button" data-f="puree" data-t="nPuree">Dania błyskawiczne</button>
-      <button type="button" data-f="kawa" data-t="nKawa">Kawa i vending</button>
+    <div class="tools">
+      <label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" data-ph="phQ" placeholder="Szukaj, np. WPC, puree, masło" aria-label="Szukaj"></label>
     </div>
+    <div class="filt" id="filt" role="group" aria-label="Filtr"></div>
+    <div class="homeinfo" id="homeinfo"><span data-t="hiT">Proszki mleczne, serwatka, tłuszcze i sery są w ofercie dla firm.</span><button type="button" data-mode="firm" data-t="hiB">Pokaż ofertę dla firm</button></div>
     <div class="grid" id="grid"></div>
+    <div class="more" id="more"></div>
+  </div>
+</section>
+
+<section class="sec calc" id="kalkulator">
+  <div class="wrap">
+    <h2 data-t="kcH">Ile zarobisz na jednej saszetce?</h2>
+    <div class="cgrid">
+      <div class="cbox">
+        <div class="cin">
+          <label><span data-t="kc1">Cena saszetki 2,5 kg netto (zł)</span><input type="number" id="c1" min="1" step="1"></label>
+          <label><span data-t="kc2">Cena porcji dla klienta (zł)</span><input type="number" id="c2" value="9" min="1" step="0.5"></label>
+          <label><span data-t="kc3">Mieszanki na porcję (g)</span><input type="number" id="c3" value="120" min="40" step="5"></label>
+          <label><span data-t="kc4">Wafel lub kubek (zł)</span><input type="number" id="c4" value="0.35" min="0" step="0.05"></label>
+          <label><span data-t="kc5">Porcji dziennie</span><input type="number" id="c5" value="150" min="1" step="10"></label>
+          <label><span data-t="kc6">Dni pracy w miesiącu</span><input type="number" id="c6" value="26" min="1" max="31"></label>
+        </div>
+        <p class="cnote" data-t="kcN">Z saszetki 2,5 kg i 5 litrów zimnej wody (proporcja 1 : 2 podana przez producenta) wychodzi 7,5 kg mieszanki. Wartości w polach są przykładowe, wpisz swoje.</p>
+      </div>
+      <div>
+        <div class="cout">
+          <div><b id="o1">0</b><span data-t="ko1">porcji z jednej saszetki</span></div>
+          <div><b id="o2">0</b><span data-t="ko2">koszt porcji (proszek i wafel)</span></div>
+          <div class="big"><b id="o3">0</b><span data-t="ko3">zostaje z jednej saszetki po odjęciu kosztu proszku i wafli</span></div>
+          <div><b id="o4">0</b><span data-t="ko4">saszetek miesięcznie</span></div>
+          <div><b id="o5">0</b><span data-t="ko5">koszt proszku miesięcznie netto</span></div>
+        </div>
+        <div class="cones" id="cones" aria-hidden="true"></div>
+        <button type="button" class="btn gold" id="cAdd"></button>
+        <p class="cnote" data-t="kcN2">Bez podatków, prądu, pracy i czynszu. To prosty rachunek, nie prognoza.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="puree">
+  <div class="wrap pgrid">
+    <div class="pimg">
+      <div class="steam"><i></i><i></i><i></i></div>
+      <img src="https://kaskat.com/wp-content/uploads/2025/04/Puree-ziemniaczane-klasyczne.png" alt="Puree Forte Meal klasyczne" loading="lazy">
+      <img src="https://kaskat.com/wp-content/uploads/2025/05/Puree-ziemniaczane-High-Protein.png" alt="Puree Forte Meal High Protein" loading="lazy">
+    </div>
+    <div>
+      <h2 data-t="puH">Ile puree potrzebujesz?</h2>
+      <label for="pr" style="font-weight:700;font-size:15px" data-t="pu1">Liczba osób do wykarmienia</label>
+      <div class="pnum"><b id="prN">40</b><span data-t="pu2">osób</span></div>
+      <input class="rng" type="range" id="pr" min="1" max="400" value="40">
+      <div class="pres" style="margin-top:16px">
+        <div><b id="pr1">0</b><span data-t="pr1">saszetek 100 g</span></div>
+        <div><b id="pr2">0</b><span data-t="pr2">kartonów po 20 saszetek</span></div>
+        <div><b id="pr3">0</b><span data-t="pr3">kg gotowego puree</span></div>
+      </div>
+      <div class="tmr"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="none" stroke="#e3e5ee" stroke-width="6"/><circle class="p" id="tmC" cx="30" cy="30" r="26" fill="none" stroke="#211d63" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="163.4" transform="rotate(-90 30 30)"/><text id="tmT" x="30" y="35" text-anchor="middle" font-size="15" font-weight="800" fill="#111318">20 s</text></svg><div><b data-t="pu3">Gotowe w 20 sekund</b><br><button type="button" style="color:var(--navy);font-weight:700;text-decoration:underline" id="tmB" data-t="pu4">Zobacz, ile to trwa</button></div></div>
+      <button type="button" class="btn" id="prAdd"></button>
+      <p class="fnote" data-t="puN">Dane z opakowania Forte Meal: 100 g to 4 porcje po 135 g.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="konf" style="background:var(--soft)">
+  <div class="wrap kgrid">
+    <div class="kvis" style="background:#fff">
+      <div class="lbl"><span id="kG">500 g</span><small data-t="kgS">wielkość saszetki</small></div>
+      <svg class="sach" id="sach" viewBox="0 0 100 150" width="120" height="180" aria-hidden="true">
+        <path d="M8 6h84l-2 8 2 6-4 124H12L8 20l2-6z" fill="#fff" stroke="#211d63" stroke-width="2.5"/>
+        <path d="M8 20h84" stroke="#211d63" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <rect x="20" y="44" width="60" height="34" rx="4" fill="#211d63"/>
+        <text id="sachT" x="50" y="66" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="Sg,sans-serif">500 g</text>
+        <path d="M22 96h56M22 106h40" stroke="#c79a2a" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <h2 data-t="koH">Konfekcjonowanie</h2>
+      <p style="font-size:17px" data-t="koP">Przepakujemy produkt z opakowań zbiorczych do saszetek. Przesuń suwak i zobacz rozmiar.</p>
+      <input class="rng" type="range" id="kr" min="50" max="2500" step="50" value="500" style="margin:16px 0 6px" aria-label="Gramatura">
+      <ul class="klist">
+        <li data-t="ko1l">Saszetki od 50 g do 2500 g</li>
+        <li data-t="ko2l">Wysokość saszetki do 500 mm</li>
+        <li data-t="ko3l">Szerokość taśmy: 295, 340, 410 albo 605 mm</li>
+      </ul>
+      <button type="button" class="btn" id="koAsk" data-t="koB">Zapytaj o konfekcjonowanie</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="film">
+  <div class="wrap">
+    <h2 data-t="fiH">Prezentacja naszego zakładu produkcyjnego</h2>
+    <div class="film" id="filmBox">
+      <button type="button" class="play" id="play" aria-label="Odtwórz film"><span class="pb"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></span></button>
+      <div class="cap"><b>Budowa nowoczesnego Zakładu Produkcyjnego KASKAT DAIRY</b><span data-t="fiS">Film z kanału Kaskat Dairy na YouTube</span></div>
+    </div>
+    <p class="fnote" data-t="fiN">Film wczytuje się dopiero po kliknięciu, więc strona ładuje się szybciej i YouTube nie zapisuje nic przed odtworzeniem.</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:20px">
+  <div class="wrap">
+    <h2 data-t="awH">Nagrody i certyfikaty</h2>
+  </div>
+  <div class="marq"><div class="mtrack" id="mtrack"></div></div>
+  <div class="wrap">
+    <div class="certs">
+      <button type="button" class="aw" data-lb="https://kaskat.com/wp-content/uploads/2024/04/Logo_FSSC22000-900x175-1.webp"><img src="https://kaskat.com/wp-content/uploads/2024/04/Logo_FSSC22000-900x175-1.webp" alt="FSSC 22000" loading="lazy"></button>
+      <button type="button" class="aw" data-lb="https://kaskat.com/wp-content/uploads/2024/04/HACCP-714x1024.png"><img src="https://kaskat.com/wp-content/uploads/2024/04/HACCP-714x1024.png" alt="HACCP" loading="lazy"></button>
+    </div>
   </div>
 </section>
 
 <section class="sec" id="hurt" style="background:var(--soft)">
   <div class="wrap">
-    <h2 data-t="bH">Hurt, eksport i własna marka</h2>
+    <h2 data-t="bH">Hurt i eksport</h2>
     <div class="bulk">
       <div class="card">
-        <h3 data-t="b1">Większe ilości</h3>
-        <ul>
-          <li data-t="b1a">Worki 10 kg i 25 kg</li>
-          <li data-t="b1b">Proszki mleczne, serwatka, tłuszcze i sery</li>
-          <li data-t="b1c">Konfekcjonowanie: przepakowanie z opakowań zbiorczych w jednostkowe</li>
-          <li data-t="b1d">Smaki na indywidualne zamówienie</li>
-        </ul>
-        <p style="color:var(--mut)" data-t="b1p">Na takie zamówienia przygotujemy ofertę z ceną i terminem dostawy.</p>
+        <h3 data-t="b1">Lista do wyceny</h3>
+        <p style="margin-bottom:14px" data-t="b1p">Produkty bez stałej ceny dodajesz do listy przyciskiem „Do wyceny”. Wysyłasz jedno zapytanie zamiast kilku maili.</p>
+        <ul class="rfql" id="rfqL"></ul>
+        <div class="contact">
+          <span><span data-t="b1c">Telefon</span>: <a href="tel:+48957253110">+48 95 725 31 10</a></span>
+          <span>WhatsApp: <a href="https://wa.me/48602102680" target="_blank" rel="noopener">+48 602 102 680</a></span>
+          <span>E-mail: <a href="mailto:kaskat@kaskat.com">kaskat@kaskat.com</a></span>
+        </div>
       </div>
       <div class="card">
         <h3 data-t="b2">Zapytaj o ofertę</h3>
@@ -291,9 +616,9 @@ footer{background:var(--navy2);color:#e7e6f5;padding:34px 0 26px;font-size:14px}
           </div>
           <div class="row">
             <label class="f"><span>E-mail</span><input type="email" required></label>
-            <label class="f"><span data-t="lPhone">Telefon</span><input type="tel"></label>
+            <label class="f"><span data-t="lCountry">Kraj dostawy</span><select><option>Polska</option><option>Deutschland</option><option>Česko</option><option>Other</option></select></label>
           </div>
-          <label class="f"><span data-t="lMsg">Czego potrzebujesz?</span><textarea data-ph="phMsg" placeholder="np. 25 kg mieszanki do lodów włoskich co miesiąc"></textarea></label>
+          <label class="f"><span data-t="lMsg">Czego potrzebujesz?</span><textarea id="askMsg" data-ph="phMsg" placeholder="np. 25 kg mieszanki do lodów włoskich co miesiąc"></textarea></label>
           <button class="btn" type="submit" data-t="lSend">Wyślij zapytanie</button>
           <p class="ok" id="askOk" data-t="askOk">Dziękujemy. W prawdziwym sklepie zapytanie trafi do działu sprzedaży, a Ty dostaniesz potwierdzenie mailem.</p>
         </form>
@@ -316,14 +641,28 @@ footer{background:var(--navy2);color:#e7e6f5;padding:34px 0 26px;font-size:14px}
         <a href="https://www.youtube.com/@KaskatDairy" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3z"/></svg></a>
       </div>
     </div>
-    <p class="demo" data-t="demo">Demo przygotowane przez Emila Wiktorskiego. Nazwy, zdjęcia, smaki, gramatury opakowań Grand Gelato i zabielacza oraz dane z opakowania puree pochodzą z kaskat.com (19.12.2026). Ceny, pozostałe gramatury i próg darmowej dostawy są przykładowe. Nic nie jest sprzedawane.</p>
+    <p class="demo" data-t="demo">Demo przygotowane przez Emila Wiktorskiego. Nazwy, zdjęcia, opisy, gramatury, film i nagrody pochodzą z kaskat.com (20.12.2026). Ceny są przykładowe, ustalone na podstawie cen podobnych produktów w innych sklepach. Wartości w kalkulatorach i próg darmowej dostawy też są przykładowe. Nic nie jest sprzedawane.</p>
   </div>
 </footer>
+
+<div class="masc" id="masc">
+  <div class="bub" id="bub"><button type="button" class="bx" id="bx" aria-label="Zamknij">×</button><span id="bubT"></span></div>
+  <svg class="mc" id="mc" viewBox="0 0 80 120" role="button" aria-label="Podpowiedź">
+    <path d="M24 66h32L40 116z" fill="#e0b46a" stroke="#b78b3a" stroke-width="2"/>
+    <path d="M28 74l20 22M36 70l16 18M30 84l10-14M34 96l14-22" stroke="#b78b3a" stroke-width="1.6"/>
+    <path d="M16 66c-6-2-6-12 2-14-4-8 4-16 12-12 0-10 10-16 18-10 6-6 18 0 14 10 8 0 10 10 4 14 6 4 2 14-6 12z" fill="#fff" stroke="#e3e5ee" stroke-width="2"/>
+    <path d="M40 10c-2 4 2 8 6 6" stroke="#e3e5ee" stroke-width="2" fill="none"/>
+    <ellipse class="eye" cx="31" cy="48" rx="3.4" ry="4.6" fill="#111318"/><ellipse class="eye" cx="49" cy="48" rx="3.4" ry="4.6" fill="#111318"/>
+    <circle cx="25" cy="56" r="3.5" fill="#f6b3bd" opacity=".8"/><circle cx="55" cy="56" r="3.5" fill="#f6b3bd" opacity=".8"/>
+    <path d="M34 56q6 6 12 0" stroke="#111318" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  </svg>
+</div>
 
 <div class="ov" id="ov"><div class="md" role="dialog" aria-modal="true" id="md"></div></div>
 <div class="scrim" id="scrim"></div>
 <aside class="dr" id="dr" aria-label="Koszyk">
-  <div class="dr-h"><h3 data-t="kH">Koszyk</h3><button type="button" class="x" id="drX" aria-label="Zamknij" style="width:38px;height:38px;border-radius:50%;background:var(--soft);font-size:22px">×</button></div>
+  <div class="dr-h"><h3 data-t="kH">Koszyk</h3><button type="button" id="drX" aria-label="Zamknij" style="width:38px;height:38px;border-radius:50%;background:var(--soft);font-size:22px">×</button></div>
+  <div class="dr-t"><button type="button" class="on" data-tab="buy" id="tBuy"></button><button type="button" data-tab="rfq" id="tRfq"></button></div>
   <div class="dr-b" id="drB"></div>
   <div class="dr-f" id="drF"></div>
 </aside>
@@ -336,159 +675,351 @@ const FL={pl:'<svg class="fl" viewBox="0 0 30 20"><rect width="30" height="10" f
 en:'<svg class="fl" viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0 0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0 0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="7"/></svg>',
 de:'<svg class="fl" viewBox="0 0 30 20"><rect width="30" height="7" fill="#000"/><rect y="6.6" width="30" height="7" fill="#dd0000"/><rect y="13.3" width="30" height="6.7" fill="#ffce00"/></svg>'};
 
-/* teksty */
+/* teksty statyczne EN i DE (PL jest w HTML) */
 const T={
-pl:{},
-en:{nLody:"Ice cream",nPuree:"Instant meals",nKawa:"Coffee and vending",nHurt:"Wholesale and export",mHome:"For home",mFirm:"For business",
-hH:"Ice cream mixes, mashed potato and coffee creamer straight from the producer",hP:"Buy for your home or for your ice cream parlour, restaurant or vending machines. Businesses get net prices, a VAT invoice and larger packs.",hB1:"See products",hB2:"I buy for a business",
-f1b:"Since 1997",f1:"dairy and food products",f2b:"Over 90 countries",f2:"of export worldwide",f3b:"GFSI standard",f3:"quality control of every batch",
-cH:"Categories",c1:"Grand Gelato ice cream",c1s:"Mixes for soft serve and swirl ice cream",c2:"Forte Meal mashed potato",c2s:"Ready in 20 seconds, just add boiling water",c3:"Coffee and vending",c3s:"Coffee creamer and Milk Topping",
-pH:"Products",fAll:"All",bH:"Wholesale, export and private label",b1:"Larger quantities",b1a:"10 kg and 25 kg bags",b1b:"Milk powders, whey, fats and cheese",b1c:"Co-packing: repacking from bulk into retail packs",b1d:"Flavours made to order",b1p:"For such orders we prepare a quote with price and delivery date.",
-b2:"Ask for a quote",lName:"Full name",lComp:"Company",lPhone:"Phone",lMsg:"What do you need?",phMsg:"e.g. 25 kg of soft serve mix every month",lSend:"Send enquiry",askOk:"Thank you. In the real shop the enquiry goes to the sales team and you get an email confirmation.",
-demo:"Demo prepared by Emil Wiktorski. Names, photos, flavours, Grand Gelato and coffee creamer pack sizes and the mashed potato pack details come from kaskat.com (19.12.2026). Prices, other pack sizes and the free delivery threshold are examples. Nothing is sold.",
-kH:"Cart",add:"Add to cart",flav:"Flavour",pack:"Pack",qty:"Quantity",net:"net",gross:"incl. VAT",plusVat:"+ VAT",firmOnly:"For businesses",empty:"Your cart is empty.",total:"Total",toFree:"Free delivery in",freeOk:"Free delivery",checkout:"Checkout",added:"Added to cart",
-co:"Checkout",coWho:"I buy as",coP:"Private person",coF:"Business",nip:"Tax ID (NIP)",comp:"Company name",coPay:"Payment: BLIK, Przelewy24 or bank transfer",coDel:"Delivery by courier",coBtn:"Pay",coOk:"This is a demo, nothing was paid. In the real shop the order confirmation and invoice arrive by email.",invoice:"VAT invoice to the order",seeFirm:"Switch to business prices to buy this product.",
-from:"from",pieces:"pcs",shipNote:"Shipping cost in the real shop according to the courier price list."},
-de:{nLody:"Speiseeis",nPuree:"Instantgerichte",nKawa:"Kaffee und Vending",nHurt:"Großhandel und Export",mHome:"Für zu Hause",mFirm:"Für Firmen",
-hH:"Eismischungen, Kartoffelpüree und Kaffeeweißer direkt vom Hersteller",hP:"Kaufen Sie für zu Hause oder für Eisdiele, Restaurant und Automaten. Firmen erhalten Nettopreise, eine Rechnung mit MwSt. und größere Packungen.",hB1:"Produkte ansehen",hB2:"Ich kaufe für eine Firma",
-f1b:"Seit 1997",f1:"Milch- und Lebensmittelprodukte",f2b:"Über 90 Länder",f2:"Export weltweit",f3b:"GFSI-Standard",f3:"Qualitätskontrolle jeder Charge",
-cH:"Kategorien",c1:"Grand Gelato Eis",c1s:"Mischungen für Softeis und Spiraleis",c2:"Forte Meal Kartoffelpüree",c2s:"In 20 Sekunden fertig, nur kochendes Wasser",c3:"Kaffee und Vending",c3s:"Kaffeeweißer und Milk Topping",
-pH:"Produkte",fAll:"Alle",bH:"Großhandel, Export und Eigenmarke",b1:"Größere Mengen",b1a:"Säcke 10 kg und 25 kg",b1b:"Milchpulver, Molke, Fette und Käse",b1c:"Konfektionierung: Umpacken aus Großgebinden in Einzelpackungen",b1d:"Geschmacksrichtungen auf Bestellung",b1p:"Für solche Bestellungen erstellen wir ein Angebot mit Preis und Liefertermin.",
-b2:"Angebot anfragen",lName:"Vor- und Nachname",lComp:"Firma",lPhone:"Telefon",lMsg:"Was brauchen Sie?",phMsg:"z. B. 25 kg Softeismischung jeden Monat",lSend:"Anfrage senden",askOk:"Danke. Im echten Shop geht die Anfrage an den Vertrieb, und Sie erhalten eine Bestätigung per E-Mail.",
-demo:"Demo von Emil Wiktorski. Namen, Fotos, Geschmacksrichtungen, Packungsgrößen von Grand Gelato und Kaffeeweißer sowie die Angaben der Püreepackung stammen von kaskat.com (19.12.2026). Preise, übrige Packungsgrößen und die Grenze für kostenlose Lieferung sind Beispiele. Es wird nichts verkauft.",
-kH:"Warenkorb",add:"In den Warenkorb",flav:"Geschmack",pack:"Packung",qty:"Menge",net:"netto",gross:"inkl. MwSt.",plusVat:"+ MwSt.",firmOnly:"Für Firmen",empty:"Ihr Warenkorb ist leer.",total:"Summe",toFree:"Kostenlose Lieferung ab noch",freeOk:"Kostenlose Lieferung",checkout:"Zur Kasse",added:"In den Warenkorb gelegt",
-co:"Kasse",coWho:"Ich kaufe als",coP:"Privatperson",coF:"Firma",nip:"Steuernummer (NIP)",comp:"Firmenname",coPay:"Zahlung: BLIK, Przelewy24 oder Überweisung",coDel:"Lieferung per Kurier",coBtn:"Bezahlen",coOk:"Das ist eine Demo, es wurde nichts bezahlt. Im echten Shop kommen Bestellbestätigung und Rechnung per E-Mail.",invoice:"Rechnung mit MwSt. zur Bestellung",seeFirm:"Wechseln Sie zu Firmenpreisen, um dieses Produkt zu kaufen.",
-from:"ab",pieces:"Stk.",shipNote:"Versandkosten im echten Shop laut Preisliste des Kuriers."}};
-const PL={add:"Do koszyka",flav:"Smak",pack:"Opakowanie",qty:"Ilość",net:"netto",gross:"z VAT",plusVat:"+ VAT",firmOnly:"Dla firm",empty:"Koszyk jest pusty.",total:"Razem",toFree:"Do darmowej dostawy brakuje",freeOk:"Darmowa dostawa",checkout:"Przejdź do kasy",added:"Dodano do koszyka",
-co:"Kasa",coWho:"Kupuję jako",coP:"Osoba prywatna",coF:"Firma",nip:"NIP",comp:"Nazwa firmy",coPay:"Płatność: BLIK, Przelewy24 albo przelew",coDel:"Dostawa kurierem",coBtn:"Zapłać",coOk:"To demo, nic nie zostało zapłacone. W prawdziwym sklepie potwierdzenie zamówienia i faktura przyjdą mailem.",invoice:"Faktura VAT do zamówienia",seeFirm:"Przełącz na ceny dla firm, żeby kupić ten produkt.",from:"od",pieces:"szt.",shipNote:"Koszt wysyłki w prawdziwym sklepie według cennika kuriera."};
+en:{nLody:"Ice cream",nPuree:"Mashed potato",nProszki:"Milk powders",nCalc:"Ice cream calculator",nHurt:"Wholesale",mHome:"For home",mFirm:"For business",
+hH:"Ice cream, mashed potato and milk powders straight from the producer",hP:"Buy for your home or for your ice cream parlour, restaurant or factory. Businesses see net prices, get a VAT invoice and larger packs.",hFl:"Grand Gelato mixes. Choose:",hB1:"See products",hB2:"Work out the profit per sachet",
+bd1:"powder to cold water",bd2:"prebiotic complex",bd3:"per 100 g of powder",f1:"the year we started",f2:"export countries",f3:"largest sachet, the smallest is 50 g",f4:"food safety certificate",
+cH:"Categories",s1h:"Forte Meal mashed potato in six versions",s1p:"Classic, VEGE, High Protein, butter, cheese and Balanced meal. Ready in 20 seconds, just add boiling water.",s1b:"See mashed potato",
+s2h:"Milk powders and whey in bags",s2p:"WPC, milk powder, buttermilk and permeate for food manufacturers, distributors and food service.",s2b:"See powders",
+s3h:"See how our plant was built",s3p:"Automated lines, temperature and humidity control in every room.",s3b:"Watch the film",
+pH:"Products",phQ:"Search, e.g. WPC, mashed potato, butter",hiT:"Milk powders, whey, fats and cheese are in the business offer.",hiB:"Show the business offer",
+kcH:"How much do you make on one sachet?",kc1:"Price of a 2.5 kg sachet, net (PLN)",kc2:"Price of a portion for the customer (PLN)",kc3:"Mix per portion (g)",kc4:"Cone or cup (PLN)",kc5:"Portions per day",kc6:"Working days per month",
+kcN:"A 2.5 kg sachet with 5 litres of cold water (the producer's 1 : 2 ratio) gives 7.5 kg of mix. The values in the fields are examples, enter your own.",
+ko1:"portions from one sachet",ko2:"cost per portion (powder and cone)",ko3:"left from one sachet after the cost of powder and cones",ko4:"sachets per month",ko5:"powder cost per month, net",kcN2:"Without taxes, power, labour and rent. A simple sum, not a forecast.",
+puH:"How much mashed potato do you need?",pu1:"Number of people to feed",pu2:"people",pr1:"100 g sachets",pr2:"cartons of 20 sachets",pr3:"kg of ready mashed potato",pu3:"Ready in 20 seconds",pu4:"See how long that is",puN:"Data from the Forte Meal pack: 100 g makes 4 portions of 135 g.",
+kgS:"sachet size",koH:"Co-packing",koP:"We repack products from bulk packaging into sachets. Move the slider to see the size.",ko1l:"Sachets from 50 g to 2500 g",ko2l:"Sachet height up to 500 mm",ko3l:"Film width: 295, 340, 410 or 605 mm",koB:"Ask about co-packing",
+fiH:"Presentation of our production plant",fiS:"Film from the Kaskat Dairy YouTube channel",fiN:"The film loads only after you click, so the page loads faster and YouTube saves nothing before playback.",
+awH:"Awards and certificates",bH:"Wholesale and export",b1:"Quote list",b1p:"Add products without a fixed price to the list with the “For quote” button. You send one enquiry instead of several emails.",b1c:"Phone",
+b2:"Ask for a quote",lName:"Full name",lComp:"Company",lCountry:"Delivery country",lMsg:"What do you need?",phMsg:"e.g. 25 kg of soft serve mix every month",lSend:"Send enquiry",askOk:"Thank you. In the real shop the enquiry goes to the sales team and you get an email confirmation.",
+demo:"Demo prepared by Emil Wiktorski. Names, photos, descriptions, pack sizes, the film and awards come from kaskat.com (20.12.2026). Prices are examples based on prices of similar products in other shops. Calculator values and the free delivery threshold are examples too. Nothing is sold.",kH:"Cart"},
+de:{nLody:"Speiseeis",nPuree:"Kartoffelpüree",nProszki:"Milchpulver",nCalc:"Eisrechner",nHurt:"Großhandel",mHome:"Für zu Hause",mFirm:"Für Firmen",
+hH:"Eis, Kartoffelpüree und Milchpulver direkt vom Hersteller",hP:"Kaufen Sie für zu Hause, für Eisdiele, Restaurant oder Produktion. Firmen sehen Nettopreise, erhalten eine Rechnung mit MwSt. und größere Packungen.",hFl:"Grand Gelato Mischungen. Wählen Sie:",hB1:"Produkte ansehen",hB2:"Gewinn pro Beutel berechnen",
+bd1:"Pulver zu kaltem Wasser",bd2:"präbiotischer Komplex",bd3:"pro 100 g Pulver",f1:"unser Gründungsjahr",f2:"Exportländer",f3:"größter Beutel, der kleinste hat 50 g",f4:"Lebensmittelsicherheitszertifikat",
+cH:"Kategorien",s1h:"Forte Meal Kartoffelpüree in sechs Varianten",s1p:"Klassisch, VEGE, High Protein, Butter, Käse und Ausgewogene Mahlzeit. In 20 Sekunden fertig, nur kochendes Wasser.",s1b:"Püree ansehen",
+s2h:"Milchpulver und Molke in Säcken",s2p:"WPC, Milchpulver, Buttermilch und Permeat für Lebensmittelhersteller, Händler und Gastronomie.",s2b:"Pulver ansehen",
+s3h:"Sehen Sie, wie unser Werk entstand",s3p:"Automatisierte Linien, Temperatur und Feuchtigkeit in jedem Raum kontrolliert.",s3b:"Film ansehen",
+pH:"Produkte",phQ:"Suchen, z. B. WPC, Püree, Butter",hiT:"Milchpulver, Molke, Fette und Käse gibt es im Angebot für Firmen.",hiB:"Firmenangebot zeigen",
+kcH:"Wie viel verdienen Sie an einem Beutel?",kc1:"Preis Beutel 2,5 kg netto (PLN)",kc2:"Preis pro Portion für Kunden (PLN)",kc3:"Mischung pro Portion (g)",kc4:"Waffel oder Becher (PLN)",kc5:"Portionen pro Tag",kc6:"Arbeitstage pro Monat",
+kcN:"Ein Beutel 2,5 kg mit 5 Litern kaltem Wasser (Verhältnis 1 : 2 laut Hersteller) ergibt 7,5 kg Mischung. Die Werte sind Beispiele, tragen Sie Ihre ein.",
+ko1:"Portionen aus einem Beutel",ko2:"Kosten pro Portion (Pulver und Waffel)",ko3:"bleiben pro Beutel nach Kosten für Pulver und Waffeln",ko4:"Beutel pro Monat",ko5:"Pulverkosten pro Monat netto",kcN2:"Ohne Steuern, Strom, Arbeit und Miete. Eine einfache Rechnung, keine Prognose.",
+puH:"Wie viel Püree brauchen Sie?",pu1:"Anzahl der Personen",pu2:"Personen",pr1:"Beutel à 100 g",pr2:"Kartons à 20 Beutel",pr3:"kg fertiges Püree",pu3:"In 20 Sekunden fertig",pu4:"So lange dauert das",puN:"Angaben von der Forte Meal Packung: 100 g ergeben 4 Portionen à 135 g.",
+kgS:"Beutelgröße",koH:"Konfektionierung",koP:"Wir packen Produkte aus Großgebinden in Beutel um. Bewegen Sie den Regler, um die Größe zu sehen.",ko1l:"Beutel von 50 g bis 2500 g",ko2l:"Beutelhöhe bis 500 mm",ko3l:"Folienbreite: 295, 340, 410 oder 605 mm",koB:"Nach Konfektionierung fragen",
+fiH:"Präsentation unseres Produktionswerks",fiS:"Film vom YouTube Kanal Kaskat Dairy",fiN:"Der Film lädt erst nach dem Klick, so lädt die Seite schneller und YouTube speichert vor der Wiedergabe nichts.",
+awH:"Auszeichnungen und Zertifikate",bH:"Großhandel und Export",b1:"Angebotsliste",b1p:"Produkte ohne festen Preis legen Sie mit „Zur Anfrage“ auf die Liste. Sie senden eine Anfrage statt mehrerer E-Mails.",b1c:"Telefon",
+b2:"Angebot anfragen",lName:"Vor- und Nachname",lComp:"Firma",lCountry:"Lieferland",lMsg:"Was brauchen Sie?",phMsg:"z. B. 25 kg Softeismischung jeden Monat",lSend:"Anfrage senden",askOk:"Danke. Im echten Shop geht die Anfrage an den Vertrieb, und Sie erhalten eine Bestätigung per E-Mail.",
+demo:"Demo von Emil Wiktorski. Namen, Fotos, Beschreibungen, Packungsgrößen, Film und Auszeichnungen stammen von kaskat.com (20.12.2026). Preise sind Beispiele auf Basis der Preise ähnlicher Produkte in anderen Shops. Rechnerwerte und die Grenze für kostenlose Lieferung sind ebenfalls Beispiele. Es wird nichts verkauft.",kH:"Warenkorb"}};
+/* teksty dynamiczne */
+const D={
+pl:{add:"Do koszyka",rfq:"Do wyceny",inRfq:"Na liście",flav:"Smak",ver:"Wersja",pack:"Opakowanie",qty:"Ilość",net:"netto",gross:"z VAT",plusVat:"+ VAT",firmOnly:"Dla firm",empty:"Koszyk jest pusty.",rfqEmpty:"Lista do wyceny jest pusta. Dodaj produkty przyciskiem „Do wyceny”.",total:"Razem",toFree:"Do darmowej dostawy brakuje",freeOk:"Darmowa dostawa",checkout:"Przejdź do kasy",added:"Dodano do koszyka",addedR:"Dodano do listy do wyceny",
+co:"Kasa",coWho:"Kupuję jako",coP:"Osoba prywatna",coF:"Firma",nip:"NIP",comp:"Nazwa firmy",coPay:"Płatność: BLIK, Przelewy24 albo przelew",coDel:"Dostawa kurierem",coBtn:"Zapłać",coOk:"To demo, nic nie zostało zapłacone. W prawdziwym sklepie potwierdzenie zamówienia i faktura przyjdą mailem.",invoice:"Faktura VAT do zamówienia",from:"od",onQ:"Cena w ofercie",tBuy:"Do zapłaty",tRfq:"Do wyceny",sendRfq:"Przejdź do zapytania",all:"Wszystkie",showMore:"Pokaż wszystkie produkty",cAdd:n=>`Dodaj ${n} ${pl3(n,"saszetkę","saszetki","saszetek")} 2,5 kg do koszyka`,prAdd:(n,u)=>`Dodaj ${n} ${u} do koszyka`,uS:n=>pl3(n,"saszetkę","saszetki","saszetek"),uK:n=>pl3(n,"karton","kartony","kartonów"),perP:"na porcję",rfqMsg:"Proszę o wycenę:",none:"Nic nie znaleziono.",
+bub:["Policz, ile zarobisz na saszetce lodów","Puree gotowe w 20 sekund. Sprawdź!","Kupujesz dla firmy? Ceny netto i faktura","Zobacz film o budowie zakładu"],flvN:["Lody włoskie","Wysokoproteinowe","Wegańskie","Amerykańskie"],b3:[["408 kcal","w 100 g proszku"],["41,58 g","białka w 100 g"],["Wegańska","wersja śmietankowa"],["4 smaki","do lodów świderków"]]},
+en:{add:"Add to cart",rfq:"For quote",inRfq:"On the list",flav:"Flavour",ver:"Version",pack:"Pack",qty:"Quantity",net:"net",gross:"incl. VAT",plusVat:"+ VAT",firmOnly:"For businesses",empty:"Your cart is empty.",rfqEmpty:"The quote list is empty. Add products with the “For quote” button.",total:"Total",toFree:"Free delivery in",freeOk:"Free delivery",checkout:"Checkout",added:"Added to cart",addedR:"Added to the quote list",
+co:"Checkout",coWho:"I buy as",coP:"Private person",coF:"Business",nip:"Tax ID (NIP)",comp:"Company name",coPay:"Payment: BLIK, Przelewy24 or bank transfer",coDel:"Delivery by courier",coBtn:"Pay",coOk:"This is a demo, nothing was paid. In the real shop the order confirmation and invoice arrive by email.",invoice:"VAT invoice to the order",from:"from",onQ:"Price on quote",tBuy:"To pay",tRfq:"For quote",sendRfq:"Go to enquiry",all:"All",showMore:"Show all products",cAdd:n=>`Add ${n} ${n===1?"sachet":"sachets"} of 2.5 kg to cart`,prAdd:(n,u)=>`Add ${n} ${u} to cart`,uS:n=>n===1?"sachet":"sachets",uK:n=>n===1?"carton":"cartons",perP:"per portion",rfqMsg:"Please quote:",none:"Nothing found.",
+bub:["Work out your profit per ice cream sachet","Mashed potato ready in 20 seconds. See!","Buying for a business? Net prices and invoice","Watch the film about the plant"],flvN:["Soft serve","High protein","Vegan","Swirl"],b3:[["408 kcal","per 100 g of powder"],["41.58 g","protein per 100 g"],["Vegan","cream flavour"],["4 flavours","for swirl ice cream"]]},
+de:{add:"In den Warenkorb",rfq:"Zur Anfrage",inRfq:"Auf der Liste",flav:"Geschmack",ver:"Variante",pack:"Packung",qty:"Menge",net:"netto",gross:"inkl. MwSt.",plusVat:"+ MwSt.",firmOnly:"Für Firmen",empty:"Ihr Warenkorb ist leer.",rfqEmpty:"Die Angebotsliste ist leer. Fügen Sie Produkte mit „Zur Anfrage“ hinzu.",total:"Summe",toFree:"Kostenlose Lieferung ab noch",freeOk:"Kostenlose Lieferung",checkout:"Zur Kasse",added:"In den Warenkorb gelegt",addedR:"Zur Angebotsliste hinzugefügt",
+co:"Kasse",coWho:"Ich kaufe als",coP:"Privatperson",coF:"Firma",nip:"Steuernummer (NIP)",comp:"Firmenname",coPay:"Zahlung: BLIK, Przelewy24 oder Überweisung",coDel:"Lieferung per Kurier",coBtn:"Bezahlen",coOk:"Das ist eine Demo, es wurde nichts bezahlt. Im echten Shop kommen Bestellbestätigung und Rechnung per E-Mail.",invoice:"Rechnung mit MwSt. zur Bestellung",from:"ab",onQ:"Preis auf Anfrage",tBuy:"Zu bezahlen",tRfq:"Zur Anfrage",sendRfq:"Zur Anfrage gehen",all:"Alle",showMore:"Alle Produkte zeigen",cAdd:n=>`${n} Beutel à 2,5 kg in den Warenkorb`,prAdd:(n,u)=>`${n} ${u} in den Warenkorb`,uS:()=>"Beutel",uK:n=>n===1?"Karton":"Kartons",perP:"pro Portion",rfqMsg:"Bitte um Angebot:",none:"Nichts gefunden.",
+bub:["Berechnen Sie Ihren Gewinn pro Eisbeutel","Püree in 20 Sekunden fertig. Ansehen!","Kaufen Sie für eine Firma? Nettopreise und Rechnung","Film über das Werk ansehen"],flvN:["Softeis","Viel Eiweiß","Vegan","Spiraleis"],b3:[["408 kcal","pro 100 g Pulver"],["41,58 g","Eiweiß pro 100 g"],["Vegan","Sahnegeschmack"],["4 Sorten","für Spiraleis"]]}};
 
-/* produkty: n nazwa, d fakty z kaskat.com; ceny przykladowe (h brutto dla domu, f netto dla firm) */
+/* kategorie */
 const L3=(pl,en,de)=>({pl,en,de});
-const GG_FL=[L3("śmietankowy","cream","Sahne"),L3("śmietankowo-waniliowy","cream vanilla","Sahne-Vanille"),L3("czekoladowy","chocolate","Schokolade"),L3("truskawkowy","strawberry","Erdbeere")];
-const GG_PK=(a,b,c,d)=>[{l:L3("saszetka 1 kg","sachet 1 kg","Beutel 1 kg"),f:a},{l:L3("saszetka 2,5 kg","sachet 2.5 kg","Beutel 2,5 kg"),f:b},{l:L3("worek 10 kg","bag 10 kg","Sack 10 kg"),f:c},{l:L3("worek 25 kg","bag 25 kg","Sack 25 kg"),f:d}];
-const GG_D=[L3("1 część proszku na 2 części zimnej wody","1 part powder to 2 parts cold water","1 Teil Pulver auf 2 Teile kaltes Wasser"),L3("Kompleks prebiotyczny XOS, GOS i FOS","Prebiotic complex XOS, GOS and FOS","Präbiotischer Komplex XOS, GOS und FOS"),L3("Inne smaki na zamówienie","Other flavours to order","Weitere Sorten auf Bestellung")];
-const PU_PK=(h1,h5,f20)=>[{l:L3("saszetka 100 g","sachet 100 g","Beutel 100 g"),h:h1,f:+(h1/1.05).toFixed(2)},{l:L3("5 × 100 g","5 × 100 g","5 × 100 g"),h:h5,f:+(h5/1.05).toFixed(2)},{l:L3("karton 20 × 100 g","carton 20 × 100 g","Karton 20 × 100 g"),f:f20}];
-const PU_D=[L3("100 g to 4 porcje po 135 g","100 g makes 4 portions of 135 g","100 g ergeben 4 Portionen à 135 g"),L3("Gotowe w 20 sekund, dodaj tylko wrzącą wodę","Ready in 20 seconds, just add boiling water","In 20 Sekunden fertig, nur kochendes Wasser"),L3("Bez glutenu","Gluten free","Glutenfrei")];
-const P=[
-{id:"gg-w",c:"lody",br:"Grand Gelato",img:U+"2024/02/mix_new.png",firm:1,n:L3("Mieszanka do lodów włoskich","Soft serve ice cream mix","Softeismischung"),fl:GG_FL,pk:GG_PK(42,95,360,850),
- d:[L3("Do maszyn do lodów soft","For soft serve machines","Für Softeismaschinen"),...GG_D,L3("W 100 g: 408 kcal, białko 11 do 14,4 g","Per 100 g: 408 kcal, protein 11 to 14.4 g","Pro 100 g: 408 kcal, Eiweiß 11 bis 14,4 g")]},
-{id:"gg-wp",c:"lody",br:"Grand Gelato",img:U+"2024/02/choco.png",firm:1,n:L3("Mieszanka do lodów włoskich wysokoproteinowa","High protein soft serve mix","Softeismischung mit viel Eiweiß"),fl:[GG_FL[0],GG_FL[2]],pk:GG_PK(55,129,495,1190),
- d:[L3("41,58 g białka w 100 g","41.58 g protein per 100 g","41,58 g Eiweiß pro 100 g"),...GG_D.slice(0,1)]},
-{id:"gg-wv",c:"lody",br:"Grand Gelato",img:U+"2024/02/smietankowy_new.png",firm:1,n:L3("Mieszanka do lodów włoskich wegańska","Vegan soft serve mix","Vegane Softeismischung"),fl:[GG_FL[0]],pk:GG_PK(48,109,420,990),
- d:[GG_D[0],GG_D[2]]},
-{id:"gg-a",c:"lody",br:"Grand Gelato",img:U+"2024/04/swider_new.png",firm:1,n:L3("Mieszanka do lodów amerykańskich (świderków)","Swirl ice cream mix","Mischung für Spiraleis"),fl:[GG_FL[0],L3("waniliowy","vanilla","Vanille"),GG_FL[2],GG_FL[1]],pk:GG_PK(42,95,360,850),
- d:[L3("Do maszyn do lodów świderków","For swirl ice cream machines","Für Spiraleismaschinen"),...GG_D]},
-{id:"fm-k",c:"puree",br:"Forte Meal",img:U+"2025/04/Puree-ziemniaczane-klasyczne.png",n:L3("Puree ziemniaczane klasyczne","Classic mashed potato","Kartoffelpüree klassisch"),pk:PU_PK(5.99,27.99,98),
- d:[L3("100% prawdziwych ziemniaków z dodatkiem mleka","100% real potatoes with milk","100 % echte Kartoffeln mit Milch"),...PU_D]},
-{id:"fm-v",c:"puree",br:"Forte Meal",img:U+"2025/04/Puree-ziemniaczane-vege.png",n:L3("Puree ziemniaczane VEGE","Mashed potato VEGE","Kartoffelpüree VEGE"),pk:PU_PK(6.49,29.99,105),d:[]},
-{id:"fm-hp",c:"puree",br:"Forte Meal",img:U+"2025/05/Puree-ziemniaczane-High-Protein.png",n:L3("Puree ziemniaczane High Protein","High Protein mashed potato","Kartoffelpüree High Protein"),pk:PU_PK(7.49,34.99,119),d:[]},
-{id:"fm-m",c:"puree",br:"Forte Meal",img:U+"2026/04/Puree-ziemniaczane-maslane.png",n:L3("Puree ziemniaczane o smaku maślanym","Butter flavour mashed potato","Kartoffelpüree mit Buttergeschmack"),pk:PU_PK(6.49,29.99,105),d:[]},
-{id:"cr",c:"kawa",br:"Kaskat Dairy",img:U+"2024/04/Coffee-Creamer.png",n:L3("Zabielacz do kawy","Coffee creamer","Kaffeeweißer"),pk:[{l:L3("saszetka 500 g","sachet 500 g","Beutel 500 g"),h:24.99,f:18},{l:L3("worek 10 kg","bag 10 kg","Sack 10 kg"),f:290},{l:L3("worek 25 kg","bag 25 kg","Sack 25 kg"),f:690}],
- d:[L3("Do napojów gorących: w domu, w gastronomii i w automatach","For hot drinks: at home, in food service and in vending machines","Für Heißgetränke: zu Hause, in der Gastronomie und in Automaten"),L3("Tłuszcz 34 do 36%","Fat 34 to 36%","Fett 34 bis 36 %"),L3("Saszetki od 100 g do 2,5 kg i worki 10 kg albo 25 kg","Sachets from 100 g to 2.5 kg and bags of 10 or 25 kg","Beutel von 100 g bis 2,5 kg und Säcke 10 oder 25 kg")]},
-{id:"mt",c:"kawa",br:"Kaskat Dairy",img:U+"2024/05/Milk-Topping.png",firm:1,n:L3("Milk Topping do automatów vendingowych","Milk Topping for vending machines","Milk Topping für Verkaufsautomaten"),pk:[{l:L3("saszetka 1 kg","sachet 1 kg","Beutel 1 kg"),f:39},{l:L3("worek 10 kg","bag 10 kg","Sack 10 kg"),f:340}],d:[]}
-];
-const FREE=300; /* przykladowy prog darmowej dostawy */
+const pl3=(n,a,b,c)=>n===1?a:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?b:c;
+const CATS=[
+{k:"lody",n:L3("Lody Grand Gelato","Grand Gelato ice cream","Grand Gelato Eis"),s:L3("Mieszanki do lodów włoskich i amerykańskich","Soft serve and swirl ice cream mixes","Mischungen für Softeis und Spiraleis"),img:U+"2024/02/mix_new.png",cl:"top"},
+{k:"puree",n:L3("Puree Forte Meal","Forte Meal mashed potato","Forte Meal Kartoffelpüree"),s:L3("Gotowe w 20 sekund","Ready in 20 seconds","In 20 Sekunden fertig"),img:U+"2025/04/Puree-ziemniaczane-klasyczne.png"},
+{k:"kawa",n:L3("Kawa i vending","Coffee and vending","Kaffee und Vending"),s:L3("Zabielacz i Milk Topping","Creamer and Milk Topping","Kaffeeweißer und Milk Topping"),img:U+"2024/04/Coffee-Creamer.png"},
+{k:"proszki",n:L3("Proszki mleczne","Milk powders","Milchpulver"),s:L3("Mleko, maślanka, MPC","Milk, buttermilk, MPC","Milch, Buttermilch, MPC"),img:U+"2024/02/kaskat_worek-design-MOCKUP-3d-BBB-scaled-1.jpg"},
+{k:"ffmp",n:L3("Mleko z tłuszczem roślinnym","Fat filled milk powder","Milchpulver mit Pflanzenfett"),s:L3("FFMP i ForteMilk+","FFMP and ForteMilk+","FFMP und ForteMilk+"),img:U+"2024/02/instant.jpg",cl:"cov"},
+{k:"serwatka",n:L3("Serwatka, WPC, laktoza","Whey, WPC, lactose","Molke, WPC, Laktose"),s:L3("Koncentraty białek i permeat","Protein concentrates and permeate","Proteinkonzentrate und Permeat"),img:U+"2024/04/WPC-15-kg-scaled.png"},
+{k:"tluszcze",n:L3("Tłuszcze","Fats","Fette"),s:L3("Masło, AMF, substytuty, olej","Butter, AMF, substitutes, oil","Butter, AMF, Ersatz, Öl"),img:U+"2024/05/maslo.png"},
+{k:"sery",n:L3("Sery","Cheese","Käse"),s:L3("Mozzarella, twarde, seropodobne","Mozzarella, hard, analogue","Mozzarella, Hartkäse, Analogkäse"),img:U+"2024/04/AdobeStock_244129155-scaled.jpeg",cl:"cov"},
+{k:"inne",n:L3("Ryż, cukier, kakao, kawa","Rice, sugar, cocoa, coffee","Reis, Zucker, Kakao, Kaffee"),s:L3("Dla przemysłu i gastronomii","For industry and food service","Für Industrie und Gastronomie"),img:U+"2024/02/kakao.png"}];
 
-let lang="pl",mode="firm",fil="all",cart=[];
+/* produkty. h = cena brutto dla domu, f = cena netto dla firm (przykladowe). q = cena w ofercie */
+const pk=(pl,en,de,h,f)=>({l:L3(pl,en,de),h,f});
+const GG_FL=[L3("śmietankowy","cream","Sahne"),L3("śmietankowo-waniliowy","cream vanilla","Sahne-Vanille"),L3("czekoladowy","chocolate","Schokolade"),L3("truskawkowy","strawberry","Erdbeere")];
+const GA_FL=[L3("śmietankowy","cream","Sahne"),L3("waniliowy","vanilla","Vanille"),L3("czekoladowy","chocolate","Schokolade"),L3("śmietankowo-waniliowy","cream vanilla","Sahne-Vanille")];
+const GG=(a,b,c,d,e,f)=>[pk("saszetka 1 kg","sachet 1 kg","Beutel 1 kg",a,b),pk("saszetka 2,5 kg","sachet 2.5 kg","Beutel 2,5 kg",c,d),pk("worek 10 kg","bag 10 kg","Sack 10 kg",null,e),pk("worek 25 kg","bag 25 kg","Sack 25 kg",null,f)];
+const GG_D=[L3("1 część proszku na 2 części zimnej wody","1 part powder to 2 parts cold water","1 Teil Pulver auf 2 Teile kaltes Wasser"),L3("Kompleks prebiotyczny XOS, GOS i FOS","Prebiotic complex XOS, GOS and FOS","Präbiotischer Komplex XOS, GOS und FOS")];
+const PU=(h,f5,f20)=>[pk("saszetka 100 g","sachet 100 g","Beutel 100 g",h,+(h/1.05).toFixed(2)),pk("5 × 100 g","5 × 100 g","5 × 100 g",+(h*4.6).toFixed(2),f5),pk("karton 20 × 100 g","carton 20 × 100 g","Karton 20 × 100 g",null,f20)];
+const PU_D=[L3("100 g to 4 porcje po 135 g","100 g makes 4 portions of 135 g","100 g ergeben 4 Portionen à 135 g"),L3("Gotowe w 20 sekund, wystarczy wrząca woda","Ready in 20 seconds, just add boiling water","In 20 Sekunden fertig, nur kochendes Wasser")];
+const BAG=(kg)=>pk(`worek ${kg} kg`,`bag ${kg} kg`,`Sack ${kg} kg`,null,null);
+const Qp=[pk("opakowanie zbiorcze","bulk pack","Großgebinde",null,null)];
+const PROT=[L3("niskoproteinowe, białko 5 do 10%","low protein, 5 to 10% protein","eiweißarm, 5 bis 10 % Eiweiß"),L3("średnioproteinowe, białko 12 do 20%","medium protein, 12 to 20% protein","mittlerer Eiweißgehalt, 12 bis 20 %"),L3("wysokoproteinowe, białko 22 do 26%","high protein, 22 to 26% protein","eiweißreich, 22 bis 26 % Eiweiß")];
+const P=[
+{id:"gg-w",c:"lody",br:"Grand Gelato",img:U+"2024/02/mix_new.png",cl:"top",n:L3("Mieszanka do lodów włoskich","Soft serve ice cream mix","Softeismischung"),v:GG_FL,vk:"flav",pk:GG(49.99,39,114.99,92,349,829),
+ d:[...GG_D,L3("W 100 g proszku: 408 kcal, białko 11 do 14,4 g","Per 100 g of powder: 408 kcal, protein 11 to 14.4 g","Pro 100 g Pulver: 408 kcal, Eiweiß 11 bis 14,4 g")]},
+{id:"gg-wp",c:"lody",br:"Grand Gelato",img:U+"2024/02/choco.png",cl:"top",n:L3("Mieszanka do lodów włoskich wysokoproteinowa","High protein soft serve mix","Softeismischung mit viel Eiweiß"),v:[GG_FL[0],GG_FL[2]],vk:"flav",pk:GG(64.99,52,149.99,119,459,1090),
+ d:[L3("41,58 g białka w 100 g","41.58 g protein per 100 g","41,58 g Eiweiß pro 100 g"),GG_D[0]]},
+{id:"gg-wv",c:"lody",br:"Grand Gelato",img:U+"2024/02/smietankowy_new.png",cl:"top",n:L3("Mieszanka do lodów włoskich wegańska","Vegan soft serve mix","Vegane Softeismischung"),v:[GG_FL[0]],vk:"flav",pk:GG(57.99,46,134.99,107,409,969),d:[GG_D[0]]},
+{id:"gg-a",c:"lody",br:"Grand Gelato",img:U+"2024/04/swider_new.png",cl:"top",n:L3("Mieszanka do lodów amerykańskich","Swirl ice cream mix","Mischung für Spiraleis"),v:GA_FL,vk:"flav",pk:GG(49.99,39,114.99,92,349,829),d:GG_D},
+{id:"gg-ap",c:"lody",br:"Grand Gelato",img:U+"2024/02/swider-czekolada.png",cl:"top",n:L3("Mieszanka do lodów amerykańskich wysokoproteinowa","High protein swirl ice cream mix","Spiraleismischung mit viel Eiweiß"),pk:GG(64.99,52,149.99,119,459,1090),d:[GG_D[0]]},
+{id:"gg-av",c:"lody",br:"Grand Gelato",img:U+"2024/02/swider-wanilia.png",cl:"top",n:L3("Mieszanka do lodów amerykańskich wegańska","Vegan swirl ice cream mix","Vegane Spiraleismischung"),pk:GG(57.99,46,134.99,107,409,969),d:[GG_D[0]]},
+{id:"fm-k",c:"puree",br:"Forte Meal",img:U+"2025/04/Puree-ziemniaczane-klasyczne.png",n:L3("Puree ziemniaczane klasyczne","Classic mashed potato","Kartoffelpüree klassisch"),pk:PU(5.99,26,98),d:[L3("100% ziemniaków z mlekiem","100% potatoes with milk","100 % Kartoffeln mit Milch"),...PU_D,L3("Bez glutenu","Gluten free","Glutenfrei")]},
+{id:"fm-v",c:"puree",br:"Forte Meal",img:U+"2025/04/Puree-ziemniaczane-vege.png",n:L3("Puree ziemniaczane VEGE","Mashed potato VEGE","Kartoffelpüree VEGE"),pk:PU(6.49,28,106),d:PU_D},
+{id:"fm-hp",c:"puree",br:"Forte Meal",img:U+"2025/05/Puree-ziemniaczane-High-Protein.png",n:L3("Puree ziemniaczane High Protein","High Protein mashed potato","Kartoffelpüree High Protein"),pk:PU(7.49,33,122),d:PU_D},
+{id:"fm-m",c:"puree",br:"Forte Meal",img:U+"2026/04/Puree-ziemniaczane-maslane.png",n:L3("Puree ziemniaczane o smaku maślanym","Butter flavour mashed potato","Kartoffelpüree mit Buttergeschmack"),pk:PU(6.49,28,106),d:PU_D},
+{id:"fm-s",c:"puree",br:"Forte Meal",img:U+"2026/04/Puree-ziemniaczane-serowe.png",n:L3("Puree ziemniaczane o smaku serowym","Cheese flavour mashed potato","Kartoffelpüree mit Käsegeschmack"),pk:PU(6.49,28,106),d:PU_D},
+{id:"fm-z",c:"puree",br:"Forte Meal",img:U+"2026/04/Zbilansowany-posilek-1.png",n:L3("Puree Zbilansowany posiłek","Balanced meal mashed potato","Püree Ausgewogene Mahlzeit"),pk:PU(7.99,35,129),d:PU_D},
+{id:"cr",c:"kawa",br:"Kaskat Dairy",img:U+"2024/04/Coffee-Creamer.png",n:L3("Zabielacz do kawy","Coffee creamer","Kaffeeweißer"),pk:[pk("saszetka 500 g","sachet 500 g","Beutel 500 g",16.99,13.5),pk("worek 10 kg","bag 10 kg","Sack 10 kg",null,259),pk("worek 25 kg","bag 25 kg","Sack 25 kg",null,619)],
+ d:[L3("Do domu, gastronomii i automatów vendingowych","For home, food service and vending machines","Für zu Hause, Gastronomie und Automaten"),L3("Tłuszcz 34 do 36%","Fat 34 to 36%","Fett 34 bis 36 %"),L3("Saszetki od 100 g do 2,5 kg i worki 10 albo 25 kg","Sachets from 100 g to 2.5 kg and bags of 10 or 25 kg","Beutel von 100 g bis 2,5 kg und Säcke 10 oder 25 kg")]},
+{id:"mt",c:"kawa",br:"Kaskat Dairy",img:U+"2024/05/Milk-Topping.png",n:L3("Milk Topping do automatów vendingowych","Milk Topping for vending machines","Milk Topping für Verkaufsautomaten"),pk:[pk("saszetka 1 kg","sachet 1 kg","Beutel 1 kg",null,34),pk("worek 10 kg","bag 10 kg","Sack 10 kg",null,319)],d:[L3("Dla gastronomii i vendingu, w opakowaniach ekonomicznych","For food service and vending, in economy packs","Für Gastronomie und Vending, in Sparpackungen")]},
+{id:"smp",c:"proszki",br:"Kaskat Dairy",img:U+"2024/01/FORTE-MILK2.jpg",cl:"cov",n:L3("Odtłuszczone mleko w proszku","Skimmed milk powder","Magermilchpulver"),pk:[pk("worek 25 kg","bag 25 kg","Sack 25 kg",null,289)],d:[]},
+{id:"wmp",c:"proszki",br:"Kaskat Dairy",img:U+"2024/01/FORTE-MILK.jpg",cl:"cov",n:L3("Pełne mleko w proszku","Full cream milk powder","Vollmilchpulver"),pk:[pk("worek 25 kg","bag 25 kg","Sack 25 kg",null,519)],d:[]},
+{id:"bmp",c:"proszki",q:1,br:"Kaskat Dairy",img:U+"2024/02/maslanka-kaskat.jpg",cl:"cov",n:L3("Maślanka w proszku","Buttermilk powder","Buttermilchpulver"),pk:Qp,d:[]},
+{id:"smpb",c:"proszki",q:1,br:"Kaskat Dairy",img:U+"2024/02/kaskat_worek-design-MOCKUP-3d-BBB-scaled-1.jpg",n:L3("Mieszanka mleczna SMP","Skimmed milk powder blend","Magermilchpulver-Mischung"),pk:[BAG(25)],d:[]},
+{id:"mpc",c:"proszki",q:1,br:"Kaskat Dairy",img:U+"2024/02/MPC-20-kg-scaled.png",n:L3("Koncentrat białek mlecznych MPC 60 do 85%","Milk protein concentrate MPC 60 to 85%","Milchproteinkonzentrat MPC 60 bis 85 %"),pk:Qp,d:[]},
+{id:"yog",c:"proszki",q:1,br:"Kaskat Dairy",img:U+"2024/02/jogurty-pitne.png",n:L3("Mleko w proszku do jogurtów pitnych","Milk powder for drinking yoghurt","Milchpulver für Trinkjoghurt"),pk:Qp,d:[]},
+{id:"ffmp",c:"ffmp",q:1,br:"Kaskat Dairy",img:U+"2024/02/instant.jpg",cl:"cov",n:L3("Mleko w proszku z tłuszczem roślinnym","Fat filled milk powder","Milchpulver mit Pflanzenfett"),v:PROT,vk:"ver",pk:[pk("standard","standard","Standard",null,null),pk("instant","instant","Instant",null,null)],
+ d:[L3("Niskoproteinowe: ekonomiczne, gdy białko nie jest najważniejsze","Low protein: economical when protein is not the priority","Eiweißarm: günstig, wenn Eiweiß nicht im Vordergrund steht"),L3("Średnioproteinowe: uniwersalne","Medium protein: all purpose","Mittel: universell"),L3("Wysokoproteinowe: bardziej mleczny profil","High protein: a milkier profile","Eiweißreich: milchigeres Profil")]},
+{id:"forte",c:"ffmp",q:1,br:"ForteMilk+",img:U+"2024/04/image-2-949x1024.jpg",cl:"cov",n:L3("ForteMilk+ z kompleksem prebiotycznym","ForteMilk+ with prebiotic complex","ForteMilk+ mit präbiotischem Komplex"),v:[L3("niskoproteinowe","low protein","eiweißarm"),L3("średnioproteinowe","medium protein","mittel"),L3("wysokoproteinowe","high protein","eiweißreich")],vk:"ver",pk:[pk("standard","standard","Standard",null,null),pk("instant","instant","Instant",null,null)],
+ d:[L3("Mleko w proszku wzbogacone tłuszczem, z opatentowanym kompleksem prebiotycznym","Fat enriched milk powder with a patented prebiotic complex","Mit Fett angereichertes Milchpulver mit patentiertem präbiotischem Komplex"),L3("Zawartość białka i tłuszczu do ustalenia","Protein and fat content adjustable","Eiweiß und Fett anpassbar")]},
+{id:"wpc80",c:"serwatka",br:"Kaskat Dairy",img:U+"2024/04/WPC-15-kg-scaled.png",n:L3("WPC 80%","WPC 80%","WPC 80 %"),pk:[pk("worek 15 kg","bag 15 kg","Sack 15 kg",null,889)],d:[L3("Koncentrat białek serwatkowych","Whey protein concentrate","Molkenproteinkonzentrat")]},
+{id:"wpc35",c:"serwatka",q:1,br:"Kaskat Dairy",img:U+"2024/02/whey-protein-concentrat-1.jpg",cl:"cov",n:L3("WPC 30 do 35%","WPC 30 to 35%","WPC 30 bis 35 %"),pk:Qp,d:[]},
+{id:"wpci",c:"serwatka",q:1,br:"Kaskat Dairy",img:U+"2024/04/WPC-15-kg-scaled.png",n:L3("WPC Instant","WPC Instant","WPC Instant"),pk:Qp,d:[]},
+{id:"sws",c:"serwatka",q:1,br:"Kaskat Dairy",img:U+"2024/04/WPC-15-kg-scaled.png",n:L3("Serwatka słodka","Sweet whey","Süßmolke"),pk:Qp,d:[]},
+{id:"swd",c:"serwatka",q:1,br:"Kaskat Dairy",img:U+"2024/02/whey-protein-concentrat-1.jpg",cl:"cov",n:L3("Serwatka demineralizowana","Demineralised whey","Demineralisierte Molke"),pk:Qp,d:[]},
+{id:"perm",c:"serwatka",q:1,br:"Kaskat Dairy",img:U+"2024/02/Permeate2-1.png",n:L3("Permeat","Permeate","Permeat"),pk:Qp,d:[]},
+{id:"lakt",c:"serwatka",q:1,br:"Kaskat Dairy",img:U+"2024/02/Lactose-2.png",n:L3("Laktoza","Lactose","Laktose"),pk:Qp,d:[]},
+{id:"maslo",c:"tluszcze",q:1,br:"Kaskat Dairy",img:U+"2024/05/maslo.png",n:L3("Masło","Butter","Butter"),pk:[pk("blok","block","Block",null,null)],d:[]},
+{id:"amf",c:"tluszcze",q:1,br:"Kaskat Dairy",img:U+"2024/05/AMF.png",n:L3("Masło klarowane (AMF)","Anhydrous milk fat (AMF)","Butterreinfett (AMF)"),pk:[pk("opakowanie zbiorcze","bulk pack","Großgebinde",null,null)],d:[]},
+{id:"zm",c:"tluszcze",q:1,br:"Kaskat Dairy",img:U+"2024/05/zamienik-masla.png",n:L3("Substytut masła, mrożony","Butter substitute, frozen","Butterersatz, gefroren"),pk:[pk("blok","block","Block",null,null)],d:[]},
+{id:"za",c:"tluszcze",q:1,br:"Kaskat Dairy",img:U+"2024/05/zamienik-amf.png",n:L3("Substytut AMF, mrożony","AMF substitute, frozen","AMF Ersatz, gefroren"),pk:[pk("opakowanie zbiorcze","bulk pack","Großgebinde",null,null)],d:[]},
+{id:"olej",c:"tluszcze",q:1,br:"Kaskat Dairy",img:U+"2024/02/olej.jpg",cl:"cov",n:L3("Olej słonecznikowy","Sunflower oil","Sonnenblumenöl"),pk:[pk("opakowanie zbiorcze","bulk pack","Großgebinde",null,null)],d:[]},
+{id:"moz",c:"sery",q:1,br:"Kaskat Dairy",img:U+"2024/04/AdobeStock_244129155-scaled.jpeg",cl:"cov",n:L3("Mozzarella i cagliata","Mozzarella and cagliata","Mozzarella und Cagliata"),pk:[pk("blok","block","Block",null,null)],d:[]},
+{id:"twarde",c:"sery",q:1,br:"Kaskat Dairy",img:U+"2024/02/AdobeStock_238472201-scaled.jpeg",cl:"cov",n:L3("Sery twarde","Hard cheese","Hartkäse"),pk:[pk("blok","block","Block",null,null)],d:[]},
+{id:"seropod",c:"sery",q:1,br:"Kaskat Dairy",img:U+"2024/02/AdobeStock_153589059-scaled.jpeg",cl:"cov",n:L3("Produkty seropodobne","Cheese analogue","Analogkäse"),pk:[pk("blok","block","Block",null,null)],d:[]},
+{id:"ryz",c:"inne",q:1,br:"Kaskat Dairy",img:U+"2024/02/AdobeStock_123190592-Duzy.png",n:L3("Ryż","Rice","Reis"),pk:[pk("opakowanie zbiorcze","bulk pack","Großgebinde",null,null)],d:[]},
+{id:"cukier",c:"inne",q:1,br:"Kaskat Dairy",img:U+"2024/02/cukier-1.png",n:L3("Cukier","Sugar","Zucker"),pk:[pk("opakowanie zbiorcze","bulk pack","Großgebinde",null,null)],d:[]},
+{id:"kakao",c:"inne",q:1,br:"Kaskat Dairy",img:U+"2024/02/kakao.png",n:L3("Kakao","Cocoa","Kakao"),pk:[pk("opakowanie zbiorcze","bulk pack","Großgebinde",null,null)],d:[]},
+{id:"kawa",c:"inne",q:1,br:"Kaskat Dairy",img:U+"2024/02/AdobeStock_215424148-Duzy.png",n:L3("Kawa rozpuszczalna","Soluble coffee","Löslicher Kaffee"),pk:[pk("opakowanie zbiorcze","bulk pack","Großgebinde",null,null)],d:[]}];
+const QD=L3("Dla przemysłu spożywczego, dystrybutorów i gastronomii","For food manufacturers, distributors and food service","Für Lebensmittelhersteller, Händler und Gastronomie");
+const FREE=300; /* przykladowy prog darmowej dostawy */
+const AW=["Skanuj-87-Duzy.jpeg","Skanuj-88-Duzy.jpeg","Skanuj-89-Duzy.jpeg","Skanuj-90-Duzy.jpeg","Skanuj-91-Duzy.jpeg","Skanuj-92-Duzy.jpeg","Skanuj-93-Duzy.jpeg","Skanuj-94-Duzy.jpeg"].map(f=>U+"2024/02/"+f).concat([U+"2026/01/Sial-Innovation-2025.png",U+"2026/01/Sapphires-of-enterpreneurship-2025-scaled.png",U+"2026/01/Certificate-scaled.png"]);
+const FLV=[{img:U+"2024/02/mix_new.png",bg:"#fbe9ea",c:"#f4c6cb",dot:"linear-gradient(90deg,#fff 50%,#ef9ea6 50%)",k:"408 kcal"},
+{img:U+"2024/02/choco.png",bg:"#f2e8e1",c:"#d9bfae",dot:"#7a4a32",k:"41,58 g"},
+{img:U+"2024/02/smietankowy_new.png",bg:"#eef3f6",c:"#fff",dot:"#fff",k:"vegan"},
+{img:U+"2024/04/swider_new.png",bg:"#f5efe2",c:"#eedfbf",dot:"linear-gradient(90deg,#fff 50%,#e9d6a8 50%)",k:"1 : 2"}];
+
+let lang="pl",mode="firm",fil="all",q="",cart=[],rfq=[],tab="buy",showAll=false,fi=0;
 try{mode=localStorage.getItem("ks-mode")||"firm"}catch(e){}
-const t=k=>lang==="pl"?(PL[k]||k):(T[lang][k]||PL[k]||k);
+const t=k=>(D[lang][k]!==undefined?D[lang][k]:D.pl[k]);
 const nm=o=>o[lang]||o.pl;
 const money=n=>(lang==="en"?n.toFixed(2):n.toFixed(2).replace(".",","))+(lang==="en"?" PLN":" zł");
-const packs=p=>p.pk.filter(k=>mode==="firm"?k.f!=null:k.h!=null);
+const num=(n,d=0)=>{const s=n.toFixed(d);return lang==="en"?s:s.replace(".",",")};
+const packs=p=>p.q?[]:p.pk.filter(k=>mode==="firm"?k.f!=null:k.h!=null);
 const priceOf=k=>mode==="firm"?k.f:k.h;
+const visible=p=>mode==="firm"||packs(p).length>0;
 
 function applyT(){
-  $$("[data-t]").forEach(el=>{const k=el.dataset.t;if(!el.dataset.pl)el.dataset.pl=el.textContent;el.textContent=lang==="pl"?el.dataset.pl:(T[lang][k]||el.dataset.pl)});
-  $$("[data-ph]").forEach(el=>{if(!el.dataset.plph)el.dataset.plph=el.placeholder;el.placeholder=lang==="pl"?el.dataset.plph:(T[lang][el.dataset.ph]||el.dataset.plph)});
+  $$("[data-t]").forEach(el=>{const k=el.dataset.t;if(el.dataset.pl===undefined)el.dataset.pl=el.textContent;el.textContent=lang==="pl"?el.dataset.pl:(T[lang][k]||el.dataset.pl)});
+  $$("[data-ph]").forEach(el=>{if(el.dataset.plph===undefined)el.dataset.plph=el.placeholder;el.placeholder=lang==="pl"?el.dataset.plph:(T[lang][el.dataset.ph]||el.dataset.plph)});
   document.documentElement.lang=lang;
   $("#flNow").innerHTML=FL[lang];
   $$("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
+  drawFlv();const bk=t("b3")[fi];$("#bdK").textContent=bk[0];$("#bdKs").textContent=bk[1];drawCats();calc();puree();drawRfq();
 }
+/* start: przelacznik mieszanek */
+function drawFlv(){
+  $("#flv").innerHTML=FLV.map((f,i)=>`<button type="button" data-fv="${i}" class="${i===fi?"on":""}"><i style="background:${f.dot}"></i>${t("flvN")[i]}</button>`).join("");
+}
+function setFlv(i){
+  fi=i;const f=FLV[i],h=$("#hero");h.style.setProperty("--hbg",f.bg);h.style.setProperty("--hc",f.c);
+  const c=$("#cone");c.classList.remove("in");void c.offsetWidth;c.src=f.img;c.classList.add("in");
+  const bk=t("b3")[i];$("#bdK").textContent=bk[0];$("#bdKs").textContent=bk[1];
+  $$("#flv button").forEach(b=>b.classList.toggle("on",+b.dataset.fv===i));
+}
+let flvT=setInterval(()=>setFlv((fi+1)%FLV.length),4500);
+/* krople w tle */
+for(let i=0;i<9;i++){const d=document.createElement("i");d.className="drop";const s=6+Math.random()*16;d.style.cssText=`width:${s}px;height:${s}px;left:${10+Math.random()*80}%;bottom:-30px;animation-duration:${9+Math.random()*9}s;animation-delay:${-Math.random()*12}s`;$("#stage").appendChild(d)}
+
+/* kategorie i filtry */
+function drawCats(){
+  $("#cats").innerHTML=CATS.map(c=>`<button type="button" class="cat${fil===c.k?" on":""}" data-go="${c.k}"><span class="ci"><img class="${c.cl||""}" src="${c.img}" alt="" loading="lazy"></span><div><h3>${nm(c.n)}</h3><span>${nm(c.s)}</span></div></button>`).join("");
+  const cs=CATS.filter(c=>P.some(p=>p.c===c.k&&visible(p)));
+  $("#filt").innerHTML=`<button type="button" data-f="all" class="${fil==="all"?"on":""}">${t("all")}</button>`+cs.map(c=>`<button type="button" data-f="${c.k}" class="${fil===c.k?"on":""}">${nm(c.n)}</button>`).join("");
+}
+/* karta produktu */
 function card(p){
-  const ps=packs(p),avail=ps.length>0;
-  const min=avail?Math.min(...ps.map(priceOf)):null;
+  const ps=packs(p),fx=ps.length>0;
+  const min=fx?Math.min(...ps.map(priceOf)):null;
   const pl=p.pk.map(k=>nm(k.l)).join(", ");
-  return `<article class="card"><div class="im" data-open="${p.id}"><img src="${p.img}" alt="${nm(p.n)}" loading="lazy"></div><div class="bd">
-  <h3 data-open="${p.id}">${nm(p.n)}</h3>${p.firm?`<span class="only">${t("firmOnly")}</span>`:""}<div class="pk">${p.br} · ${pl}</div>
-  <div class="ft">${avail?`<div class="price"><small>${t("from")}</small><b>${money(min)}</b><small>${mode==="firm"?t("net")+" "+t("plusVat"):t("gross")}</small></div><button type="button" class="btn sm" data-open="${p.id}">${t("add")}</button>`:`<small style="color:var(--mut)">${t("seeFirm")}</small>`}</div></div></article>`;
+  const inR=rfq.includes(p.id);
+  const btn=fx?`<button type="button" class="btn sm" data-open="${p.id}">${t("add")}</button>`:`<button type="button" class="btn sm ${inR?"line":""}" data-rfq="${p.id}">${inR?"✓ "+t("inRfq"):t("rfq")}</button>`;
+  return `<article class="card"><div class="im" data-open="${p.id}"><img class="${p.cl||""}" src="${p.img}" alt="${nm(p.n)}" loading="lazy">${p.c!=="lody"&&p.c!=="puree"&&p.c!=="kawa"?`<span class="tag">${t("firmOnly")}</span>`:""}</div><div class="bd">
+  <div class="br">${p.br}</div><h3 data-open="${p.id}">${nm(p.n)}</h3><div class="pk">${pl}</div>
+  <div class="ft">${fx?`<div class="price"><small>${t("from")}</small><b>${money(min)}</b><small>${mode==="firm"?t("net")+" "+t("plusVat"):t("gross")}</small></div>`:`<div class="price"><span class="q">${t("onQ")}</span></div>`}${btn}</div></div></article>`;
 }
 function render(){
-  const list=P.filter(p=>fil==="all"||p.c===fil);
-  $("#grid").innerHTML=list.map(card).join("");
+  const qq=q.trim().toLowerCase();
+  let list=P.filter(p=>visible(p)&&(fil==="all"||p.c===fil)&&(!qq||[p.n.pl,p.n.en,p.n.de,p.br].join(" ").toLowerCase().includes(qq)));
+  const lim=(fil==="all"&&!qq&&!showAll)?12:999;
+  $("#grid").innerHTML=list.length?list.slice(0,lim).map(card).join(""):`<p class="empty">${t("none")}</p>`;
+  $("#more").innerHTML=list.length>lim?`<button type="button" class="btn ghost" id="showAll">${t("showMore")} (${list.length})</button>`:"";
   $$(".mode button").forEach(b=>b.classList.toggle("on",b.dataset.mode===mode));
-  $$(".filt button").forEach(b=>b.classList.toggle("on",b.dataset.f===fil));
-  drawCart();
+  $("#homeinfo").classList.toggle("on",mode==="home");
+  drawCats();drawCart();calc();puree();
 }
 /* okno produktu */
 let cur=null,sel={};
 function openP(id){
   cur=P.find(p=>p.id===id);const ps=packs(cur);
-  sel={fl:0,pk:0,q:1};
-  const md=$("#md");
+  sel={v:0,pk:0};
+  const md=$("#md"),dd=cur.q?[...cur.d,QD]:cur.d;
+  md.className="md";
   md.innerHTML=`<button type="button" class="x" aria-label="Zamknij">×</button><div class="pim"><img src="${cur.img}" alt="${nm(cur.n)}"></div><div class="pin">
-  <h3>${nm(cur.n)}</h3>
-  ${cur.fl?`<div class="opt"><span>${t("flav")}</span><div class="chips" id="cFl">${cur.fl.map((f,i)=>`<button type="button" data-i="${i}" class="${i?"":"on"}">${nm(f)}</button>`).join("")}</div></div>`:""}
+  <div class="br" style="font-size:13px;font-weight:700;color:var(--mut)">${cur.br}</div><h3>${nm(cur.n)}</h3>
+  ${cur.v?`<div class="opt"><span>${t(cur.vk)}</span><div class="chips" id="cV">${cur.v.map((f,i)=>`<button type="button" data-i="${i}" class="${i?"":"on"}">${nm(f)}</button>`).join("")}</div></div>`:""}
   ${ps.length?`<div class="opt"><span>${t("pack")}</span><div class="chips" id="cPk">${ps.map((k,i)=>`<button type="button" data-i="${i}" class="${i?"":"on"}">${nm(k.l)}</button>`).join("")}</div></div>
   <div class="price" id="mPr"></div>
-  <div class="buy"><div class="qty"><button type="button" data-q="-1" aria-label="Mniej">−</button><input id="mQ" value="1" inputmode="numeric" aria-label="${t("qty")}"><button type="button" data-q="1" aria-label="Więcej">+</button></div><button type="button" class="btn" id="mAdd">${t("add")}</button></div>`:`<p style="margin:10px 0 16px;color:var(--mut)">${t("seeFirm")}</p>`}
-  <ul class="facts2"><li>${cur.br}</li>${cur.d.map(x=>`<li>${nm(x)}</li>`).join("")}</ul></div>`;
-  const upd=()=>{const k=ps[sel.pk];if(!k)return;$("#mPr").innerHTML=`<b>${money(priceOf(k))}</b> <small style="display:inline;color:var(--mut)">${mode==="firm"?t("net")+" "+t("plusVat"):t("gross")}</small>`};
+  <div class="buy"><div class="qty"><button type="button" data-q="-1" aria-label="Mniej">−</button><input id="mQ" value="1" inputmode="numeric" aria-label="${t("qty")}"><button type="button" data-q="1" aria-label="Więcej">+</button></div><button type="button" class="btn" id="mAdd">${t("add")}</button></div>`
+  :`<div class="opt"><span>${t("pack")}</span><p>${cur.pk.map(k=>nm(k.l)).join(", ")}</p></div><p class="price" style="margin:6px 0 14px"><span class="q">${t("onQ")}</span></p><div class="buy"><button type="button" class="btn" id="mRfq">${rfq.includes(cur.id)?"✓ "+t("inRfq"):t("rfq")}</button></div>`}
+  ${dd.length?`<ul class="facts2">${dd.map(x=>`<li>${nm(x)}</li>`).join("")}</ul>`:""}</div>`;
+  const upd=()=>{const k=ps[sel.pk];if(!k)return;const pr=priceOf(k);const kg=parseFloat((nm(k.l).match(/([\d,]+)\s*kg/)||[])[1]?.replace(",","."));
+    $("#mPr").innerHTML=`<b>${money(pr)}</b> <small style="display:inline;color:var(--mut)">${mode==="firm"?t("net")+" "+t("plusVat"):t("gross")}</small>${kg?`<small>${money(pr/kg)} / kg</small>`:""}`};
   upd();
   md.querySelector(".x").onclick=closeP;
   const chips=(id,key)=>{const w=md.querySelector(id);if(w)w.onclick=e=>{const b=e.target.closest("button");if(!b)return;sel[key]=+b.dataset.i;w.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));upd()}};
-  chips("#cFl","fl");chips("#cPk","pk");
-  md.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const q=$("#mQ");q.value=Math.max(1,(+q.value||1)+(+b.dataset.q))});
-  const add=md.querySelector("#mAdd");if(add)add.onclick=()=>{const k=ps[sel.pk];const key=cur.id+"|"+(cur.fl?sel.fl:"")+"|"+p_i(cur,k);const q=Math.max(1,+$("#mQ").value||1);const ex=cart.find(c=>c.key===key);ex?ex.q+=q:cart.push({key,id:cur.id,fl:cur.fl?sel.fl:null,pk:p_i(cur,k),q});closeP();drawCart();toast(t("added"));openCart()};
+  chips("#cV","v");chips("#cPk","pk");
+  md.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const qi=$("#mQ");qi.value=Math.max(1,(+qi.value||1)+(+b.dataset.q))});
+  const add=md.querySelector("#mAdd");if(add)add.onclick=()=>{addCart(cur,cur.pk.indexOf(ps[sel.pk]),cur.v?sel.v:null,Math.max(1,+$("#mQ").value||1));closeP()};
+  const r=md.querySelector("#mRfq");if(r)r.onclick=()=>{toggleRfq(cur.id);closeP()};
   $("#ov").classList.add("on");
 }
-const p_i=(p,k)=>p.pk.indexOf(k);
+function addCart(p,pi,v,n){const key=p.id+"|"+(v??"")+"|"+pi;const ex=cart.find(c=>c.key===key);ex?ex.q+=n:cart.push({key,id:p.id,v,pk:pi,q:n});tab="buy";drawCart();toast(t("added"));openCart()}
+function toggleRfq(id){if(rfq.includes(id))rfq=rfq.filter(x=>x!==id);else{rfq.push(id);toast(t("addedR"))}render();drawRfq()}
 function closeP(){$("#ov").classList.remove("on")}
 $("#ov").onclick=e=>{if(e.target.id==="ov")closeP()};
-/* koszyk */
+/* koszyk i lista do wyceny */
 function drawCart(){
   const items=cart.filter(c=>{const k=P.find(p=>p.id===c.id).pk[c.pk];return mode==="firm"?k.f!=null:k.h!=null});
   let sum=0;
-  $("#drB").innerHTML=items.length?items.map(c=>{const p=P.find(x=>x.id===c.id),k=p.pk[c.pk],pr=priceOf(k);sum+=pr*c.q;
-    return `<div class="it"><img src="${p.img}" alt=""><div><b>${nm(p.n)}</b><small>${nm(k.l)}${c.fl!=null?", "+nm(p.fl[c.fl]):""}</small><div class="q"><button type="button" data-k="${c.key}" data-d="-1" aria-label="Mniej">−</button><span>${c.q}</span><button type="button" data-k="${c.key}" data-d="1" aria-label="Więcej">+</button></div></div><b>${money(pr*c.q)}</b></div>`}).join(""):`<p class="empty">${t("empty")}</p>`;
-  const n=items.reduce((a,c)=>a+c.q,0);$("#cartN").textContent=n;$("#cartN").classList.toggle("on",n>0);
-  const left=Math.max(0,FREE-sum);
-  $("#drF").innerHTML=items.length?`<div class="ship">${left>0?t("toFree")+" "+money(left):t("freeOk")}</div><div class="bar"><i style="width:${Math.min(100,sum/FREE*100)}%"></i></div>
-  <div class="sum tot"><span>${t("total")}</span><span>${money(sum)}</span></div><small class="ship">${mode==="firm"?t("net")+" "+t("plusVat")+" · "+t("invoice"):t("gross")}</small><button type="button" class="btn" id="goCo">${t("checkout")}</button>`:"";
+  $("#tBuy").textContent=t("tBuy")+(items.length?` (${items.reduce((a,c)=>a+c.q,0)})`:"");
+  $("#tRfq").textContent=t("tRfq")+(rfq.length?` (${rfq.length})`:"");
+  $$(".dr-t button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+  items.forEach(c=>{sum+=priceOf(P.find(x=>x.id===c.id).pk[c.pk])*c.q});
+  if(tab==="buy"){
+    $("#drB").innerHTML=items.length?items.map(c=>{const p=P.find(x=>x.id===c.id),k=p.pk[c.pk],pr=priceOf(k);
+      return `<div class="it"><img src="${p.img}" alt=""><div><b>${nm(p.n)}</b><small>${nm(k.l)}${c.v!=null?", "+nm(p.v[c.v]):""}</small><div class="q"><button type="button" data-k="${c.key}" data-d="-1" aria-label="Mniej">−</button><span>${c.q}</span><button type="button" data-k="${c.key}" data-d="1" aria-label="Więcej">+</button></div></div><b>${money(pr*c.q)}</b></div>`}).join(""):`<p class="empty">${t("empty")}</p>`;
+    const left=Math.max(0,FREE-sum);
+    $("#drF").innerHTML=items.length?`<div class="ship">${left>0?t("toFree")+" "+money(left):t("freeOk")}</div><div class="bar"><i style="width:${Math.min(100,sum/FREE*100)}%"></i></div>
+    <div class="sum tot"><span>${t("total")}</span><span>${money(sum)}</span></div><small class="ship">${mode==="firm"?t("net")+" "+t("plusVat")+" · "+t("invoice"):t("gross")}</small><button type="button" class="btn" id="goCo">${t("checkout")}</button>`:"";
+  }else{
+    $("#drB").innerHTML=rfq.length?rfq.map(id=>{const p=P.find(x=>x.id===id);return `<div class="it"><img src="${p.img}" alt=""><div><b>${nm(p.n)}</b><small>${p.pk.map(k=>nm(k.l)).join(", ")}</small></div><button type="button" data-rm="${id}" aria-label="Usuń" style="font-size:20px">×</button></div>`}).join(""):`<p class="empty">${t("rfqEmpty")}</p>`;
+    $("#drF").innerHTML=rfq.length?`<a class="btn" href="#hurt" id="goR">${t("sendRfq")}</a>`:"";
+  }
+  const n=items.reduce((a,c)=>a+c.q,0)+rfq.length;$("#cartN").textContent=n;$("#cartN").classList.toggle("on",n>0);
   $$("#drB [data-k]").forEach(b=>b.onclick=()=>{const c=cart.find(x=>x.key===b.dataset.k);c.q+=+b.dataset.d;if(c.q<1)cart=cart.filter(x=>x!==c);drawCart()});
+  $$("#drB [data-rm]").forEach(b=>b.onclick=()=>toggleRfq(b.dataset.rm));
   const g=$("#goCo");if(g)g.onclick=checkout;
+  const r=$("#goR");if(r)r.onclick=()=>{closeCart();fillAsk()};
 }
+function drawRfq(){
+  $("#rfqL").innerHTML=rfq.map(id=>{const p=P.find(x=>x.id===id);return `<li><img src="${p.img}" alt=""><span>${nm(p.n)}</span><button type="button" data-rm="${id}" aria-label="Usuń">×</button></li>`}).join("");
+  $$("#rfqL [data-rm]").forEach(b=>b.onclick=()=>toggleRfq(b.dataset.rm));
+  fillAsk(true);
+}
+function fillAsk(soft){const m=$("#askMsg");if(!rfq.length){if(m.dataset.auto)m.value="",delete m.dataset.auto;return}if(soft&&m.value&&!m.dataset.auto)return;m.value=t("rfqMsg")+"\n"+rfq.map(id=>"• "+nm(P.find(x=>x.id===id).n)).join("\n");m.dataset.auto=1}
 function openCart(){$("#dr").classList.add("on");$("#scrim").classList.add("on")}
 function closeCart(){$("#dr").classList.remove("on");$("#scrim").classList.remove("on")}
-$("#cartBtn").onclick=openCart;$("#drX").onclick=closeCart;$("#scrim").onclick=closeCart;
+$("#cartBtn").onclick=()=>{if(!cart.length&&rfq.length)tab="rfq";drawCart();openCart()};$("#drX").onclick=closeCart;$("#scrim").onclick=closeCart;
+$$(".dr-t button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;drawCart()});
 function checkout(){
-  closeCart();const md=$("#md");
+  closeCart();const md=$("#md");md.className="md";
   md.innerHTML=`<div class="co"><button type="button" class="x" aria-label="Zamknij">×</button><h3 style="font-size:26px">${t("co")}</h3>
   <div class="opt" style="margin-top:14px"><span>${t("coWho")}</span><div class="who"><button type="button" data-w="p" class="${mode==="firm"?"":"on"}">${t("coP")}</button><button type="button" data-w="f" class="${mode==="firm"?"on":""}">${t("coF")}</button></div></div>
   <div class="fm"><div class="firmf ${mode==="firm"?"on":""}" id="firmf"><div class="row"><label class="f"><span>${t("nip")}</span><input inputmode="numeric"></label><label class="f"><span>${t("comp")}</span><input></label></div></div>
   <label class="f"><span>E-mail</span><input type="email"></label>
-  <p style="font-size:14px;color:var(--mut)">${t("coDel")} · ${t("coPay")}</p><p style="font-size:13px;color:var(--mut)">${t("shipNote")}</p>
+  <p style="font-size:14px">${t("coDel")} · ${t("coPay")}</p>
   <button type="button" class="btn" id="pay">${t("coBtn")}</button><p class="ok" id="payOk">${t("coOk")}</p></div></div>`;
   md.querySelector(".x").onclick=closeP;
   md.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{md.querySelectorAll("[data-w]").forEach(x=>x.classList.toggle("on",x===b));$("#firmf").classList.toggle("on",b.dataset.w==="f")});
   $("#pay").onclick=()=>{$("#payOk").style.display="block"};
   $("#ov").classList.add("on");
 }
+function lightbox(src){const md=$("#md");md.className="lb";md.innerHTML=`<button type="button" class="x" aria-label="Zamknij" style="position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;background:var(--soft);font-size:22px">×</button><img src="${src}" alt="">`;md.querySelector(".x").onclick=closeP;$("#ov").classList.add("on")}
 function toast(s){const e=$("#toast");e.textContent=s;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1800)}
+
+/* kalkulator lodziarni */
+const GGW=P[0],SACH=GGW.pk[1];
+function calc(){
+  const i1=$("#c1");if(!i1.dataset.user)i1.value=SACH.f;
+  const pr=+i1.value||0,pp=+$("#c2").value||0,g=Math.max(1,+$("#c3").value||1),w=+$("#c4").value||0,day=+$("#c5").value||0,dm=+$("#c6").value||0;
+  const por=Math.floor(7500/g),cp=por?pr/por+w:0,left=por*(pp-cp),mon=por?Math.ceil(day*dm/por):0;
+  $("#o1").textContent=por;$("#o2").textContent=money(cp);$("#o3").textContent=money(left);$("#o4").textContent=mon;$("#o5").textContent=money(mon*pr);
+  const box=$("#cones"),n=Math.min(por,90);
+  if(box.childElementCount!==n){box.innerHTML="";for(let i=0;i<n;i++)box.insertAdjacentHTML("beforeend",`<svg viewBox="0 0 16 26" style="animation-delay:${i*12}ms"><path d="M4 11h8l-4 14z" fill="#e0b46a"/><path d="M3 11c-2-1-1-4 1-4 0-3 3-5 5-3 2-2 5 0 4 3 2 0 2 3 0 4z" fill="#fff"/></svg>`)}
+  $("#cAdd").textContent=t("cAdd")(Math.max(1,mon));
+}
+["#c1","#c2","#c3","#c4","#c5","#c6"].forEach(s=>$(s).addEventListener("input",e=>{if(s==="#c1")e.target.dataset.user=1;calc()}));
+$("#cAdd").onclick=()=>{const prev=mode;if(mode!=="firm"){mode="firm";try{localStorage.setItem("ks-mode",mode)}catch(_){}render()}const mon=+$("#o4").textContent||1;addCart(GGW,1,0,Math.max(1,mon))};
+
+/* puree */
+function puree(){
+  const n=+$("#pr").value;$("#prN").textContent=n;
+  const s=Math.ceil(n/4),k=Math.ceil(s/20);
+  $("#pr1").textContent=s;$("#pr2").textContent=k;$("#pr3").textContent=num(s*4*0.135,1);
+  $("#prAdd").textContent=mode==="firm"?t("prAdd")(k,t("uK")(k)):t("prAdd")(s,t("uS")(s));
+}
+$("#pr").addEventListener("input",puree);
+$("#prAdd").onclick=()=>{const n=+$("#pr").value,s=Math.ceil(n/4),k=Math.ceil(s/20),p=P.find(x=>x.id==="fm-k");mode==="firm"?addCart(p,2,null,k):addCart(p,0,null,s)};
+$("#tmB").onclick=()=>{const c=$("#tmC"),tx=$("#tmT"),L=163.4,t0=performance.now();(function f(now){const e=Math.min(20,(now-t0)/1000);c.style.strokeDashoffset=L-L*e/20;tx.textContent=Math.ceil(20-e)+" s";if(e<20)requestAnimationFrame(f);else{tx.textContent="✓";}})(t0)};
+
+/* konfekcjonowanie */
+function konf(){const g=+$("#kr").value,s=Math.sqrt(g/2500);const h=Math.round(80+230*s),w=Math.round(h*.66);const el=$("#sach");el.setAttribute("height",h);el.setAttribute("width",w);$("#kG").textContent=g>=1000?num(g/1000,g%100?2:g%1000?1:0)+" kg":g+" g";$("#sachT").textContent=$("#kG").textContent}
+$("#kr").addEventListener("input",konf);konf();
+$("#koAsk").onclick=()=>{const m=$("#askMsg");m.value=(lang==="pl"?"Konfekcjonowanie, saszetki ":lang==="en"?"Co-packing, sachets ":"Konfektionierung, Beutel ")+$("#kG").textContent+": ";delete m.dataset.auto;$("#hurt").scrollIntoView({behavior:"smooth"});setTimeout(()=>m.focus(),600)};
+
+/* film */
+$("#play").onclick=()=>{$("#filmBox").insertAdjacentHTML("beforeend",'<iframe src="https://www.youtube-nocookie.com/embed/LrUtkrdfHuY?autoplay=1&rel=0" title="Kaskat Dairy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>');$("#play").remove()};
+
+/* nagrody */
+$("#mtrack").innerHTML=[...AW,...AW].map(s=>`<button type="button" class="aw" data-lb="${s}"><img src="${s}" alt="" loading="lazy"></button>`).join("");
+
+/* slider */
+let si=0;const SL=$$("#sl .s");
+$("#slN").innerHTML=SL.map((_,i)=>`<button type="button" data-si="${i}" aria-label="${i+1}"></button>`).join("");
+function goS(i){si=(i+SL.length)%SL.length;SL.forEach((s,j)=>s.classList.toggle("on",j===si));$$("#slN button").forEach((b,j)=>b.classList.toggle("on",j===si));$("#sl").classList.toggle("dk",si===2)}
+goS(0);let slT=setInterval(()=>goS(si+1),6500);
+$("#sl").addEventListener("mouseenter",()=>clearInterval(slT));$("#sl").addEventListener("mouseleave",()=>{clearInterval(slT);slT=setInterval(()=>goS(si+1),6500)});
+
+/* liczby */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+  if(e.target.dataset.n){const el=e.target,to=+el.dataset.n,pre=el.dataset.p||"",suf=el.dataset.s||"",from=to===1997?1900:0,t0=performance.now();(function f(now){const k=Math.min(1,(now-t0)/1400),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));el.textContent=pre+v+suf;if(k<1)requestAnimationFrame(f)})(t0);setTimeout(()=>el.textContent=pre+to+suf,1600)}
+  else e.target.classList.add("in")}),{threshold:.3});
+$$("[data-n]").forEach(e=>io.observe(e));
+$$(".sec h2, .cgrid, .pgrid, .kgrid, .film, .bulk").forEach(e=>{e.classList.add("rv");io.observe(e)});
+
+/* maskotka */
+let bi=0,mOff=false;const BUBT=["#kalkulator","#puree","#produkty","#film"];
+function bub(){$("#bubT").textContent=t("bub")[bi]}
+setInterval(()=>{const b=$("#bub");b.classList.add("fade");setTimeout(()=>{bi=(bi+1)%4;bub();b.classList.remove("fade")},250)},5200);
+function mascGo(){const h=BUBT[bi];if(h==="#produkty"){mode="firm";try{localStorage.setItem("ks-mode",mode)}catch(_){}render()}$(h).scrollIntoView({behavior:"smooth"})}
+$("#bubT").onclick=mascGo;$("#mc").onclick=mascGo;
+$("#bx").onclick=e=>{e.stopPropagation();mOff=true;$("#masc").classList.remove("on")};
+addEventListener("scroll",()=>{const y=scrollY,hero=$("#hero").offsetHeight,f=$("footer").getBoundingClientRect().top<innerHeight;$("#masc").classList.toggle("on",!mOff&&y>hero-100&&!f&&!$("#dr").classList.contains("on"))},{passive:true});
 
 /* zdarzenia */
 document.addEventListener("click",e=>{
+  const lb=e.target.closest("[data-lb]");if(lb){lightbox(lb.dataset.lb);return}
+  const fv=e.target.closest("[data-fv]");if(fv){clearInterval(flvT);setFlv(+fv.dataset.fv);return}
+  const sv=e.target.closest("[data-si]");if(sv){goS(+sv.dataset.si);return}
+  const sa=e.target.closest("[data-sl]");if(sa){goS(si+ +sa.dataset.sl);return}
+  const r=e.target.closest("[data-rfq]");if(r){toggleRfq(r.dataset.rfq);return}
   const o=e.target.closest("[data-open]");if(o){openP(o.dataset.open);return}
-  const m=e.target.closest("[data-mode]");if(m){mode=m.dataset.mode;try{localStorage.setItem("ks-mode",mode)}catch(_){}render();if(m.dataset.scroll)location.hash="produkty";return}
-  const g=e.target.closest("[data-go]");if(g){fil=g.dataset.go;render();if(!g.closest("nav"))$("#produkty").scrollIntoView({behavior:"smooth"});return}
+  if(e.target.id==="showAll"){showAll=true;render();return}
+  const m=e.target.closest("[data-mode]");if(m){mode=m.dataset.mode;try{localStorage.setItem("ks-mode",mode)}catch(_){}if(!P.some(p=>visible(p)&&p.c===fil))fil="all";render();return}
+  const g=e.target.closest("[data-go]");if(g){fil=g.dataset.go;if(!P.some(p=>visible(p)&&p.c===fil)){mode="firm";try{localStorage.setItem("ks-mode",mode)}catch(_){}}render();$("#produkty").scrollIntoView({behavior:"smooth"});if(g.closest("nav"))e.preventDefault();return}
   const f=e.target.closest("[data-f]");if(f&&f.closest(".filt")){fil=f.dataset.f;render();return}
   const l=e.target.closest("[data-lang]");if(l){lang=l.dataset.lang;$("#lang").classList.remove("open");applyT();render();return}
   if(e.target.closest(".lang-b")){$("#lang").classList.toggle("open");return}
   if(!e.target.closest("#lang"))$("#lang").classList.remove("open");
 });
+$("#q").addEventListener("input",e=>{q=e.target.value;render()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeP();closeCart()}});
 $("#ask").onsubmit=e=>{e.preventDefault();$("#askOk").style.display="block"};
 $$(".flw").forEach(s=>s.innerHTML=FL[s.dataset.f]);
-applyT();render();
+applyT();setFlv(0);render();bub();
 </script>
 </body>
 </html>
