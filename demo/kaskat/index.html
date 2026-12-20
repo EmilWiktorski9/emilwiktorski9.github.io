@@ -334,10 +334,10 @@ footer{background:var(--navy2);color:#e7e6f5;padding:34px 0 26px;font-size:14px}
 /* maskotka */
 .masc{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:flex-end;gap:8px;opacity:0;visibility:hidden;transform:translateY(30px);transition:all .45s cubic-bezier(.2,.9,.25,1.2)}
 .masc.on{opacity:1;visibility:visible;transform:none}
-.masc .bub{background:#fff;border-radius:16px 16px 4px 16px;padding:11px 14px;font-size:14px;font-weight:700;box-shadow:0 10px 30px rgba(17,19,24,.18);max-width:220px;margin-bottom:46px;cursor:pointer;transition:opacity .25s}
+.masc .bub{background:#fff;border-radius:16px 16px 4px 16px;padding:11px 14px;font-size:14px;font-weight:700;box-shadow:0 10px 30px rgba(17,19,24,.18);max-width:220px;margin-bottom:92px;cursor:pointer;transition:opacity .25s}
 .masc .bub.fade{opacity:0}
 .masc .bx{position:absolute;right:-6px;top:-8px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;line-height:24px}
-.masc .mc{width:76px;cursor:pointer;animation:wob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.masc .mc{width:92px;height:auto;filter:drop-shadow(0 10px 16px rgba(17,19,24,.2));cursor:pointer;animation:wob 3.2s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes wob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-6px)}}
 .masc .eye{animation:blink 4s infinite;transform-origin:center;transform-box:fill-box}
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
@@ -387,7 +387,7 @@ footer{background:var(--navy2);color:#e7e6f5;padding:34px 0 26px;font-size:14px}
   .cin{grid-template-columns:1fr 1fr}
   .cout b{font-size:24px}.cout .big b{font-size:30px}
   .pres b{font-size:22px}
-  .masc{right:12px;bottom:12px}.masc .mc{width:60px}.masc .bub{font-size:13px;max-width:180px;margin-bottom:36px}
+  .masc{right:12px;bottom:12px}.masc .mc{width:70px}.masc .bub{font-size:13px;max-width:180px;margin-bottom:70px}
   .sec{padding:52px 0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
@@ -656,15 +656,7 @@ footer{background:var(--navy2);color:#e7e6f5;padding:34px 0 26px;font-size:14px}
 
 <div class="masc" id="masc">
   <div class="bub" id="bub"><button type="button" class="bx" id="bx" aria-label="Zamknij">×</button><span id="bubT"></span></div>
-  <svg class="mc" id="mc" viewBox="0 0 80 120" role="button" aria-label="Podpowiedź">
-    <path d="M24 66h32L40 116z" fill="#e0b46a" stroke="#b78b3a" stroke-width="2"/>
-    <path d="M28 74l20 22M36 70l16 18M30 84l10-14M34 96l14-22" stroke="#b78b3a" stroke-width="1.6"/>
-    <path d="M16 66c-6-2-6-12 2-14-4-8 4-16 12-12 0-10 10-16 18-10 6-6 18 0 14 10 8 0 10 10 4 14 6 4 2 14-6 12z" fill="#fff" stroke="#e3e5ee" stroke-width="2"/>
-    <path d="M40 10c-2 4 2 8 6 6" stroke="#e3e5ee" stroke-width="2" fill="none"/>
-    <ellipse class="eye" cx="31" cy="48" rx="3.4" ry="4.6" fill="#111318"/><ellipse class="eye" cx="49" cy="48" rx="3.4" ry="4.6" fill="#111318"/>
-    <circle cx="25" cy="56" r="3.5" fill="#f6b3bd" opacity=".8"/><circle cx="55" cy="56" r="3.5" fill="#f6b3bd" opacity=".8"/>
-    <path d="M34 56q6 6 12 0" stroke="#111318" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-  </svg>
+  <img class="mc" id="mc" src="img/maskotka.webp" alt="Podpowiedź" width="120" height="180" role="button" loading="lazy">
 </div>
 
 <div class="ov" id="ov"><div class="md" role="dialog" aria-modal="true" id="md"></div></div>
