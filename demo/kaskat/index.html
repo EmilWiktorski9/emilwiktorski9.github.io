@@ -342,6 +342,7 @@ footer{background:var(--navy2);color:#e7e6f5;padding:34px 0 26px;font-size:14px}
   .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:30px;gap:0}
   .stage{height:330px}.cone{height:320px}.stage .blob{width:270px;height:270px}.stage .ring{width:320px;height:320px}
   .badge{font-size:12px;padding:8px 10px;max-width:140px}.badge b{font-size:16px}
+  .drop{display:none}
   .badge.b1{left:0;top:12%}.badge.b2{right:0;top:38%}.badge.b3{display:none}
   .facts .wrap{grid-template-columns:1fr 1fr;gap:18px}
   .facts b{font-size:28px}
@@ -743,7 +744,7 @@ const GG_D=[L3("1 część proszku na 2 części zimnej wody","1 part powder to 
 const PU=(h,f5,f20)=>[pk("saszetka 100 g","sachet 100 g","Beutel 100 g",h,+(h/1.05).toFixed(2)),pk("5 × 100 g","5 × 100 g","5 × 100 g",+(h*4.6).toFixed(2),f5),pk("karton 20 × 100 g","carton 20 × 100 g","Karton 20 × 100 g",null,f20)];
 const PU_D=[L3("100 g to 4 porcje po 135 g","100 g makes 4 portions of 135 g","100 g ergeben 4 Portionen à 135 g"),L3("Gotowe w 20 sekund, wystarczy wrząca woda","Ready in 20 seconds, just add boiling water","In 20 Sekunden fertig, nur kochendes Wasser")];
 const BAG=(kg)=>pk(`worek ${kg} kg`,`bag ${kg} kg`,`Sack ${kg} kg`,null,null);
-const Qp=[pk("worek","bag","Sack",null,null),pk("big bag","big bag","Big Bag",null,null)];
+const Qp=[pk("opakowanie zbiorcze","bulk pack","Großgebinde",null,null)];
 const PROT=[L3("niskoproteinowe, białko 5 do 10%","low protein, 5 to 10% protein","eiweißarm, 5 bis 10 % Eiweiß"),L3("średnioproteinowe, białko 12 do 20%","medium protein, 12 to 20% protein","mittlerer Eiweißgehalt, 12 bis 20 %"),L3("wysokoproteinowe, białko 22 do 26%","high protein, 22 to 26% protein","eiweißreich, 22 bis 26 % Eiweiß")];
 const P=[
 {id:"gg-w",c:"lody",br:"Grand Gelato",img:U+"2024/02/mix_new.png",cl:"top",n:L3("Mieszanka do lodów włoskich","Soft serve ice cream mix","Softeismischung"),v:GG_FL,vk:"flav",pk:GG(49.99,39,114.99,92,349,829),
