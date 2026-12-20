@@ -72,12 +72,12 @@ nav.mn a:hover{color:var(--navy)}
 .stage .blob{position:absolute;width:430px;height:430px;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-46%);background:var(--hc,#fff);opacity:.9;transition:background .6s}
 .stage .ring{position:absolute;width:500px;height:500px;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-46%);border:2px dashed rgba(17,19,24,.12);animation:spin 40s linear infinite}
 @keyframes spin{to{transform:translate(-50%,-46%) rotate(360deg)}}
-.car{position:absolute;inset:0;z-index:2;--dx:175px}
+.car{position:absolute;inset:0;z-index:2;--dx:150px}
 .car img{position:absolute;left:50%;bottom:8px;height:500px;width:auto;transform-origin:50% 100%;cursor:pointer;filter:drop-shadow(0 24px 30px rgba(17,19,24,.18));transition:transform .85s cubic-bezier(.3,.9,.25,1),opacity .85s,filter .85s}
 .car img[data-s="0"]{transform:translateX(-50%) scale(1);z-index:4;cursor:default}
-.car img[data-s="1"]{transform:translateX(calc(-50% + var(--dx))) translateY(-34px) scale(.58) rotate(14deg);z-index:2}
+.car img[data-s="1"]{transform:translateX(calc(-50% + var(--dx))) translateY(-30px) scale(.5) rotate(14deg);z-index:2}
 .car img[data-s="2"]{transform:translateX(-50%) translateY(-84px) scale(.42);z-index:1;opacity:.5;filter:blur(1px) drop-shadow(0 10px 14px rgba(17,19,24,.12))}
-.car img[data-s="3"]{transform:translateX(calc(-50% - var(--dx))) translateY(-34px) scale(.58) rotate(-14deg);z-index:2}
+.car img[data-s="3"]{transform:translateX(calc(-50% - var(--dx))) translateY(-30px) scale(.5) rotate(-14deg);z-index:2}
 .car img[data-s="1"]:hover,.car img[data-s="3"]:hover{filter:drop-shadow(0 24px 30px rgba(17,19,24,.28)) brightness(1.04)}
 .stage .ring{transition:rotate .85s}
 .pname{font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.015em;margin-bottom:12px;min-height:1.2em}
