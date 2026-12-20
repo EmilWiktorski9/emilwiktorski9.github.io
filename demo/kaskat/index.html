@@ -116,9 +116,9 @@ nav.mn a:hover{color:var(--navy)}
 .s3 .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,9,35,.88) 0%,rgba(10,9,35,.55) 55%,rgba(10,9,35,.1) 100%)}
 .s3>div{position:relative}
 .s3 h3,.s3 p{color:#fff}
-.s .pics{display:flex;justify-content:center;align-items:flex-end;gap:6px;height:300px}
-.s .pics img{height:230px;width:auto;object-fit:contain;transition:transform .4s}
-.s .pics img:nth-child(2){height:270px}
+.s .pics{display:flex;justify-content:center;align-items:flex-end;gap:2%;height:300px;overflow:hidden}
+.s .pics img{width:30%;height:auto;max-height:240px;object-fit:contain;transition:transform .4s;filter:drop-shadow(0 10px 14px rgba(17,19,24,.15))}
+.s .pics img:nth-child(2){width:36%;max-height:290px}
 .s.on .pics img{animation:up .7s both}
 .s.on .pics img:nth-child(2){animation-delay:.12s}.s.on .pics img:nth-child(3){animation-delay:.24s}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
@@ -146,9 +146,10 @@ nav.mn a:hover{color:var(--navy)}
 .card:hover{box-shadow:0 12px 28px rgba(17,19,24,.08);transform:translateY(-2px)}
 .card .im{background:var(--soft);height:190px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;position:relative}
 .card .im img{width:100%;height:100%;object-fit:contain;padding:14px;transition:transform .35s}
-.card .im img.top{object-fit:cover;object-position:50% 5%;padding:0}
+.card .im img.top{padding:8px;transform:rotate(-14deg)}
 .card .im img.cov{object-fit:cover;padding:0}
 .card:hover .im img{transform:scale(1.05)}
+.card:hover .im img.top{transform:rotate(-8deg) scale(1.06)}
 .tag{position:absolute;left:10px;top:10px;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:#fff;color:var(--navy)}
 .card .bd{padding:14px 14px 16px;display:flex;flex-direction:column;flex:1}
 .card .br{font-size:12px;font-weight:700;color:var(--mut);text-transform:none;margin-bottom:3px}
@@ -349,7 +350,7 @@ footer{background:var(--navy2);color:#e7e6f5;padding:34px 0 26px;font-size:14px}
   .cat{scroll-snap-align:start}
   .sl{height:auto;min-height:470px}
   .sl .s{grid-template-columns:1fr;padding:28px 22px 70px;align-content:start}
-  .s .pics{height:190px}.s .pics img{height:150px}.s .pics img:nth-child(2){height:180px}
+  .s .pics{height:190px}.s .pics img{max-height:150px}.s .pics img:nth-child(2){max-height:180px}
   .sl-n{left:22px}
   .cgrid,.pgrid,.kgrid,.bulk{grid-template-columns:1fr}
   .md{grid-template-columns:1fr}
@@ -431,7 +432,7 @@ footer{background:var(--navy2);color:#e7e6f5;padding:34px 0 26px;font-size:14px}
       <img class="cone in" id="cone" src="https://kaskat.com/wp-content/uploads/2024/02/mix_new.png" alt="Lody z mieszanki Grand Gelato" width="135" height="520">
       <div class="badge b1"><b>1 : 2</b><span data-t="bd1">proszek do zimnej wody</span></div>
       <div class="badge b2"><b>XOS, GOS, FOS</b><span data-t="bd2">kompleks prebiotyczny</span></div>
-      <div class="badge b3"><b id="bdK">408 kcal</b><span data-t="bd3">w 100 g proszku</span></div>
+      <div class="badge b3"><b id="bdK">408 kcal</b><span id="bdKs">w 100 g proszku</span></div>
     </div>
   </div>
 </section>
@@ -549,7 +550,7 @@ footer{background:var(--navy2);color:#e7e6f5;padding:34px 0 26px;font-size:14px}
         <path d="M8 6h84l-2 8 2 6-4 124H12L8 20l2-6z" fill="#fff" stroke="#211d63" stroke-width="2.5"/>
         <path d="M8 20h84" stroke="#211d63" stroke-width="1.5" stroke-dasharray="3 3"/>
         <rect x="20" y="44" width="60" height="34" rx="4" fill="#211d63"/>
-        <text x="50" y="66" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Sg,sans-serif">TWOJA</text>
+        <text id="sachT" x="50" y="66" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="Sg,sans-serif">500 g</text>
         <path d="M22 96h56M22 106h40" stroke="#c79a2a" stroke-width="5" stroke-linecap="round"/>
       </svg>
     </div>
@@ -711,13 +712,13 @@ demo:"Demo von Emil Wiktorski. Namen, Fotos, Beschreibungen, Packungsgrößen, F
 const D={
 pl:{add:"Do koszyka",rfq:"Do wyceny",inRfq:"Na liście",flav:"Smak",ver:"Wersja",pack:"Opakowanie",qty:"Ilość",net:"netto",gross:"z VAT",plusVat:"+ VAT",firmOnly:"Dla firm",empty:"Koszyk jest pusty.",rfqEmpty:"Lista do wyceny jest pusta. Dodaj produkty przyciskiem „Do wyceny”.",total:"Razem",toFree:"Do darmowej dostawy brakuje",freeOk:"Darmowa dostawa",checkout:"Przejdź do kasy",added:"Dodano do koszyka",addedR:"Dodano do listy do wyceny",
 co:"Kasa",coWho:"Kupuję jako",coP:"Osoba prywatna",coF:"Firma",nip:"NIP",comp:"Nazwa firmy",coPay:"Płatność: BLIK, Przelewy24 albo przelew",coDel:"Dostawa kurierem",coBtn:"Zapłać",coOk:"To demo, nic nie zostało zapłacone. W prawdziwym sklepie potwierdzenie zamówienia i faktura przyjdą mailem.",invoice:"Faktura VAT do zamówienia",from:"od",onQ:"Cena w ofercie",tBuy:"Do zapłaty",tRfq:"Do wyceny",sendRfq:"Przejdź do zapytania",all:"Wszystkie",showMore:"Pokaż wszystkie produkty",cAdd:n=>`Dodaj ${n} ${pl3(n,"saszetkę","saszetki","saszetek")} 2,5 kg do koszyka`,prAdd:(n,u)=>`Dodaj ${n} ${u} do koszyka`,uS:n=>pl3(n,"saszetkę","saszetki","saszetek"),uK:n=>pl3(n,"karton","kartony","kartonów"),perP:"na porcję",rfqMsg:"Proszę o wycenę:",none:"Nic nie znaleziono.",
-bub:["Policz, ile zarobisz na saszetce lodów","Puree gotowe w 20 sekund. Sprawdź!","Kupujesz dla firmy? Ceny netto i faktura","Zobacz film o budowie zakładu"],flvN:["Lody włoskie","Wysokoproteinowe","Wegańskie","Amerykańskie"]},
+bub:["Policz, ile zarobisz na saszetce lodów","Puree gotowe w 20 sekund. Sprawdź!","Kupujesz dla firmy? Ceny netto i faktura","Zobacz film o budowie zakładu"],flvN:["Lody włoskie","Wysokoproteinowe","Wegańskie","Amerykańskie"],b3:[["408 kcal","w 100 g proszku"],["41,58 g","białka w 100 g"],["Wegańska","wersja śmietankowa"],["4 smaki","do lodów świderków"]]},
 en:{add:"Add to cart",rfq:"For quote",inRfq:"On the list",flav:"Flavour",ver:"Version",pack:"Pack",qty:"Quantity",net:"net",gross:"incl. VAT",plusVat:"+ VAT",firmOnly:"For businesses",empty:"Your cart is empty.",rfqEmpty:"The quote list is empty. Add products with the “For quote” button.",total:"Total",toFree:"Free delivery in",freeOk:"Free delivery",checkout:"Checkout",added:"Added to cart",addedR:"Added to the quote list",
 co:"Checkout",coWho:"I buy as",coP:"Private person",coF:"Business",nip:"Tax ID (NIP)",comp:"Company name",coPay:"Payment: BLIK, Przelewy24 or bank transfer",coDel:"Delivery by courier",coBtn:"Pay",coOk:"This is a demo, nothing was paid. In the real shop the order confirmation and invoice arrive by email.",invoice:"VAT invoice to the order",from:"from",onQ:"Price on quote",tBuy:"To pay",tRfq:"For quote",sendRfq:"Go to enquiry",all:"All",showMore:"Show all products",cAdd:n=>`Add ${n} ${n===1?"sachet":"sachets"} of 2.5 kg to cart`,prAdd:(n,u)=>`Add ${n} ${u} to cart`,uS:n=>n===1?"sachet":"sachets",uK:n=>n===1?"carton":"cartons",perP:"per portion",rfqMsg:"Please quote:",none:"Nothing found.",
-bub:["Work out your profit per ice cream sachet","Mashed potato ready in 20 seconds. See!","Buying for a business? Net prices and invoice","Watch the film about the plant"],flvN:["Soft serve","High protein","Vegan","Swirl"]},
+bub:["Work out your profit per ice cream sachet","Mashed potato ready in 20 seconds. See!","Buying for a business? Net prices and invoice","Watch the film about the plant"],flvN:["Soft serve","High protein","Vegan","Swirl"],b3:[["408 kcal","per 100 g of powder"],["41.58 g","protein per 100 g"],["Vegan","cream flavour"],["4 flavours","for swirl ice cream"]]},
 de:{add:"In den Warenkorb",rfq:"Zur Anfrage",inRfq:"Auf der Liste",flav:"Geschmack",ver:"Variante",pack:"Packung",qty:"Menge",net:"netto",gross:"inkl. MwSt.",plusVat:"+ MwSt.",firmOnly:"Für Firmen",empty:"Ihr Warenkorb ist leer.",rfqEmpty:"Die Angebotsliste ist leer. Fügen Sie Produkte mit „Zur Anfrage“ hinzu.",total:"Summe",toFree:"Kostenlose Lieferung ab noch",freeOk:"Kostenlose Lieferung",checkout:"Zur Kasse",added:"In den Warenkorb gelegt",addedR:"Zur Angebotsliste hinzugefügt",
 co:"Kasse",coWho:"Ich kaufe als",coP:"Privatperson",coF:"Firma",nip:"Steuernummer (NIP)",comp:"Firmenname",coPay:"Zahlung: BLIK, Przelewy24 oder Überweisung",coDel:"Lieferung per Kurier",coBtn:"Bezahlen",coOk:"Das ist eine Demo, es wurde nichts bezahlt. Im echten Shop kommen Bestellbestätigung und Rechnung per E-Mail.",invoice:"Rechnung mit MwSt. zur Bestellung",from:"ab",onQ:"Preis auf Anfrage",tBuy:"Zu bezahlen",tRfq:"Zur Anfrage",sendRfq:"Zur Anfrage gehen",all:"Alle",showMore:"Alle Produkte zeigen",cAdd:n=>`${n} Beutel à 2,5 kg in den Warenkorb`,prAdd:(n,u)=>`${n} ${u} in den Warenkorb`,uS:()=>"Beutel",uK:n=>n===1?"Karton":"Kartons",perP:"pro Portion",rfqMsg:"Bitte um Angebot:",none:"Nichts gefunden.",
-bub:["Berechnen Sie Ihren Gewinn pro Eisbeutel","Püree in 20 Sekunden fertig. Ansehen!","Kaufen Sie für eine Firma? Nettopreise und Rechnung","Film über das Werk ansehen"],flvN:["Softeis","Viel Eiweiß","Vegan","Spiraleis"]}};
+bub:["Berechnen Sie Ihren Gewinn pro Eisbeutel","Püree in 20 Sekunden fertig. Ansehen!","Kaufen Sie für eine Firma? Nettopreise und Rechnung","Film über das Werk ansehen"],flvN:["Softeis","Viel Eiweiß","Vegan","Spiraleis"],b3:[["408 kcal","pro 100 g Pulver"],["41,58 g","Eiweiß pro 100 g"],["Vegan","Sahnegeschmack"],["4 Sorten","für Spiraleis"]]}};
 
 /* kategorie */
 const L3=(pl,en,de)=>({pl,en,de});
@@ -815,7 +816,7 @@ function applyT(){
   document.documentElement.lang=lang;
   $("#flNow").innerHTML=FL[lang];
   $$("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
-  drawFlv();drawCats();calc();puree();drawRfq();
+  drawFlv();const bk=t("b3")[fi];$("#bdK").textContent=bk[0];$("#bdKs").textContent=bk[1];drawCats();calc();puree();drawRfq();
 }
 /* start: przelacznik mieszanek */
 function drawFlv(){
@@ -824,7 +825,7 @@ function drawFlv(){
 function setFlv(i){
   fi=i;const f=FLV[i],h=$("#hero");h.style.setProperty("--hbg",f.bg);h.style.setProperty("--hc",f.c);
   const c=$("#cone");c.classList.remove("in");void c.offsetWidth;c.src=f.img;c.classList.add("in");
-  $("#bdK").textContent=f.k==="vegan"?(lang==="de"?"vegan":lang==="en"?"vegan":"wegańska"):f.k;
+  const bk=t("b3")[i];$("#bdK").textContent=bk[0];$("#bdKs").textContent=bk[1];
   $$("#flv button").forEach(b=>b.classList.toggle("on",+b.dataset.fv===i));
 }
 let flvT=setInterval(()=>setFlv((fi+1)%FLV.length),4500);
@@ -964,7 +965,7 @@ $("#prAdd").onclick=()=>{const n=+$("#pr").value,s=Math.ceil(n/4),k=Math.ceil(s/
 $("#tmB").onclick=()=>{const c=$("#tmC"),tx=$("#tmT"),L=163.4,t0=performance.now();(function f(now){const e=Math.min(20,(now-t0)/1000);c.style.strokeDashoffset=L-L*e/20;tx.textContent=Math.ceil(20-e)+" s";if(e<20)requestAnimationFrame(f);else{tx.textContent="✓";}})(t0)};
 
 /* konfekcjonowanie */
-function konf(){const g=+$("#kr").value,s=Math.sqrt(g/2500);const h=Math.round(80+230*s),w=Math.round(h*.66);const el=$("#sach");el.setAttribute("height",h);el.setAttribute("width",w);$("#kG").textContent=g>=1000?num(g/1000,g%1000?1:0)+" kg":g+" g"}
+function konf(){const g=+$("#kr").value,s=Math.sqrt(g/2500);const h=Math.round(80+230*s),w=Math.round(h*.66);const el=$("#sach");el.setAttribute("height",h);el.setAttribute("width",w);$("#kG").textContent=g>=1000?num(g/1000,g%100?2:g%1000?1:0)+" kg":g+" g";$("#sachT").textContent=$("#kG").textContent}
 $("#kr").addEventListener("input",konf);konf();
 $("#koAsk").onclick=()=>{const m=$("#askMsg");m.value=(lang==="pl"?"Konfekcjonowanie, saszetki ":lang==="en"?"Co-packing, sachets ":"Konfektionierung, Beutel ")+$("#kG").textContent+": ";delete m.dataset.auto;$("#hurt").scrollIntoView({behavior:"smooth"});setTimeout(()=>m.focus(),600)};
 
@@ -983,7 +984,7 @@ $("#sl").addEventListener("mouseenter",()=>clearInterval(slT));$("#sl").addEvent
 
 /* liczby */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
-  if(e.target.dataset.n){const el=e.target,to=+el.dataset.n,pre=el.dataset.p||"",suf=el.dataset.s||"",from=to===1997?1900:0,t0=performance.now();(function f(now){const k=Math.min(1,(now-t0)/1400),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));el.textContent=pre+v+suf;if(k<1)requestAnimationFrame(f)})(t0)}
+  if(e.target.dataset.n){const el=e.target,to=+el.dataset.n,pre=el.dataset.p||"",suf=el.dataset.s||"",from=to===1997?1900:0,t0=performance.now();(function f(now){const k=Math.min(1,(now-t0)/1400),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));el.textContent=pre+v+suf;if(k<1)requestAnimationFrame(f)})(t0);setTimeout(()=>el.textContent=pre+to+suf,1600)}
   else e.target.classList.add("in")}),{threshold:.3});
 $$("[data-n]").forEach(e=>io.observe(e));
 $$(".sec h2, .cgrid, .pgrid, .kgrid, .film, .bulk").forEach(e=>{e.classList.add("rv");io.observe(e)});
