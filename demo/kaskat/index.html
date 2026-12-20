@@ -87,6 +87,7 @@ nav.mn a:hover{color:var(--navy)}
 .car img[data-s="2"]{transform:translateX(calc(-50% + var(--dx) * .45)) translateY(-90px) scale(.38);z-index:1;opacity:.5;filter:blur(1px) drop-shadow(0 10px 14px rgba(17,19,24,.12))}
 .car img[data-s="3"]{transform:translateX(calc(-50% - var(--dx) * .45)) translateY(-90px) scale(.38);z-index:1;opacity:.5;filter:blur(1px) drop-shadow(0 10px 14px rgba(17,19,24,.12))}
 .car img[data-s="4"]{transform:translateX(calc(-50% - var(--dx))) translateY(-30px) scale(.5) rotate(-14deg);z-index:2}
+.car img.mb{mix-blend-mode:multiply;filter:none!important}
 .car img[data-s="1"]:hover,.car img[data-s="4"]:hover{filter:drop-shadow(0 24px 30px rgba(17,19,24,.28)) brightness(1.04)}
 .stage .ring{transition:rotate .85s}
 .pname{font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.015em;margin-bottom:12px;min-height:1.2em}
@@ -831,7 +832,7 @@ function drawFlv(){
   $("#flv").innerHTML=FLV.map((f,i)=>`<button type="button" data-fv="${i}" class="${i===fi?"on":""}"><i style="background:${f.dot}"></i>${t("flvN")[i]}</button>`).join("");
 }
 let rot=0,prev=0;
-$("#car").innerHTML=FLV.map((f,j)=>`<img src="${f.img}" data-fv="${j}" data-s="${j}" alt="" style="--h:${f.h}${f.mb?";mix-blend-mode:multiply":""}">`).join("");
+$("#car").innerHTML=FLV.map((f,j)=>`<img src="${f.img}" data-fv="${j}" data-s="${j}" alt="" class="${f.mb?"mb":""}" style="--h:${f.h}">`).join("");
 function badges(){const b=t("bd")[fi];$("#bd1b").textContent=b[0][0];$("#bd1s").textContent=b[0][1];$("#bd2b").textContent=b[1][0];$("#bd2s").textContent=b[1][1]}
 function setFlv(i){
   fi=i;const f=FLV[i],h=$("#hero");h.style.setProperty("--hbg",f.bg);h.style.setProperty("--hc",f.c);
