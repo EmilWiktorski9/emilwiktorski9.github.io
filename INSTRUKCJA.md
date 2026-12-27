@@ -66,3 +66,9 @@ Adres: emilwiktorski.pl/kreator/ (sklep od razu: /kreator/?typ=sklep). Klient wy
 Zdjęcia klienta zostają w jego przeglądarce, nic nie trafia na serwer. Nową branżę dopisujesz w obiekcie `NI` w `kreator/index.html`: nazwa, opis, teksty, lista usług albo produktów. Przykładowe zdjęcia branży wrzucasz do `kreator/img/` i wpisujesz w pole `img`. Bez zdjęć kreator pokazuje jasne pola z napisem „Twoje zdjęcie”.
 
 Zanim zaczniesz udostępniać poradnik, wpisz swój link partnerski SEOHOST w zmiennej `AFF` w `kreator/poradnik/index.html`.
+
+---
+
+## 6. Studio Etsy
+
+Adres: emilwiktorski.pl/studio-etsy/. Osobna aplikacja w jednym pliku `studio-etsy/index.html`, bez linku z reszty strony i poza mapą strony. Klucze API i projekty zostają w przeglądarce użytkownika. Nigdy nie wpisuj kluczy do tego pliku, bo repozytorium jest publiczne.
