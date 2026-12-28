@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Stowarzyszenie Gravity Łódź · Trasy, szkolenia i Radary Jam</title>
-<meta name="description" content="Budujemy trasy na Wzgórzu Radary, uczymy dzieci jeździć na MTB i robimy Radary Jam. Dołącz do ekipy z Łodzi.">
+<meta name="description" content="Budujemy trasy na Wzgórzu Radary, prowadzimy szkolenia MTB i robimy Radary Jam. Dołącz do ekipy z Łodzi.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0d0e0c">
 <meta property="og:title" content="Stowarzyszenie Gravity Łódź · Trasy, szkolenia i Radary Jam">
-<meta property="og:description" content="Budujemy trasy na Wzgórzu Radary, uczymy dzieci jeździć na MTB i robimy Radary Jam. Dołącz do ekipy z Łodzi.">
+<meta property="og:description" content="Budujemy trasy na Wzgórzu Radary, prowadzimy szkolenia MTB i robimy Radary Jam. Dołącz do ekipy z Łodzi.">
 <meta property="og:image" content="https://emilwiktorski.pl/demo/gravity/img/og.jpg">
 <link rel="icon" href="../img/favicon.png" type="image/png">
 <link rel="stylesheet" href="../gz.css">
@@ -30,12 +30,6 @@ body.ready #hero h1 span i{transform:none}
 #hero .lead,#hero .cta,body.ready #hero .lead,body.ready #hero .cta,body.ready #hero .cta{display:flex;gap:12px;flex-wrap:wrap}
 #hero h1{text-shadow:0 4px 40px rgba(0,0,0,.35)}
 
-/* las */
-#las{position:relative;height:110vh;overflow:hidden;display:flex;align-items:flex-end;padding:0 clamp(20px,6vw,96px) clamp(40px,9vh,90px)}
-.lasimg{position:absolute;inset:-12% 0;will-change:transform}
-.lasimg img{width:100%;height:100%;object-fit:cover;object-position:47% 40%}
-#las::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,14,12,.9),rgba(13,14,12,0) 45%),linear-gradient(180deg,var(--ink),rgba(13,14,12,0) 18%)}
-#las p{position:relative;z-index:1;font-size:clamp(46px,7vw,120px);line-height:1.02}
 /* 4. jam */
 #jam{position:relative;padding:clamp(100px,16vh,180px) clamp(20px,6vw,96px);overflow:hidden;text-align:center;background:var(--ink)}
 #jam .bgv{position:absolute;inset:0;z-index:0;opacity:.16;filter:grayscale(1) contrast(1.2)}
@@ -127,25 +121,13 @@ body.ready #hero h1 span i{transform:none}
  .cstage{order:-1}
  .names b{font-size:clamp(30px,9vw,48px)}
  .soc{grid-template-columns:1fr}
- #las{height:80vh}
  .comps{grid-template-columns:1fr 1fr}
  .count{gap:6px}.count .u{min-width:0;flex:1;padding:12px 4px}.count b{font-size:clamp(38px,12vw,64px)}.count span{font-size:14px}
 }
 
 .lead{color:var(--paper);font-size:clamp(16px,1.25vw,19px);max-width:33em}
 #hero h1 span i{padding-bottom:.02em}
-#onas .ph{aspect-ratio:4/3}#onas .ph video{object-position:50% 4%}
 #szkolenia{background:var(--ink2)}
-.szk{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,84px);align-items:stretch}
-.szk ul{list-style:none;margin-top:26px;display:grid;gap:18px}.szk li b{display:block;font:400 24px/1.2 Anton,sans-serif;text-transform:uppercase;margin-bottom:4px}.szk li span{color:var(--fog)}
-.cal{background:var(--ink);border-radius:6px;padding:clamp(16px,2vw,28px);display:flex;flex-direction:column}
-.cal .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.cal .top b{font:400 26px/1 Anton,sans-serif;text-transform:uppercase}
-.cal .top button{width:44px;height:44px;background:var(--ink3);border:0;border-radius:3px;color:var(--paper);cursor:pointer}.cal .top button:disabled{opacity:.35;cursor:default}.cal .top svg{width:20px;display:block;margin:auto}
-.dg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
-.dg span{padding:8px 0;font-size:14px;color:var(--fog)}
-.dg i,.dg button{font:400 16px/1 Manrope,sans-serif;font-style:normal;aspect-ratio:1.25;display:grid;place-items:center;border-radius:3px;color:#8f948a}
-.dg button{border:0;background:rgba(255,106,31,.2);color:var(--paper);font-weight:800;cursor:pointer;transition:background .25s}.dg button:hover{background:rgba(255,106,31,.45)}.dg button[aria-pressed=true]{background:var(--acc);color:#140a03}
-.pick{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;min-height:96px}.pick b{display:block}.pick span{color:var(--fog);font-size:15px}
 #trening .ph{aspect-ratio:4/3}#trening .ph video{object-position:50% 0}
 #trening ul{list-style:none;display:grid;gap:8px;margin-top:20px}#trening li b{color:var(--paper)}#trening li{color:var(--fog)}
 #dolacz{background:var(--ink2)}
@@ -154,14 +136,21 @@ body.ready #hero h1 span i{transform:none}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--ink);padding:4px;border-radius:4px;margin-bottom:26px}
 .tabs button{border:0;background:none;color:var(--paper);font:800 16px/1.2 Manrope,sans-serif;padding:15px 8px;border-radius:3px;cursor:pointer}.tabs button[aria-selected=true]{background:var(--acc);color:#140a03}
 #social{padding-top:0}.soc{margin-top:0}
-@media (max-width:860px){#klipy{padding-bottom:20px}.szk,.join{grid-template-columns:1fr}#onas .ph{order:-1}#hero .cta .btn{flex:1}.pick .btn{width:100%}}
+@media (max-width:860px){#klipy{padding-bottom:20px}.join{grid-template-columns:1fr}#hero .cta .btn{flex:1}}
+
+/* o nas na tle lasu */
+#onas{position:relative;overflow:hidden}#onas .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.36);transform-origin:0 38%;filter:blur(3px)}
+#onas::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,14,12,.9) 0,rgba(13,14,12,.72) 42%,rgba(13,14,12,.12) 72%),linear-gradient(0deg,rgba(13,14,12,.55),transparent 40%)}
+#onas .txt2{position:relative;z-index:1}#onas h2{max-width:8.5em}#onas .txt2 p{font-size:clamp(17px,1.3vw,21px);max-width:31em}#onas .facts span{color:var(--paper)}
+#szkolenia .ph video{object-position:50% 4%}#szkolenia h3{font-size:18px;font-weight:800;margin-bottom:4px}#szkolenia .end{width:100%}
+.dates{list-style:none;margin-bottom:22px}.dates li{border-bottom:1px solid var(--line)}
+.dates button{display:grid;grid-template-columns:8.5em 1fr auto;gap:4px 16px;align-items:center;width:100%;padding:12px 0;background:none;border:0;color:var(--paper);font:400 16px/1.4 Manrope,sans-serif;text-align:left;cursor:pointer;transition:color .25s}.dates button:hover{color:var(--acc)}.dates b{font-weight:800}.dates em{font-style:normal;color:var(--fog)}
+#szkolenia .note{margin-top:12px}
+@media (max-width:860px){#onas{padding-top:300px}#onas .bg{transform:none;height:460px;object-position:46% 40%;filter:blur(2px)}#onas::after{background:linear-gradient(180deg,rgba(13,14,12,.1) 0,rgba(13,14,12,.35) 200px,var(--ink) 455px)}#szkolenia .ph{order:-1}.dates button{grid-template-columns:1fr auto}.dates span{grid-column:1/-1;grid-row:2;color:var(--fog)}#szkolenia .btn:not(.dates *){width:100%}}
 
 /* równe krawędzie i jeden ekran na sekcję */
-.two h2{margin-bottom:clamp(18px,3vh,30px)}@media (min-width:861px){#onas .ph,#trening .ph{aspect-ratio:auto}}
+.two h2{margin-bottom:clamp(18px,3vh,30px)}@media (min-width:861px){#szkolenia .ph,#trening .ph{aspect-ratio:auto}}
 #klipy h2{margin-top:0}
-.szk .l{display:flex;flex-direction:column;justify-content:space-between;gap:18px}.szk .l h2{margin:0}.szk .l>p{max-width:34em}.szk ul{margin:0;gap:clamp(12px,2.2vh,24px)}
-.dg i,.dg button{aspect-ratio:auto;height:clamp(38px,6vh,62px)}.dg span{padding:6px 0}.pick{min-height:0;margin-top:0;padding:16px 0 10px}
-#las{height:100svh}
 @media (min-width:1021px){#jam,#klipy{padding-top:80px;padding-bottom:30px}}
 @media (max-width:1020px){#jam,#klipy{padding-top:52px;padding-bottom:52px}}
 #jam{text-align:center;align-items:center}#jam h2{font-size:clamp(44px,min(6.4vw,12vh),120px);line-height:1.15;margin:0}
@@ -174,12 +163,12 @@ body.ready #hero h1 span i{transform:none}
 .join{align-items:stretch}.join .side{display:flex;flex-direction:column}.join .side h2{margin-bottom:20px}.join .pic{position:relative;flex:1;min-height:180px;margin-top:24px;border-radius:5px;overflow:hidden}.join .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 .join form{gap:14px 20px}.join .tabs{margin-bottom:20px}
 .final p{line-height:1.25;margin-bottom:6px}#koniec .final{padding:clamp(30px,6vh,72px) clamp(26px,4vw,64px)}.soc{margin-top:clamp(12px,1.4vw,20px)}
-@media (max-width:860px){.crew{grid-template-columns:1fr}.cstage{height:auto;width:100%}.szk .l h2{margin-bottom:4px}.join .pic{min-height:220px}#jam .comps{grid-template-columns:1fr 1fr;gap:14px 10px}#las{height:78svh}#hero .cta{width:100%}#hero .cta .btn{white-space:nowrap;padding:16px 12px}.szk,.join{gap:32px}.dg i,.dg button{height:44px}}
+@media (max-width:860px){.crew{grid-template-columns:1fr}.cstage{height:auto;width:100%}.join .pic{min-height:220px}#jam .comps{grid-template-columns:1fr 1fr;gap:14px 10px}#hero .cta{width:100%}#hero .cta .btn{white-space:nowrap;padding:16px 12px}.join{gap:32px}}
 </style>
 </head>
 <body>
 <header class="nav" id="nav"><a class="logo" href="../" aria-label="Gravity ŁDZ, ekran wyboru"><img src="../img/logo.png" alt="">GRAVITY ŁDZ</a><button class="mb" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
-<nav><a href="#onas">O nas</a><a href="#szkolenia">Szkolenia MTB</a><a href="#trening">Trening siłowy</a><a href="#jam">Radary Jam</a><a href="#wesprzyj">Wesprzyj nas</a><a href="../serwis/">Serwis</a><a class="go" href="#dolacz">Dołącz do nas</a></nav></header>
+<nav><a href="#onas">O nas</a><a href="#szkolenia">Szkolenia MTB</a><a href="#trening">Trening siłowy</a><a href="#jam">Radary Jam</a><a href="#wesprzyj">Wesprzyj nas</a><a class="go" href="#dolacz">Dołącz do nas</a></nav></header>
 
 <main>
 <section id="hero">
@@ -203,25 +192,23 @@ body.ready #hero h1 span i{transform:none}
 </section>
 
 <section id="onas" class="sec">
- <div class="two">
+ <img class="bg" src="../img/las.webp" srcset="../img/las_s.webp 1200w, ../img/las.webp 2400w" sizes="100vw" alt="">
   <div class="txt2"><h2 class="big">Budujemy trasy i latamy razem</h2>
    <p>Stowarzyszenie Gravity Łódź tworzą ludzie, którzy zamiast czekać na bike park, wzięli łopaty. Linie na Wzgórzu Radary powstały naszymi rękami i dalej je rozwijamy.</p>
    <p>Raz w roku robimy Radary Jam. Na co dzień spotkasz nas na trasie albo w warsztacie Gravity Zone przy ul. Wyższej 28, gdzie mamy siedzibę.</p>
    <ul class="facts end"><li><b>2025</b><span>pierwszy Radary Jam</span></li><li><b>2</b><span>edycje za nami</span></li><li><b style="white-space:nowrap">Wyższa 28</b><span>nasza siedziba</span></li></ul>
   </div>
-  <div class="ph"><video src="../vid/r_dz.mp4" poster="../img/r_dz.jpg" muted loop playsinline preload="none" data-auto aria-label="Rider nad stolikiem w ostatnim słońcu na Radarach"></video></div>
- </div>
 </section>
 
 <section id="szkolenia" class="sec">
-  <div class="szk">
-  <div class="l"><h2 class="big">Szkolenia MTB dla dzieci</h2><p>Uczymy dzieci jeździć po trasie tak, żeby miały kontrolę nad rowerem, zanim zaczną skakać. Małe grupy, trener na trasie, tempo dopasowane do najmłodszego w grupie.</p>
-   <ul><li><b>Pierwszy raz na trasie</b><span>7 do 10 lat. Pozycja na rowerze, hamowanie, bandy.</span></li><li><b>Flow i hopki</b><span>11 do 15 lat. Pompowanie, tor jazdy, pierwsze małe skoki.</span></li><li><b>Co zabrać</b><span>Sprawny rower górski, kask, rękawiczki i ochraniacze na kolana i łokcie.</span></li></ul>
+ <div class="two">
+  <div class="txt2"><h2 class="big">Szkolenia MTB z&nbsp;Dominikiem Dzidą</h2>
+   <p>Dominik jeździ w naszej ekipie i prowadzi szkolenia na Radarach. To jego przejazd widzisz na filmie.</p>
+   <p>Uczy pozycji na rowerze, hamowania i jazdy po bandach, a potem pierwszych skoków. Tempo dopasowuje do Ciebie.</p>
+   <div class="end"><h3>Najbliższe terminy</h3><ul class="dates" id="dates"></ul>
+   <button class="btn" type="button" id="zbtn">Zapisz się na szkolenie</button><p class="note">Terminy i godziny są przykładowe.</p></div>
   </div>
-  <div class="cal"><div class="top"><button type="button" id="cp" aria-label="Poprzedni miesiąc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b id="cmn" aria-live="polite"></b><button type="button" id="cn" aria-label="Następny miesiąc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
-   <div class="dg" id="dg"></div>
-   <div class="pick" id="pick" aria-live="polite"></div>
-   <p class="note">Terminy, godziny i grupy są przykładowe.</p></div>
+  <div class="ph"><video src="../vid/r_dz.mp4" poster="../img/r_dz.jpg" muted loop playsinline preload="none" data-auto aria-label="Dominik Dzida w locie na Radarach"></video></div>
  </div>
 </section>
 
@@ -234,11 +221,6 @@ body.ready #hero h1 span i{transform:none}
    <div class="end"><p class="note" id="tnote" role="status"></p><button class="btn" type="button" id="tlink">Strona treningów</button></div>
   </div>
  </div>
-</section>
-
-<section id="las" aria-label="Radary">
- <div class="lasimg"><img src="../img/las.webp" srcset="../img/las_s.webp 1200w, ../img/las.webp 2400w" sizes="100vw" alt="Rider w powietrzu nad leśną ścieżką na Radarach" loading="lazy"></div>
- <p class="big rv">Las. Mgła.<br>I dwa koła w&nbsp;powietrzu.</p>
 </section>
 
 <section id="jam" class="sec">
@@ -314,25 +296,24 @@ body.ready #hero h1 span i{transform:none}
 
 <footer><span>© 2026 Stowarzyszenie Gravity Łódź</span><nav><a href="../serwis/">Serwis Gravity Zone</a><a href="https://zrzutka.pl/akcuer" target="_blank" rel="noopener">Zrzutka</a><a href="../">Ekran wyboru</a><button class="lnk" type="button" data-cookies>Ustawienia cookies</button></nav></footer>
 
-<dialog id="zap" aria-labelledby="zh"><button class="x" type="button" aria-label="Zamknij"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><h2 class="big" id="zh">Zapis na szkolenie</h2><p id="zt" style="margin-bottom:20px"></p><form data-demo="Zapis gotowy" data-typ="szkolenie"><input type="hidden" name="termin" id="zterm">
-<div class="f"><label for="z1">Imię dziecka</label><input id="z1" name="dziecko" required></div><div class="f"><label for="z2">Wiek dziecka</label><input id="z2" name="wiek" type="number" min="5" max="17" required></div>
-<div class="f"><label for="z3">Imię i nazwisko opiekuna</label><input id="z3" name="opiekun" required autocomplete="name"></div><div class="f"><label for="z4">Telefon opiekuna</label><input id="z4" name="telefon" type="tel" required autocomplete="tel"></div><label class="ck w"><input type="checkbox" required name="zgoda_dane" value="tak"><span>Zgadzam się na użycie moich danych do obsługi tego zgłoszenia.</span></label><div class="w"><button class="btn">Zapisz dziecko</button></div></form></dialog>
+<dialog id="zap" aria-labelledby="zh"><button class="x" type="button" aria-label="Zamknij"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><h2 class="big" id="zh">Zapis na szkolenie</h2><form data-demo="Zapis gotowy" data-typ="szkolenie">
+<div class="f w"><label for="z0">Termin</label><select id="z0" name="termin"></select></div>
+<div class="f"><label for="z1">Imię i nazwisko uczestnika</label><input id="z1" name="uczestnik" required></div><div class="f"><label for="z2">Wiek</label><input id="z2" name="wiek" type="number" min="5" max="99" required></div>
+<div class="f w" id="zop" hidden><label for="z3">Imię i nazwisko rodzica lub opiekuna</label><input id="z3" name="opiekun"></div>
+<div class="f"><label for="z4">Telefon</label><input id="z4" name="telefon" type="tel" required autocomplete="tel"></div><div class="f"><label for="z5">Jak jeździsz?</label><select id="z5" name="poziom"><option>Dopiero zaczynam</option><option>Jeżdżę, ale nie skaczę</option><option>Już skaczę</option></select></div>
+<label class="ck w"><input type="checkbox" required name="zgoda_dane" value="tak"><span>Zgadzam się na użycie moich danych do obsługi tego zgłoszenia.</span></label><div class="w"><button class="btn">Zapisz się</button></div></form></dialog>
 <script src="../gz.js"></script>
 <script>
 (function(){
-/* kalendarz szkoleń: dane przykładowe */
-var D={'2027-04-17':0,'2027-04-24':1,'2027-05-08':0,'2027-05-15':1,'2027-05-22':0,'2027-06-05':1,'2027-06-12':0,'2027-06-19':1},
-G=[['Pierwszy raz na trasie','7 do 10 lat, godz. 10:00 do 12:00'],['Flow i hopki','11 do 15 lat, godz. 10:00 do 13:00']],
-M=['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec'],Md=['stycznia','lutego','marca','kwietnia','maja','czerwca'],m=3,sel='2027-04-17',dg=document.getElementById('dg'),pk=document.getElementById('pick');
-function p2(n){return(n<10?'0':'')+n}
-function name(k){var a=k.split('-');return'sobota, '+(+a[2])+' '+Md[a[1]-1]}
-function draw(){document.getElementById('cmn').textContent=M[m]+' 2027';document.getElementById('cp').disabled=m<=3;document.getElementById('cn').disabled=m>=5;
-var h=['Pn','Wt','Śr','Cz','Pt','So','Nd'].map(function(x){return'<span>'+x+'</span>'}).join(''),f=(new Date(2027,m,1).getDay()+6)%7,n=new Date(2027,m+1,0).getDate();
-for(var i=0;i<f;i++)h+='<i></i>';for(i=1;i<=n;i++){var k='2027-'+p2(m+1)+'-'+p2(i);h+=k in D?'<button type="button" data-k="'+k+'" aria-pressed="'+(k===sel)+'" aria-label="'+name(k)+', '+G[D[k]][0]+'">'+i+'</button>':'<i>'+i+'</i>'}for(i=f+n;i<42;i++)h+='<i></i>';dg.innerHTML=h;
-var g=G[D[sel]];pk.innerHTML='<div><b>'+g[0]+', '+name(sel).replace('sobota, ','')+'</b><span>'+g[1]+'</span></div><button class="btn" type="button">Zapisz dziecko</button>';pk.querySelector('button').onclick=function(){document.getElementById('zterm').value=document.getElementById('zt').textContent=g[0]+', '+name(sel)+' 2027, '+g[1];document.getElementById('zap').showModal()}}
-dg.addEventListener('click',function(e){var b=e.target.closest('button');if(b){sel=b.dataset.k;draw();dg.querySelector('[aria-pressed=true]').focus({preventScroll:true})}});
-function mv(d){m+=d;sel=Object.keys(D).filter(function(k){return+k.slice(5,7)===m+1})[0];draw()}
-document.getElementById('cp').onclick=function(){mv(-1)};document.getElementById('cn').onclick=function(){mv(1)};draw();
+/* terminy szkoleń: tu się je zmienia (dane przykładowe) */
+var T=[['17 kwietnia 2027','sobota, 10:00','Pierwszy raz na trasie'],['24 kwietnia 2027','sobota, 10:00','Flow i hopki'],['8 maja 2027','sobota, 10:00','Pierwszy raz na trasie']],
+zap=document.getElementById('zap'),zs=document.getElementById('z0'),za=document.getElementById('z2'),zo=document.getElementById('zop');
+function otworz(v){if(v!=null)zs.selectedIndex=v;zap.showModal()}
+T.forEach(function(t,i){var o=new Option(t[0]+', '+t[1]+', '+t[2]);zs.add(o);var li=document.createElement('li'),b=document.createElement('button');b.type='button';[['b',t[0].replace(' 2027','')],['span',t[2]],['em',t[1]]].forEach(function(x){var e=document.createElement(x[0]);e.textContent=x[1];b.append(e)});b.onclick=function(){otworz(i)};li.append(b);document.getElementById('dates').append(li)});
+zs.add(new Option('Inny termin, dogadajmy się'));
+document.getElementById('zbtn').onclick=function(){otworz(null)};
+function mlody(){var m=za.value!==''&&+za.value<18;zo.hidden=!m;zo.querySelector('input').required=m;zo.querySelector('input').disabled=!m}
+za.addEventListener('input',mlody);zap.querySelector('form').addEventListener('gz-ok',mlody);mlody();
 /* deklaracje */
 var t=[document.getElementById('t1'),document.getElementById('t2')],p=[document.getElementById('p1'),document.getElementById('p2')];
 function tab(i){t.forEach(function(x,k){x.setAttribute('aria-selected',k===i);p[k].hidden=k!==i})}
@@ -382,11 +363,10 @@ btns.forEach(function(b,i){b.addEventListener('click',function(){auto=false;go(i
 new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis){t0=performance.now();var p=vs[cur].play();if(p&&p.catch)p.catch(function(){})}else vs[cur].pause()},{threshold:.3}).observe(st);
 (function loop(t){if(auto&&vis){var f=Math.min(1,(t-t0)/D);btns[cur].querySelector('i').style.width=(f*100)+'%';if(f>=1)go((cur+1)%vs.length)}requestAnimationFrame(loop)})(0);
 })();
-var lasSec=document.getElementById('las'),lasImg=document.querySelector('.lasimg'),nav=document.getElementById('nav'),mx=0,my=0,tx=0,ty=0;
+var nav=document.getElementById('nav'),mx=0,my=0,tx=0,ty=0;
 addEventListener('mousemove',function(e){tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
 function tick(t){
  mx+=(tx-mx)*.05;my+=(ty-my)*.05;
- var lr=lasSec.getBoundingClientRect();if(lr.bottom>0&&lr.top<innerHeight){lasImg.style.transform='translate3d(0,'+((lr.top+lr.height/2-innerHeight/2)*-.18)+'px,0) scale(1.05)'}
  var hr=document.getElementById('hero').getBoundingClientRect();
  if(hr.bottom>0&&!reduce){mist.frame(t)}
  requestAnimationFrame(tick);
