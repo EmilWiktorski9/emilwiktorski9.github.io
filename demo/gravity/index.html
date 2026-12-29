@@ -9,14 +9,14 @@
 <meta name="theme-color" content="#0d0e0c">
 <meta property="og:title" content="Gravity ŁDZ · Stowarzyszenie i serwis">
 <meta property="og:description" content="Stowarzyszenie kolarstwa grawitacyjnego i serwis rowerowy Gravity Zone w Łodzi.">
-<meta property="og:image" content="https://emilwiktorski.pl/demo/gravity/img/og.jpg">
+<meta property="og:image" content="https://emilwiktorski.pl/demo/gravity/img/og-zone.jpg">
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="stylesheet" href="gz.css">
 <style>
 html,body{height:100%;overflow:hidden}
 h1{position:fixed;top:24px;left:0;right:0;z-index:5;display:flex;justify-content:center;pointer-events:none}
-h1 img{height:92px;width:auto;filter:drop-shadow(0 2px 14px rgba(0,0,0,.55))}
-main{display:grid;grid-template-columns:1fr 1fr;gap:4px;height:calc(100svh - var(--ck,0px))}
+h1 img{height:132px;width:auto;filter:drop-shadow(0 2px 14px rgba(0,0,0,.55))}
+main{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;height:calc(100svh - var(--ck,0px))}
 main a{position:relative;overflow:hidden;display:block;text-decoration:none;background:#111}
 main video,main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease),filter .6s}
 main a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,14,12,.92),rgba(13,14,12,.25) 46%,rgba(13,14,12,0) 62%,rgba(13,14,12,.45))}
@@ -27,18 +27,24 @@ main video{object-position:50% 9%}
 main .r::after{background:linear-gradient(0deg,rgba(13,14,12,.95),rgba(13,14,12,.78) 34%,rgba(13,14,12,0) 60%,rgba(13,14,12,.45))}
 .r img{object-position:50% 34%}
 @media (hover:hover){main:hover a:not(:hover) :is(video,img){filter:brightness(.6)}main a:hover :is(video,img){transform:scale(1.03)}main a:hover .btn{background:#ff8b50}}
-@media (max-width:760px){main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}h1{top:14px}h1 img{height:58px}.cap{bottom:22px;gap:6px}.cap b{font-size:38px}.cap .btn{padding:12px 20px;margin-top:6px}main video{object-position:50% 14%}.r img{object-position:50% 26%}}
+.cap b{font-size:clamp(30px,2.900vw,54px);line-height:1.2}main .cap{padding:0 14px}
+main .t img{filter:brightness(.5)}main .t .app{inset:21% 0 auto;margin:0 auto;height:44%;width:auto;max-width:84%;object-fit:contain;filter:none}main .s video{object-position:50% 20%}main a::after{background:linear-gradient(0deg,rgba(13,14,12,.95),rgba(13,14,12,.78) 34%,rgba(13,14,12,0) 62%,rgba(13,14,12,.4))}
+@media (max-width:900px){main{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}h1{top:12px}h1 img{height:84px}main .cap{bottom:16px;gap:6px;padding:0 8px}.cap b{font-size:clamp(24px,7vw,44px)}.cap>span{font-size:14px;line-height:1.4}.cap>.btn{font-size:14px;padding:12px 14px;margin-top:4px}main .t .app{inset:7% 0 auto;height:50%}}
 </style>
 </head>
 <body>
-<h1><img src="img/logo.png" alt="Gravity ŁDZ" width="401" height="422"></h1>
+<h1><img src="img/logo_zone.png" alt="Gravity Zone" width="357" height="583"></h1>
 <main>
  <a href="stowarzyszenie/"><video src="vid/h2.mp4" poster="img/h2.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
-  <span class="cap"><b>Stowarzyszenie</b><span>Trasy na Radarach, szkolenia MTB i Radary Jam</span><span class="btn">Dołącz do ekipy</span></span></a>
+  <span class="cap"><b>Stowarzyszenie</b><span>Trasy na Radarach i Radary Jam</span><span class="btn">Dołącz do ekipy</span></span></a>
  <a class="r" href="serwis/"><img src="serwis/img/x2.webp" alt="">
-  <span class="cap"><b>Serwis</b><span>Amortyzacja i pełny serwis rowerów, ul.&nbsp;Wyższa&nbsp;28</span><span class="btn">Oddaj rower w dobre ręce</span></span></a>
+  <span class="cap"><b>Serwis</b><span>Rowery i amortyzacja, ul.&nbsp;Wyższa&nbsp;28</span><span class="btn">Sprawdź serwis</span></span></a>
+ <a class="t" href="https://gravitycore.pl/" target="_blank" rel="noopener"><img src="img/r_bf.jpg" alt=""><img class="app" src="img/core_app.webp" alt="">
+  <span class="cap"><b>Trening</b><span>Plan siłowy w aplikacji GravityCore</span><span class="btn">Zobacz aplikację</span></span></a>
+ <a class="s" href="stowarzyszenie/#szkolenia"><video src="vid/r_dz.mp4" poster="img/r_dz.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+  <span class="cap"><b>Szkolenia z&nbsp;jazdy</b><span>Lekcje MTB z&nbsp;Dominikiem Dzidą</span><span class="btn">Wybierz termin</span></span></a>
 </main>
 <script src="gz.js"></script>
-<script>(function(){var v=document.querySelector('video');function p(){var r=v.play();if(r&&r.catch)r.catch(function(){})}p();document.addEventListener('visibilitychange',function(){if(!document.hidden)p()});addEventListener('touchstart',p,{once:true,passive:true})})()</script>
+<script>(function(){var v=document.querySelectorAll('video');function p(){v.forEach(function(x){var r=x.play();if(r&&r.catch)r.catch(function(){})})}p();document.addEventListener('visibilitychange',function(){if(!document.hidden)p()});addEventListener('touchstart',p,{once:true,passive:true})})()</script>
 </body>
 </html>
