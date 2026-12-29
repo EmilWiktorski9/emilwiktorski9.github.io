@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Moto Stars, auta z USA na zamówienie (demo)</title>
+<meta name="description" content="Przykład strony dla Moto Stars: licytacja, transport, odprawa i dostawa auta z USA oraz kalkulator pełnego kosztu.">
+<meta property="og:title" content="Moto Stars, auta z USA na zamówienie"><meta property="og:description" content="Policz pełny koszt auta, zanim zalicytujesz."><meta property="og:image" content="https://emilwiktorski.pl/demo/motostars/img/og.jpg">
+<link rel="icon" href="img/ikona.png">
+<style>
+@font-face{font-family:D;src:url(fonts/red-hat-display-latin-ext-wght-normal.woff2);font-weight:300 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:D;src:url(fonts/red-hat-display-latin-wght-normal.woff2);font-weight:300 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:T;src:url(fonts/red-hat-text-latin-ext-wght-normal.woff2);font-weight:300 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:T;src:url(fonts/red-hat-text-latin-wght-normal.woff2);font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+:root{--g:#050d20;--g2:#101a33;--z:#ffc61a;--j:#eef0f4;--t:#0b1222;--s:#525b6e;--n:64px}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:var(--n)}
+body{font:17px/1.55 T,system-ui,sans-serif;color:var(--t);background:#fff;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}a{color:inherit}button,input,textarea,select{font:inherit;color:inherit}
+h1,h2,h3{font-family:D,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(31px,3.7vw,50px)}.w{width:min(1200px,100% - 48px);margin:auto}
+:focus-visible{outline:3px solid #2f7bff;outline-offset:3px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:10px;border:0;background:var(--z);color:#111;font-weight:700;text-decoration:none;cursor:pointer;transition:background .2s}.b:hover{background:#ffd75c}
+.b.d{background:#ffffff1f;color:#fff}.b.d:hover{background:#ffffff38}
+nav{position:fixed;inset:0 0 auto;z-index:20;height:var(--n);color:#fff;transition:background .3s}nav.on{background:var(--g)}
+nav .w{height:100%;display:flex;align-items:center;gap:30px}nav a{text-decoration:none;font-weight:600;font-size:16px}nav .l{margin-right:auto}nav .l{align-self:flex-start}nav .l img{height:84px;width:auto;margin-top:3px}nav a:not(.b):not(.l):hover{color:var(--z)}nav .b{min-height:44px;padding:0 18px}
+/* start */
+.h{position:relative;height:100svh;min-height:520px;max-height:1100px;background:var(--g);color:#fff;overflow:hidden;display:flex;align-items:flex-end}
+.h video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.h:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050d20f2 0,#050d20a6 32%,#050d2000 66%),linear-gradient(180deg,#050d2099 0,#050d2000 22%)}
+.h .w{position:relative;z-index:2;margin-block:0;padding-bottom:clamp(30px,6vh,64px);display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+h1{font-size:clamp(34px,4.3vw,60px);max-width:13em}.h p{margin-top:12px;font-size:19px;max-width:34em;color:#e3e7f0}.cta{display:flex;gap:12px;flex:none}
+/* kalkulator */
+section{position:relative}.k{background:var(--j);padding:34px 0 38px;min-height:calc(100svh - var(--n));display:flex;align-items:center}
+.k h2{margin-bottom:22px}.kg{display:grid;grid-template-columns:1.08fr .92fr;border-radius:18px;overflow:hidden;background:#fff}
+.in{padding:26px 32px;display:grid;gap:17px;align-content:center}.f label,.f legend{font-weight:650;display:flex;justify-content:space-between;width:100%;padding:0;align-items:baseline}
+.f output{font:800 22px D;font-variant-numeric:tabular-nums}.f fieldset,fieldset.f{border:0;padding:0;min-width:0}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:none;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:7px;border-radius:9px;background:linear-gradient(90deg,var(--t) var(--p,30%),#d3d8e2 var(--p,30%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:27px;height:27px;border-radius:50%;background:var(--z);border:3px solid var(--t);margin-top:-10px}
+input[type=range]::-moz-range-track{height:7px;border-radius:9px;background:#d3d8e2}input[type=range]::-moz-range-progress{height:7px;border-radius:9px;background:var(--t)}input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--z);border:3px solid var(--t)}
+.r{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:7px}.r label{display:block;position:relative;cursor:pointer}.r input{position:absolute;opacity:0;inset:0}
+.r span{display:grid;place-items:center;min-height:46px;padding:5px 8px;border-radius:9px;background:var(--j);text-align:center;font-weight:600;font-size:15.5px;line-height:1.2}.r input:checked+span{background:var(--t);color:#fff}.r input:focus-visible+span{outline:3px solid #2f7bff;outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ou{background:var(--g);color:#fff;padding:26px 32px;display:flex;flex-direction:column;justify-content:center}.su{font:800 clamp(42px,4.6vw,60px)/1 D;letter-spacing:-.03em;color:var(--z);font-variant-numeric:tabular-nums;margin:2px 0 14px;white-space:nowrap}
+.li{list-style:none;padding:0}.li li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid #ffffff22;font-size:16px}.li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ku{width:72px;border:0;border-bottom:2px solid var(--z);background:none;color:#fff;font-weight:700;text-align:right;padding:0 2px;border-radius:0}
+.no{font-size:14.5px;line-height:1.45;color:#c4cbdb;margin:12px 0 16px}
+/* kroki */
+.p{height:560vh;background:var(--g);color:#fff}.st{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
+.st>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}.st>img.on{opacity:1}
+.st:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050d20f5 0,#050d20d9 36%,#050d2026 74%)}
+.st .w{position:relative;z-index:2;padding-top:var(--n)}.st h2{margin-bottom:clamp(14px,3.4vh,32px)}
+.kr{list-style:none;padding:0;max-width:540px}.kr button{display:block;width:100%;text-align:left;background:none;border:0;padding:clamp(4px,.9vh,8px) 0;cursor:pointer;font:750 clamp(20px,2.1vw,27px)/1.25 D;color:#a3acc0;transition:color .3s}.kr li.on button{color:var(--z)}
+.kr p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s;font-size:18px;color:#fff}.kr p span{overflow:hidden}.kr li.on p{grid-template-rows:1fr}.kr p i{font-style:normal;display:block;padding:2px 0 10px}
+/* auta */
+.a{padding:34px 0 38px;min-height:calc(100svh - var(--n));display:flex;align-items:center}.a h2{margin-bottom:22px}
+.ag{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.c{background:var(--g);color:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.c img{width:100%;aspect-ratio:4/3.1;object-fit:cover}.c div{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}.c h3{font-size:23px}.c dl{margin:10px 0 16px;display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:3px 10px;font-size:15.5px}.c dt{color:#c4cbdb}.c dd{margin:0;font-weight:700;text-align:right;white-space:nowrap}.c .b{margin-top:auto;min-height:46px;width:100%;padding:0 10px}
+/* w cenie */
+.o{background:var(--z);padding:46px 0}.o .w{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center}.o ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:20px 36px}.o h3{font-size:21px;margin-bottom:3px}
+/* kontakt */
+.q{background:var(--g);color:#fff;padding:44px 0;min-height:calc(100svh - var(--n) - 60px);display:flex;align-items:center;overflow:hidden}
+.q>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;opacity:.38}.q .w{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.os{display:grid;grid-template-columns:auto auto;justify-content:start;gap:6px 48px;margin:26px 0}.os a{font:800 27px D;text-decoration:none;white-space:nowrap}.os a:hover,.ad a:hover{color:var(--z)}.ad{display:grid;gap:6px}
+form{background:#fff;color:var(--t);border-radius:18px;padding:26px 28px;display:grid;gap:13px}form label{font-weight:650;font-size:15.5px;display:grid;gap:4px}form input:not([type=checkbox]),textarea{width:100%;min-height:46px;border:1.5px solid #8b94a6;border-radius:9px;padding:9px 12px;background:#fff;font-weight:400}textarea{min-height:92px;resize:vertical;line-height:1.4}
+.zg{grid-template-columns:20px 1fr!important;gap:10px!important;font-weight:400!important;font-size:14.5px!important;line-height:1.4}.zg input{width:20px;height:20px;margin-top:1px}.ok{background:#e4f6e8;color:#0d4a1e;padding:12px 14px;border-radius:9px;font-weight:600}
+footer{background:#030817;color:#c4cbdb;font-size:14.5px;padding:16px 0}
+@media(max-width:900px){:root{--n:58px}.w{width:calc(100% - 36px)}nav a:not(.b):not(.l){display:none}nav .l img{height:70px}
+.h .w{display:block;text-align:center}.h p{font-size:17px;margin-inline:auto}.cta{margin-top:20px;display:grid;grid-template-columns:1fr 1fr}.cta .b{padding:0 8px}.h video{object-position:50% 30%}
+h2{text-align:center}.k,.a{padding:34px 0}.kg,.o .w,.q .w{grid-template-columns:1fr}.in,.ou{padding:22px 18px}.two{gap:16px;grid-template-columns:1fr}.ou{text-align:center}.li{text-align:left}
+.st .w{align-self:flex-end;margin-block:0;padding:0 0 26px}.st:after{background:linear-gradient(0deg,#050d20fa 0,#050d20e0 52%,#050d2033 100%)}.st>img{height:62%}.kr{max-width:none;text-align:center}.kr button{text-align:center}.kr p{font-size:16.5px}
+.ag{grid-template-columns:1fr 1fr;gap:10px}.c div{padding:14px 12px;text-align:center}.c h3{font-size:18px}.c dl{display:block;font-size:15px}.c dd{text-align:center;margin-bottom:4px}.c .b{font-size:15px}
+.o{text-align:center;padding:36px 0}.o .w{gap:24px}.o ul{gap:18px 14px}.o h3{font-size:18px}.o li p{font-size:15.5px;line-height:1.4}.q .w{gap:26px}.q{text-align:center}.os{justify-content:center;gap:4px 26px}.os a{font-size:22px}form{text-align:left;padding:20px 16px}footer{text-align:center}}
+@media(min-width:901px) and (max-height:700px){.k h2,.a h2{font-size:32px;margin-bottom:14px}.in{padding:16px 28px;gap:9px}.ou{padding:16px 28px}.su{font-size:44px;margin-bottom:8px}.li li{padding:4px 0;font-size:15.5px}.no{margin:8px 0 10px}.r span{min-height:40px}.k,.a{padding:18px 0}.c img{aspect-ratio:4/2.4}.c div{padding:12px 16px 14px}.q{padding:20px 0}form{gap:8px;padding:18px 24px}textarea{min-height:64px}}
+@media(min-width:901px) and (max-height:600px){.k h2{font-size:27px;margin:2px 0 8px;text-align:center}.k{padding:8px 0}.in{padding:8px 28px;gap:4px}.r{margin-top:3px}.r span{min-height:36px}.ou{padding:10px 28px}.su{font-size:38px;margin-bottom:4px}.li li{padding:2px 0;font-size:15px}.no{margin:5px 0 7px}.ou .b{min-height:42px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<nav id="nav"><div class="w"><a class="l" href="#start" aria-label="Moto Stars, początek strony"><img src="img/logo.webp" width="410" height="358" alt="Moto Stars"></a><a href="#kalkulator">Kalkulator</a><a href="#kroki">Jak to działa</a><a href="#auta">Auta</a><a class="b" href="#kontakt">Kontakt</a></div></nav>
+<main>
+<header class="h" id="start"><video id="vid" autoplay muted loop playsinline poster="img/start.jpg" aria-hidden="true"></video>
+<div class="w"><div><h1>Auta z USA na zamówienie</h1><p>Licytujemy na aukcjach, sprowadzamy, naprawiamy i dowozimy auto pod Twój dom albo firmę.</p></div><div class="cta"><a class="b" href="#kalkulator">Policz koszt auta</a><a class="b d" href="tel:+48796935558">Zadzwoń</a></div></div></header>
+
+<section class="k" id="kalkulator"><div class="w"><h2>Ile zapłacisz za auto pod domem</h2><div class="kg">
+<div class="in">
+<div class="f"><label for="cena">Cena na aukcji <output id="cenaO"></output></label><input type="range" id="cena" min="3000" max="80000" step="500" value="15000"></div>
+<fieldset class="f"><legend>Gdzie auto wyprodukowano</legend><div class="r"><label><input type="radio" name="kraj" value="0" checked><span>W USA, cło 0%</span></label><label><input type="radio" name="kraj" value=".1"><span>Poza USA, cło 10%</span></label></div></fieldset>
+<fieldset class="f"><legend>Silnik</legend><div class="r"><label><input type="radio" name="sil" value=".031" checked><span>Do 2,0 l</span></label><label><input type="radio" name="sil" value=".186"><span>Ponad 2,0 l</span></label><label><input type="radio" name="sil" value="0"><span>Elektryczny</span></label></div></fieldset>
+<fieldset class="f"><legend>Odprawa celna</legend><div class="r"><label><input type="radio" name="vat" value=".21" checked><span>Holandia, VAT 21%</span></label><label><input type="radio" name="vat" value=".19"><span>Niemcy, VAT 19%</span></label></div></fieldset>
+<div class="two"><div class="f"><label for="lad">Transport po USA <output id="ladO"></output></label><input type="range" id="lad" min="200" max="2000" step="50" value="700"></div><div class="f"><label for="mor">Transport morski <output id="morO"></output></label><input type="range" id="mor" min="600" max="2200" step="50" value="1200"></div></div>
+</div>
+<div class="ou" aria-live="polite"><div>Szacunkowy koszt razem</div><div class="su" id="suma"></div><ul class="li" id="lista"></ul>
+<p class="no">Kurs dolara <input class="ku" id="kurs" inputmode="decimal" value="3,60" aria-label="Kurs dolara w złotych"> zł, przykładowy, można zmienić. Bez opłat aukcyjnych, naprawy i rejestracji.</p>
+<a class="b" href="#kontakt" id="wyslij">Zapytaj o takie auto</a></div>
+</div></div></section>
+
+<section class="p" id="kroki"><div class="st"><img src="img/p911-przod.webp" alt="" class="on"><img src="img/m5.webp" alt="" loading="lazy"><img src="img/amg.webp" alt="" loading="lazy"><img src="img/q5-przod.webp" alt="" loading="lazy"><img src="img/cay-tyl.webp" alt="" loading="lazy"><img src="img/p911-tyl.webp" alt="" loading="lazy">
+<div class="w"><h2>Od aukcji do kluczyków</h2><ol class="kr" id="kr">
+<li class="on"><button>Wybieramy auta z aukcji</button><p><span><i>Mówisz, czego szukasz i jaki masz budżet. Dostajesz kilka propozycji do wyboru.</i></span></p></li>
+<li><button>Podpisujemy umowę</button><p><span><i>Wpłacasz kaucję. Na końcu odejmujemy ją od prowizji.</i></span></p></li>
+<li><button>Licytujemy za Ciebie</button><p><span><i>Mamy własny dostęp do aukcji i licytujemy tylko auta, które zaakceptujesz.</i></span></p></li>
+<li><button>Płacisz za wygrane auto</button><p><span><i>Masz na to 48 godzin. Przelew idzie bezpośrednio na konto w USA.</i></span></p></li>
+<li><button>Auto płynie do Europy</button><p><span><i>Najpierw laweta do portu i zdjęcia auta, potem kontener do Holandii albo Niemiec.</i></span></p></li>
+<li><button>Odbierasz kluczyki</button><p><span><i>Załatwiamy odprawę celną i własną lawetą przywozimy auto razem z dokumentami.</i></span></p></li>
+</ol></div></div></section>
+
+<section class="a" id="auta"><div class="w"><h2>Wybierz auto i sprawdź cenę</h2><div class="ag" id="ag"></div></div></section>
+
+<section class="o"><div class="w"><h2>Jedna firma od licytacji do ubezpieczenia</h2><ul>
+<li><h3>Własne lawety</h3><p>Transport z portu do Polski kosztuje 2&nbsp;200&nbsp;zł.</p></li><li><h3>Naprawa</h3><p>Auto po szkodzie naprawiamy przed wydaniem.</p></li>
+<li><h3>Ubezpieczenie</h3><p>Pomagamy zawrzeć OC i AC.</p></li><li><h3>Auta dla firm</h3><p>Współpracujemy też B2B.</p></li></ul></div></section>
+
+<section class="q" id="kontakt"><img src="img/amg.webp" alt="" loading="lazy"><div class="w"><div><h2>Jakiego auta szukasz?</h2>
+<div class="os"><span>Bartosz</span><span>Tomasz</span><a href="tel:+48504046975">504 046 975</a><a href="tel:+48796935558">796 935 558</a></div>
+<div class="ad"><a href="https://www.google.com/maps/search/?api=1&query=Sarmacka+4a+%C5%81%C3%B3d%C5%BA" target="_blank" rel="noopener">Łódź, ul. Sarmacka 4a</a><a href="https://www.google.com/maps/search/?api=1&query=Srebrna+2%2F4+Cz%C4%99stochowa" target="_blank" rel="noopener">Częstochowa, ul. Srebrna 2/4</a><a href="mailto:infomotostars@gmail.com">infomotostars@gmail.com</a></div></div>
+<form id="fo"><label>Imię<input name="imie" autocomplete="name" required></label><label>Telefon<input name="tel" type="tel" autocomplete="tel" pattern="[0-9+ \-]{9,16}" required></label><label>Wiadomość<textarea name="wiad" id="wiad" required placeholder="Model, rocznik, budżet"></textarea></label>
+<label class="zg"><input type="checkbox" required><span>Zgadzam się na kontakt w sprawie zapytania.</span></label><button class="b">Wyślij zapytanie</button><p class="ok" id="ok" role="status" hidden>To demo, więc nic nie zostało wysłane. Na gotowej stronie zapytanie trafi od razu do Moto Stars.</p></form></div></section>
+</main>
+<footer><div class="w">Przykład strony przygotował <a href="https://emilwiktorski.pl">Emil Wiktorski</a>. Zdjęcia i ceny aut są przykładowe. Prowizja i koszty transportu pochodzą z motostars.pl, a wynik kalkulatora to szacunek, nie oferta. Stawki podatków: grudzień 2026, auta osobowe bez hybryd. Cło 0% wymaga potwierdzenia, że auto wyprodukowano w USA.</div></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},v=$('vid'),mq=matchMedia('(max-width:900px)').matches;
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){v.src=mq?'img/start-m.mp4':'img/start.mp4';var pl=v.play();pl&&pl.catch(function(){})}
+var zl=function(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0zł'},us=function(n){return (+n).toString().replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0$'},ra=function(n){return +document.querySelector('[name='+n+']:checked').value};
+function kurs(){var k=parseFloat($('kurs').value.replace(',','.'));return k>1&&k<10?k:3.6}
+function licz(c,l,m,clo,akc,vat){var k=kurs(),cif=(c+l+m)*k,C=cif*clo,b=cif+C,V=b*vat,A=b*akc;var r=[['Auto z aukcji',c*k],['Transport po USA i morski',(l+m)*k],['Cło',C],['VAT',V],['Akcyza w Polsce',A],['Laweta do Polski',2200],['Prowizja i tłumaczenia, brutto',(3999+400)*1.23]];return{r:r,s:r.reduce(function(a,x){return a+x[1]},0)}}
+function tor(e){e.style.setProperty('--p',(e.value-e.min)/(e.max-e.min)*100+'%')}
+var ost;function run(){['cena','lad','mor'].forEach(function(i){tor($(i));$(i+'O').textContent=us($(i).value)});ost=licz(+$('cena').value,+$('lad').value,+$('mor').value,ra('kraj'),ra('sil'),ra('vat'));$('suma').textContent=zl(ost.s);$('lista').innerHTML=ost.r.map(function(x){return'<li><span>'+x[0]+'</span><b>'+zl(x[1])+'</b></li>'}).join('');karty()}
+var A=[['Audi Q5','q5-przod',14000,.1,.031,'do 2,0 l'],['BMW M5','m5',42000,.1,.186,'ponad 2,0 l'],['Porsche Cayenne','cay-przod',36000,.1,.186,'ponad 2,0 l'],['Porsche 911','p911-bok',68000,.1,.186,'ponad 2,0 l']],nazwa='';
+$('ag').innerHTML=A.map(function(a,i){return'<article class="c"><img src="img/'+a[1]+'.webp" alt="'+a[0]+'" loading="lazy"><div><h3>'+a[0]+'</h3><dl><dt>Na aukcji</dt><dd>'+us(a[2])+'</dd><dt>Pod domem</dt><dd id="s'+i+'"></dd></dl><button class="b" data-i="'+i+'">Pokaż wyliczenie</button></div></article>'}).join('');
+function karty(){A.forEach(function(a,i){$('s'+i).textContent='ok. '+zl(Math.round(licz(a[2],700,1200,a[3],a[4],.21).s/100)*100)})}
+$('ag').addEventListener('click',function(e){var i=e.target.dataset.i;if(i==null)return;var a=A[i];nazwa=a[0];$('cena').value=a[2];$('lad').value=700;$('mor').value=1200;[['kraj',a[3]],['sil',a[4]],['vat',.21]].forEach(function(x){document.querySelectorAll('[name='+x[0]+']').forEach(function(r){r.checked=+r.value===x[1]})});run();$('kalkulator').scrollIntoView()});
+document.querySelector('.in').addEventListener('input',function(){nazwa='';run()});$('kurs').addEventListener('input',run);
+$('wyslij').addEventListener('click',function(){$('wiad').value='Szukam auta'+(nazwa?': '+nazwa:'')+'. Cena na aukcji około '+us($('cena').value)+', szacunkowy koszt razem '+zl(ost.s)+'.'});
+$('fo').addEventListener('submit',function(e){e.preventDefault();$('ok').hidden=false});
+var P=$('kroki'),K=[].slice.call(document.querySelectorAll('.kr li')),I=[].slice.call(document.querySelectorAll('.st>img')),ak=0;
+function na(){$('nav').classList.toggle('on',scrollY>60);var r=P.getBoundingClientRect(),d=r.height-innerHeight,n=Math.max(0,Math.min(5,Math.floor(-r.top/d*6)));if(n!==ak){ak=n;K.forEach(function(x,i){x.classList.toggle('on',i===n)});I.forEach(function(x,i){x.classList.toggle('on',i===n)})}}
+K.forEach(function(x,i){x.firstChild.addEventListener('click',function(){var d=P.offsetHeight-innerHeight;scrollTo(0,P.offsetTop+d*(i+.5)/6)})});
+addEventListener('scroll',na,{passive:true});addEventListener('resize',na);run();na()})();
+</script></body></html>
