@@ -143,10 +143,8 @@ body.ready #hero h1 span i{transform:none}
 #onas::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,14,12,.9) 0,rgba(13,14,12,.72) 42%,rgba(13,14,12,.12) 72%),linear-gradient(0deg,rgba(13,14,12,.55),transparent 40%)}
 #onas .txt2{position:relative;z-index:1}#onas h2{max-width:8.5em}#onas .txt2 p{font-size:clamp(17px,1.3vw,21px);max-width:31em}#onas .facts span{color:var(--paper)}
 #szkolenia .ph video{object-position:50% 4%}#szkolenia h3{font-size:18px;font-weight:800;margin-bottom:4px}#szkolenia .end{width:100%}
-.dates{list-style:none;margin-bottom:22px}.dates li{border-bottom:1px solid var(--line)}
-.dates button{display:grid;grid-template-columns:8.5em 1fr auto;gap:4px 16px;align-items:center;width:100%;padding:12px 0;background:none;border:0;color:var(--paper);font:400 16px/1.4 Manrope,sans-serif;text-align:left;cursor:pointer;transition:color .25s}.dates button:hover{color:var(--acc)}.dates b{font-weight:800}.dates em{font-style:normal;color:var(--fog)}
 #szkolenia .note{margin-top:12px}
-@media (max-width:860px){#onas{padding-top:300px}#onas .bg{transform:none;height:460px;object-position:46% 40%;filter:blur(2px)}#onas::after{background:linear-gradient(180deg,rgba(13,14,12,.1) 0,rgba(13,14,12,.35) 200px,var(--ink) 455px)}#szkolenia .ph{order:-1}.dates button{grid-template-columns:1fr auto}.dates span{grid-column:1/-1;grid-row:2;color:var(--fog)}#szkolenia .btn:not(.dates *){width:100%}}
+@media (max-width:860px){#onas{padding-top:300px}#onas .bg{transform:none;height:460px;object-position:46% 40%;filter:blur(2px)}#onas::after{background:linear-gradient(180deg,rgba(13,14,12,.1) 0,rgba(13,14,12,.35) 200px,var(--ink) 455px)}#szkolenia .ph{order:-1}#szkolenia .btn{width:100%}}
 
 /* równe krawędzie i jeden ekran na sekcję */
 .two h2{margin-bottom:clamp(18px,3vh,30px)}@media (min-width:861px){#szkolenia .ph,#trening .ph{aspect-ratio:auto}}
@@ -216,8 +214,7 @@ body.ready #hero h1 span i{transform:none}
   <div class="txt2"><h2 class="big">Szkolenia MTB z&nbsp;Dominikiem Dzidą</h2>
    <p>Dominik jeździ w naszej ekipie i prowadzi szkolenia na Radarach. To jego przejazd widzisz na filmie.</p>
    <p>Uczy pozycji na rowerze, hamowania i jazdy po bandach, a potem pierwszych skoków. Tempo dopasowuje do Ciebie.</p>
-   <div class="end"><h3>Najbliższe terminy</h3><ul class="dates" id="dates"></ul>
-   <button class="btn" type="button" id="zbtn">Zapisz się na szkolenie</button><p class="note">Terminy i godziny są przykładowe.</p></div>
+   <div class="end"><a class="btn" href="../szkolenia/">Zapisz się na szkolenie</a></div>
   </div>
   <div class="ph"><video src="../vid/r_dz.mp4" poster="../img/r_dz.jpg" muted loop playsinline preload="none" data-auto aria-label="Dominik Dzida w locie na Radarach"></video></div>
  </div>
@@ -307,24 +304,9 @@ body.ready #hero h1 span i{transform:none}
 
 <footer><span>© 2026 Stowarzyszenie Gravity Łódź</span><nav><a href="../serwis/">Serwis Gravity Zone</a><a href="https://zrzutka.pl/akcuer" target="_blank" rel="noopener">Zrzutka</a><a href="../">Ekran wyboru</a><button class="lnk" type="button" data-cookies>Ustawienia cookies</button></nav></footer>
 
-<dialog id="zap" aria-labelledby="zh"><button class="x" type="button" aria-label="Zamknij"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><h2 class="big" id="zh">Zapis na szkolenie</h2><form data-demo="Zapis gotowy" data-typ="szkolenie">
-<div class="f w"><label for="z0">Termin</label><select id="z0" name="termin"></select></div>
-<div class="f"><label for="z1">Imię i nazwisko uczestnika</label><input id="z1" name="uczestnik" required></div><div class="f"><label for="z2">Wiek</label><input id="z2" name="wiek" type="number" min="5" max="99" required></div>
-<div class="f w" id="zop" hidden><label for="z3">Imię i nazwisko rodzica lub opiekuna</label><input id="z3" name="opiekun"></div>
-<div class="f"><label for="z4">Telefon</label><input id="z4" name="telefon" type="tel" required autocomplete="tel"></div><div class="f"><label for="z5">Jak jeździsz?</label><select id="z5" name="poziom"><option>Dopiero zaczynam</option><option>Jeżdżę, ale nie skaczę</option><option>Już skaczę</option></select></div>
-<label class="ck w"><input type="checkbox" required name="zgoda_dane" value="tak"><span>Zgadzam się na użycie moich danych do obsługi tego zgłoszenia.</span></label><div class="w"><button class="btn">Zapisz się</button></div></form></dialog>
 <script src="../gz.js"></script>
 <script>
 (function(){
-/* terminy szkoleń: tu się je zmienia (dane przykładowe) */
-var T=[['17 kwietnia 2027','sobota, 10:00','Pierwszy raz na trasie'],['24 kwietnia 2027','sobota, 10:00','Flow i hopki'],['8 maja 2027','sobota, 10:00','Pierwszy raz na trasie']],
-zap=document.getElementById('zap'),zs=document.getElementById('z0'),za=document.getElementById('z2'),zo=document.getElementById('zop');
-function otworz(v){if(v!=null)zs.selectedIndex=v;zap.showModal()}
-T.forEach(function(t,i){var o=new Option(t[0]+', '+t[1]+', '+t[2]);zs.add(o);var li=document.createElement('li'),b=document.createElement('button');b.type='button';[['b',t[0].replace(' 2027','')],['span',t[2]],['em',t[1]]].forEach(function(x){var e=document.createElement(x[0]);e.textContent=x[1];b.append(e)});b.onclick=function(){otworz(i)};li.append(b);document.getElementById('dates').append(li)});
-zs.add(new Option('Inny termin, dogadajmy się'));
-document.getElementById('zbtn').onclick=function(){otworz(null)};
-function mlody(){var m=za.value!==''&&+za.value<18;zo.hidden=!m;zo.querySelector('input').required=m;zo.querySelector('input').disabled=!m}
-za.addEventListener('input',mlody);zap.querySelector('form').addEventListener('gz-ok',mlody);mlody();
 /* deklaracje */
 var t=[document.getElementById('t1'),document.getElementById('t2')],p=[document.getElementById('p1'),document.getElementById('p2')];
 function tab(i){t.forEach(function(x,k){x.setAttribute('aria-selected',k===i);p[k].hidden=k!==i})}
