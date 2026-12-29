@@ -24,9 +24,10 @@ main video{object-position:50% 9%}
 .cap{position:absolute;left:0;right:0;bottom:clamp(30px,7vh,72px);z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:0 18px}
 .cap b{font:400 clamp(40px,4.7vw,84px)/1.08 Anton,sans-serif;text-transform:uppercase}
 .cap>span{font-size:clamp(16px,1.3vw,19px)}.cap .btn{margin-top:10px}
-.r img{object-position:36% 50%}
+main .r::after{background:linear-gradient(0deg,rgba(13,14,12,.95),rgba(13,14,12,.78) 34%,rgba(13,14,12,0) 60%,rgba(13,14,12,.45))}
+.r img{object-position:50% 34%}
 @media (hover:hover){main:hover a:not(:hover) :is(video,img){filter:brightness(.6)}main a:hover :is(video,img){transform:scale(1.03)}main a:hover .btn{background:#ff8b50}}
-@media (max-width:760px){main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}h1{top:14px}h1 img{height:58px}.cap{bottom:22px;gap:6px}.cap b{font-size:38px}.cap .btn{padding:12px 20px;margin-top:6px}main video{object-position:50% 14%}.r img{object-position:40% 45%}}
+@media (max-width:760px){main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}h1{top:14px}h1 img{height:58px}.cap{bottom:22px;gap:6px}.cap b{font-size:38px}.cap .btn{padding:12px 20px;margin-top:6px}main video{object-position:50% 14%}.r img{object-position:50% 26%}}
 </style>
 </head>
 <body>
@@ -34,7 +35,7 @@ main video{object-position:50% 9%}
 <main>
  <a href="stowarzyszenie/"><video src="vid/h2.mp4" poster="img/h2.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
   <span class="cap"><b>Stowarzyszenie</b><span>Trasy na Radarach, szkolenia MTB i Radary Jam</span><span class="btn">Dołącz do ekipy</span></span></a>
- <a class="r" href="serwis/"><img src="serwis/img/boxxer.webp" alt="">
+ <a class="r" href="serwis/"><img src="serwis/img/x2.webp" alt="">
   <span class="cap"><b>Serwis</b><span>Amortyzacja i pełny serwis rowerów, ul.&nbsp;Wyższa&nbsp;28</span><span class="btn">Oddaj rower w dobre ręce</span></span></a>
 </main>
 <script src="gz.js"></script>
