@@ -27,9 +27,10 @@
 .tr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;transition:transform 1.200s var(--ease)}.tr article:hover img{transform:scale(1.030)}
 .tr article::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,14,12,.9),rgba(13,14,12,0) 48%);pointer-events:none}.tr h3,.tr .btn{position:relative;z-index:1}.tr h3{font-size:clamp(34px,4vw,66px);line-height:1.15}
 /* o mnie */
-#dzida{background:var(--ink2)}.om .ph{min-height:clamp(320px,calc(100svh - 170px),680px)}.om h3{font-size:20px;font-weight:800;margin-bottom:8px;color:var(--acc)}.om .two h2{margin-bottom:clamp(18px,3vh,30px)}.om p{font-size:clamp(17px,1.300vw,20px)}
+#dzida{background:var(--ink2)}.om h3{font-size:20px;font-weight:800;margin-bottom:8px;color:var(--acc)}.om .two h2{margin-bottom:clamp(18px,3vh,30px)}.om p{font-size:clamp(17px,1.300vw,20px)}
 .om .cta{display:flex;flex-wrap:wrap;gap:12px}
 #koci .ph{order:2}
+@media (min-width:861px){.om .two{grid-template-columns:auto 1fr}#koci .two{grid-template-columns:1fr auto}.om .ph{min-height:0;height:clamp(340px,calc(100svh - 170px),680px);max-height:50vw;aspect-ratio:1}}
 /* kalendarz */
 #kalendarz{background:var(--ink2)}#kalendarz h2{margin-bottom:14px}
 .pump{display:flex;gap:14px;align-items:center;font-weight:600;font-size:17px;padding:13px 18px;border-radius:4px;background:var(--acc);color:#140a03;margin-bottom:clamp(16px,3vh,28px)}.pump svg{flex:none}
@@ -47,7 +48,7 @@
 #kontakt{background:var(--ink2)}.kon{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,84px)}.kon h3{font-size:clamp(30px,3vw,48px);margin-bottom:8px}.kon ul{list-style:none}.kon li{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}.kon li span{color:var(--fog)}.kon a{font-weight:800;text-underline-offset:4px}.kon a:hover{color:var(--acc)}
 /* zapis */
 #zap input[type=file]{padding:10px;min-height:50px}#zap input[type=file]::file-selector-button{border:0;border-radius:3px;background:var(--ink3);color:var(--paper);font:600 15px/1 Manrope,sans-serif;padding:9px 12px;margin-right:12px;cursor:pointer}#zap .pz{display:inline-flex;align-items:center;gap:8px;font-weight:800;text-underline-offset:4px}#zap form{gap:14px 18px}#zap .pump{font-size:15px;margin:0}
-@media (min-width:861px) and (max-height:639px){.tr article{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:10px}}
+@media (min-width:861px) and (max-height:639px){.tr article{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:10px}.om .two h2{margin-bottom:12px}.om h3{margin-bottom:4px}.om p{font-size:16px;line-height:1.55;max-width:42em}.om .txt2 p+p{margin-top:9px}.om .txt2 .end{padding-top:14px}}
 @media (min-width:1021px) and (max-height:639px){.sec{padding-top:80px;padding-bottom:26px}.sec h2{margin-bottom:18px}#kalendarz h2{font-size:38px;margin-bottom:8px}#kalendarz .pump{padding:9px 16px;font-size:16px;margin-bottom:10px}.kg{grid-auto-rows:34px;min-height:224px}.kh{margin-bottom:0}#kalendarz .note{margin-top:6px}}
 @media (max-width:860px){#hero .duo{width:128vw;top:52px}#hero .in{grid-template-columns:1fr 1fr;gap:14px 16px}#hero .mid{grid-column:1/-1;order:3}#hero .kto{font-size:34px}#hero .btn{width:100%}#hero::after{background:linear-gradient(0deg,#0d0e0c 0,rgba(13,14,12,.94) 34%,rgba(13,14,12,0) 66%)}
 .tr,.kals,.kon{grid-template-columns:1fr}.tr article{height:420px;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:12px}.om .ph{min-height:0;aspect-ratio:1}#koci .ph{order:0}.om .btn,.om .cta,.om .end{width:100%}.pump{align-items:flex-start}.kg{grid-auto-rows:46px;min-height:0}#dok .two{gap:44px}}
@@ -64,8 +65,8 @@
 <article><img src="img/dzida.webp" alt="Dzida, trener"><h3 class="big">Dzida</h3><button class="btn" type="button" data-zap="Dzida">Zapisz się na szkolenie</button></article>
 <article><img src="img/koci.webp" alt="Koci, trener"><h3 class="big">Koci</h3><button class="btn" type="button" data-zap="Koci">Zapisz się na szkolenie</button></article></div></section>
 
-<section id="dzida" class="sec om"><div class="two"><div class="ph"><video src="../vid/r_dz.mp4" poster="../img/r_dz.jpg" muted loop playsinline preload="none" data-auto aria-label="Dzida w locie na Radarach" style="object-position:50% 20%"></video></div>
-<div class="txt2"><h2 class="big">Dominik Dzida</h2><h3>O mnie</h3><p>Jeżdżę z ekipą Gravity na Wzgórzu Radary. To mój przejazd widzisz na filmie.</p><p>Na lekcji zaczynamy od pozycji na rowerze i jazdy po bandach, a potem przechodzimy do pierwszych skoków. Tempo dopasowuję do Ciebie.</p>
+<section id="dzida" class="sec om"><div class="two"><div class="ph"><video src="vid/dzida.mp4" poster="img/dzida-lot.jpg" muted loop playsinline preload="none" data-auto aria-label="Dominik Dzida robi dwa triki na skoczniach, w zwolnionym tempie"></video></div>
+<div class="txt2"><h2 class="big">Dominik Dzida</h2><h3>O mnie</h3><p>Siema, nazywam się Dominik Dzida i skaczę na rowerze od 15 lat. Przez ten czas rozwijałem swoje umiejętności zarówno na BMX, jak i MTB. Brałem udział w licznych zawodach i pokazach rowerowych na terenie całej Polski, w których nadal aktywnie uczestniczę.</p><p>Przyszedł moment, w którym chciałbym podzielić się swoim doświadczeniem i pasją z innymi.</p><p>Zapraszam na szkolenia, podczas których nauczę Cię podstaw skakania i wprowadzę Cię w świat rowerowy!</p>
 <div class="end"><div class="cta"><button class="btn" type="button" data-zap="Dzida">Zapisz się</button><a class="btn ghost" href="#kalendarz">Zobacz terminy</a></div></div></div></div></section>
 
 <section id="koci" class="sec om"><div class="two"><div class="ph"><img src="img/koci.webp" alt="Koci" loading="lazy" style="object-position:50% 8%"></div>
