@@ -61,6 +61,10 @@
 @media (min-width:861px) and (prefers-reduced-motion:no-preference){#dzida-foto .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center;padding:60px var(--px) 0}.tas{will-change:transform}}
 @media (max-width:860px){#dzida-foto .pin{padding:0;overflow:visible}.tas{display:grid;grid-template-columns:1fr 1fr;gap:4px}.tas img{width:100%;height:100%;aspect-ratio:2/3;object-fit:cover;border-radius:0}.tas img:nth-child(3n+1){grid-column:1/-1;aspect-ratio:3/2}
 #dzida{padding-top:0}#dzida .two{gap:0}#dzida .two .ph{margin:0 calc(-1*var(--px));border-radius:0;aspect-ratio:4/5}#dzida .ph::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent,var(--om,var(--ink2)));pointer-events:none}#dzida .two h2{position:relative;z-index:1;margin-top:-62px;font-size:clamp(46px,14vw,64px);line-height:1.15}}
+/* przerwa między zdjęciami Dominika a Kocim */
+@media (max-width:860px){#dzida-foto{padding-bottom:64px}#koci{padding-top:72px}}
+/* druga wersja do obejrzenia na telefonie, adres z ?zdjecia=2: zdjęcia przesuwane palcem i same */
+@media (max-width:860px){.v2 .tas{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 9vw;scrollbar-width:none;overscroll-behavior-x:contain}.v2 .tas::-webkit-scrollbar{display:none}.v2 .tas img,.v2 .tas img:nth-child(3n+1){flex:0 0 82vw;width:82vw;height:auto;aspect-ratio:4/5;border-radius:5px;scroll-snap-align:center}.v2 .tas img:nth-child(1){object-position:60% 50%}.v2 .tas img:nth-child(2){object-position:50% 0}.v2 .tas img:nth-child(4){object-position:82% 50%}}
 </style>
 </head>
 <body>
@@ -78,7 +82,7 @@
 <div class="txt2"><h2 class="big">Dominik Dzida</h2><h3>O mnie</h3><p>Siema, nazywam się Dominik Dzida i skaczę na rowerze od 15 lat. Przez ten czas rozwijałem swoje umiejętności zarówno na BMX, jak i MTB. Brałem udział w licznych zawodach i pokazach rowerowych na terenie całej Polski, w których nadal aktywnie uczestniczę.</p><p>Przyszedł moment, w którym chciałbym podzielić się swoim doświadczeniem i pasją z innymi.</p><p>Zapraszam na szkolenia, podczas których nauczę Cię podstaw skakania i wprowadzę Cię w świat rowerowy!</p>
 <div class="end"><div class="cta"><button class="btn" type="button" data-zap="Dzida">Zapisz się</button><a class="btn ghost" href="#kalendarz">Zobacz terminy</a></div></div></div></div></section>
 
-<section id="dzida-foto" aria-label="Dominik Dzida na zdjęciach"><div class="pin"><div class="tas"><img src="img/d-ogien.webp" width="1618" height="1080" alt="Dominik Dzida w locie na pokazie, wokół słupy ognia" loading="lazy"><img src="img/d-las.webp" width="800" height="1200" alt="Dominik nad leśną skocznią z napisem Gravity ułożonym z kamieni" loading="lazy"><img src="img/d-hala.webp" width="800" height="1200" alt="Dominik w powietrzu w hali, w tle publiczność" loading="lazy"><img src="img/d-piatki.webp" width="1618" height="1080" alt="Dominik przybija piątki z publicznością po przejeździe" loading="lazy"><img src="img/d-gdansk.webp" width="873" height="1200" alt="Salto bez trzymania kierownicy na zawodach w Gdańsku" loading="lazy"><img src="img/d-bowl.webp" width="695" height="1200" alt="Dominik na BMX w betonowym bowlu z graffiti" loading="lazy"></div></div></section>
+<section id="dzida-foto" aria-label="Dominik Dzida na zdjęciach"><div class="pin"><div class="tas"><img src="img/d-ogien.webp" width="1618" height="1080" alt="Dominik Dzida w locie na pokazie, wokół słupy ognia" loading="lazy"><img src="img/d-las2.webp" width="800" height="1200" alt="Dominik nad leśną skocznią z napisem Gravity ułożonym z kamieni" loading="lazy"><img src="img/d-hala.webp" width="800" height="1200" alt="Dominik w powietrzu w hali, w tle publiczność" loading="lazy"><img src="img/d-piatki.webp" width="1618" height="1080" alt="Dominik przybija piątki z publicznością po przejeździe" loading="lazy"><img src="img/d-gdansk.webp" width="873" height="1200" alt="Salto bez trzymania kierownicy na zawodach w Gdańsku" loading="lazy"><img src="img/d-bowl.webp" width="695" height="1200" alt="Dominik na BMX w betonowym bowlu z graffiti" loading="lazy"></div></div></section>
 
 <section id="koci" class="sec om"><div class="two"><div class="ph"><img src="img/koci.webp" alt="Koci" loading="lazy" style="object-position:50% 8%"></div>
 <div class="txt2"><h2 class="big">Koci</h2><h3>O mnie</h3><p>Uczę dirt jumpingu i freeride'u. Pracujemy nad wybiciem, lotem i lądowaniem, najpierw na małych skoczniach.</p><p>Na pierwszych zajęciach sprawdzam, co już umiesz, i do tego dobieram przeszkody.</p><p class="note">Opis przykładowy, do podmiany na słowa Kociego.</p>
@@ -141,6 +145,9 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden&&wid
 var fs=document.getElementById('dzida-foto'),ta=fs.querySelector('.tas'),pin=fs.querySelector('.pin'),dr=0;
 function miara(){var ok=getComputedStyle(pin).position==='sticky';dr=ok?Math.max(0,ta.scrollWidth-(pin.clientWidth-2*parseFloat(getComputedStyle(pin).paddingLeft))):0;fs.style.height=ok?innerHeight+dr+'px':'';jedz()}
 function jedz(){ta.style.transform=dr?'translate3d('+-Math.max(0,Math.min(dr,-fs.getBoundingClientRect().top))+'px,0,0)':''}
+if(/[?&]zdjecia=2\b/.test(location.search)){fs.classList.add('v2');if(tel){var stop=matchMedia('(prefers-reduced-motion: reduce)').matches,wf=false,ni=0;
+new IntersectionObserver(function(e){wf=e[0].isIntersecting},{threshold:.5}).observe(fs);['touchstart','pointerdown'].forEach(function(n){ta.addEventListener(n,function(){stop=true},{passive:true})});
+setInterval(function(){if(stop||!wf)return;ni=(ni+1)%ta.children.length;var x=ta.children[ni];ta.scrollTo({left:x.offsetLeft-(ta.clientWidth-x.offsetWidth)/2,behavior:'smooth'})},3000)}}
 addEventListener('scroll',jedz,{passive:true});addEventListener('resize',miara);addEventListener('load',miara);miara();
 })();
 </script>
