@@ -63,8 +63,13 @@
 #dzida{padding-top:0}#dzida .two{gap:0}#dzida .two .ph{margin:0 calc(-1*var(--px));border-radius:0;aspect-ratio:4/5}#dzida .ph::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent,var(--om,var(--ink2)));pointer-events:none}#dzida .two h2{position:relative;z-index:1;margin-top:-62px;font-size:clamp(46px,14vw,64px);line-height:1.15}}
 /* przerwa między zdjęciami Dominika a Kocim */
 @media (max-width:860px){#dzida-foto{padding-bottom:64px}#koci{padding-top:72px}}
-/* druga wersja do obejrzenia na telefonie, adres z ?zdjecia=2: zdjęcia przesuwane palcem i same */
-@media (max-width:860px){.v2 .tas{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 9vw;scrollbar-width:none;overscroll-behavior-x:contain}.v2 .tas::-webkit-scrollbar{display:none}.v2 .tas img,.v2 .tas img:nth-child(3n+1){flex:0 0 82vw;width:82vw;height:auto;aspect-ratio:4/5;border-radius:5px;scroll-snap-align:center}.v2 .tas img:nth-child(1){object-position:60% 50%}.v2 .tas img:nth-child(2){object-position:50% 0}.v2 .tas img:nth-child(4){object-position:82% 50%}}
+/* druga wersja do obejrzenia, adres z ?zdjecia=2: pas zdjęć jedzie sam od lewej do prawej, w pętli */
+#dzida-foto.v2{overflow:hidden}#dzida-foto.v2 .pin{position:static;display:block;height:auto;overflow:hidden;padding:clamp(20px,5vh,60px) 0}
+.v2 .tas{display:flex;gap:0;width:max-content;animation:pas 42s linear infinite;will-change:transform}.v2 .tas img,.v2 .tas img:nth-child(3n+1){flex:none;width:auto;height:min(calc(100svh - 150px),620px);aspect-ratio:auto;margin-right:12px;border-radius:5px;object-fit:cover}
+@keyframes pas{from{transform:translate3d(-50%,0,0)}to{transform:none}}
+@media (hover:hover){.v2 .tas:hover{animation-play-state:paused}}
+@media (max-width:860px){#dzida-foto.v2 .pin{padding:0}.v2 .tas{animation-duration:32s}.v2 .tas img,.v2 .tas img:nth-child(3n+1){height:42svh;margin-right:8px}}
+@media (prefers-reduced-motion:reduce){.v2 .tas{animation:none}#dzida-foto.v2 .pin{overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -145,9 +150,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden&&wid
 var fs=document.getElementById('dzida-foto'),ta=fs.querySelector('.tas'),pin=fs.querySelector('.pin'),dr=0;
 function miara(){var ok=getComputedStyle(pin).position==='sticky';dr=ok?Math.max(0,ta.scrollWidth-(pin.clientWidth-2*parseFloat(getComputedStyle(pin).paddingLeft))):0;fs.style.height=ok?innerHeight+dr+'px':'';jedz()}
 function jedz(){ta.style.transform=dr?'translate3d('+-Math.max(0,Math.min(dr,-fs.getBoundingClientRect().top))+'px,0,0)':''}
-if(/[?&]zdjecia=2\b/.test(location.search)){fs.classList.add('v2');if(tel){var stop=matchMedia('(prefers-reduced-motion: reduce)').matches,wf=false,ni=0;
-new IntersectionObserver(function(e){wf=e[0].isIntersecting},{threshold:.5}).observe(fs);['touchstart','pointerdown'].forEach(function(n){ta.addEventListener(n,function(){stop=true},{passive:true})});
-setInterval(function(){if(stop||!wf)return;ni=(ni+1)%ta.children.length;var x=ta.children[ni];ta.scrollTo({left:x.offsetLeft-(ta.clientWidth-x.offsetWidth)/2,behavior:'smooth'})},3000)}}
+if(/[?&]zdjecia=2\b/.test(location.search)){fs.classList.add('v2');[].slice.call(ta.children).forEach(function(x){x.loading='eager';var k=x.cloneNode();k.alt='';k.setAttribute('aria-hidden','true');ta.append(k)})}
 addEventListener('scroll',jedz,{passive:true});addEventListener('resize',miara);addEventListener('load',miara);miara();
 })();
 </script>
