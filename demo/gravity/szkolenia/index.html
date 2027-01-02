@@ -62,14 +62,12 @@
 @media (max-width:860px){#dzida-foto .pin{padding:0;overflow:visible}.tas{display:grid;grid-template-columns:1fr 1fr;gap:4px}.tas img{width:100%;height:100%;aspect-ratio:2/3;object-fit:cover;border-radius:0}.tas img:nth-child(3n+1){grid-column:1/-1;aspect-ratio:3/2}
 #dzida{padding-top:0}#dzida .two{gap:0}#dzida .two .ph{margin:0 calc(-1*var(--px));border-radius:0;aspect-ratio:4/5}#dzida .ph::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent,var(--om,var(--ink2)));pointer-events:none}#dzida .two h2{position:relative;z-index:1;margin-top:-62px;font-size:clamp(46px,14vw,64px);line-height:1.15}}
 /* przerwa między zdjęciami Dominika a Kocim */
-@media (max-width:860px){#dzida-foto{padding-bottom:64px}#koci{padding-top:72px}}
-/* druga wersja do obejrzenia, adres z ?zdjecia=2: pas zdjęć jedzie sam od lewej do prawej, w pętli */
-#dzida-foto.v2{overflow:hidden}#dzida-foto.v2 .pin{position:static;display:block;height:auto;overflow:hidden;padding:clamp(20px,5vh,60px) 0}
-.v2 .tas{display:flex;gap:0;width:max-content;animation:pas 42s linear infinite;will-change:transform}.v2 .tas img,.v2 .tas img:nth-child(3n+1){flex:none;width:auto;height:min(calc(100svh - 150px),620px);aspect-ratio:auto;margin-right:12px;border-radius:5px;object-fit:cover}
-@keyframes pas{from{transform:translate3d(-50%,0,0)}to{transform:none}}
-@media (hover:hover){.v2 .tas:hover{animation-play-state:paused}}
-@media (max-width:860px){#dzida-foto.v2 .pin{padding:0}.v2 .tas{animation-duration:32s}.v2 .tas img,.v2 .tas img:nth-child(3n+1){height:42svh;margin-right:8px}}
-@media (prefers-reduced-motion:reduce){.v2 .tas{animation:none}#dzida-foto.v2 .pin{overflow-x:auto}}
+.gs{display:none}
+@media (max-width:860px){.gs{display:block;margin-top:4px;padding:16px 0;background:var(--acc);color:#140a03;text-align:center;font:400 14.400vw/1.25 Anton,sans-serif;text-transform:uppercase;white-space:nowrap}#koci{padding-top:56px}}
+/* Dzida i Koci na starcie: lekkie mruganie na pomarańczowo, żeby było widać, że można kliknąć */
+@keyframes mrug{0%,35%,100%{color:var(--paper,#ecebe5)}65%,75%{color:var(--acc)}}
+#hero .kto{animation:mrug 2.600s ease-in-out infinite}#hero .kto:hover,#hero .kto:focus-visible{animation:none;color:var(--acc)}
+@media (prefers-reduced-motion:reduce){#hero .kto{animation:none;color:var(--acc)}}
 </style>
 </head>
 <body>
@@ -87,7 +85,7 @@
 <div class="txt2"><h2 class="big">Dominik Dzida</h2><h3>O mnie</h3><p>Siema, nazywam się Dominik Dzida i skaczę na rowerze od 15 lat. Przez ten czas rozwijałem swoje umiejętności zarówno na BMX, jak i MTB. Brałem udział w licznych zawodach i pokazach rowerowych na terenie całej Polski, w których nadal aktywnie uczestniczę.</p><p>Przyszedł moment, w którym chciałbym podzielić się swoim doświadczeniem i pasją z innymi.</p><p>Zapraszam na szkolenia, podczas których nauczę Cię podstaw skakania i wprowadzę Cię w świat rowerowy!</p>
 <div class="end"><div class="cta"><button class="btn" type="button" data-zap="Dzida">Zapisz się</button><a class="btn ghost" href="#kalendarz">Zobacz terminy</a></div></div></div></div></section>
 
-<section id="dzida-foto" aria-label="Dominik Dzida na zdjęciach"><div class="pin"><div class="tas"><img src="img/d-ogien.webp" width="1618" height="1080" alt="Dominik Dzida w locie na pokazie, wokół słupy ognia" loading="lazy"><img src="img/d-las2.webp" width="800" height="1200" alt="Dominik nad leśną skocznią z napisem Gravity ułożonym z kamieni" loading="lazy"><img src="img/d-hala.webp" width="800" height="1200" alt="Dominik w powietrzu w hali, w tle publiczność" loading="lazy"><img src="img/d-piatki.webp" width="1618" height="1080" alt="Dominik przybija piątki z publicznością po przejeździe" loading="lazy"><img src="img/d-gdansk.webp" width="873" height="1200" alt="Salto bez trzymania kierownicy na zawodach w Gdańsku" loading="lazy"><img src="img/d-bowl.webp" width="695" height="1200" alt="Dominik na BMX w betonowym bowlu z graffiti" loading="lazy"></div></div></section>
+<section id="dzida-foto" aria-label="Dominik Dzida na zdjęciach"><div class="pin"><div class="tas"><img src="img/d-ogien.webp" width="1618" height="1080" alt="Dominik Dzida w locie na pokazie, wokół słupy ognia" loading="lazy"><img src="img/d-las2.webp" width="800" height="1200" alt="Dominik nad leśną skocznią z napisem Gravity ułożonym z kamieni" loading="lazy"><img src="img/d-hala.webp" width="800" height="1200" alt="Dominik w powietrzu w hali, w tle publiczność" loading="lazy"><img src="img/d-piatki.webp" width="1618" height="1080" alt="Dominik przybija piątki z publicznością po przejeździe" loading="lazy"><img src="img/d-gdansk.webp" width="873" height="1200" alt="Salto bez trzymania kierownicy na zawodach w Gdańsku" loading="lazy"><img src="img/d-bowl.webp" width="695" height="1200" alt="Dominik na BMX w betonowym bowlu z graffiti" loading="lazy"></div></div><p class="gs">Gravity School</p></section>
 
 <section id="koci" class="sec om"><div class="two"><div class="ph"><img src="img/koci.webp" alt="Koci" loading="lazy" style="object-position:50% 8%"></div>
 <div class="txt2"><h2 class="big">Koci</h2><h3>O mnie</h3><p>Uczę dirt jumpingu i freeride'u. Pracujemy nad wybiciem, lotem i lądowaniem, najpierw na małych skoczniach.</p><p>Na pierwszych zajęciach sprawdzam, co już umiesz, i do tego dobieram przeszkody.</p><p class="note">Opis przykładowy, do podmiany na słowa Kociego.</p>
@@ -150,7 +148,6 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden&&wid
 var fs=document.getElementById('dzida-foto'),ta=fs.querySelector('.tas'),pin=fs.querySelector('.pin'),dr=0;
 function miara(){var ok=getComputedStyle(pin).position==='sticky';dr=ok?Math.max(0,ta.scrollWidth-(pin.clientWidth-2*parseFloat(getComputedStyle(pin).paddingLeft))):0;fs.style.height=ok?innerHeight+dr+'px':'';jedz()}
 function jedz(){ta.style.transform=dr?'translate3d('+-Math.max(0,Math.min(dr,-fs.getBoundingClientRect().top))+'px,0,0)':''}
-if(/[?&]zdjecia=2\b/.test(location.search)){fs.classList.add('v2');[].slice.call(ta.children).forEach(function(x){x.loading='eager';var k=x.cloneNode();k.alt='';k.setAttribute('aria-hidden','true');ta.append(k)})}
 addEventListener('scroll',jedz,{passive:true});addEventListener('resize',miara);addEventListener('load',miara);miara();
 })();
 </script>
