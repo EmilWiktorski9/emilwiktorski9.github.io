@@ -34,7 +34,8 @@ Bez frameworków, bez npm, bez buildu po stronie użytkownika.
 _config.yml               ustawienia: opis, teksty góry strony, kontakt, Formspree
 _data/projekty.yml        sekcja "Co zrobiłem", jedno miejsce na projekty
 _data/oferta.yml          kafle sekcji "Co mogę dla Ciebie zrobić"
-index.html                strona główna: ulica z demami nocą, ciemne tło (czysty HTML, bez Jekylla); grafiki w ulica/img i ulica/vid, dema w lokalach z realizacje/vid
+index.html                strona główna od 2.01.2027: jedno zdanie na środku, tło #0f3b32, krój Mona Sans, nic więcej (czysty HTML, bez Jekylla)
+ulica/stara.html          poprzednia strona główna (ulica z demami nocą), noindex; grafiki w ulica/img i ulica/vid, dema w lokalach z realizacje/vid
 ulica/index.html, noc.html przekierowania starych adresów /ulica/ i /ulica/noc.html na główną
 polityka-prywatnosci.md   polityka prywatności (sekcja o formularzu włącza się sama)
 blog.html, o-mnie.html    przekierowania starych adresów /blog/ i /o-mnie/ na główną
